@@ -1,0 +1,6 @@
+work/
+output/
+.voices/
+__pycache__/
+*.pyc
+.env

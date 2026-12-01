@@ -2,11 +2,39 @@ name: Daily Reel
 
 on:
   schedule:
-    - cron: "0 8 * * *"
+    # 8 AM Mountain: 15:00 UTC (MST, winter) and 14:00 UTC (MDT, summer).
+    # The gate job lets only the run that lands on 8 AM America/Denver proceed.
+    - cron: "0 14 * * *"
+    - cron: "0 15 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Check it is 8 AM Mountain time
+        id: check
+        run: |
+          hour=$(TZ=America/Denver date +%H)
+          echo "Denver hour: $hour (event: ${{ github.event_name }})"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" != "08" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build-and-upload:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
 
@@ -30,23 +58,10 @@ jobs:
           curl -L https://github.com/rhasspy/piper/releases/download/v1.2.0/piper_amd64.tar.gz | tar xz -C $HOME/.local/share
           echo "$HOME/.local/share/piper" >> $GITHUB_PATH
           echo "LD_LIBRARY_PATH=$HOME/.local/share/piper" >> $GITHUB_ENV
-          # Use full path for the test (PATH only updates in later steps)
           $HOME/.local/share/piper/piper --version
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
-
-      - name: Sanitize URLs in main.py
-        run: |
-          python -c '
-          from pathlib import Path
-          import re
-          p = Path("main.py")
-          txt = p.read_text(encoding="utf-8")
-          txt = re.sub(r"\[(https?://[^\]]+)\]\(\1\)", r"\1", txt)
-          txt = txt.replace("[pixabay.com", "pixabay.com")
-          p.write_text(txt, encoding="utf-8")
-          '
 
       - name: Run the reel generator
         env:
@@ -60,7 +75,19 @@ jobs:
           YT_PRIVACY: public
         run: python main.py
 
+      - name: Save topic history
+        if: always()
+        run: |
+          if [ -f used_topics.txt ] && [ -n "$(git status --porcelain used_topics.txt)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add used_topics.txt
+            git commit -m "Update topic history"
+            git push
+          fi
+
       - name: Upload videos as artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: daily-reels
