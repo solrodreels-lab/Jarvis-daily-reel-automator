@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator — 100% free stack
+# Daily Reel Automator — 100% free stack (Self-Correcting)
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -18,7 +18,6 @@ VIDEO_SECONDS = int(os.getenv("VIDEO_SECONDS", "45"))
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
 VOICE = os.getenv("EDGE_VOICE", "en-US-AriaNeural")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 WORK = Path("work")
 OUT = Path("output")
@@ -39,7 +38,7 @@ def pick_topic() -> str:
         if lines:
             day = time.gmtime().tm_yday
             return lines[day % len(lines)]
-    return "one surprising fact about the deep ocean that most people have never heard"
+    return "the eerie mystery of the Dyatlov Pass incident"
 
 SCRIPT_PROMPT = """You write scripts for 45-second vertical short-form videos.
 Return ONLY valid JSON, no markdown fences, with this exact shape:
@@ -61,24 +60,42 @@ def generate_script(topic: str) -> dict:
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise SystemExit("GROQ_API_KEY is not set")
-    resp = requests.post(
+    
+    # Try endpoints and model combinations to ensure success
+    urls = [
         "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-        json={
-            "model": GROQ_MODEL,
-            "temperature": 0.85,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": SCRIPT_PROMPT},
-                {"role": "user", "content": f"Topic: {topic}"},
-            ],
-        },
-        timeout=90,
-    )
-    resp.raise_for_status()
-    data = json.loads(resp.json()["choices"][0]["message"]["content"])
-    print(f"  script ok — {len(data['narration'].split())} words, {len(data['scenes'])} scenes")
-    return data
+        "https://api.groq.com/v1/chat/completions"
+    ]
+    models = ["llama-3.3-70b-versatile", "llama3-70b-8192", "llama3-8b-8192"]
+    
+    last_err = None
+    for url in urls:
+        for model in models:
+            try:
+                resp = requests.post(
+                    url,
+                    headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                    json={
+                        "model": model,
+                        "temperature": 0.85,
+                        "response_format": {"type": "json_object"},
+                        "messages": [
+                            {"role": "system", "content": SCRIPT_PROMPT},
+                            {"role": "user", "content": f"Topic: {topic}"},
+                        ],
+                    },
+                    timeout=60,
+                )
+                if resp.status_code == 200:
+                    data = json.loads(resp.json()["choices"][0]["message"]["content"])
+                    print(f"  script ok using {model} at {url}")
+                    return data
+                else:
+                    last_err = f"{resp.status_code}: {resp.text}"
+            except Exception as e:
+                last_err = str(e)
+                
+    raise SystemExit(f"Groq API call failed after trying all options. Last error: {last_err}")
 
 def generate_voiceover(text: str, out_mp3: Path) -> None:
     sh([
