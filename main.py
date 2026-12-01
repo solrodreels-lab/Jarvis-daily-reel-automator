@@ -29,12 +29,16 @@ HISTORY = Path("used_topics.txt")
 
 PERPLEXITY_URL = "https://api.perplexity.ai/chat/completions"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 POLLINATIONS_URL = "https://text.pollinations.ai/openai"
 PIXABAY_VIDEO_URL = "https://pixabay.com/api/videos/"
 PIXABAY_PHOTO_URL = "https://pixabay.com/api/"
 HF_VOICES_ROOT = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
 YT_TOKEN_URI = "https://oauth2.googleapis.com/token"
 YT_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+
+# Groq retires models often. Override with the GROQ_MODELS env var (comma separated).
+DEFAULT_GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
 
 SAFE_VOICES = [
     "en_US-libritts_r-medium",
@@ -186,13 +190,26 @@ Return ONLY valid JSON, no markdown fences:
 Give exactly 4 parts, and exactly 9 scenes per part.
 """
 
+PART_GOALS = [
+    "Part 1: hook and the strange discovery or setup. End with a cliffhanger line: Part 2 is on my page.",
+    "Part 2: the deeper mystery and what investigators found. End with a cliffhanger line: Watch Part 3 next.",
+    "Part 3: the twist or wildest theory or evidence. End with a cliffhanger line: The final answer is in Part 4.",
+    "Part 4: the shocking conclusion and takeaway.",
+]
+
 
 def parse_json_response(text: str):
+    """Pull the JSON object out of the reply and tolerate trailing commas."""
     text = text.strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-    return json.loads(text)
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end <= start:
+        raise ValueError("no JSON object found in reply")
+    body = text[start:end + 1]
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        body = re.sub(r",\s*([}\]])", r"\1", body)
+        return json.loads(body)
 
 
 def strip_citations(obj):
@@ -227,6 +244,25 @@ def valid_story(res):
     return isinstance(parts, list) and len(parts) == 4 and all(valid_single(p) for p in parts)
 
 
+def groq_models(key):
+    env = os.getenv("GROQ_MODELS", "").strip()
+    if env:
+        return [m.strip() for m in env.split(",") if m.strip()]
+    try:
+        r = http("GET", GROQ_MODELS_URL, headers={"Authorization": f"Bearer {key}"}, timeout=30)
+        if r.status_code == 200:
+            live = {m.get("id") for m in r.json().get("data", [])}
+            avail = [m for m in DEFAULT_GROQ_MODELS if m in live]
+            if avail:
+                return avail
+            print(f"  Groq: preferred models not listed. Some available: {sorted(x for x in live if x)[:12]}")
+        else:
+            print(f"  Groq model list -> HTTP {r.status_code}")
+    except Exception as e:
+        print(f"  Groq model list error: {e}")
+    return DEFAULT_GROQ_MODELS
+
+
 def llm_candidates(system_prompt: str, user_prompt: str):
     """Yield parsed JSON from each provider in order (Perplexity, Groq, Pollinations)."""
     messages = [
@@ -254,7 +290,7 @@ def llm_candidates(system_prompt: str, user_prompt: str):
 
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if groq_key:
-        for model in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+        for model in groq_models(groq_key):
             try:
                 r = http(
                     "POST", GROQ_URL,
@@ -262,10 +298,11 @@ def llm_candidates(system_prompt: str, user_prompt: str):
                     json={
                         "model": model,
                         "temperature": 0.85,
+                        "max_tokens": 8000,
                         "response_format": {"type": "json_object"},
                         "messages": messages,
                     },
-                    timeout=90,
+                    timeout=120,
                 )
                 print(f"  Groq {model} -> HTTP {r.status_code}")
                 if r.status_code == 200:
@@ -303,6 +340,25 @@ def call_llm(system_prompt: str, user_prompt: str, validate, attempts=2):
     return None
 
 
+def generate_story_by_parts(topic):
+    """Smaller requests: one part at a time, each told what came before."""
+    parts = []
+    for i, goal in enumerate(PART_GOALS, 1):
+        prior = " | ".join(p["narration"][:250] for p in parts) or "none"
+        user = (
+            f"Topic: {topic}\n"
+            f"This is Part {i} of a 4-part series. {goal}\n"
+            f"The title must end with (Part {i}/4).\n"
+            f"Earlier parts, do not repeat them: {prior}"
+        )
+        print(f"  Generating part {i}/4")
+        res = call_llm(SINGLE_PROMPT, user, valid_single, attempts=2)
+        if not res:
+            return None
+        parts.append(res)
+    return parts
+
+
 def fallback_single(topic, part_label=""):
     kws = extract_keywords(topic, max_words=2)
     base_search = " ".join(kws) if kws else "night sky"
@@ -329,9 +385,13 @@ def generate_daily_scripts():
     if MODE == "story":
         topic = pick_topics(1)[0]
         print(f"MODE: 4-Part Story | Topic: {topic}\n")
-        res = call_llm(STORY_4PART_PROMPT, f"Topic: {topic}", valid_story)
+        res = call_llm(STORY_4PART_PROMPT, f"Topic: {topic}", valid_story, attempts=1)
         if res:
             return [(topic, p) for p in res["parts"]]
+        print("  Full story request failed - generating part by part")
+        parts = generate_story_by_parts(topic)
+        if parts:
+            return [(topic, p) for p in parts]
         print("  Story LLM failed - generating 4 distinct fallback parts")
         return [(topic, fallback_single(topic, f"(Part {i}/4)")) for i in range(1, 5)]
 
@@ -713,13 +773,13 @@ def main():
             failures.append(f"video {idx}: upload failed ({e})")
         print()
 
-    record_topics([t for t, _ in daily_items])
-
     if failures:
-        print("\nFAILURES:")
+        print("\nFAILURES (topic not recorded in history):")
         for f in failures:
             print(f" - {f}")
         sys.exit(1)
+
+    record_topics([t for t, _ in daily_items])
 
 
 if __name__ == "__main__":
