@@ -1,14 +1,14 @@
-name: Daily YouTube Short
+name: Daily Reel
 
 on:
   schedule:
-    - cron: "0 8 * * *"   # 08:00 UTC every day
-  workflow_dispatch:       # manual "Run workflow" button
+    - cron: "0 8 * * *"          # 08:00 UTC daily
+  workflow_dispatch:
 
 jobs:
-  generate-and-upload:
+  build-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -19,37 +19,33 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install system dependencies
+      - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg espeak-ng
 
-      - name: Install Python packages
+      - name: Install Piper TTS
+        run: |
+          curl -L -o piper.tar.gz https://github.com/rhasspy/piper/releases/download/v1.2.0/piper_amd64.tar.gz
+          tar -xzf piper.tar.gz
+          sudo mv piper /usr/local/bin/
+          piper --version
+
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Generate script
+      - name: Run the reel generator
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python scripts/01_generate_script.py
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: public
+        run: python main.py
 
-      - name: Generate voice
-        run: python scripts/02_generate_voice.py
-
-      - name: Generate images
-        run: python scripts/03_generate_images.py
-
-      - name: Render video
-        run: python scripts/04_render_video.py
-
-      - name: Upload to YouTube
-        env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python scripts/05_upload_youtube.py
-
-      - name: Upload artifact (video)
+      - name: Upload video as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: short-video
-          path: output/final_short.mp4
+          name: daily-reel
+          path: output/*.mp4
+          if-no-files-found: ignore
