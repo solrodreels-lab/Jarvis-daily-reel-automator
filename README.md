@@ -1,6 +1,6 @@
 # Jarvis Daily Reel Automator
 
-Generates 2 vertical Shorts per day (60-70s, flat 2D cartoon look) at 9 AM and 6 PM Mountain time, uploads them to YouTube, and cross-posts them to Instagram Reels and TikTok through Buffer (free plan). Run by GitHub Actions.
+Generates 4 vertical Shorts per day (60-70s, flat 2D cartoon look) at 8 AM, 12 PM, 4 PM and 8 PM Mountain time, uploads them to YouTube, and cross-posts them to Instagram Reels and TikTok through Buffer (free plan). Run by GitHub Actions.
 
 ## How it works
 1. Picks a topic from `topics.txt` (never repeating until the list is exhausted; history in `used_topics.txt`).

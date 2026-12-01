@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator - 2 videos/day (one per run), 60-70s Shorts
+# Daily Reel Automator - 4 videos/day (one per run), 60-70s Shorts
 # Gemini/Groq/Pollinations scripts + Pollinations cartoon images (Pixabay fallback)
 # Posts to YouTube, then cross-posts to Instagram Reels + TikTok via Buffer (free)
 # ---------------------------------------------------------------------------
