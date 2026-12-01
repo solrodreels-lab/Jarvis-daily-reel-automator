@@ -58,33 +58,4 @@ Return ONLY valid JSON, no markdown fences:
   "narration": "spoken voiceover, 280-320 words, conversational, no emojis",
   "scenes": [{"prompt": "cinematic visual description, no text in image"}],
   "description": "2-3 sentences",
-  "tags": ["tag1","tag2","tag3","tag4","tag5"]
-}
-Give exactly 11 scenes.
-"""
-
-
-def script_from_groq(topic):
-    key = os.environ.get("GROQ_API_KEY", "").strip()
-    if not key:
-        print("  no GROQ_API_KEY — using local template")
-        return None
-
-    models = [
-        "llama-3.3-70b-versatile",
-        "llama-3.1-8b-instant",
-        "gemma2-9b-it",
-        "mixtral-8x7b-32768",
-    ]
-
-    for model in models:
-        try:
-            r = requests.post(
-                "https://api.groq.com/openai/v1/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {key}",
-                    "Content-Type": "application/json",
-                },
-                json={
-                    "model": model,
-                    "temperature": 0.85,
+  "tags": ["tag1","tag2","tag3","tag
