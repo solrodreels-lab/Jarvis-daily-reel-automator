@@ -1,4 +1,3 @@
-Python
 # ---------------------------------------------------------------------------
 # Daily Reel Automator — 4 videos/day • 30–60s Shorts
 # 100% Free & Hands-Off + Optional Perplexity + Pixabay Video + Captions
