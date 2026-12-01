@@ -2,10 +2,13 @@ name: Daily Reel
 
 on:
   schedule:
-    # 8 AM Mountain: 15:00 UTC (MST, winter) and 14:00 UTC (MDT, summer).
-    # The gate job lets only the run that lands on 8 AM America/Denver proceed.
-    - cron: "0 14 * * *"
-    - cron: "0 15 * * *"
+    # 2 videos a day: 9 AM and 6 PM Mountain time. Each run makes and posts 1 video.
+    # Each slot has a winter (MST) and summer (MDT) cron; the gate job lets
+    # only the one that matches the current Denver offset proceed.
+    - cron: "7 16 * * *"   # 9 AM MST
+    - cron: "7 15 * * *"   # 9 AM MDT
+    - cron: "7 1 * * *"    # 6 PM MST
+    - cron: "7 0 * * *"    # 6 PM MDT
   workflow_dispatch:
 
 permissions:
@@ -21,15 +24,21 @@ jobs:
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
-      - name: Check it is 8 AM Mountain time
+      - name: Check this is the 9 AM or 6 PM Mountain slot
         id: check
         run: |
-          hour=$(TZ=America/Denver date +%H)
-          echo "Denver hour: $hour (event: ${{ github.event_name }})"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" != "08" ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Use the cron's own hour (not the clock) so a late-starting run still counts once.
+          cron_hour=$(echo "${{ github.event.schedule }}" | awk '{print $2}')
+          offset=$(TZ=America/Denver date +%z | cut -c2-3 | sed 's/^0//')
+          local=$(( (cron_hour - offset + 24) % 24 ))
+          echo "cron hour $cron_hour UTC -> $local Denver (offset -$offset)"
+          if [ "$local" = "9" ] || [ "$local" = "18" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
   build-and-upload:
@@ -73,6 +82,13 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: public
+          REEL_MODE: topics
+          VIDEOS_PER_RUN: "1"
+          BUFFER_API_KEY: ${{ secrets.BUFFER_KEY }}
+          BUFFER_INSTAGRAM_ID: ${{ secrets.BUFFER_INSTAGRAM_ID }}
+          BUFFER_TIKTOK_ID: ${{ secrets.BUFFER_TIKTOK_ID }}
+          MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
         run: python main.py
 
       - name: Save topic history
@@ -83,6 +99,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add used_topics.txt
             git commit -m "Update topic history"
+            git pull --rebase
             git push
           fi
 
@@ -90,6 +107,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: daily-reels
+          name: daily-reels-${{ github.run_number }}
           path: output/*.mp4
           if-no-files-found: ignore
