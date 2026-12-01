@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator — 4 videos/day • 30–60s Shorts
-# 100% Free & Hands-Off + Optional Perplexity + Pixabay Video + Captions
+# Daily Reel Automator - 4 videos/day, 30-60s Shorts
+# Optional Perplexity/Groq/Pollinations scripts + Pixabay video + captions
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -15,9 +15,9 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageOps
 
-# Choose "story" (1 random topic/day split into Parts 1-4)
-# or "4_topics" (4 random, non-duplicate topics/day)
+# "story" = 1 topic split into Parts 1-4; "4_topics" = 4 different topics
 MODE = os.getenv("REEL_MODE", "story")
+ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
@@ -25,6 +25,16 @@ FPS = 30
 WORK = Path("work")
 OUT = Path("output")
 VOICES = Path(".voices")
+HISTORY = Path("used_topics.txt")
+
+PERPLEXITY_URL = "https://api.perplexity.ai/chat/completions"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+POLLINATIONS_URL = "https://text.pollinations.ai/openai"
+PIXABAY_VIDEO_URL = "https://pixabay.com/api/videos/"
+PIXABAY_PHOTO_URL = "https://pixabay.com/api/"
+HF_VOICES_ROOT = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
+YT_TOKEN_URI = "https://oauth2.googleapis.com/token"
+YT_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 
 SAFE_VOICES = [
     "en_US-libritts_r-medium",
@@ -59,6 +69,24 @@ def sh(cmd):
         raise SystemExit(f"command failed: {cmd[0]}")
 
 
+def http(method, url, retries=3, **kw):
+    """requests with retry/backoff on network errors, 429 and 5xx."""
+    kw.setdefault("timeout", 60)
+    last = None
+    for attempt in range(retries):
+        try:
+            r = requests.request(method, url, **kw)
+            if r.status_code != 429 and r.status_code < 500:
+                return r
+            last = r
+        except requests.RequestException as e:
+            last = e
+        time.sleep(2 ** attempt)
+    if isinstance(last, Exception):
+        raise last
+    return last
+
+
 def load_topics():
     f = Path("topics.txt")
     if f.exists():
@@ -76,11 +104,29 @@ def load_topics():
     ]
 
 
+def load_history():
+    if HISTORY.exists():
+        return {l.strip() for l in HISTORY.read_text(encoding="utf-8").splitlines() if l.strip()}
+    return set()
+
+
+def record_topics(topics):
+    with HISTORY.open("a", encoding="utf-8") as f:
+        for t in dict.fromkeys(topics):
+            f.write(t + "\n")
+
+
 def pick_topics(n=4):
     lines = load_topics()
-    if len(lines) >= n:
-        return random.sample(lines, n)
-    return [random.choice(lines) for _ in range(n)]
+    used = load_history()
+    pool = [t for t in lines if t not in used]
+    if len(pool) < n:
+        print("  Topic history exhausted - starting over")
+        HISTORY.unlink(missing_ok=True)
+        pool = lines
+    if len(pool) >= n:
+        return random.sample(pool, n)
+    return [random.choice(pool) for _ in range(n)]
 
 
 def extract_keywords(text, max_words=3):
@@ -124,7 +170,7 @@ Return ONLY valid JSON, no markdown fences:
 {
   "parts": [
     {
-      "title": "catchy title (Part 1/4) — under 90 chars",
+      "title": "catchy title (Part 1/4) - under 90 chars",
       "narration": "spoken voiceover, 105-130 words (40 to 55 seconds), no emojis",
       "scenes": [
         {
@@ -159,91 +205,101 @@ def strip_citations(obj):
     return obj
 
 
-def call_llm(system_prompt: str, user_prompt: str):
-    # 1. Optional Perplexity
+def valid_single(d):
+    if not isinstance(d, dict):
+        return False
+    words = len(str(d.get("narration", "")).split())
+    scenes = d.get("scenes")
+    if not 80 <= words <= 160:
+        return False
+    if not isinstance(scenes, list) or len(scenes) < 9:
+        return False
+    if not str(d.get("title", "")).strip():
+        return False
+    d["scenes"] = scenes[:9]
+    d.setdefault("description", "")
+    d.setdefault("tags", [])
+    return True
+
+
+def valid_story(res):
+    parts = res.get("parts") if isinstance(res, dict) else None
+    return isinstance(parts, list) and len(parts) == 4 and all(valid_single(p) for p in parts)
+
+
+def llm_candidates(system_prompt: str, user_prompt: str):
+    """Yield parsed JSON from each provider in order (Perplexity, Groq, Pollinations)."""
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+
     pplx_key = os.environ.get("PERPLEXITY_API_KEY", "").strip()
     if pplx_key:
-        pplx_url = "https://" + "api.perplexity.ai/chat/completions"
         try:
-            r = requests.post(
-                pplx_url,
-                headers={
-                    "Authorization": f"Bearer {pplx_key}",
-                    "Content-Type": "application/json",
-                },
-                json={
-                    "model": "sonar",
-                    "temperature": 0.7,
-                    "messages": [
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                },
+            r = http(
+                "POST", PERPLEXITY_URL,
+                headers={"Authorization": f"Bearer {pplx_key}", "Content-Type": "application/json"},
+                json={"model": "sonar", "temperature": 0.7, "messages": messages},
                 timeout=90,
             )
             print(f"  Perplexity sonar -> HTTP {r.status_code}")
             if r.status_code == 200:
                 raw = r.json()["choices"][0]["message"]["content"]
-                return strip_citations(parse_json_response(raw))
-            print(f"    detail: {r.text[:140]}")
+                yield strip_citations(parse_json_response(raw))
+            else:
+                print(f"    detail: {r.text[:140]}")
         except Exception as e:
             print(f"  Perplexity error: {e}")
 
-    # 2. Groq
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if groq_key:
-        groq_url = "https://" + "[api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)"
         for model in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
             try:
-                r = requests.post(
-                    groq_url,
-                    headers={
-                        "Authorization": f"Bearer {groq_key}",
-                        "Content-Type": "application/json",
-                    },
+                r = http(
+                    "POST", GROQ_URL,
+                    headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
                     json={
                         "model": model,
                         "temperature": 0.85,
                         "response_format": {"type": "json_object"},
-                        "messages": [
-                            {"role": "system", "content": system_prompt},
-                            {"role": "user", "content": user_prompt},
-                        ],
+                        "messages": messages,
                     },
                     timeout=90,
                 )
                 print(f"  Groq {model} -> HTTP {r.status_code}")
                 if r.status_code == 200:
-                    return parse_json_response(r.json()["choices"][0]["message"]["content"])
-                print(f"    detail: {r.text[:140]}")
+                    yield parse_json_response(r.json()["choices"][0]["message"]["content"])
+                else:
+                    print(f"    detail: {r.text[:140]}")
             except Exception as e:
                 print(f"  Groq {model} error: {e}")
 
-    # 3. Pollinations Text fallback
     try:
-        pol_url = "https://" + "text.pollinations.ai/openai"
         pol_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
         headers = {"Content-Type": "application/json"}
         if pol_key:
             headers["Authorization"] = f"Bearer {pol_key}"
-        r = requests.post(
-            pol_url,
+        r = http(
+            "POST", POLLINATIONS_URL,
             headers=headers,
-            json={
-                "model": "openai",
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-            },
+            json={"model": "openai", "messages": messages},
             timeout=90,
         )
         print(f"  Pollinations Text -> HTTP {r.status_code}")
         if r.status_code == 200:
-            return parse_json_response(r.json()["choices"][0]["message"]["content"])
+            yield parse_json_response(r.json()["choices"][0]["message"]["content"])
     except Exception as e:
         print(f"  Pollinations Text error: {e}")
 
+
+def call_llm(system_prompt: str, user_prompt: str, validate, attempts=2):
+    for attempt in range(1, attempts + 1):
+        for res in llm_candidates(system_prompt, user_prompt):
+            if validate(res):
+                return res
+            print("  LLM output failed validation, trying next provider")
+        print(f"  LLM attempt {attempt}/{attempts} produced no valid script")
     return None
 
 
@@ -265,6 +321,7 @@ def fallback_single(topic, part_label=""):
         "description": f"The strange story behind {topic}. #shorts",
         "tags": ["mystery", "facts", "unexplained", "science", "shorts"],
         "scenes": [{"prompt": topic, "search": base_search} for _ in range(9)],
+        "fallback": True,
     }
 
 
@@ -272,21 +329,18 @@ def generate_daily_scripts():
     if MODE == "story":
         topic = pick_topics(1)[0]
         print(f"MODE: 4-Part Story | Topic: {topic}\n")
-        res = call_llm(STORY_4PART_PROMPT, f"Topic: {topic}")
-        if res and isinstance(res.get("parts"), list) and len(res["parts"]) == 4:
+        res = call_llm(STORY_4PART_PROMPT, f"Topic: {topic}", valid_story)
+        if res:
             return [(topic, p) for p in res["parts"]]
-        print("  Story LLM failed — generating 4 distinct fallback parts")
+        print("  Story LLM failed - generating 4 distinct fallback parts")
         return [(topic, fallback_single(topic, f"(Part {i}/4)")) for i in range(1, 5)]
 
     topics = pick_topics(4)
     print("MODE: 4 Brand New Topics\n")
     results = []
     for t in topics:
-        res = call_llm(SINGLE_PROMPT, f"Topic: {t}")
-        if res and res.get("narration") and res.get("scenes"):
-            results.append((t, res))
-        else:
-            results.append((t, fallback_single(t)))
+        res = call_llm(SINGLE_PROMPT, f"Topic: {t}", valid_single)
+        results.append((t, res if res else fallback_single(t)))
     return results
 
 
@@ -301,13 +355,12 @@ def ensure_voice(voice_id: str):
     parts = voice_id.split("-")
     lang_region, name, quality = parts[0], parts[1], parts[2]
     lang = lang_region.split("_")[0]
-    hf_root = "https://" + "huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
-    base = f"{hf_root}/{lang}/{lang_region}/{name}/{quality}/{voice_id}"
+    base = f"{HF_VOICES_ROOT}/{lang}/{lang_region}/{name}/{quality}/{voice_id}"
 
     print(f"  Downloading voice: {voice_id} ...")
     for dest, ext in ((onnx, ".onnx"), (cfg, ".onnx.json")):
         try:
-            r = requests.get(base + ext, timeout=300)
+            r = http("GET", base + ext, timeout=300)
             if r.status_code == 200:
                 dest.write_bytes(r.content)
                 print(f"    {dest.name} ({len(r.content)//1024} KB)")
@@ -366,9 +419,8 @@ def create_fallback_image():
 
 
 def search_pixabay_video(pixabay_key, query, used_ids):
-    api_url = "https://" + "[pixabay.com/api/videos/](https://pixabay.com/api/videos/)"
-    r = requests.get(
-        api_url,
+    r = http(
+        "GET", PIXABAY_VIDEO_URL,
         headers=HEADERS,
         params={"key": pixabay_key, "q": query, "safesearch": "true", "per_page": 20},
         timeout=25,
@@ -388,9 +440,8 @@ def search_pixabay_video(pixabay_key, query, used_ids):
 
 
 def search_pixabay_photo(pixabay_key, query, used_ids):
-    api_url = "https://" + "[pixabay.com/api/](https://pixabay.com/api/)"
-    r = requests.get(
-        api_url,
+    r = http(
+        "GET", PIXABAY_PHOTO_URL,
         headers=HEADERS,
         params={
             "key": pixabay_key,
@@ -446,7 +497,7 @@ def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids):
                     vid_url = search_pixabay_video(pixabay_key, q, used_vid_ids)
                     if vid_url:
                         dest = out_dir / f"scene_{i:02d}.mp4"
-                        vr = requests.get(vid_url, headers=HEADERS, timeout=45)
+                        vr = http("GET", vid_url, headers=HEADERS, timeout=45)
                         if vr.status_code == 200 and len(vr.content) > 50000:
                             dest.write_bytes(vr.content)
                             print(f"  scene {i+1} -> Pixabay Video ({q})")
@@ -462,7 +513,7 @@ def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids):
                     img_url = search_pixabay_photo(pixabay_key, q, used_img_ids)
                     if img_url:
                         dest = out_dir / f"scene_{i:02d}.jpg"
-                        ir = requests.get(img_url, headers=HEADERS, timeout=25)
+                        ir = http("GET", img_url, headers=HEADERS, timeout=25)
                         if ir.status_code == 200 and len(ir.content) > 10000:
                             dest.write_bytes(ir.content)
                             normalize_for_reel(dest)
@@ -587,10 +638,10 @@ def upload_to_youtube(video, meta):
     creds = Credentials(
         token=None,
         refresh_token=os.environ["YT_REFRESH_TOKEN"],
-        token_uri="https://" + "[oauth2.googleapis.com/token](https://oauth2.googleapis.com/token)",
+        token_uri=YT_TOKEN_URI,
         client_id=os.environ["YT_CLIENT_ID"],
         client_secret=os.environ["YT_CLIENT_SECRET"],
-        scopes=["https://" + "[www.googleapis.com/auth/youtube.upload](https://www.googleapis.com/auth/youtube.upload)"],
+        scopes=[YT_SCOPE],
     )
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     body = {
@@ -620,36 +671,55 @@ def main():
     story_voice = random.choice(SAFE_VOICES) if MODE == "story" else None
     used_vid_ids = set()
     used_img_ids = set()
+    failures = []
 
     for idx, (topic, data) in enumerate(daily_items, 1):
-        print(f"===== VIDEO {idx}/4 =====")
+        print(f"===== VIDEO {idx}/{len(daily_items)} =====")
         print(f"topic: {topic}")
         print(f"title: {data['title']}")
 
-        if WORK.exists():
-            shutil.rmtree(WORK)
-        WORK.mkdir(parents=True)
+        try:
+            if WORK.exists():
+                shutil.rmtree(WORK)
+            WORK.mkdir(parents=True)
 
-        print("[1/4] voiceover")
-        audio = WORK / "voice.wav"
-        used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
-        print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
+            print("[1/4] voiceover")
+            audio = WORK / "voice.wav"
+            used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
+            print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
-        print("[2/4] scenes")
-        media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
+            print("[2/4] scenes")
+            media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
 
-        print("[3/4] render")
-        video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
-        render_video(media, audio, data["narration"], video, data["title"])
+            print("[3/4] render")
+            video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
+            render_video(media, audio, data["narration"], video, data["title"])
+        except (Exception, SystemExit) as e:
+            print(f"Render failed: {e}")
+            failures.append(f"video {idx}: render failed")
+            continue
 
         print("[4/4] upload")
+        if data.get("fallback") and not ALLOW_FALLBACK_UPLOAD:
+            print("  Fallback script - NOT uploaded (set ALLOW_FALLBACK_UPLOAD=1 to override)")
+            failures.append(f"video {idx}: LLM failed, fallback content not uploaded")
+            continue
         try:
             vid = upload_to_youtube(video, data)
-            print(f"done -> [https://youtu.be/](https://youtu.be/){vid}")
+            print(f"done -> https://youtu.be/{vid}")
         except Exception as e:
             print(f"Upload failed: {e}")
             print("Video saved in output/")
+            failures.append(f"video {idx}: upload failed ({e})")
         print()
+
+    record_topics([t for t, _ in daily_items])
+
+    if failures:
+        print("\nFAILURES:")
+        for f in failures:
+            print(f" - {f}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
