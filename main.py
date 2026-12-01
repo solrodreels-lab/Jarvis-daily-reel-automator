@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # Daily Reel Automator — 4 videos/day • 30–60s Shorts
-# 100% Free & Hands-Off: Pixabay Video B-roll + Auto Captions + Piper TTS
+# 100% Free & Hands-Off: 4-Part Story OR 4 Fresh Topics + Pixabay Video + Captions
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -10,15 +10,17 @@ import shutil
 import subprocess
 import sys
 import time
-import urllib.parse
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageOps
+
+# Choose "story" (1 topic/day split into Parts 1-4)
+# or "4_topics" (4 completely separate, non-repeating topics/day)
+MODE = os.getenv("REEL_MODE", "story")
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 WORK = Path("work")
 OUT = Path("output")
@@ -58,15 +60,23 @@ def sh(cmd):
         raise SystemExit(f"command failed: {cmd[0]}")
 
 
-def pick_topics(n=4):
+def load_topics():
     f = Path("topics.txt")
     if f.exists():
         lines = [l.strip() for l in f.read_text(encoding="utf-8").splitlines()
                  if l.strip() and not l.startswith("#")]
         if lines:
-            start = time.gmtime().tm_yday % len(lines)
-            return [lines[(start + i) % len(lines)] for i in range(n)]
-    return [f"Mystery topic {i+1}" for i in range(n)]
+            return lines
+    return ["The mystery of the Voynich manuscript", "Why time speeds up as you age",
+            "What happens to your brain when you sleep", "Falling into a black hole"]
+
+
+def pick_topics(n=4):
+    lines = load_topics()
+    day = time.gmtime().tm_yday
+    # Advance by n every day so yesterday's topics never repeat
+    start = (day * n) % len(lines)
+    return [lines[(start + i) % len(lines)] for i in range(n)]
 
 
 def extract_keywords(text, max_words=3):
@@ -76,22 +86,21 @@ def extract_keywords(text, max_words=3):
 
 
 def normalize_for_reel(path: Path):
-    """Resize and center-crop any downloaded image to exact 1080x1920 (9:16)."""
     with Image.open(path) as img:
         img = img.convert("RGB")
         fitted = ImageOps.fit(img, (WIDTH, HEIGHT), method=Image.Resampling.LANCZOS)
         fitted.save(path, format="JPEG", quality=92)
 
 
-SCRIPT_PROMPT = """You write scripts for 45-second vertical YouTube Shorts.
+SINGLE_PROMPT = """You write scripts for 45-second vertical YouTube Shorts.
 Return ONLY valid JSON, no markdown fences:
 {
-  "title": "under 90 characters",
-  "narration": "spoken voiceover, 105-130 words (40 to 55 seconds when spoken), gripping hook, conversational, no emojis",
+  "title": "catchy title under 90 characters",
+  "narration": "spoken voiceover, 105-130 words (40 to 55 seconds), strong hook, specific facts, conversational, no emojis",
   "scenes": [
     {
-      "prompt": "detailed cinematic vertical visual description matching that part of the story, no text in image",
-      "search": "1 to 2 simple concrete nouns for stock video search (e.g. clock, galaxy, forest, brain, ocean)"
+      "prompt": "cinematic visual description",
+      "search": "1 to 2 simple concrete nouns for stock video search (e.g. clock, galaxy, forest, brain)"
     }
   ],
   "description": "2-3 sentences with #shorts",
@@ -100,89 +109,138 @@ Return ONLY valid JSON, no markdown fences:
 Give exactly 9 scenes.
 """
 
+STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic.
+Each part must continue the story seamlessly with ZERO repetition of earlier parts.
+- Part 1: Hook & the strange discovery/setup (ends on a cliffhanger: "Part 2 is on my page.")
+- Part 2: The deeper mystery / what investigators found (ends on a cliffhanger: "Watch Part 3 next.")
+- Part 3: The twist / the wildest theory or evidence (ends on a cliffhanger: "The final answer is in Part 4.")
+- Part 4: The shocking conclusion & takeaway.
 
-def script_from_groq(topic):
-    key = os.environ.get("GROQ_API_KEY", "").strip()
-    if not key:
-        print("  no GROQ_API_KEY — using local template")
-        return None
+Return ONLY valid JSON, no markdown fences:
+{
+  "parts": [
+    {
+      "title": "catchy title (Part 1/4) — under 90 chars",
+      "narration": "spoken voiceover, 105-130 words (40 to 55 seconds), no emojis",
+      "scenes": [
+        {
+          "prompt": "cinematic visual description",
+          "search": "1 to 2 simple concrete nouns for stock video search"
+        }
+      ],
+      "description": "2 sentences with #shorts",
+      "tags": ["tag1","tag2","tag3","tag4","tag5"]
+    }
+  ]
+}
+Give exactly 4 parts, and exactly 9 scenes per part.
+"""
 
-    models = [
-        "llama-3.3-70b-versatile",
-        "llama-3.1-8b-instant",
-    ]
 
-    for model in models:
-        try:
-            r = requests.post(
-                "https://api.groq.com/openai/v1/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {key}",
-                    "Content-Type": "application/json",
-                },
-                json={
-                    "model": model,
-                    "temperature": 0.85,
-                    "response_format": {"type": "json_object"},
-                    "messages": [
-                        {"role": "system", "content": SCRIPT_PROMPT},
-                        {"role": "user", "content": f"Topic: {topic}"},
-                    ],
-                },
-                timeout=90,
-            )
-            print(f"  {model} → HTTP {r.status_code}")
-            if r.status_code == 200:
-                data = json.loads(r.json()["choices"][0]["message"]["content"])
-                if data.get("narration") and data.get("scenes"):
-                    return data
-            else:
-                print(f"    detail: {r.text[:160]}")
-        except Exception as e:
-            print(f"  {model} error: {e}")
+def parse_json_response(text: str):
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    return json.loads(text)
+
+
+def call_llm(system_prompt: str, user_prompt: str):
+    # 1. Try Groq
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if groq_key:
+        for model in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+            try:
+                r = requests.post(
+                    "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)",
+                    headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
+                    json={
+                        "model": model,
+                        "temperature": 0.85,
+                        "response_format": {"type": "json_object"},
+                        "messages": [
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt},
+                        ],
+                    },
+                    timeout=90,
+                )
+                print(f"  Groq {model} → HTTP {r.status_code}")
+                if r.status_code == 200:
+                    return parse_json_response(r.json()["choices"][0]["message"]["content"])
+                print(f"    detail: {r.text[:140]}")
+            except Exception as e:
+                print(f"  Groq {model} error: {e}")
+
+    # 2. Free backup: Pollinations Text API
+    try:
+        pol_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+        headers = {"Content-Type": "application/json"}
+        if pol_key:
+            headers["Authorization"] = f"Bearer {pol_key}"
+        r = requests.post(
+            "[https://text.pollinations.ai/openai](https://text.pollinations.ai/openai)",
+            headers=headers,
+            json={
+                "model": "openai",
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+            },
+            timeout=90,
+        )
+        print(f"  Pollinations Text → HTTP {r.status_code}")
+        if r.status_code == 200:
+            return parse_json_response(r.json()["choices"][0]["message"]["content"])
+    except Exception as e:
+        print(f"  Pollinations Text error: {e}")
+
     return None
 
 
-def script_local(topic):
-    rng = random.Random(topic)
-    openers = [
-        "There is a strange truth about this that almost nobody talks about.",
-        "This sounds like something someone made up, until you look at the facts.",
-        "For years, the official explanation seemed simple, and completely wrong.",
-        "Somewhere in the record, there is a detail that has never added up.",
-    ]
-    middles = [
-        "People who studied it closely noticed the exact same pattern, independently, without ever comparing notes.",
-        "At first, experts assumed it was just a coincidence, a glitch in how we measure or remember things.",
-        "Every time researchers tried to close the case, a new layer of evidence forced them to start over.",
-        "The deeper you look into the timeline, the harder it becomes to ignore what is hiding in plain sight.",
-        "Most people scroll right past this without realizing how much it changes the way we see the world.",
-        "Even with modern tools and decades of data, the simplest explanation still falls apart under pressure.",
-    ]
-    closers = [
-        "Which leaves only one question worth asking at the end of the day.",
-        "And that is the exact moment an ordinary topic turns into a genuine mystery.",
-        "The file is still open, and nobody has managed to write the final chapter.",
-        "Whatever is really going on here, we have barely scratched the surface.",
-    ]
-    chosen_middles = rng.sample(middles, 4)
-    narration = (
-        f"{topic.capitalize()}. {rng.choice(openers)} "
-        f"{' '.join(chosen_middles)} {rng.choice(closers)} "
-        "Follow for more strange stories and hidden details that never made it into the textbook."
-    )
+def fallback_single(topic, part_label=""):
     kws = extract_keywords(topic, max_words=2)
     base_search = " ".join(kws) if kws else "night sky"
+    title = f"{topic[:75].capitalize()} {part_label}".strip()
+    narration = (
+        f"{topic.capitalize()}. Most people think they already know the whole story, "
+        "but the real details are far stranger than the textbook version. "
+        "When researchers looked closer at the timeline, they found patterns that nobody could easily explain. "
+        "Every new piece of evidence raised an even bigger question, forcing experts to rethink what they assumed was true. "
+        "Even today, the smartest minds in the field still debate what actually happened here. "
+        "Follow for more deep dives into the strangest mysteries in the world."
+    )
     return {
-        "title": topic[:90].capitalize(),
+        "title": title,
         "narration": narration,
         "description": f"The strange story behind {topic}. #shorts",
         "tags": ["mystery", "facts", "unexplained", "science", "shorts"],
-        "scenes": [
-            {"prompt": f"{topic}, cinematic dark atmosphere", "search": base_search}
-            for _ in range(9)
-        ],
+        "scenes": [{"prompt": topic, "search": base_search} for _ in range(9)],
     }
+
+
+def generate_daily_scripts():
+    if MODE == "story":
+        topic = pick_topics(1)[0]
+        print(f"MODE: 4-Part Story | Topic: {topic}\n")
+        res = call_llm(STORY_4PART_PROMPT, f"Topic: {topic}")
+        if res and isinstance(res.get("parts"), list) and len(res["parts"]) == 4:
+            return [(topic, p) for p in res["parts"]]
+        print("  Story LLM failed — generating 4 distinct fallback parts")
+        return [(topic, fallback_single(topic, f"(Part {i}/4)")) for i in range(1, 5)]
+
+    # MODE == "4_topics"
+    topics = pick_topics(4)
+    print(f"MODE: 4 Brand New Topics\n")
+    results = []
+    for t in topics:
+        res = call_llm(SINGLE_PROMPT, f"Topic: {t}")
+        if res and res.get("narration") and res.get("scenes"):
+            results.append((t, res))
+        else:
+            results.append((t, fallback_single(t)))
+    return results
 
 
 def ensure_voice(voice_id: str):
@@ -196,7 +254,7 @@ def ensure_voice(voice_id: str):
     parts = voice_id.split("-")
     lang_region, name, quality = parts[0], parts[1], parts[2]
     lang = lang_region.split("_")[0]
-    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/{lang}/{lang_region}/{name}/{quality}/{voice_id}"
+    base = f"[https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/](https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/){lang}/{lang_region}/{name}/{quality}/{voice_id}"
 
     print(f"  Downloading voice: {voice_id} ...")
     for dest, ext in ((onnx, ".onnx"), (cfg, ".onnx.json")):
@@ -206,16 +264,14 @@ def ensure_voice(voice_id: str):
                 dest.write_bytes(r.content)
                 print(f"    {dest.name} ({len(r.content)//1024} KB)")
             else:
-                print(f"    Failed {ext}: HTTP {r.status_code}")
                 return None
-        except Exception as e:
-            print(f"    Download error: {e}")
+        except Exception:
             return None
     return onnx if onnx.exists() else None
 
 
-def generate_voiceover(text, out_wav):
-    voice_id = random.choice(SAFE_VOICES)
+def generate_voiceover(text, out_wav, voice_id=None):
+    voice_id = voice_id or random.choice(SAFE_VOICES)
     print(f"  Using voice: {voice_id}")
     onnx = ensure_voice(voice_id)
 
@@ -228,9 +284,8 @@ def generate_voiceover(text, out_wav):
             if p.returncode == 0 and out_wav.exists() and out_wav.stat().st_size > 10000:
                 print("  voiceover via piper")
                 return voice_id
-            print(f"  piper failed: {p.stderr[-400:]}")
         except FileNotFoundError:
-            print("  piper binary not found")
+            pass
 
     p = subprocess.run(
         ["espeak-ng", "-v", "en-us", "-s", "150", "-w", str(out_wav), text],
@@ -251,7 +306,7 @@ def audio_duration(path):
     return float(p.stdout.strip())
 
 
-def create_fallback_image(text):
+def create_fallback_image():
     img = Image.new("RGB", (WIDTH, HEIGHT))
     draw = ImageDraw.Draw(img)
     for y in range(HEIGHT):
@@ -264,24 +319,14 @@ def create_fallback_image(text):
 
 def search_pixabay_video(pixabay_key, query, used_ids):
     r = requests.get(
-        "https://pixabay.com/api/videos/",
+        "[https://pixabay.com/api/videos/](https://pixabay.com/api/videos/)",
         headers=HEADERS,
-        params={
-            "key": pixabay_key,
-            "q": query,
-            "safesearch": "true",
-            "per_page": 20,
-        },
+        params={"key": pixabay_key, "q": query, "safesearch": "true", "per_page": 20},
         timeout=25,
     )
     if r.status_code != 200:
         return None
-    hits = r.json().get("hits", [])
-    if not hits:
-        return None
-
-    # Prefer unused clips; prefer medium/small HD streams so downloads stay fast
-    for h in hits:
+    for h in r.json().get("hits", []):
         if h["id"] in used_ids:
             continue
         vids = h.get("videos", {})
@@ -295,15 +340,11 @@ def search_pixabay_video(pixabay_key, query, used_ids):
 
 def search_pixabay_photo(pixabay_key, query, used_ids):
     r = requests.get(
-        "https://pixabay.com/api/",
+        "[https://pixabay.com/api/](https://pixabay.com/api/)",
         headers=HEADERS,
         params={
-            "key": pixabay_key,
-            "q": query,
-            "image_type": "photo",
-            "orientation": "vertical",
-            "safesearch": "true",
-            "per_page": 20,
+            "key": pixabay_key, "q": query, "image_type": "photo",
+            "orientation": "vertical", "safesearch": "true", "per_page": 20,
         },
         timeout=25,
     )
@@ -312,7 +353,6 @@ def search_pixabay_photo(pixabay_key, query, used_ids):
     hits = r.json().get("hits", [])
     if not hits:
         return None
-
     vertical = [h for h in hits if h.get("imageHeight", 0) > h.get("imageWidth", 0)]
     pool = vertical if vertical else hits
     for h in pool:
@@ -322,13 +362,10 @@ def search_pixabay_photo(pixabay_key, query, used_ids):
     return pool[0].get("largeImageURL") or pool[0].get("webformatURL")
 
 
-def fetch_media(scenes, topic, out_dir):
-    """Returns a list of (kind, Path) tuples where kind is 'video' or 'image'."""
+def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids):
     out_dir.mkdir(parents=True, exist_ok=True)
     media = []
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
-    used_vid_ids = set()
-    used_img_ids = set()
     topic_kws = extract_keywords(topic, max_words=2)
 
     for i, scene in enumerate(scenes):
@@ -349,7 +386,6 @@ def fetch_media(scenes, topic, out_dir):
 
         found = None
 
-        # 1. Try Pixabay Video (real moving B-roll)
         if pixabay_key:
             for q in unique_queries:
                 try:
@@ -366,7 +402,6 @@ def fetch_media(scenes, topic, out_dir):
                     print(f"  scene {i+1} Pixabay Video error ({q}): {e}")
                 time.sleep(0.3)
 
-        # 2. Fallback to Pixabay Vertical Photo
         if not found and pixabay_key:
             for q in unique_queries:
                 try:
@@ -383,10 +418,9 @@ def fetch_media(scenes, topic, out_dir):
                 except Exception as e:
                     print(f"  scene {i+1} Pixabay Photo error ({q}): {e}")
 
-        # 3. Last-resort dark gradient
         if not found:
             dest = out_dir / f"scene_{i:02d}.jpg"
-            create_fallback_image(prompt).save(dest, quality=92)
+            create_fallback_image().save(dest, quality=92)
             print(f"  scene {i+1} → Gradient fallback")
             found = ("image", dest)
 
@@ -403,12 +437,8 @@ def fmt_ass_time(sec: float) -> str:
 
 
 def build_captions_ass(narration: str, total_dur: float, out_ass: Path):
-    """Creates bold, centered Reel-style captions synced proportionally to audio."""
     words = narration.split()
-    chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)]
-    if not chunks:
-        chunks = [""]
-
+    chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)] or [""]
     total_chars = sum(max(len(c), 1) for c in chunks)
     header = (
         "[Script Info]\n"
@@ -433,7 +463,6 @@ def build_captions_ass(narration: str, total_dur: float, out_ass: Path):
         safe_text = c.replace("{", "").replace("}", "").replace("\n", " ")
         lines.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{safe_text}\n")
         t += dur
-
     out_ass.write_text("".join(lines), encoding="utf-8")
 
 
@@ -447,7 +476,6 @@ def render_video(media, audio, narration, out_mp4, title):
     for i, (kind, path) in enumerate(media):
         clip = WORK / f"clip_{i:02d}.mp4"
         if kind == "video":
-            # Loop video if shorter than scene, center-crop cleanly to 1080x1920
             vf = (
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
                 f"crop={WIDTH}:{HEIGHT},fps={FPS},format=yuv420p"
@@ -496,10 +524,10 @@ def upload_to_youtube(video, meta):
     creds = Credentials(
         token=None,
         refresh_token=os.environ["YT_REFRESH_TOKEN"],
-        token_uri="https://oauth2.googleapis.com/token",
+        token_uri="[https://oauth2.googleapis.com/token](https://oauth2.googleapis.com/token)",
         client_id=os.environ["YT_CLIENT_ID"],
         client_secret=os.environ["YT_CLIENT_SECRET"],
-        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+        scopes=["[https://www.googleapis.com/auth/youtube.upload](https://www.googleapis.com/auth/youtube.upload)"],
     )
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     body = {
@@ -525,37 +553,37 @@ def upload_to_youtube(video, meta):
 
 
 def main():
-    topics = pick_topics(4)
-    print(f"Generating {len(topics)} videos today\n")
+    daily_items = generate_daily_scripts()
+    # Keep the same voice across all 4 parts when in story mode
+    story_voice = random.choice(SAFE_VOICES) if MODE == "story" else None
+    used_vid_ids = set()
+    used_img_ids = set()
 
-    for idx, topic in enumerate(topics, 1):
+    for idx, (topic, data) in enumerate(daily_items, 1):
         print(f"===== VIDEO {idx}/4 =====")
         print(f"topic: {topic}")
+        print(f"title: {data['title']}")
 
         if WORK.exists():
             shutil.rmtree(WORK)
         WORK.mkdir(parents=True)
 
-        print("[1/5] script")
-        data = script_from_groq(topic) or script_local(topic)
-        print(f"  title: {data['title']}")
-
-        print("[2/5] voiceover")
+        print("[1/4] voiceover")
         audio = WORK / "voice.wav"
-        used_voice = generate_voiceover(data["narration"], audio)
+        used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
         print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
-        print("[3/5] scenes")
-        media = fetch_media(data["scenes"], topic, WORK / "media")
+        print("[2/4] scenes")
+        media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
 
-        print("[4/5] render")
+        print("[3/4] render")
         video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
         render_video(media, audio, data["narration"], video, data["title"])
 
-        print("[5/5] upload")
+        print("[4/4] upload")
         try:
             vid = upload_to_youtube(video, data)
-            print(f"done → https://youtu.be/{vid}")
+            print(f"done → [https://youtu.be/](https://youtu.be/){vid}")
         except Exception as e:
             print(f"Upload failed: {e}")
             print("Video saved in output/")
