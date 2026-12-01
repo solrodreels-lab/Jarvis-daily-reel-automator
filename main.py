@@ -39,7 +39,7 @@ def pick_topic() -> str:
         if lines:
             day = time.gmtime().tm_yday
             return lines[day % len(lines)]
-    return "one surprising fact about the ocean that most people have never heard"
+    return "one surprising fact about the deep ocean that most people have never heard"
 
 SCRIPT_PROMPT = """You write scripts for 45-second vertical short-form videos.
 Return ONLY valid JSON, no markdown fences, with this exact shape:
@@ -62,7 +62,7 @@ def generate_script(topic: str) -> dict:
     if not key:
         raise SystemExit("GROQ_API_KEY is not set")
     resp = requests.post(
-        "https://api.groq.com/v1/chat/completions"
+        "https://api.groq.com/v1/chat/completions",
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         json={
             "model": GROQ_MODEL,
