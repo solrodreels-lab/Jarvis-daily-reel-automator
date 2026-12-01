@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator — 4 videos per day, ~2 minutes each
-# Offline TTS (Piper), Pollinations images, free stack
+# Daily Reel Automator — 4 videos/day, ~2 min each
+# Multiple monetization-safe Piper voices + offline TTS
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -22,8 +22,13 @@ WORK = Path("work")
 OUT = Path("output")
 VOICES = Path(".voices")
 
-PIPER_BASE = ("https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
-              "/en/en_US/amy/medium/en_US-amy-medium")
+# Monetization-safe voices only
+SAFE_VOICES = [
+    "en_US-libritts_r-medium",   # Best narration
+    "en_US-joe-medium",          # Clean male
+    "en_US-bryce-medium",        # Natural male
+    "en_GB-cori-medium",         # British female
+]
 
 
 def sh(cmd):
@@ -132,49 +137,84 @@ def script_local(topic):
     }
 
 
-def ensure_piper_voice():
+def ensure_voice(voice_id: str):
+    """Download a Piper voice if it doesn't exist yet."""
     VOICES.mkdir(exist_ok=True)
-    onnx = VOICES / "en_US-amy-medium.onnx"
-    cfg = VOICES / "en_US-amy-medium.onnx.json"
-    for dest, url in ((onnx, PIPER_BASE + ".onnx"), (cfg, PIPER_BASE + ".onnx.json")):
-        if dest.exists() and dest.stat().st_size > 1000:
-            continue
+    onnx = VOICES / f"{voice_id}.onnx"
+    cfg = VOICES / f"{voice_id}.onnx.json"
+
+    if onnx.exists() and cfg.exists() and onnx.stat().st_size > 1000:
+        return onnx
+
+    # Build Hugging Face URL
+    # Example: en_US-libritts_r-medium → en/en_US/libritts_r/medium/
+    parts = voice_id.split("-")
+    lang_region = parts[0]          # en_US
+    name = parts[1]                 # libritts_r
+    quality = parts[2]              # medium
+
+    lang = lang_region.split("_")[0]  # en
+
+    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/{lang}/{lang_region}/{name}/{quality}/{voice_id}"
+
+    print(f"  Downloading voice: {voice_id} ...")
+    for dest, ext in ((onnx, ".onnx"), (cfg, ".onnx.json")):
+        url = base + ext
         try:
             r = requests.get(url, timeout=300)
             if r.status_code == 200:
                 dest.write_bytes(r.content)
-                print(f"  voice file {dest.name} ({len(r.content)//1024} KB)")
+                print(f"    {dest.name} ({len(r.content)//1024} KB)")
+            else:
+                print(f"    Failed to download {ext}: HTTP {r.status_code}")
+                return None
         except Exception as e:
-            print(f"  voice download failed: {e}")
+            print(f"    Download error: {e}")
+            return None
+
     return onnx if onnx.exists() else None
 
 
-def generate_voiceover(text, out_wav):
-    """Piper first (offline neural), espeak-ng second. No cloud dependency."""
-    onnx = ensure_piper_voice()
+def generate_voiceover(text, out_wav, voice_id=None):
+    """Generate voice using a random safe voice (or the one provided)."""
+    if voice_id is None:
+        voice_id = random.choice(SAFE_VOICES)
+
+    print(f"  Using voice: {voice_id}")
+    onnx = ensure_voice(voice_id)
+
     if onnx:
         try:
-            p = subprocess.run(["piper", "--model", str(onnx),
-                                "--output_file", str(out_wav)],
-                               input=text, capture_output=True, text=True)
+            p = subprocess.run(
+                ["piper", "--model", str(onnx), "--output_file", str(out_wav)],
+                input=text,
+                capture_output=True,
+                text=True
+            )
             if p.returncode == 0 and out_wav.exists() and out_wav.stat().st_size > 10000:
                 print("  voiceover via piper")
-                return
+                return voice_id
             print(f"  piper failed: {p.stderr[-400:]}")
         except FileNotFoundError:
-            print("  piper binary not installed")
+            print("  piper binary not found")
 
-    p = subprocess.run(["espeak-ng", "-v", "en-us", "-s", "150",
-                        "-w", str(out_wav), text], capture_output=True, text=True)
+    # Fallback
+    p = subprocess.run(
+        ["espeak-ng", "-v", "en-us", "-s", "150", "-w", str(out_wav), text],
+        capture_output=True, text=True
+    )
     if p.returncode != 0 or not out_wav.exists():
         raise SystemExit(f"all TTS failed: {p.stderr[-400:]}")
-    print("  voiceover via espeak-ng")
+    print("  voiceover via espeak-ng (fallback)")
+    return "espeak-ng"
 
 
 def audio_duration(path):
-    p = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
-                        "format=duration", "-of", "default=nw=1:nk=1", str(path)],
-                       capture_output=True, text=True, check=True)
+    p = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=nw=1:nk=1", str(path)],
+        capture_output=True, text=True, check=True
+    )
     return float(p.stdout.strip())
 
 
@@ -250,12 +290,16 @@ def upload_to_youtube(video, meta):
     )
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     body = {
-        "snippet": {"title": meta["title"][:100],
-                    "description": meta.get("description", "")[:4900],
-                    "tags": meta.get("tags", [])[:15],
-                    "categoryId": "24"},
-        "status": {"privacyStatus": os.getenv("YT_PRIVACY", "public"),
-                   "selfDeclaredMadeForKids": False},
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta.get("description", "")[:4900],
+            "tags": meta.get("tags", [])[:15],
+            "categoryId": "24"
+        },
+        "status": {
+            "privacyStatus": os.getenv("YT_PRIVACY", "public"),
+            "selfDeclaredMadeForKids": False
+        },
     }
     media = MediaFileUpload(str(video), mimetype="video/mp4",
                             chunksize=8 * 1024 * 1024, resumable=True)
@@ -284,10 +328,10 @@ def main():
         data = script_from_groq(topic) or script_local(topic)
         print(f"  title: {data['title']}")
 
-        print("[2/5] voiceover (offline)")
+        print("[2/5] voiceover")
         audio = WORK / "voice.wav"
-        generate_voiceover(data["narration"], audio)
-        print(f"  audio {audio_duration(audio):.1f}s")
+        used_voice = generate_voiceover(data["narration"], audio)
+        print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
         print("[3/5] scenes")
         images = fetch_images([s["prompt"] for s in data["scenes"]], WORK / "img")
