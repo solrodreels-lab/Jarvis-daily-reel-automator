@@ -2,13 +2,13 @@ name: Daily Reel
 
 on:
   schedule:
-    - cron: "0 8 * * *"          # 08:00 UTC every day
-  workflow_dispatch:             # manual "Run workflow" button
+    - cron: "0 8 * * *"
+  workflow_dispatch:
 
 jobs:
   build-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 35          # needed for 4 × 2-minute videos
+    timeout-minutes: 35
 
     steps:
       - name: Checkout
@@ -28,7 +28,8 @@ jobs:
         run: |
           curl -L -o piper.tar.gz https://github.com/rhasspy/piper/releases/download/v1.2.0/piper_amd64.tar.gz
           tar -xzf piper.tar.gz
-          sudo mv piper /usr/local/bin/
+          sudo mv piper/piper /usr/local/bin/piper
+          sudo chmod +x /usr/local/bin/piper
           piper --version
 
       - name: Install Python dependencies
