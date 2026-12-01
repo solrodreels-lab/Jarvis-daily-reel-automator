@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator — works with or without an LLM key
+# Daily Reel Automator — offline TTS (Piper), no blocked endpoints
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -15,18 +15,20 @@ import requests
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
-VOICE = os.getenv("EDGE_VOICE", "en-US-AriaNeural")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 WORK = Path("work")
 OUT = Path("output")
+VOICES = Path(".voices")
+
+PIPER_BASE = ("https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
+              "/en/en_US/amy/medium/en_US-amy-medium")
 
 
 def sh(cmd):
     p = subprocess.run(cmd, capture_output=True, text=True)
     if p.returncode != 0:
         print(f"$ {' '.join(cmd)}", file=sys.stderr)
-        print(p.stdout[-3000:], file=sys.stderr)
         print(p.stderr[-3000:], file=sys.stderr)
         raise SystemExit(f"command failed: {cmd[0]}")
 
@@ -55,28 +57,21 @@ Give exactly 6 scenes.
 
 
 def script_from_groq(topic):
-    """Returns a script dict from Groq, or None if it can't be reached."""
-    key = os.environ.get("GROQ_API_KEY")
+    key = os.environ.get("GROQ_API_KEY", "").strip()
     if not key:
-        print("  GROQ_API_KEY not set — using local template")
+        print("  no GROQ_API_KEY — using local template")
         return None
 
-    url = "https://api.groq.com/openai/v1/chat/completions"
     for model in [GROQ_MODEL, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
         try:
             r = requests.post(
-                url,
-                headers={"Authorization": f"Bearer {key.strip()}",
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {key}",
                          "Content-Type": "application/json"},
-                json={
-                    "model": model,
-                    "temperature": 0.85,
-                    "response_format": {"type": "json_object"},
-                    "messages": [
-                        {"role": "system", "content": SCRIPT_PROMPT},
-                        {"role": "user", "content": f"Topic: {topic}"},
-                    ],
-                },
+                json={"model": model, "temperature": 0.85,
+                      "response_format": {"type": "json_object"},
+                      "messages": [{"role": "system", "content": SCRIPT_PROMPT},
+                                   {"role": "user", "content": f"Topic: {topic}"}]},
                 timeout=60,
             )
             print(f"  {model} -> HTTP {r.status_code}")
@@ -85,20 +80,17 @@ def script_from_groq(topic):
                 if data.get("narration") and data.get("scenes"):
                     return data
         except Exception as e:
-            print(f"  {model} failed: {e}")
-    print("  Groq unreachable — falling back to local template")
+            print(f"  {model} error: {e}")
     return None
 
 
 def script_local(topic):
-    """Deterministic fallback that needs no API at all."""
     rng = random.Random(topic)
-
     openers = [
         "There is a story about this that almost nobody talks about.",
         "This is one of those things that sounds invented. It isn't.",
-        "For years, the official explanation was simple — and wrong.",
-        "Somewhere in the record, there is a detail that never added up.",
+        "For years the official explanation was simple, and wrong.",
+        "Somewhere in the record there is a detail that never added up.",
     ]
     middles = [
         "Witnesses described the same impossible thing, independently, without ever meeting.",
@@ -108,39 +100,64 @@ def script_local(topic):
     ]
     closers = [
         "Which leaves only one question worth asking.",
-        "And that is where the story stops being history, and starts being something else.",
+        "And that is where the story stops being history, and becomes something else.",
         "The file is still open. It has simply stopped moving.",
-        "Whatever happened there, it was never explained. Only archived.",
+        "Whatever happened there was never explained. Only archived.",
     ]
-
-    narration = (
-        f"{topic.capitalize()}. "
-        f"{rng.choice(openers)} "
-        f"{rng.choice(middles)} "
-        f"{rng.choice(middles)} "
-        f"{rng.choice(closers)} "
-        "Follow for the parts of history that never made it into the textbook."
-    )
-
+    narration = (f"{topic.capitalize()}. {rng.choice(openers)} "
+                 f"{rng.choice(middles)} {rng.choice(middles)} "
+                 f"{rng.choice(closers)} "
+                 "Follow for the parts of history that never made it into the textbook.")
     style = ["fog at night", "abandoned interior, dust in light",
              "cold landscape at dusk", "candlelit room, deep shadow",
              "empty road in rain", "old photograph grain, dim light"]
-
     return {
         "title": topic[:90].capitalize(),
         "narration": narration,
-        "description": f"The strange story behind {topic}. "
-                       "Part of an ongoing series on the unexplained. #shorts",
+        "description": f"The strange story behind {topic}. Keep the lights on. #shorts",
         "tags": ["mystery", "unexplained", "conspiracy", "history", "shorts"],
-        "scenes": [{"prompt": f"{topic}, {style[i % len(style)]}, "
-                              f"cinematic, moody, vertical composition"}
+        "scenes": [{"prompt": f"{topic}, {style[i % len(style)]}, cinematic, moody"}
                    for i in range(6)],
     }
 
 
-def generate_voiceover(text, out_mp3):
-    sh([sys.executable, "-m", "edge_tts", "--voice", VOICE, "--rate", "+8%",
-        "--text", text, "--write-media", str(out_mp3)])
+def ensure_piper_voice():
+    VOICES.mkdir(exist_ok=True)
+    onnx = VOICES / "en_US-amy-medium.onnx"
+    cfg = VOICES / "en_US-amy-medium.onnx.json"
+    for dest, url in ((onnx, PIPER_BASE + ".onnx"), (cfg, PIPER_BASE + ".onnx.json")):
+        if dest.exists() and dest.stat().st_size > 1000:
+            continue
+        try:
+            r = requests.get(url, timeout=300)
+            if r.status_code == 200:
+                dest.write_bytes(r.content)
+                print(f"  voice file {dest.name} ({len(r.content)//1024} KB)")
+        except Exception as e:
+            print(f"  voice download failed: {e}")
+    return onnx if onnx.exists() else None
+
+
+def generate_voiceover(text, out_wav):
+    """Piper first (offline neural), espeak-ng second. No cloud dependency."""
+    onnx = ensure_piper_voice()
+    if onnx:
+        try:
+            p = subprocess.run(["piper", "--model", str(onnx),
+                                "--output_file", str(out_wav)],
+                               input=text, capture_output=True, text=True)
+            if p.returncode == 0 and out_wav.exists() and out_wav.stat().st_size > 10000:
+                print("  voiceover via piper")
+                return
+            print(f"  piper failed: {p.stderr[-400:]}")
+        except FileNotFoundError:
+            print("  piper binary not installed")
+
+    p = subprocess.run(["espeak-ng", "-v", "en-us", "-s", "160",
+                        "-w", str(out_wav), text], capture_output=True, text=True)
+    if p.returncode != 0 or not out_wav.exists():
+        raise SystemExit(f"all TTS failed: {p.stderr[-400:]}")
+    print("  voiceover via espeak-ng")
 
 
 def audio_duration(path):
@@ -152,8 +169,7 @@ def audio_duration(path):
 
 def fetch_images(prompts, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
-    seed = int(time.time()) % 100000
+    paths, seed = [], int(time.time()) % 100000
     for i, prompt in enumerate(prompts):
         styled = f"{prompt}, cinematic lighting, shallow depth of field, highly detailed"
         url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(styled)
@@ -164,7 +180,7 @@ def fetch_images(prompts, out_dir):
                 r = requests.get(url, timeout=180)
                 if r.status_code == 200 and len(r.content) > 20000:
                     dest.write_bytes(r.content)
-                    print(f"  scene {i+1} ok ({len(r.content)//1024} KB)")
+                    print(f"  scene {i+1} ok")
                     break
                 print(f"  scene {i+1} attempt {attempt+1}: HTTP {r.status_code}")
             except Exception as e:
@@ -188,8 +204,7 @@ def render_video(images, audio, out_mp4, title):
         vf = (f"scale={WIDTH*2}:{HEIGHT*2}:force_original_aspect_ratio=increase,"
               f"crop={WIDTH*2}:{HEIGHT*2},"
               f"zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
-              f"y='ih/2-(ih/zoom/2)':s={WIDTH}x{HEIGHT}:fps={FPS},"
-              f"format=yuv420p")
+              f"y='ih/2-(ih/zoom/2)':s={WIDTH}x{HEIGHT}:fps={FPS},format=yuv420p")
         sh(["ffmpeg", "-y", "-loop", "1", "-i", str(img), "-t", f"{per:.3f}",
             "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-r", str(FPS), "-an", str(clip)])
@@ -224,16 +239,12 @@ def upload_to_youtube(video, meta):
     )
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     body = {
-        "snippet": {
-            "title": meta["title"][:100],
-            "description": meta.get("description", "")[:4900],
-            "tags": meta.get("tags", [])[:15],
-            "categoryId": "24",
-        },
-        "status": {
-            "privacyStatus": os.getenv("YT_PRIVACY", "public"),
-            "selfDeclaredMadeForKids": False,
-        },
+        "snippet": {"title": meta["title"][:100],
+                    "description": meta.get("description", "")[:4900],
+                    "tags": meta.get("tags", [])[:15],
+                    "categoryId": "24"},
+        "status": {"privacyStatus": os.getenv("YT_PRIVACY", "public"),
+                   "selfDeclaredMadeForKids": False},
     }
     media = MediaFileUpload(str(video), mimetype="video/mp4",
                             chunksize=8 * 1024 * 1024, resumable=True)
@@ -254,24 +265,23 @@ def main():
     topic = pick_topic()
     print(f"topic: {topic}")
 
-    print("[1/5] writing script")
+    print("[1/5] script")
     data = script_from_groq(topic) or script_local(topic)
     print(f"  title: {data['title']}")
 
-    print("[2/5] voiceover")
-    audio = WORK / "voice.mp3"
+    print("[2/5] voiceover (offline)")
+    audio = WORK / "voice.wav"
     generate_voiceover(data["narration"], audio)
     print(f"  audio {audio_duration(audio):.1f}s")
 
     print("[3/5] scenes")
     images = fetch_images([s["prompt"] for s in data["scenes"]], WORK / "img")
 
-    print("[4/5] rendering")
-    stamp = time.strftime("%Y%m%d")
-    video = OUT / f"reel_{stamp}.mp4"
+    print("[4/5] render")
+    video = OUT / f"reel_{time.strftime('%Y%m%d')}.mp4"
     render_video(images, audio, video, data["title"])
 
-    print("[5/5] uploading")
+    print("[5/5] upload")
     vid = upload_to_youtube(video, data)
     print(f"done -> https://youtu.be/{vid}")
 
