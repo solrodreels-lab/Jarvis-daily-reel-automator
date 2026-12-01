@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # Daily Reel Automator — 4 videos/day • 30–60s Shorts
-# Monetization-safe voices + 9:16 context-matched images
+# 100% Free & Hands-Off: Pixabay Video B-roll + Auto Captions + Piper TTS
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -31,6 +31,10 @@ SAFE_VOICES = [
     "en_US-bryce-medium",        # Natural male
     "en_GB-cori-medium",         # British female
 ]
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+}
 
 STOP_WORDS = {
     "a", "an", "the", "and", "or", "but", "if", "then", "else", "when", "where",
@@ -87,7 +91,7 @@ Return ONLY valid JSON, no markdown fences:
   "scenes": [
     {
       "prompt": "detailed cinematic vertical visual description matching that part of the story, no text in image",
-      "search": "2 to 3 simple concrete nouns for stock photo search (e.g. hourglass clock, dark forest, galaxy space)"
+      "search": "1 to 2 simple concrete nouns for stock video search (e.g. clock, galaxy, forest, brain, ocean)"
     }
   ],
   "description": "2-3 sentences with #shorts",
@@ -167,26 +171,16 @@ def script_local(topic):
         f"{' '.join(chosen_middles)} {rng.choice(closers)} "
         "Follow for more strange stories and hidden details that never made it into the textbook."
     )
-    style = [
-        "cinematic dark atmosphere", "dramatic moody lighting",
-        "mysterious fog at night", "close up detail, shallow depth of field",
-        "wide cinematic shot at dusk", "glowing light in deep shadow",
-        "dramatic silhouette", "high contrast cinematic photography",
-        "atmospheric night scene",
-    ]
     kws = extract_keywords(topic, max_words=2)
-    base_search = " ".join(kws) if kws else "mystery dark"
+    base_search = " ".join(kws) if kws else "night sky"
     return {
         "title": topic[:90].capitalize(),
         "narration": narration,
         "description": f"The strange story behind {topic}. #shorts",
         "tags": ["mystery", "facts", "unexplained", "science", "shorts"],
         "scenes": [
-            {
-                "prompt": f"{topic}, {style[i % len(style)]}, vertical composition, highly detailed",
-                "search": base_search,
-            }
-            for i in range(9)
+            {"prompt": f"{topic}, cinematic dark atmosphere", "search": base_search}
+            for _ in range(9)
         ],
     }
 
@@ -200,11 +194,8 @@ def ensure_voice(voice_id: str):
         return onnx
 
     parts = voice_id.split("-")
-    lang_region = parts[0]
-    name = parts[1]
-    quality = parts[2]
+    lang_region, name, quality = parts[0], parts[1], parts[2]
     lang = lang_region.split("_")[0]
-
     base = f"https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/{lang}/{lang_region}/{name}/{quality}/{voice_id}"
 
     print(f"  Downloading voice: {voice_id} ...")
@@ -241,7 +232,6 @@ def generate_voiceover(text, out_wav):
         except FileNotFoundError:
             print("  piper binary not found")
 
-    # Fallback
     p = subprocess.run(
         ["espeak-ng", "-v", "en-us", "-s", "150", "-w", str(out_wav), text],
         capture_output=True, text=True
@@ -261,183 +251,221 @@ def audio_duration(path):
     return float(p.stdout.strip())
 
 
-def create_fallback_image(text, index):
+def create_fallback_image(text):
     img = Image.new("RGB", (WIDTH, HEIGHT))
     draw = ImageDraw.Draw(img)
-
     for y in range(HEIGHT):
         r = int(15 + (y / HEIGHT) * 35)
         g = int(15 + (y / HEIGHT) * 25)
         b = int(35 + (y / HEIGHT) * 55)
         draw.line([(0, y), (WIDTH, y)], fill=(r, g, b))
-
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 58)
-    except Exception:
-        font = ImageFont.load_default()
-
-    words = text.split()
-    lines, current = [], ""
-    for word in words:
-        test = f"{current} {word}".strip()
-        if draw.textlength(test, font=font) < WIDTH - 120:
-            current = test
-        else:
-            if current:
-                lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
-    lines = lines[:7]
-
-    total_h = len(lines) * 72
-    y = (HEIGHT - total_h) // 2
-
-    for line in lines:
-        bbox = draw.textbbox((0, 0), line, font=font)
-        w = bbox[2] - bbox[0]
-        x = (WIDTH - w) // 2
-        draw.text((x + 3, y + 3), line, font=font, fill=(0, 0, 0))
-        draw.text((x, y), line, font=font, fill=(235, 235, 240))
-        y += 72
-
     return img
 
 
-def search_pixabay(pixabay_key, query, index, used_ids):
+def search_pixabay_video(pixabay_key, query, used_ids):
+    r = requests.get(
+        "https://pixabay.com/api/videos/",
+        headers=HEADERS,
+        params={
+            "key": pixabay_key,
+            "q": query,
+            "safesearch": "true",
+            "per_page": 20,
+        },
+        timeout=25,
+    )
+    if r.status_code != 200:
+        return None
+    hits = r.json().get("hits", [])
+    if not hits:
+        return None
+
+    # Prefer unused clips; prefer medium/small HD streams so downloads stay fast
+    for h in hits:
+        if h["id"] in used_ids:
+            continue
+        vids = h.get("videos", {})
+        for quality in ("medium", "large", "small"):
+            url = vids.get(quality, {}).get("url")
+            if url:
+                used_ids.add(h["id"])
+                return url
+    return None
+
+
+def search_pixabay_photo(pixabay_key, query, used_ids):
     r = requests.get(
         "https://pixabay.com/api/",
+        headers=HEADERS,
         params={
             "key": pixabay_key,
             "q": query,
             "image_type": "photo",
             "orientation": "vertical",
             "safesearch": "true",
-            "per_page": 25,
+            "per_page": 20,
         },
         timeout=25,
     )
     if r.status_code != 200:
-        print(f"    Pixabay ({query}): HTTP {r.status_code}")
         return None
     hits = r.json().get("hits", [])
     if not hits:
         return None
 
-    # Strictly prefer true vertical photos (height > width) so nothing gets over-cropped
-    vertical_hits = [h for h in hits if h.get("imageHeight", 0) > h.get("imageWidth", 0)]
-    pool = vertical_hits if vertical_hits else hits
-
+    vertical = [h for h in hits if h.get("imageHeight", 0) > h.get("imageWidth", 0)]
+    pool = vertical if vertical else hits
     for h in pool:
         if h["id"] not in used_ids:
             used_ids.add(h["id"])
             return h.get("largeImageURL") or h.get("webformatURL")
-    hit = pool[index % len(pool)]
-    return hit.get("largeImageURL") or hit.get("webformatURL")
+    return pool[0].get("largeImageURL") or pool[0].get("webformatURL")
 
 
-def fetch_images(scenes, topic, out_dir):
+def fetch_media(scenes, topic, out_dir):
+    """Returns a list of (kind, Path) tuples where kind is 'video' or 'image'."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
-    seed = int(time.time()) % 100000
-    pollinations_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+    media = []
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
-    used_pixabay_ids = set()
+    used_vid_ids = set()
+    used_img_ids = set()
     topic_kws = extract_keywords(topic, max_words=2)
 
     for i, scene in enumerate(scenes):
         prompt = scene["prompt"] if isinstance(scene, dict) else str(scene)
         search_hint = scene.get("search", "") if isinstance(scene, dict) else ""
-        dest = out_dir / f"scene_{i:02d}.jpg"
-        success = False
 
-        # 1. Pollinations (exact 9:16 AI image if key is set)
-        if pollinations_key:
-            styled = f"{prompt}, vertical 9:16 framing, cinematic lighting, shallow depth of field, highly detailed"
-            url = (
-                "https://gen.pollinations.ai/image/"
-                + urllib.parse.quote(styled)
-                + f"?width={WIDTH}&height={HEIGHT}&nologo=true&model=flux&seed={seed+i}"
-            )
-            headers = {"Authorization": f"Bearer {pollinations_key}"}
-            for attempt in range(2):
+        queries = []
+        if search_hint:
+            queries.append(search_hint)
+        prompt_kws = extract_keywords(prompt.split(",")[0], max_words=2)
+        if prompt_kws:
+            queries.append(" ".join(prompt_kws))
+        if topic_kws:
+            queries.append(" ".join(topic_kws))
+            queries.append(topic_kws[0])
+        queries.extend(["night sky", "dark forest", "abstract dark"])
+        unique_queries = list(dict.fromkeys(queries))
+
+        found = None
+
+        # 1. Try Pixabay Video (real moving B-roll)
+        if pixabay_key:
+            for q in unique_queries:
                 try:
-                    r = requests.get(url, headers=headers, timeout=60)
-                    if r.status_code == 200 and len(r.content) > 20000:
-                        dest.write_bytes(r.content)
-                        normalize_for_reel(dest)
-                        print(f"  scene {i+1} → Pollinations")
-                        success = True
-                        break
-                    print(f"  scene {i+1} Pollinations {attempt+1}: HTTP {r.status_code}")
-                except Exception as e:
-                    print(f"  scene {i+1} Pollinations error: {e}")
-                time.sleep(1.5)
-
-        # 2. Pixabay (strictly vertical keyword-matched photos)
-        if not success and pixabay_key:
-            queries = []
-            if search_hint:
-                queries.append(search_hint)
-            prompt_kws = extract_keywords(prompt.split(",")[0], max_words=2)
-            if prompt_kws:
-                queries.append(" ".join(prompt_kws))
-            if topic_kws:
-                queries.append(" ".join(topic_kws))
-                queries.append(topic_kws[0])
-            queries.extend(["dark night sky", "misty forest", "cinematic shadow"])
-
-            for q in dict.fromkeys(queries):
-                try:
-                    img_url = search_pixabay(pixabay_key, q, i, used_pixabay_ids)
-                    if img_url:
-                        img_r = requests.get(img_url, timeout=25)
-                        if img_r.status_code == 200 and len(img_r.content) > 10000:
-                            dest.write_bytes(img_r.content)
-                            normalize_for_reel(dest)
-                            print(f"  scene {i+1} → Pixabay ({q})")
-                            success = True
+                    vid_url = search_pixabay_video(pixabay_key, q, used_vid_ids)
+                    if vid_url:
+                        dest = out_dir / f"scene_{i:02d}.mp4"
+                        vr = requests.get(vid_url, headers=HEADERS, timeout=45)
+                        if vr.status_code == 200 and len(vr.content) > 50000:
+                            dest.write_bytes(vr.content)
+                            print(f"  scene {i+1} → Pixabay Video ({q})")
+                            found = ("video", dest)
                             break
                 except Exception as e:
-                    print(f"  scene {i+1} Pixabay error ({q}): {e}")
+                    print(f"  scene {i+1} Pixabay Video error ({q}): {e}")
+                time.sleep(0.3)
 
-        # 3. Generated dark gradient fallback (no random Picsum photos)
-        if not success:
-            try:
-                short = prompt.split(",")[0][:55]
-                img = create_fallback_image(short, i)
-                img.save(dest, quality=92)
-                print(f"  scene {i+1} → Generated fallback")
-                success = True
-            except Exception as e:
-                print(f"  scene {i+1} fallback failed: {e}")
+        # 2. Fallback to Pixabay Vertical Photo
+        if not found and pixabay_key:
+            for q in unique_queries:
+                try:
+                    img_url = search_pixabay_photo(pixabay_key, q, used_img_ids)
+                    if img_url:
+                        dest = out_dir / f"scene_{i:02d}.jpg"
+                        ir = requests.get(img_url, headers=HEADERS, timeout=25)
+                        if ir.status_code == 200 and len(ir.content) > 10000:
+                            dest.write_bytes(ir.content)
+                            normalize_for_reel(dest)
+                            print(f"  scene {i+1} → Pixabay Photo ({q})")
+                            found = ("image", dest)
+                            break
+                except Exception as e:
+                    print(f"  scene {i+1} Pixabay Photo error ({q}): {e}")
 
-        if not success:
-            raise SystemExit("All image sources failed")
-        paths.append(dest)
+        # 3. Last-resort dark gradient
+        if not found:
+            dest = out_dir / f"scene_{i:02d}.jpg"
+            create_fallback_image(prompt).save(dest, quality=92)
+            print(f"  scene {i+1} → Gradient fallback")
+            found = ("image", dest)
 
-    return paths
+        media.append(found)
+
+    return media
 
 
-def render_video(images, audio, out_mp4, title):
-    total = audio_duration(audio) + 0.8
-    per = total / len(images)
+def fmt_ass_time(sec: float) -> str:
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = sec % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def build_captions_ass(narration: str, total_dur: float, out_ass: Path):
+    """Creates bold, centered Reel-style captions synced proportionally to audio."""
+    words = narration.split()
+    chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)]
+    if not chunks:
+        chunks = [""]
+
+    total_chars = sum(max(len(c), 1) for c in chunks)
+    header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        f"PlayResX: {WIDTH}\n"
+        f"PlayResY: {HEIGHT}\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+        "Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        "Style: Default,DejaVu Sans,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,"
+        "-1,0,0,0,100,100,0,0,1,5,2,2,80,80,260,1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    lines = [header]
+    t = 0.0
+    for c in chunks:
+        dur = total_dur * (max(len(c), 1) / total_chars)
+        start = fmt_ass_time(t)
+        end = fmt_ass_time(min(t + dur, total_dur))
+        safe_text = c.replace("{", "").replace("}", "").replace("\n", " ")
+        lines.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{safe_text}\n")
+        t += dur
+
+    out_ass.write_text("".join(lines), encoding="utf-8")
+
+
+def render_video(media, audio, narration, out_mp4, title):
+    dur = audio_duration(audio)
+    total = dur + 0.6
+    per = total / len(media)
     frames = max(int(per * FPS), 2)
     clips = []
 
-    for i, img in enumerate(images):
+    for i, (kind, path) in enumerate(media):
         clip = WORK / f"clip_{i:02d}.mp4"
-        # Gentle 6% Ken Burns motion so subjects stay cleanly framed
-        z = ("min(zoom+0.0003,1.06)" if i % 2 == 0
-             else "if(lte(zoom,1.0),1.06,max(1.001,zoom-0.0003))")
-        vf = (
-            f"scale={WIDTH*2}:{HEIGHT*2}:flags=lanczos,"
-            f"zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
-            f"y='ih/2-(ih/zoom/2)':s={WIDTH}x{HEIGHT}:fps={FPS},format=yuv420p"
-        )
-        sh(["ffmpeg", "-y", "-loop", "1", "-i", str(img), "-t", f"{per:.3f}",
-            "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-            "-r", str(FPS), "-an", str(clip)])
+        if kind == "video":
+            # Loop video if shorter than scene, center-crop cleanly to 1080x1920
+            vf = (
+                f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+                f"crop={WIDTH}:{HEIGHT},fps={FPS},format=yuv420p"
+            )
+            sh(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(path), "-t", f"{per:.3f}",
+                "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                "-r", str(FPS), "-an", str(clip)])
+        else:
+            z = ("min(zoom+0.0003,1.06)" if i % 2 == 0
+                 else "if(lte(zoom,1.0),1.06,max(1.001,zoom-0.0003))")
+            vf = (
+                f"scale={WIDTH*2}:{HEIGHT*2}:flags=lanczos,"
+                f"zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
+                f"y='ih/2-(ih/zoom/2)':s={WIDTH}x{HEIGHT}:fps={FPS},format=yuv420p"
+            )
+            sh(["ffmpeg", "-y", "-loop", "1", "-i", str(path), "-t", f"{per:.3f}",
+                "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                "-r", str(FPS), "-an", str(clip)])
         clips.append(clip)
 
     listing = WORK / "concat.txt"
@@ -445,10 +473,16 @@ def render_video(images, audio, out_mp4, title):
     silent = WORK / "silent.mp4"
     sh(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(silent)])
 
+    ass_path = WORK / "captions.ass"
+    build_captions_ass(narration, dur, ass_path)
+    ass_escaped = ass_path.resolve().as_posix().replace(":", "\\:")
+
     OUT.mkdir(parents=True, exist_ok=True)
     sh(["ffmpeg", "-y", "-i", str(silent), "-i", str(audio),
+        "-vf", f"ass='{ass_escaped}'",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        "-c:a", "aac", "-b:a", "192k",
         "-shortest", "-movflags", "+faststart",
         "-metadata", f"title={title}", str(out_mp4)])
     print(f"  rendered {out_mp4.name} ({out_mp4.stat().st_size/1_000_000:.1f} MB)")
@@ -512,11 +546,11 @@ def main():
         print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
         print("[3/5] scenes")
-        images = fetch_images(data["scenes"], topic, WORK / "img")
+        media = fetch_media(data["scenes"], topic, WORK / "media")
 
         print("[4/5] render")
         video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
-        render_video(images, audio, video, data["title"])
+        render_video(media, audio, data["narration"], video, data["title"])
 
         print("[5/5] upload")
         try:
