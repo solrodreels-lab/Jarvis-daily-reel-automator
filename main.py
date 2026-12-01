@@ -1,5 +1,6 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator — offline TTS (Piper), no blocked endpoints
+# Daily Reel Automator — 4 videos per day, ~2 minutes each
+# Offline TTS (Piper), Pollinations images, free stack
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -33,26 +34,30 @@ def sh(cmd):
         raise SystemExit(f"command failed: {cmd[0]}")
 
 
-def pick_topic():
+def pick_topics(n=4):
     f = Path("topics.txt")
     if f.exists():
         lines = [l.strip() for l in f.read_text(encoding="utf-8").splitlines()
                  if l.strip() and not l.startswith("#")]
         if lines:
-            return lines[time.gmtime().tm_yday % len(lines)]
-    return "the eerie mystery of the Dyatlov Pass incident"
+            start = time.gmtime().tm_yday % len(lines)
+            selected = []
+            for i in range(n):
+                selected.append(lines[(start + i) % len(lines)])
+            return selected
+    return [f"Mystery topic {i+1}" for i in range(n)]
 
 
-SCRIPT_PROMPT = """You write scripts for 45-second vertical short-form videos.
+SCRIPT_PROMPT = """You write scripts for 2-minute vertical short-form videos.
 Return ONLY valid JSON, no markdown fences:
 {
   "title": "under 90 characters",
-  "narration": "spoken voiceover, 110-125 words, conversational, no emojis",
+  "narration": "spoken voiceover, 280-320 words, conversational, no emojis",
   "scenes": [{"prompt": "cinematic visual description, no text in image"}],
   "description": "2-3 sentences",
   "tags": ["tag1","tag2","tag3","tag4","tag5"]
 }
-Give exactly 6 scenes.
+Give exactly 11 scenes.
 """
 
 
@@ -72,7 +77,7 @@ def script_from_groq(topic):
                       "response_format": {"type": "json_object"},
                       "messages": [{"role": "system", "content": SCRIPT_PROMPT},
                                    {"role": "user", "content": f"Topic: {topic}"}]},
-                timeout=60,
+                timeout=90,
             )
             print(f"  {model} -> HTTP {r.status_code}")
             if r.status_code == 200:
@@ -97,6 +102,8 @@ def script_local(topic):
         "The evidence was gathered, catalogued, and then quietly sealed away.",
         "Every expert who looked at it walked away with a different answer.",
         "The timeline has a gap in it, and nobody has ever filled it in.",
+        "Documents that should have been public were suddenly classified.",
+        "The people closest to the event stopped talking about it overnight.",
     ]
     closers = [
         "Which leaves only one question worth asking.",
@@ -106,18 +113,22 @@ def script_local(topic):
     ]
     narration = (f"{topic.capitalize()}. {rng.choice(openers)} "
                  f"{rng.choice(middles)} {rng.choice(middles)} "
-                 f"{rng.choice(closers)} "
+                 f"{rng.choice(middles)} {rng.choice(closers)} "
+                 "The more you dig, the less the official story holds together. "
                  "Follow for the parts of history that never made it into the textbook.")
     style = ["fog at night", "abandoned interior, dust in light",
              "cold landscape at dusk", "candlelit room, deep shadow",
-             "empty road in rain", "old photograph grain, dim light"]
+             "empty road in rain", "old photograph grain, dim light",
+             "misty forest at dawn", "dimly lit archive room",
+             "stormy coastline", "flickering street lamp at night",
+             "deserted hallway"]
     return {
         "title": topic[:90].capitalize(),
         "narration": narration,
         "description": f"The strange story behind {topic}. Keep the lights on. #shorts",
         "tags": ["mystery", "unexplained", "conspiracy", "history", "shorts"],
         "scenes": [{"prompt": f"{topic}, {style[i % len(style)]}, cinematic, moody"}
-                   for i in range(6)],
+                   for i in range(11)],
     }
 
 
@@ -153,7 +164,7 @@ def generate_voiceover(text, out_wav):
         except FileNotFoundError:
             print("  piper binary not installed")
 
-    p = subprocess.run(["espeak-ng", "-v", "en-us", "-s", "160",
+    p = subprocess.run(["espeak-ng", "-v", "en-us", "-s", "150",
                         "-w", str(out_wav), text], capture_output=True, text=True)
     if p.returncode != 0 or not out_wav.exists():
         raise SystemExit(f"all TTS failed: {p.stderr[-400:]}")
@@ -193,14 +204,14 @@ def fetch_images(prompts, out_dir):
 
 
 def render_video(images, audio, out_mp4, title):
-    total = audio_duration(audio) + 0.6
+    total = audio_duration(audio) + 0.8
     per = total / len(images)
     frames = max(int(per * FPS), 2)
     clips = []
     for i, img in enumerate(images):
         clip = WORK / f"clip_{i:02d}.mp4"
-        z = ("min(zoom+0.0009,1.20)" if i % 2 == 0
-             else "if(lte(zoom,1.0),1.20,max(1.001,zoom-0.0009))")
+        z = ("min(zoom+0.0005,1.18)" if i % 2 == 0
+             else "if(lte(zoom,1.0),1.18,max(1.001,zoom-0.0005))")
         vf = (f"scale={WIDTH*2}:{HEIGHT*2}:force_original_aspect_ratio=increase,"
               f"crop={WIDTH*2}:{HEIGHT*2},"
               f"zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
@@ -258,32 +269,41 @@ def upload_to_youtube(video, meta):
 
 
 def main():
-    if WORK.exists():
-        shutil.rmtree(WORK)
-    WORK.mkdir(parents=True)
+    topics = pick_topics(4)
+    print(f"Generating {len(topics)} videos today\n")
 
-    topic = pick_topic()
-    print(f"topic: {topic}")
+    for idx, topic in enumerate(topics, 1):
+        print(f"===== VIDEO {idx}/4 =====")
+        print(f"topic: {topic}")
 
-    print("[1/5] script")
-    data = script_from_groq(topic) or script_local(topic)
-    print(f"  title: {data['title']}")
+        if WORK.exists():
+            shutil.rmtree(WORK)
+        WORK.mkdir(parents=True)
 
-    print("[2/5] voiceover (offline)")
-    audio = WORK / "voice.wav"
-    generate_voiceover(data["narration"], audio)
-    print(f"  audio {audio_duration(audio):.1f}s")
+        print("[1/5] script")
+        data = script_from_groq(topic) or script_local(topic)
+        print(f"  title: {data['title']}")
 
-    print("[3/5] scenes")
-    images = fetch_images([s["prompt"] for s in data["scenes"]], WORK / "img")
+        print("[2/5] voiceover (offline)")
+        audio = WORK / "voice.wav"
+        generate_voiceover(data["narration"], audio)
+        print(f"  audio {audio_duration(audio):.1f}s")
 
-    print("[4/5] render")
-    video = OUT / f"reel_{time.strftime('%Y%m%d')}.mp4"
-    render_video(images, audio, video, data["title"])
+        print("[3/5] scenes")
+        images = fetch_images([s["prompt"] for s in data["scenes"]], WORK / "img")
 
-    print("[5/5] upload")
-    vid = upload_to_youtube(video, data)
-    print(f"done -> https://youtu.be/{vid}")
+        print("[4/5] render")
+        video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
+        render_video(images, audio, video, data["title"])
+
+        print("[5/5] upload")
+        try:
+            vid = upload_to_youtube(video, data)
+            print(f"done -> https://youtu.be/{vid}")
+        except Exception as e:
+            print(f"Upload failed: {e}")
+            print("Video saved locally in output/")
+        print()
 
 
 if __name__ == "__main__":
