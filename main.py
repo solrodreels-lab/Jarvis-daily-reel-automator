@@ -1,10 +1,11 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator — 4 videos/day • ~2 min each
-# Monetization-safe voices + strong image fallbacks
+# Daily Reel Automator — 4 videos/day • 30–60s Shorts
+# Monetization-safe voices + 9:16 context-matched images
 # ---------------------------------------------------------------------------
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -13,7 +14,7 @@ import urllib.parse
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
@@ -30,6 +31,19 @@ SAFE_VOICES = [
     "en_US-bryce-medium",        # Natural male
     "en_GB-cori-medium",         # British female
 ]
+
+STOP_WORDS = {
+    "a", "an", "the", "and", "or", "but", "if", "then", "else", "when", "where",
+    "why", "how", "what", "who", "whom", "which", "that", "this", "these", "those",
+    "to", "of", "in", "on", "at", "by", "for", "with", "about", "against", "between",
+    "into", "through", "during", "before", "after", "above", "below", "from", "up",
+    "down", "out", "off", "over", "under", "again", "further", "once", "here", "there",
+    "is", "am", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+    "do", "does", "did", "will", "would", "shall", "should", "can", "could", "may",
+    "might", "must", "your", "you", "we", "our", "they", "their", "it", "its", "as",
+    "seems", "seem", "get", "gets", "got", "happens", "happen", "no", "one", "nobody",
+    "actually", "really", "very", "just", "more", "most", "some", "any", "all",
+}
 
 
 def sh(cmd):
@@ -51,16 +65,35 @@ def pick_topics(n=4):
     return [f"Mystery topic {i+1}" for i in range(n)]
 
 
-SCRIPT_PROMPT = """You write scripts for 2-minute vertical short-form videos.
+def extract_keywords(text, max_words=3):
+    words = re.findall(r"[a-zA-Z]{3,}", text.lower())
+    filtered = [w for w in words if w not in STOP_WORDS]
+    return filtered[:max_words]
+
+
+def normalize_for_reel(path: Path):
+    """Resize and center-crop any downloaded image to exact 1080x1920 (9:16)."""
+    with Image.open(path) as img:
+        img = img.convert("RGB")
+        fitted = ImageOps.fit(img, (WIDTH, HEIGHT), method=Image.Resampling.LANCZOS)
+        fitted.save(path, format="JPEG", quality=92)
+
+
+SCRIPT_PROMPT = """You write scripts for 45-second vertical YouTube Shorts.
 Return ONLY valid JSON, no markdown fences:
 {
   "title": "under 90 characters",
-  "narration": "spoken voiceover, 280-320 words, conversational, no emojis",
-  "scenes": [{"prompt": "cinematic visual description, no text in image"}],
-  "description": "2-3 sentences",
+  "narration": "spoken voiceover, 105-130 words (40 to 55 seconds when spoken), gripping hook, conversational, no emojis",
+  "scenes": [
+    {
+      "prompt": "detailed cinematic vertical visual description matching that part of the story, no text in image",
+      "search": "2 to 3 simple concrete nouns for stock photo search (e.g. hourglass clock, dark forest, galaxy space)"
+    }
+  ],
+  "description": "2-3 sentences with #shorts",
   "tags": ["tag1","tag2","tag3","tag4","tag5"]
 }
-Give exactly 11 scenes.
+Give exactly 9 scenes.
 """
 
 
@@ -73,8 +106,6 @@ def script_from_groq(topic):
     models = [
         "llama-3.3-70b-versatile",
         "llama-3.1-8b-instant",
-        "gemma2-9b-it",
-        "mixtral-8x7b-32768",
     ]
 
     for model in models:
@@ -101,6 +132,8 @@ def script_from_groq(topic):
                 data = json.loads(r.json()["choices"][0]["message"]["content"])
                 if data.get("narration") and data.get("scenes"):
                     return data
+            else:
+                print(f"    detail: {r.text[:160]}")
         except Exception as e:
             print(f"  {model} error: {e}")
     return None
@@ -109,46 +142,52 @@ def script_from_groq(topic):
 def script_local(topic):
     rng = random.Random(topic)
     openers = [
-        "There is a story about this that almost nobody talks about.",
-        "This is one of those things that sounds invented. It isn't.",
-        "For years the official explanation was simple, and wrong.",
-        "Somewhere in the record there is a detail that never added up.",
+        "There is a strange truth about this that almost nobody talks about.",
+        "This sounds like something someone made up, until you look at the facts.",
+        "For years, the official explanation seemed simple, and completely wrong.",
+        "Somewhere in the record, there is a detail that has never added up.",
     ]
     middles = [
-        "Witnesses described the same impossible thing, independently, without ever meeting.",
-        "The evidence was gathered, catalogued, and then quietly sealed away.",
-        "Every expert who looked at it walked away with a different answer.",
-        "The timeline has a gap in it, and nobody has ever filled it in.",
-        "Documents that should have been public were suddenly classified.",
-        "The people closest to the event stopped talking about it overnight.",
+        "People who studied it closely noticed the exact same pattern, independently, without ever comparing notes.",
+        "At first, experts assumed it was just a coincidence, a glitch in how we measure or remember things.",
+        "Every time researchers tried to close the case, a new layer of evidence forced them to start over.",
+        "The deeper you look into the timeline, the harder it becomes to ignore what is hiding in plain sight.",
+        "Most people scroll right past this without realizing how much it changes the way we see the world.",
+        "Even with modern tools and decades of data, the simplest explanation still falls apart under pressure.",
     ]
     closers = [
-        "Which leaves only one question worth asking.",
-        "And that is where the story stops being history, and becomes something else.",
-        "The file is still open. It has simply stopped moving.",
-        "Whatever happened there was never explained. Only archived.",
+        "Which leaves only one question worth asking at the end of the day.",
+        "And that is the exact moment an ordinary topic turns into a genuine mystery.",
+        "The file is still open, and nobody has managed to write the final chapter.",
+        "Whatever is really going on here, we have barely scratched the surface.",
     ]
+    chosen_middles = rng.sample(middles, 4)
     narration = (
         f"{topic.capitalize()}. {rng.choice(openers)} "
-        f"{rng.choice(middles)} {rng.choice(middles)} "
-        f"{rng.choice(middles)} {rng.choice(closers)} "
-        "The more you dig, the less the official story holds together. "
-        "Follow for the parts of history that never made it into the textbook."
+        f"{' '.join(chosen_middles)} {rng.choice(closers)} "
+        "Follow for more strange stories and hidden details that never made it into the textbook."
     )
     style = [
-        "fog at night", "abandoned interior, dust in light",
-        "cold landscape at dusk", "candlelit room, deep shadow",
-        "empty road in rain", "old photograph grain, dim light",
-        "misty forest at dawn", "dimly lit archive room",
-        "stormy coastline", "flickering street lamp at night",
-        "deserted hallway"
+        "cinematic dark atmosphere", "dramatic moody lighting",
+        "mysterious fog at night", "close up detail, shallow depth of field",
+        "wide cinematic shot at dusk", "glowing light in deep shadow",
+        "dramatic silhouette", "high contrast cinematic photography",
+        "atmospheric night scene",
     ]
+    kws = extract_keywords(topic, max_words=2)
+    base_search = " ".join(kws) if kws else "mystery dark"
     return {
         "title": topic[:90].capitalize(),
         "narration": narration,
-        "description": f"The strange story behind {topic}. Keep the lights on. #shorts",
-        "tags": ["mystery", "unexplained", "conspiracy", "history", "shorts"],
-        "scenes": [{"prompt": f"{topic}, {style[i % len(style)]}, cinematic, moody"} for i in range(11)],
+        "description": f"The strange story behind {topic}. #shorts",
+        "tags": ["mystery", "facts", "unexplained", "science", "shorts"],
+        "scenes": [
+            {
+                "prompt": f"{topic}, {style[i % len(style)]}, vertical composition, highly detailed",
+                "search": base_search,
+            }
+            for i in range(9)
+        ],
     }
 
 
@@ -265,20 +304,56 @@ def create_fallback_image(text, index):
     return img
 
 
-def fetch_images(prompts, out_dir):
+def search_pixabay(pixabay_key, query, index, used_ids):
+    r = requests.get(
+        "https://pixabay.com/api/",
+        params={
+            "key": pixabay_key,
+            "q": query,
+            "image_type": "photo",
+            "orientation": "vertical",
+            "safesearch": "true",
+            "per_page": 25,
+        },
+        timeout=25,
+    )
+    if r.status_code != 200:
+        print(f"    Pixabay ({query}): HTTP {r.status_code}")
+        return None
+    hits = r.json().get("hits", [])
+    if not hits:
+        return None
+
+    # Strictly prefer true vertical photos (height > width) so nothing gets over-cropped
+    vertical_hits = [h for h in hits if h.get("imageHeight", 0) > h.get("imageWidth", 0)]
+    pool = vertical_hits if vertical_hits else hits
+
+    for h in pool:
+        if h["id"] not in used_ids:
+            used_ids.add(h["id"])
+            return h.get("largeImageURL") or h.get("webformatURL")
+    hit = pool[index % len(pool)]
+    return hit.get("largeImageURL") or hit.get("webformatURL")
+
+
+def fetch_images(scenes, topic, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
     seed = int(time.time()) % 100000
     pollinations_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    used_pixabay_ids = set()
+    topic_kws = extract_keywords(topic, max_words=2)
 
-    for i, prompt in enumerate(prompts):
+    for i, scene in enumerate(scenes):
+        prompt = scene["prompt"] if isinstance(scene, dict) else str(scene)
+        search_hint = scene.get("search", "") if isinstance(scene, dict) else ""
         dest = out_dir / f"scene_{i:02d}.jpg"
         success = False
 
-        # 1. Pollinations (authenticated endpoint if key is set)
+        # 1. Pollinations (exact 9:16 AI image if key is set)
         if pollinations_key:
-            styled = f"{prompt}, cinematic lighting, shallow depth of field, highly detailed"
+            styled = f"{prompt}, vertical 9:16 framing, cinematic lighting, shallow depth of field, highly detailed"
             url = (
                 "https://gen.pollinations.ai/image/"
                 + urllib.parse.quote(styled)
@@ -290,6 +365,7 @@ def fetch_images(prompts, out_dir):
                     r = requests.get(url, headers=headers, timeout=60)
                     if r.status_code == 200 and len(r.content) > 20000:
                         dest.write_bytes(r.content)
+                        normalize_for_reel(dest)
                         print(f"  scene {i+1} → Pollinations")
                         success = True
                         break
@@ -298,49 +374,34 @@ def fetch_images(prompts, out_dir):
                     print(f"  scene {i+1} Pollinations error: {e}")
                 time.sleep(1.5)
 
-        # 2. Pixabay (free keyword-matched stock photos if key is set)
+        # 2. Pixabay (strictly vertical keyword-matched photos)
         if not success and pixabay_key:
-            try:
-                query = " ".join(prompt.split(",")[0].split()[:4])
-                r = requests.get(
-                    "https://pixabay.com/api/",
-                    params={
-                        "key": pixabay_key,
-                        "q": query,
-                        "image_type": "photo",
-                        "orientation": "vertical",
-                        "safesearch": "true",
-                        "per_page": 10,
-                    },
-                    timeout=25,
-                )
-                if r.status_code == 200:
-                    hits = r.json().get("hits", [])
-                    if hits:
-                        hit = hits[i % len(hits)]
-                        img_url = hit.get("largeImageURL") or hit.get("webformatURL")
+            queries = []
+            if search_hint:
+                queries.append(search_hint)
+            prompt_kws = extract_keywords(prompt.split(",")[0], max_words=2)
+            if prompt_kws:
+                queries.append(" ".join(prompt_kws))
+            if topic_kws:
+                queries.append(" ".join(topic_kws))
+                queries.append(topic_kws[0])
+            queries.extend(["dark night sky", "misty forest", "cinematic shadow"])
+
+            for q in dict.fromkeys(queries):
+                try:
+                    img_url = search_pixabay(pixabay_key, q, i, used_pixabay_ids)
+                    if img_url:
                         img_r = requests.get(img_url, timeout=25)
                         if img_r.status_code == 200 and len(img_r.content) > 10000:
                             dest.write_bytes(img_r.content)
-                            print(f"  scene {i+1} → Pixabay")
+                            normalize_for_reel(dest)
+                            print(f"  scene {i+1} → Pixabay ({q})")
                             success = True
-                else:
-                    print(f"  scene {i+1} Pixabay: HTTP {r.status_code}")
-            except Exception as e:
-                print(f"  scene {i+1} Pixabay error: {e}")
+                            break
+                except Exception as e:
+                    print(f"  scene {i+1} Pixabay error ({q}): {e}")
 
-        # 3. Lorem Picsum
-        if not success:
-            try:
-                r = requests.get(f"https://picsum.photos/seed/{seed+i}/{WIDTH}/{HEIGHT}", timeout=25)
-                if r.status_code == 200 and len(r.content) > 8000:
-                    dest.write_bytes(r.content)
-                    print(f"  scene {i+1} → Picsum")
-                    success = True
-            except Exception as e:
-                print(f"  scene {i+1} Picsum failed: {e}")
-
-        # 4. Generated fallback
+        # 3. Generated dark gradient fallback (no random Picsum photos)
         if not success:
             try:
                 short = prompt.split(",")[0][:55]
@@ -366,11 +427,11 @@ def render_video(images, audio, out_mp4, title):
 
     for i, img in enumerate(images):
         clip = WORK / f"clip_{i:02d}.mp4"
-        z = ("min(zoom+0.0005,1.18)" if i % 2 == 0
-             else "if(lte(zoom,1.0),1.18,max(1.001,zoom-0.0005))")
+        # Gentle 6% Ken Burns motion so subjects stay cleanly framed
+        z = ("min(zoom+0.0003,1.06)" if i % 2 == 0
+             else "if(lte(zoom,1.0),1.06,max(1.001,zoom-0.0003))")
         vf = (
-            f"scale={WIDTH*2}:{HEIGHT*2}:force_original_aspect_ratio=increase,"
-            f"crop={WIDTH*2}:{HEIGHT*2},"
+            f"scale={WIDTH*2}:{HEIGHT*2}:flags=lanczos,"
             f"zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
             f"y='ih/2-(ih/zoom/2)':s={WIDTH}x{HEIGHT}:fps={FPS},format=yuv420p"
         )
@@ -451,7 +512,7 @@ def main():
         print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
         print("[3/5] scenes")
-        images = fetch_images([s["prompt"] for s in data["scenes"]], WORK / "img")
+        images = fetch_images(data["scenes"], topic, WORK / "img")
 
         print("[4/5] render")
         video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
