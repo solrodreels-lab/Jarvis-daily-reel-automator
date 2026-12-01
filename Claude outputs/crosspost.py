@@ -1,0 +1,193 @@
+"""Cross-post a finished video to Instagram Reels and TikTok through Buffer (free plan).
+
+Buffer's free plan: 3 channels, API included. Buffer needs the video at a public URL,
+so the video is first attached to a release in a small PUBLIC GitHub repo (free hosting).
+Old releases there are deleted automatically after a few days.
+
+Jarvis calls, after the YouTube upload:
+    from crosspost import crosspost
+    crosspost(video_path, title, description, hashtags=[...])
+
+It never raises: a problem here is printed and Jarvis carries on, so Instagram/TikTok
+can't break YouTube uploads.
+
+Environment variables (GitHub secrets):
+    BUFFER_API_KEY       - publish.buffer.com/settings/api
+    BUFFER_INSTAGRAM_ID  - channel id (run: python crosspost.py --list-channels)
+    BUFFER_TIKTOK_ID     - channel id
+    MEDIA_REPO           - public repo used for hosting, e.g. yourname/jarvis-media
+    MEDIA_TOKEN          - fine-grained GitHub token with Contents: read & write on MEDIA_REPO
+Leave a channel id empty to skip that platform.
+"""
+import json
+import os
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+import requests
+
+BUFFER_API = "https://api.buffer.com"
+GH_API = "https://api.github.com"
+KEEP_DAYS = 3
+
+
+def _log(msg):
+    print(f"[crosspost] {msg}", flush=True)
+
+
+def _retry(fn, what, tries=3, wait=10):
+    for i in range(1, tries + 1):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            _log(f"{what} failed (attempt {i}/{tries}): {e}")
+            if i == tries:
+                raise
+            time.sleep(wait * i)
+
+
+# ---------------------------------------------------------------- public hosting
+def _gh_headers():
+    return {"Authorization": f"Bearer {os.environ['MEDIA_TOKEN']}",
+            "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+
+
+def _cleanup_old_releases(repo):
+    """Delete hosting releases older than KEEP_DAYS (keeps the free repo small)."""
+    try:
+        r = requests.get(f"{GH_API}/repos/{repo}/releases", headers=_gh_headers(),
+                         params={"per_page": 100}, timeout=30)
+        r.raise_for_status()
+        cutoff = datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)
+        for rel in r.json():
+            created = datetime.fromisoformat(rel["created_at"].replace("Z", "+00:00"))
+            if rel["tag_name"].startswith("reel-") and created < cutoff:
+                requests.delete(f"{GH_API}/repos/{repo}/releases/{rel['id']}", headers=_gh_headers(), timeout=30)
+                requests.delete(f"{GH_API}/repos/{repo}/git/refs/tags/{rel['tag_name']}",
+                                headers=_gh_headers(), timeout=30)
+                _log(f"removed old hosted video {rel['tag_name']}")
+    except Exception as e:  # noqa: BLE001
+        _log(f"cleanup skipped: {e}")
+
+
+def host_publicly(path):
+    """Upload the video to a release in the public MEDIA_REPO and return its public URL."""
+    repo = os.environ["MEDIA_REPO"].strip()
+    tag = "reel-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+
+    def go():
+        r = requests.post(f"{GH_API}/repos/{repo}/releases", headers=_gh_headers(), timeout=30,
+                          json={"tag_name": tag, "name": tag, "body": "hosted for cross-posting"})
+        if r.status_code >= 400:
+            raise RuntimeError(f"create release {r.status_code}: {r.text[:300]}")
+        rel = r.json()
+        name = os.path.basename(path)
+        with open(path, "rb") as f:
+            up = requests.post(
+                f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets",
+                headers={**_gh_headers(), "Content-Type": "video/mp4"},
+                params={"name": name}, data=f, timeout=600)
+        if up.status_code >= 400:
+            raise RuntimeError(f"asset upload {up.status_code}: {up.text[:300]}")
+        return up.json()["browser_download_url"]
+
+    url = _retry(go, "public hosting")
+    _log(f"hosted at {url}")
+    _cleanup_old_releases(repo)
+    return url
+
+
+# ---------------------------------------------------------------- Buffer
+def _gql(query, variables=None):
+    r = requests.post(BUFFER_API, timeout=60,
+                      headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}",
+                               "Content-Type": "application/json"},
+                      json={"query": query, "variables": variables or {}})
+    if r.status_code >= 400:
+        raise RuntimeError(f"Buffer HTTP {r.status_code}: {r.text[:400]}")
+    data = r.json()
+    if data.get("errors"):
+        raise RuntimeError(f"Buffer error: {json.dumps(data['errors'])[:400]}")
+    return data["data"]
+
+
+CREATE_POST = """
+mutation CreatePost($input: CreatePostInput!) {
+  createPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+def _post(channel_id, text, video_url, metadata):
+    data = _gql(CREATE_POST, {"input": {
+        "channelId": channel_id,
+        "text": text,
+        "mode": "shareNow",
+        "schedulingType": "automatic",
+        "needsApproval": False,
+        "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": 1500}}}],
+        "metadata": metadata,
+    }})
+    res = data["createPost"]
+    if res.get("__typename") != "PostActionSuccess":
+        raise RuntimeError(f"{res.get('__typename')}: {res.get('message')}")
+    return res["post"]["id"]
+
+
+def crosspost(video_path, title, description="", hashtags=None, ai_generated=True):
+    """Post one video to Instagram + TikTok. Returns {platform: 'submitted' | 'failed: ...'}. Never raises."""
+    results = {}
+    try:
+        missing = [k for k in ("BUFFER_API_KEY", "MEDIA_REPO", "MEDIA_TOKEN") if not os.environ.get(k, "").strip()]
+        ig = os.environ.get("BUFFER_INSTAGRAM_ID", "").strip()
+        tt = os.environ.get("BUFFER_TIKTOK_ID", "").strip()
+        if missing or not (ig or tt):
+            _log(f"not set up yet (missing: {', '.join(missing) or 'channel ids'}) - skipping Instagram/TikTok")
+            return results
+
+        tags = " ".join("#" + str(h).lstrip("#").replace(" ", "") for h in (hashtags or [])[:5])
+        url = host_publicly(video_path)
+
+        jobs = []
+        if ig:
+            jobs.append(("instagram", ig, f"{title}\n\n{description}\n\n{tags}".strip()[:2200],
+                         {"instagram": {"type": "reel", "shouldShareToFeed": True,
+                                        "isAiGenerated": bool(ai_generated)}}))
+        if tt:
+            jobs.append(("tiktok", tt, f"{title} {tags}".strip()[:2000],
+                         {"tiktok": {"isAiGenerated": bool(ai_generated)}}))
+
+        for name, cid, text, meta in jobs:
+            try:
+                pid = _retry(lambda c=cid, t=text, m=meta: _post(c, t, url, m), f"post to {name}")
+                results[name] = "submitted"
+                _log(f"{name}: sent to Buffer (post {pid})")
+            except Exception as e:  # noqa: BLE001
+                results[name] = f"failed: {e}"
+    except Exception as e:  # noqa: BLE001
+        _log(f"cross-post error (YouTube unaffected): {e}")
+        results["error"] = f"failed: {e}"
+    return results
+
+
+def list_channels():
+    orgs = _gql("query { account { organizations { id name } } }")["account"]["organizations"]
+    for org in orgs:
+        print(f"\nOrganization {org['name']} ({org['id']}):")
+        chans = _gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service } }",
+                     {"o": org["id"]})["channels"]
+        for c in chans:
+            print(f"  {c['service']:<12} id={c['id']}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "--list-channels":
+        list_channels()
+    elif len(sys.argv) >= 3:
+        print(crosspost(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ""))
+    else:
+        print(__doc__)

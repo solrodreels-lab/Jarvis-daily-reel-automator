@@ -1,0 +1,110 @@
+# =====================================================================
+#  AUTO STORY SHORTS - main settings
+#  Edit this file to change how videos look, sound and where they post.
+# =====================================================================
+
+channel:
+  # Short description of your channel. The AI writer uses it to keep a consistent vibe.
+  identity: >
+    Short, gripping original stories told in under a minute, each ending
+    with a twist or an emotional punch. Family friendly and advertiser safe.
+  language: English
+
+# ---------------------------------------------------------------------
+# Story writer (AI). Uses ANTHROPIC_API_KEY if set, otherwise OPENAI_API_KEY.
+# ---------------------------------------------------------------------
+writer:
+  anthropic_model: claude-sonnet-5-5
+  openai_model: gpt-5-mini
+  words_min: 120          # ~45 seconds of narration
+  words_max: 170          # ~65 seconds of narration
+  # The writer picks a different genre each run and won't repeat one of the last 3.
+  genres:
+    - mystery with a final twist
+    - eerie campfire tale (spooky, not gory)
+    - heartwarming story about kindness between strangers
+    - sci-fi short with a surprising ending
+    - folklore-style legend from an invented village
+    - survival story in the wilderness
+    - story about an unusual old object with a secret
+    - story about a strange job with one strange rule
+    - time-travel paradox story
+    - story about an animal that saves the day
+    - revenge-of-karma story (petty villain gets what they deserve)
+    - lighthouse / sea mystery
+  narrators:
+    - first person ("I")
+    - third person
+    - second person ("you")
+  # Never write about these (keeps the channel monetizable and safe).
+  avoid_topics:
+    - real people, celebrities or real crimes
+    - medical, health, legal or financial advice
+    - graphic violence, gore, self-harm, abuse
+    - politics or religion
+    - sexual content
+
+# ---------------------------------------------------------------------
+# Voice (free Microsoft neural voices via edge-tts). One is picked at random each run.
+# Full list: run  `edge-tts --list-voices`
+# ---------------------------------------------------------------------
+voice:
+  voices:
+    - en-US-AndrewNeural
+    - en-US-ChristopherNeural
+    - en-US-GuyNeural
+    - en-US-AriaNeural
+    - en-US-JennyNeural
+    - en-GB-RyanNeural
+    - en-US-BrianNeural
+  rate: "+8%"             # slightly faster narration feels better on shorts
+
+# ---------------------------------------------------------------------
+# Stock footage (free Pexels API, needs PEXELS_API_KEY)
+# ---------------------------------------------------------------------
+footage:
+  per_page: 15
+  min_height: 1280         # skip clips that are too low-res
+  avoid_reuse_last: 300    # don't reuse a clip used in the last N clips
+
+# ---------------------------------------------------------------------
+# Video look
+# ---------------------------------------------------------------------
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  # Drop royalty-free .mp3 files into the music/ folder to add background music.
+  music_volume: 0.12
+  caption_font: DejaVu Sans
+  caption_styles:          # one picked at random each run
+    - {primary: "&H00FFFFFF", highlight: "&H0000E5FF", size: 92}   # white + yellow
+    - {primary: "&H00FFFFFF", highlight: "&H0066FF66", size: 92}   # white + green
+    - {primary: "&H00FFFFFF", highlight: "&H00FFB347", size: 92}   # white + light blue
+    - {primary: "&H00E0E0E0", highlight: "&H004B7BFF", size: 88}   # grey + orange
+  words_per_caption: 3
+
+# ---------------------------------------------------------------------
+# Posting (Blotato). Put your account IDs here.
+# Get them by running the "List Blotato accounts" workflow (see README).
+# Set any platform's enabled to false to skip it.
+# ---------------------------------------------------------------------
+publish:
+  youtube:
+    enabled: true
+    account_id: ""
+    privacy: public            # public | unlisted | private
+    notify_subscribers: true
+    made_for_kids: false
+    ai_disclosure: true        # sets YouTube "altered or synthetic content"
+  instagram:
+    enabled: true
+    account_id: ""
+    share_to_feed: true
+  tiktok:
+    enabled: true
+    account_id: ""
+    privacy: PUBLIC_TO_EVERYONE
+    ai_generated_label: true   # TikTok requires labeling AI-generated content
+  hashtags_max: 5
+  wait_for_publish_minutes: 15
