@@ -17,6 +17,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageOps
 
+import trending
 from crosspost import crosspost
 
 # "topics" (default) = VIDEOS_PER_RUN standalone videos on different topics
@@ -144,6 +145,17 @@ def record_topics(topics):
 def pick_topics(n=4):
     lines = load_topics()
     used = load_history()
+
+    # Trending topics first (refreshed monthly with live Google Search), evergreen list as backup.
+    try:
+        gk = os.environ.get("GROQ_API_KEY", "").strip()
+        trending.ensure_fresh(lines, used, gemini_models(), groq_models(gk) if gk else DEFAULT_GROQ_MODELS)
+        picked = trending.pick(n, lines, used)
+        if len(picked) == n:
+            return picked
+    except Exception as e:
+        print(f"  trending topics unavailable ({e}) - using topics.txt")
+
     pool = [t for t in lines if t not in used]
     if len(pool) < n:
         print("  Topic history exhausted - starting over")

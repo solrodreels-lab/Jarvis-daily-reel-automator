@@ -3,7 +3,7 @@
 Generates 4 vertical Shorts per day (60-70s, flat 2D cartoon look) at 8 AM, 12 PM, 4 PM and 8 PM Mountain time, uploads them to YouTube, and cross-posts them to Instagram Reels and TikTok through Buffer (free plan). Run by GitHub Actions.
 
 ## How it works
-1. Picks a topic from `topics.txt` (never repeating until the list is exhausted; history in `used_topics.txt`).
+1. Picks a topic. Once a month (or when they run low), `trending.py` asks Gemini with live Google Search what is trending on short-form video and writes ~40 fresh topics to `trending.txt`: about 3 in 4 videos use topics trending inside the channel niche (mysteries, science, history, psychology) and 1 in 4 is a wildcard from that month's hottest niche. A safety filter drops finance/medical advice, politics, real crimes and conspiracy topics. The evergreen `topics.txt` is the backup. Topics never repeat (history in `used_topics.txt`).
 2. Writes a script with an LLM (Gemini, then Groq, then Pollinations). The script is 12 segments; each has a narration line and a cartoon image description. Output is validated (10-14 segments, 140-210 words) and retried.
 3. Voiceover with Piper (espeak-ng fallback). Each segment gets screen time in proportion to its words, so the image matches what is being said.
 4. One cartoon image per segment from Pollinations (Pixabay stock footage/photos as fallback), captions, rendered with ffmpeg.
