@@ -62,7 +62,7 @@ def generate_script(topic: str) -> dict:
     if not key:
         raise SystemExit("GROQ_API_KEY is not set")
     resp = requests.post(
-       "https://api.groq.com/openai/v1/chat/completions"
+        "https://api.groq.com/openai/v1/chat/completions",
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         json={
             "model": GROQ_MODEL,
