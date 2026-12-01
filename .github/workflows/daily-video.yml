@@ -2,7 +2,10 @@ name: Daily Reel
 
 on:
   schedule:
-    - cron: "0 8 * * *"
+    # 8 AM Mountain: 15:00 UTC (MST, winter) and 14:00 UTC (MDT, summer).
+    # The gate job lets only the run that lands on 8 AM America/Denver proceed.
+    - cron: "0 14 * * *"
+    - cron: "0 15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +16,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Check it is 8 AM Mountain time
+        id: check
+        run: |
+          hour=$(TZ=America/Denver date +%H)
+          echo "Denver hour: $hour (event: ${{ github.event_name }})"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" != "08" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build-and-upload:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
 
