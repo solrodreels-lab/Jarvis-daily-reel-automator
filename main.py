@@ -32,7 +32,7 @@ WIDTH, HEIGHT = 1080, 1920
 FPS = 30
 
 # Narration length accepted from the LLM (about 2.6 words per second -> 60-70s)
-MIN_WORDS, MAX_WORDS = 150, 195
+MIN_WORDS, MAX_WORDS = 130, 175
 
 WORK = Path("work")
 OUT = Path("output")
@@ -179,7 +179,7 @@ Return ONLY valid JSON, no markdown fences:
   "title": "catchy title under 90 characters",
   "segments": [
     {
-      "narration": "1-2 spoken sentences, 12-16 words, conversational, no emojis",
+      "narration": "1-2 spoken sentences, 11-14 words, conversational, no emojis",
       "image": "one concrete cartoon scene that shows exactly what this narration says",
       "search": "1 to 2 simple concrete nouns for a stock footage fallback"
     }
@@ -188,7 +188,7 @@ Return ONLY valid JSON, no markdown fences:
   "tags": ["tag1","tag2","tag3","tag4","tag5"]
 }
 Rules:
-- Give exactly 12 segments. The narration across all segments must total 160-180 words.
+- Give exactly 12 segments. The narration across all segments must total 140-160 words.
 """ + IMAGE_RULES
 
 STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with flat 2D cartoon visuals.
@@ -205,7 +205,7 @@ Return ONLY valid JSON, no markdown fences:
       "title": "catchy title (Part 1/4) - under 90 chars",
       "segments": [
         {
-          "narration": "1-2 spoken sentences, 12-16 words, conversational, no emojis",
+          "narration": "1-2 spoken sentences, 11-14 words, conversational, no emojis",
           "image": "one concrete cartoon scene that shows exactly what this narration says",
           "search": "1 to 2 simple concrete nouns for a stock footage fallback"
         }
@@ -216,7 +216,7 @@ Return ONLY valid JSON, no markdown fences:
   ]
 }
 Rules:
-- Give exactly 4 parts. Each part has exactly 12 segments, and its narration totals 160-180 words.
+- Give exactly 4 parts. Each part has exactly 12 segments, and its narration totals 140-160 words.
 """ + IMAGE_RULES
 
 PART_GOALS = [
@@ -497,8 +497,22 @@ def _target_scale(dur, current=1.0):
     if TARGET_MIN_SEC <= total <= TARGET_MAX_SEC:
         return None
     goal = (TARGET_MIN_SEC + TARGET_MAX_SEC) / 2 - 0.6
-    # Keep speech natural: never faster than 0.82x or slower than 1.15x.
-    return min(max(current * goal / dur, 0.82), 1.15)
+    # Keep speech natural: never faster than 0.75 or slower than 1.15.
+    return min(max(current * goal / dur, 0.75), 1.15)
+
+
+def _fit_length(wav):
+    """Last resort: speed up / slow down the finished audio (pitch kept) to land in 60-70s."""
+    dur = audio_duration(wav)
+    total = dur + 0.6
+    if TARGET_MIN_SEC <= total <= TARGET_MAX_SEC:
+        return
+    goal = (TARGET_MIN_SEC + TARGET_MAX_SEC) / 2 - 0.6
+    tempo = min(max(dur / goal, 0.9), 1.2)
+    tmp = wav.with_name("voice_tempo.wav")
+    sh(["ffmpeg", "-y", "-i", str(wav), "-filter:a", f"atempo={tempo:.4f}", str(tmp)])
+    tmp.replace(wav)
+    print(f"  adjusted tempo x{tempo:.2f}: {dur:.1f}s -> {audio_duration(wav):.1f}s")
 
 
 def generate_voiceover(text, out_wav, voice_id=None):
@@ -513,6 +527,7 @@ def generate_voiceover(text, out_wav, voice_id=None):
             print(f"  narration {dur:.1f}s is outside 60-70s - re-voicing at length_scale {scale:.2f}")
             if _piper(onnx, text, out_wav, scale):
                 print(f"  narration now {audio_duration(out_wav):.1f}s")
+        _fit_length(out_wav)
         print("  voiceover via piper")
         return voice_id
 
@@ -525,6 +540,7 @@ def generate_voiceover(text, out_wav, voice_id=None):
     )
     if p.returncode != 0 or not out_wav.exists():
         raise SystemExit("All TTS methods failed")
+    _fit_length(out_wav)
     print("  voiceover via espeak-ng")
     return "espeak-ng"
 
@@ -857,6 +873,7 @@ def main():
     used_vid_ids = set()
     used_img_ids = set()
     failures = []
+    posted_topics = []
 
     for idx, (topic, data) in enumerate(daily_items, 1):
         print(f"===== VIDEO {idx}/{len(daily_items)} =====")
@@ -893,6 +910,7 @@ def main():
         try:
             vid = upload_to_youtube(video, data)
             print(f"done -> https://youtu.be/{vid}")
+            posted_topics.append(topic)
         except Exception as e:
             print(f"Upload failed: {e}")
             print("Video saved in output/")
@@ -904,18 +922,22 @@ def main():
         print("[+] cross-post to Instagram / TikTok")
         desc = re.sub(r"#shorts\b", "", data.get("description", ""), flags=re.I).strip()
         results = crosspost(str(video), data["title"], desc, hashtags=data.get("tags", []))
+        if any(s in ("submitted", "published") for s in results.values()) and topic not in posted_topics:
+            posted_topics.append(topic)
         for platform, status in results.items():
             if status not in ("submitted", "published"):
                 print(f"::warning::{platform} cross-post problem for video {idx}: {status}")
         print()
 
+    # Record every topic that went out anywhere, so it is never posted twice.
+    if posted_topics:
+        record_topics(posted_topics)
+
     if failures:
-        print("\nFAILURES (topic not recorded in history):")
+        print("\nFAILURES:")
         for f in failures:
             print(f" - {f}")
         sys.exit(1)
-
-    record_topics([t for t, _ in daily_items])
 
 
 if __name__ == "__main__":
