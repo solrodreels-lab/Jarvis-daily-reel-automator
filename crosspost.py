@@ -21,6 +21,7 @@ Leave a channel id empty to skip that platform.
 """
 import json
 import os
+import random
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -30,6 +31,22 @@ import requests
 BUFFER_API = "https://api.buffer.com"
 GH_API = "https://api.github.com"
 KEEP_DAYS = 3
+
+# Call-to-action added to every Instagram caption (one picked at random so posts don't look templated).
+# Override with a single line via the IG_CTA environment variable; set IG_CTA=off to disable.
+IG_CTAS = [
+    "🔗 Want to go deeper? Link in bio.",
+    "📚 The full story is in the link in bio.",
+    "🔗 More mysteries like this — link in bio.",
+    "👉 Dig deeper: link in bio.",
+]
+
+
+def _ig_cta():
+    custom = os.environ.get("IG_CTA", "").strip()
+    if custom.lower() == "off":
+        return ""
+    return custom or random.choice(IG_CTAS)
 
 
 def _log(msg):
@@ -154,7 +171,8 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
 
         jobs = []
         if ig:
-            jobs.append(("instagram", ig, f"{title}\n\n{description}\n\n{tags}".strip()[:2200],
+            ig_text = "\n\n".join(p for p in (title, description, _ig_cta(), tags) if p)
+            jobs.append(("instagram", ig, ig_text[:2200],
                          {"instagram": {"type": "reel", "shouldShareToFeed": True,
                                         "isAiGenerated": bool(ai_generated)}}))
         if tt:
