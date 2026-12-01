@@ -30,7 +30,8 @@ jobs:
           curl -L https://github.com/rhasspy/piper/releases/download/v1.2.0/piper_amd64.tar.gz | tar xz -C $HOME/.local/share
           echo "$HOME/.local/share/piper" >> $GITHUB_PATH
           echo "LD_LIBRARY_PATH=$HOME/.local/share/piper" >> $GITHUB_ENV
-          piper --version
+          # Use full path for the test (PATH only updates in later steps)
+          $HOME/.local/share/piper/piper --version
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
@@ -42,7 +43,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: public
-          LD_LIBRARY_PATH: ${{ env.LD_LIBRARY_PATH }}
         run: python main.py
 
       - name: Upload videos as artifacts
