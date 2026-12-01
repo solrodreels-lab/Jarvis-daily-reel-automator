@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator - 4 videos/day, 30-60s Shorts
-# Gemini/Groq/Pollinations scripts + Pixabay video + captions
+# Daily Reel Automator - 4 videos/day, 60-70s Shorts
+# Gemini/Groq/Pollinations scripts + Pollinations cartoon images (Pixabay fallback)
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 import requests
@@ -22,6 +23,9 @@ ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
 
+# Narration length accepted from the LLM (about 2.6 words per second -> 60-70s)
+MIN_WORDS, MAX_WORDS = 140, 210
+
 WORK = Path("work")
 OUT = Path("output")
 VOICES = Path(".voices")
@@ -31,15 +35,23 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 POLLINATIONS_URL = "https://text.pollinations.ai/openai"
+POLLINATIONS_IMAGE_URL = "https://gen.pollinations.ai/image/"
 PIXABAY_VIDEO_URL = "https://pixabay.com/api/videos/"
 PIXABAY_PHOTO_URL = "https://pixabay.com/api/"
 HF_VOICES_ROOT = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
 YT_TOKEN_URI = "https://oauth2.googleapis.com/token"
 YT_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 
-# Models change often. Override with the GEMINI_MODELS / GROQ_MODELS env vars (comma separated).
+# Models change often. Override with GEMINI_MODELS / GROQ_MODELS / POLLINATIONS_IMAGE_MODEL env vars.
 DEFAULT_GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 DEFAULT_GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+
+IMAGE_STYLE = (
+    "flat 2D cartoon characters with bold clean outlines and vibrant colors, "
+    "rich stylized 3D background with soft depth of field and warm lighting, "
+    "vertical 9:16, no text, no letters, no numbers, no watermark"
+)
+AI_STATE = {"fail": 0}
 
 SAFE_VOICES = [
     "en_US-libritts_r-medium",
@@ -147,24 +159,31 @@ def normalize_for_reel(path: Path):
         fitted.save(path, format="JPEG", quality=92)
 
 
-SINGLE_PROMPT = """You write scripts for 45-second vertical YouTube Shorts.
+IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, numbers and dates. The last segment lands the payoff.
+- Each image field describes ONE cartoon scene: the characters, what they are doing, the key props and the setting. It must match its own narration line, never be generic.
+- Keep recurring characters looking the same (for example: the detective in a brown trench coat and hat).
+- Never put text, letters, numbers or logos in an image. Use cartoon characters, not real people's faces.
+"""
+
+SINGLE_PROMPT = """You write scripts for 60-70 second vertical YouTube Shorts told with flat 2D cartoon visuals.
 Return ONLY valid JSON, no markdown fences:
 {
   "title": "catchy title under 90 characters",
-  "narration": "spoken voiceover, 105-130 words (40 to 55 seconds), strong hook, specific facts, conversational, no emojis",
-  "scenes": [
+  "segments": [
     {
-      "prompt": "cinematic visual description",
-      "search": "1 to 2 simple concrete nouns for stock video search (e.g. clock, galaxy, forest, brain)"
+      "narration": "1-2 spoken sentences, 12-16 words, conversational, no emojis",
+      "image": "one concrete cartoon scene that shows exactly what this narration says",
+      "search": "1 to 2 simple concrete nouns for a stock footage fallback"
     }
   ],
   "description": "2-3 sentences with #shorts",
   "tags": ["tag1","tag2","tag3","tag4","tag5"]
 }
-Give exactly 9 scenes.
-"""
+Rules:
+- Give exactly 12 segments. The narration across all segments must total 160-180 words.
+""" + IMAGE_RULES
 
-STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic.
+STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with flat 2D cartoon visuals.
 Each part must continue the story seamlessly with ZERO repetition of earlier parts.
 - Part 1: Hook & the strange discovery/setup (ends on a cliffhanger: "Part 2 is on my page.")
 - Part 2: The deeper mystery / what investigators found (ends on a cliffhanger: "Watch Part 3 next.")
@@ -176,11 +195,11 @@ Return ONLY valid JSON, no markdown fences:
   "parts": [
     {
       "title": "catchy title (Part 1/4) - under 90 chars",
-      "narration": "spoken voiceover, 105-130 words (40 to 55 seconds), no emojis",
-      "scenes": [
+      "segments": [
         {
-          "prompt": "cinematic visual description",
-          "search": "1 to 2 simple concrete nouns for stock video search"
+          "narration": "1-2 spoken sentences, 12-16 words, conversational, no emojis",
+          "image": "one concrete cartoon scene that shows exactly what this narration says",
+          "search": "1 to 2 simple concrete nouns for a stock footage fallback"
         }
       ],
       "description": "2 sentences with #shorts",
@@ -188,8 +207,9 @@ Return ONLY valid JSON, no markdown fences:
     }
   ]
 }
-Give exactly 4 parts, and exactly 9 scenes per part.
-"""
+Rules:
+- Give exactly 4 parts. Each part has exactly 12 segments, and its narration totals 160-180 words.
+""" + IMAGE_RULES
 
 PART_GOALS = [
     "Part 1: hook and the strange discovery or setup. End with a cliffhanger line: Part 2 is on my page.",
@@ -213,28 +233,30 @@ def parse_json_response(text: str):
         return json.loads(body)
 
 
-def strip_citations(obj):
-    if isinstance(obj, str):
-        return re.sub(r"\s*\[\d+\]", "", obj).strip()
-    if isinstance(obj, list):
-        return [strip_citations(x) for x in obj]
-    if isinstance(obj, dict):
-        return {k: strip_citations(v) for k, v in obj.items()}
-    return obj
-
-
 def valid_single(d):
+    """Check one video script and derive narration, scenes and timing weights from segments."""
     if not isinstance(d, dict):
         return False
-    words = len(str(d.get("narration", "")).split())
-    scenes = d.get("scenes")
-    if not 80 <= words <= 160:
+    segs = d.get("segments")
+    if not isinstance(segs, list) or not 10 <= len(segs) <= 14:
         return False
-    if not isinstance(scenes, list) or len(scenes) < 9:
+    clean = []
+    for s in segs:
+        if not isinstance(s, dict):
+            return False
+        narr = str(s.get("narration", "")).strip()
+        img = str(s.get("image", "")).strip()
+        if not narr or not img:
+            return False
+        clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip()})
+    words = sum(len(s["narration"].split()) for s in clean)
+    if not MIN_WORDS <= words <= MAX_WORDS:
         return False
     if not str(d.get("title", "")).strip():
         return False
-    d["scenes"] = scenes[:9]
+    d["narration"] = " ".join(s["narration"] for s in clean)
+    d["scenes"] = [{"prompt": s["image"], "search": s["search"]} for s in clean]
+    d["weights"] = [len(s["narration"].split()) for s in clean]
     d.setdefault("description", "")
     d.setdefault("tags", [])
     return True
@@ -290,11 +312,11 @@ def llm_candidates(system_prompt: str, user_prompt: str):
                         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
                         "generationConfig": {
                             "temperature": 0.85,
-                            "maxOutputTokens": 8000,
+                            "maxOutputTokens": 12000,
                             "responseMimeType": "application/json",
                         },
                     },
-                    timeout=120,
+                    timeout=150,
                 )
                 print(f"  Gemini {model} -> HTTP {r.status_code}")
                 if r.status_code == 200:
@@ -380,20 +402,21 @@ def fallback_single(topic, part_label=""):
     kws = extract_keywords(topic, max_words=2)
     base_search = " ".join(kws) if kws else "night sky"
     title = f"{topic[:75].capitalize()} {part_label}".strip()
-    narration = (
-        f"{topic.capitalize()}. Most people think they already know the whole story, "
-        "but the real details are far stranger than the textbook version. "
-        "When researchers looked closer at the timeline, they found patterns that nobody could easily explain. "
-        "Every new piece of evidence raised an even bigger question, forcing experts to rethink what they assumed was true. "
-        "Even today, the smartest minds in the field still debate what actually happened here. "
-        "Follow for more deep dives into the strangest mysteries in the world."
-    )
+    sentences = [
+        f"{topic.capitalize()}.",
+        "Most people think they already know the whole story, but the real details are far stranger than the textbook version.",
+        "When researchers looked closer at the timeline, they found patterns that nobody could easily explain.",
+        "Every new piece of evidence raised an even bigger question, forcing experts to rethink what they assumed was true.",
+        "Even today, the smartest minds in the field still debate what actually happened here.",
+        "Follow for more deep dives into the strangest mysteries in the world.",
+    ]
     return {
         "title": title,
-        "narration": narration,
+        "narration": " ".join(sentences),
         "description": f"The strange story behind {topic}. #shorts",
         "tags": ["mystery", "facts", "unexplained", "science", "shorts"],
-        "scenes": [{"prompt": topic, "search": base_search} for _ in range(9)],
+        "scenes": [{"prompt": f"{topic}, cartoon scene", "search": base_search} for _ in sentences],
+        "weights": [len(s.split()) for s in sentences],
         "fallback": True,
     }
 
@@ -495,6 +518,37 @@ def create_fallback_image():
     return img
 
 
+def generate_ai_image(prompt, dest, seed):
+    """Cartoon image from Pollinations. Returns True if a good image was saved."""
+    key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+    if not key:
+        return False
+    model = os.getenv("POLLINATIONS_IMAGE_MODEL", "flux").strip() or "flux"
+    full = f"{prompt.strip()}, {IMAGE_STYLE}"
+    url = POLLINATIONS_IMAGE_URL + urllib.parse.quote(full[:900], safe="")
+    try:
+        r = http(
+            "GET", url,
+            headers={"Authorization": f"Bearer {key}"},
+            params={"model": model, "width": 720, "height": 1280, "seed": seed, "nologo": "true"},
+            timeout=180,
+        )
+    except Exception as e:
+        print(f"    image error: {e}")
+        return False
+    ctype = r.headers.get("content-type", "")
+    if r.status_code == 200 and ctype.startswith("image") and len(r.content) > 10000:
+        try:
+            dest.write_bytes(r.content)
+            normalize_for_reel(dest)
+            return True
+        except Exception as e:
+            print(f"    image decode error: {e}")
+            return False
+    print(f"    image detail: HTTP {r.status_code} {ctype} {r.text[:140]}")
+    return False
+
+
 def search_pixabay_video(pixabay_key, query, used_ids):
     r = http(
         "GET", PIXABAY_VIDEO_URL,
@@ -548,7 +602,9 @@ def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids):
     out_dir.mkdir(parents=True, exist_ok=True)
     media = []
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    ai_enabled = bool(os.environ.get("POLLINATIONS_API_KEY", "").strip())
     topic_kws = extract_keywords(topic, max_words=2)
+    video_seed = random.randint(1, 999999)
 
     for i, scene in enumerate(scenes):
         prompt = scene["prompt"] if isinstance(scene, dict) else str(scene)
@@ -568,7 +624,19 @@ def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids):
 
         found = None
 
-        if pixabay_key:
+        if ai_enabled and AI_STATE["fail"] < 3:
+            dest = out_dir / f"scene_{i:02d}.jpg"
+            if generate_ai_image(prompt, dest, video_seed):
+                print(f"  scene {i+1} -> Pollinations cartoon image")
+                AI_STATE["fail"] = 0
+                found = ("image", dest)
+            else:
+                AI_STATE["fail"] += 1
+                if AI_STATE["fail"] >= 3:
+                    print("  Pollinations images failed 3 times in a row - using Pixabay for the rest")
+            time.sleep(1)
+
+        if not found and pixabay_key:
             for q in unique_queries:
                 try:
                     vid_url = search_pixabay_video(pixabay_key, q, used_vid_ids)
@@ -648,15 +716,24 @@ def build_captions_ass(narration: str, total_dur: float, out_ass: Path):
     out_ass.write_text("".join(lines), encoding="utf-8")
 
 
-def render_video(media, audio, narration, out_mp4, title):
+def scene_durations(n, total, weights):
+    """Give each scene screen time in proportion to the words narrated over it."""
+    if weights and len(weights) == n and sum(weights) > 0:
+        s = float(sum(weights))
+        return [total * w / s for w in weights]
+    return [total / n] * n
+
+
+def render_video(media, audio, narration, out_mp4, title, weights=None):
     dur = audio_duration(audio)
     total = dur + 0.6
-    per = total / len(media)
-    frames = max(int(per * FPS), 2)
+    durs = scene_durations(len(media), total, weights)
     clips = []
 
     for i, (kind, path) in enumerate(media):
         clip = WORK / f"clip_{i:02d}.mp4"
+        per = durs[i]
+        frames = max(int(per * FPS), 2)
         if kind == "video":
             vf = (
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
@@ -754,6 +831,7 @@ def main():
         print(f"===== VIDEO {idx}/{len(daily_items)} =====")
         print(f"topic: {topic}")
         print(f"title: {data['title']}")
+        print(f"script: {len(data['narration'].split())} words, {len(data['scenes'])} scenes")
 
         try:
             if WORK.exists():
@@ -770,7 +848,7 @@ def main():
 
             print("[3/4] render")
             video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
-            render_video(media, audio, data["narration"], video, data["title"])
+            render_video(media, audio, data["narration"], video, data["title"], data.get("weights"))
         except (Exception, SystemExit) as e:
             print(f"Render failed: {e}")
             failures.append(f"video {idx}: render failed")
