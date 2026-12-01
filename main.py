@@ -60,11 +60,34 @@ YT_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 DEFAULT_GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 DEFAULT_GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
 
-IMAGE_STYLE = (
-    "flat 2D cartoon characters with bold clean outlines and vibrant colors, "
-    "rich stylized 3D background with soft depth of field and warm lighting, "
-    "vertical 9:16, no text, no letters, no numbers, no watermark"
-)
+# Visual style of the scene images. Each channel alternates by time slot (set by the workflow):
+# 8 AM and 4 PM = "cartoon", 12 PM and 8 PM = "blocky". Each style has ONE fixed host character
+# so the videos stay consistent and recognizable.
+STYLES = {
+    "cartoon": {
+        "image": ("flat 2D cartoon characters with bold clean outlines and vibrant colors, "
+                  "rich stylized 3D background with soft depth of field and warm lighting, "
+                  "vertical 9:16, no text, no letters, no numbers, no watermark"),
+        "visuals": "flat 2D cartoon visuals",
+        "kind": "flat 2D cartoon",
+        "host": ("a curious young explorer with messy brown hair, round glasses, an orange hoodie, "
+                 "blue jeans and a small brown backpack"),
+    },
+    "blocky": {
+        "image": ("blocky 3D game-avatar characters built from simple cubes and cylinders, square heads with "
+                  "simple printed faces, glossy plastic toy materials, chunky low-poly environments, bright "
+                  "saturated colors, soft studio lighting, video-game screenshot look, vertical 9:16, "
+                  "no text, no letters, no numbers, no logos, no brand names, no watermark"),
+        "visuals": "blocky 3D game-avatar visuals (characters built from cubes, like a toy video game)",
+        "kind": "blocky 3D game-avatar",
+        "host": ("a cube-headed explorer avatar with a big friendly printed smile, an orange hoodie, "
+                 "blue jeans and a small brown backpack"),
+    },
+}
+STYLE = os.getenv("VIDEO_STYLE", "cartoon").strip().lower()
+if STYLE not in STYLES:
+    STYLE = "cartoon"
+IMAGE_STYLE = STYLES[STYLE]["image"]
 AI_STATE = {"fail": 0}
 
 VOICES_BY_LANG = {
@@ -193,12 +216,14 @@ def normalize_for_reel(path: Path):
 
 
 IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, numbers and dates. The last segment lands the payoff.
-- Each image field describes ONE cartoon scene: the characters, what they are doing, the key props and the setting. It must match its own narration line, never be generic.
-- Keep recurring characters looking the same (for example: the detective in a brown trench coat and hat).
-- Never put text, letters, numbers or logos in an image. Use cartoon characters, not real people's faces.
-"""
+- Each image field describes ONE {kind} scene: the characters, what they are doing, the key props and the setting. It must match its own narration line, never be generic.
+- The channel has ONE recurring host who appears in the first and last scenes and whenever a guide figure fits: {host}. Describe the host with exactly those words every time.
+- Keep every other recurring character looking the same in every scene (for example: the detective in a brown trench coat and hat).
+- Never put text, letters, numbers or logos in an image. Use {kind} characters, not real people's faces.
+- Write for teens and adults, not young children.
+""".format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"])
 
-SINGLE_PROMPT = """You write scripts for 60-70 second vertical YouTube Shorts told with flat 2D cartoon visuals.
+SINGLE_PROMPT = """You write scripts for 60-70 second vertical YouTube Shorts told with {VISUALS}.
 Return ONLY valid JSON, no markdown fences:
 {
   "title": "catchy title under 90 characters",
@@ -216,7 +241,7 @@ Rules:
 - Give exactly 12 segments. The narration across all segments must total 140-160 words.
 """ + IMAGE_RULES
 
-STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with flat 2D cartoon visuals.
+STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with {VISUALS}.
 Each part must continue the story seamlessly with ZERO repetition of earlier parts.
 - Part 1: Hook & the strange discovery/setup (ends on a cliffhanger: "Part 2 is on my page.")
 - Part 2: The deeper mystery / what investigators found (ends on a cliffhanger: "Watch Part 3 next.")
@@ -243,6 +268,9 @@ Return ONLY valid JSON, no markdown fences:
 Rules:
 - Give exactly 4 parts. Each part has exactly 12 segments, and its narration totals 140-160 words.
 """ + IMAGE_RULES
+
+SINGLE_PROMPT = SINGLE_PROMPT.replace("{VISUALS}", STYLES[STYLE]["visuals"])
+STORY_4PART_PROMPT = STORY_4PART_PROMPT.replace("{VISUALS}", STYLES[STYLE]["visuals"])
 
 LANG_RULES = {
     "es": """
@@ -482,7 +510,7 @@ def generate_daily_scripts():
         return [(topic, fallback_single(topic, f"(Part {i}/4)")) for i in range(1, 5)]
 
     topics = pick_topics(VIDEOS_PER_RUN)
-    print(f"MODE: {VIDEOS_PER_RUN} topic(s): {topics}\n")
+    print(f"MODE: {VIDEOS_PER_RUN} topic(s): {topics} | style: {STYLE}\n")
     results = []
     for t in topics:
         res = call_llm(SINGLE_PROMPT, f"Topic: {t}", valid_single)

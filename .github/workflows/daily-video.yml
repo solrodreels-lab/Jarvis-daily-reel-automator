@@ -14,6 +14,12 @@ on:
     - cron: "7 3 * * *"    # 8 PM MST
     - cron: "7 2 * * *"    # 8 PM MDT
   workflow_dispatch:
+    inputs:
+      style:
+        description: "Image style for this manual run"
+        type: choice
+        options: [cartoon, blocky]
+        default: cartoon
 
 permissions:
   contents: write
@@ -27,12 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.check.outputs.run }}
+      style: ${{ steps.check.outputs.style }}
     steps:
       - name: Check this is an 8 AM / 12 PM / 4 PM / 8 PM Mountain slot
         id: check
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "style=${{ inputs.style || 'cartoon' }}" >> "$GITHUB_OUTPUT"; exit 0
           fi
           # Use the cron's own hour (not the clock) so a late-starting run still counts once.
           cron_hour=$(echo "${{ github.event.schedule }}" | awk '{print $2}')
@@ -41,6 +49,8 @@ jobs:
           echo "cron hour $cron_hour UTC -> $local Denver (offset -$offset)"
           if [ "$local" = "8" ] || [ "$local" = "12" ] || [ "$local" = "16" ] || [ "$local" = "20" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
+            # Fixed style per slot: 8 AM + 4 PM cartoon, 12 PM + 8 PM blocky
+            if [ "$local" = "8" ] || [ "$local" = "16" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
@@ -88,6 +98,7 @@ jobs:
           YT_PRIVACY: public
           REEL_MODE: topics
           VIDEOS_PER_RUN: "1"
+          VIDEO_STYLE: ${{ needs.gate.outputs.style }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_KEY }}
           BUFFER_INSTAGRAM_ID: ${{ secrets.BUFFER_INSTAGRAM_ID }}
           BUFFER_TIKTOK_ID: ${{ secrets.BUFFER_TIKTOK_ID }}

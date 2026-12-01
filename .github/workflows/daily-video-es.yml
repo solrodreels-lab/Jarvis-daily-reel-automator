@@ -9,6 +9,12 @@ on:
     - cron: "37 22 * * *"   # 4 PM CDMX
     - cron: "37 2 * * *"    # 8 PM CDMX
   workflow_dispatch:
+    inputs:
+      style:
+        description: "Image style for this manual run"
+        type: choice
+        options: [cartoon, blocky]
+        default: cartoon
 
 permissions:
   contents: write
@@ -29,6 +35,12 @@ jobs:
           YT_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_ES }}
           BUFFER: ${{ secrets.BUFFER_KEY_ES }}
         run: |
+          # Fixed style per slot (Mexico City): 8 AM + 4 PM cartoon, 12 PM + 8 PM blocky
+          case "${{ github.event.schedule }}" in
+            "37 18 * * *"|"37 2 * * *") echo "style=blocky" >> "$GITHUB_OUTPUT" ;;
+            "") echo "style=${{ inputs.style || 'cartoon' }}" >> "$GITHUB_OUTPUT" ;;
+            *) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
+          esac
           if [ -z "$YT_TOKEN" ] && [ -z "$BUFFER" ]; then
             echo "::notice::Spanish accounts not set up yet (no YT_REFRESH_TOKEN_ES or BUFFER_KEY_ES) - skipping this run."
             echo "ok=false" >> "$GITHUB_OUTPUT"
@@ -79,6 +91,7 @@ jobs:
           YT_PRIVACY: public
           REEL_MODE: topics
           VIDEOS_PER_RUN: "1"
+          VIDEO_STYLE: ${{ steps.ready.outputs.style }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_KEY_ES }}
           BUFFER_INSTAGRAM_ID: ${{ secrets.BUFFER_INSTAGRAM_ID_ES }}
           BUFFER_TIKTOK_ID: ${{ secrets.BUFFER_TIKTOK_ID_ES }}
