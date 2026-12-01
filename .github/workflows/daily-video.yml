@@ -65,7 +65,7 @@ jobs:
 
       - name: Run the reel generator
         env:
-          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.SHOCKED }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
