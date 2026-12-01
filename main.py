@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
-# Daily Reel Automator — 4 videos/day, ~2 min each
-# Multiple monetization-safe Piper voices + offline TTS
+# Daily Reel Automator — 4 videos/day • ~2 min each
+# Monetization-safe voices + strong image fallbacks
 # ---------------------------------------------------------------------------
 import json
 import os
@@ -13,6 +13,7 @@ import urllib.parse
 from pathlib import Path
 
 import requests
+from PIL import Image, ImageDraw, ImageFont
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
@@ -22,9 +23,9 @@ WORK = Path("work")
 OUT = Path("output")
 VOICES = Path(".voices")
 
-# Monetization-safe voices only
+# Only monetization-safe voices
 SAFE_VOICES = [
-    "en_US-libritts_r-medium",   # Best narration
+    "en_US-libritts_r-medium",   # Best for narration
     "en_US-joe-medium",          # Clean male
     "en_US-bryce-medium",        # Natural male
     "en_GB-cori-medium",         # British female
@@ -46,10 +47,7 @@ def pick_topics(n=4):
                  if l.strip() and not l.startswith("#")]
         if lines:
             start = time.gmtime().tm_yday % len(lines)
-            selected = []
-            for i in range(n):
-                selected.append(lines[(start + i) % len(lines)])
-            return selected
+            return [lines[(start + i) % len(lines)] for i in range(n)]
     return [f"Mystery topic {i+1}" for i in range(n)]
 
 
@@ -72,19 +70,33 @@ def script_from_groq(topic):
         print("  no GROQ_API_KEY — using local template")
         return None
 
-    for model in [GROQ_MODEL, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
+    models = [
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
+        "gemma2-9b-it",
+        "mixtral-8x7b-32768",
+    ]
+
+    for model in models:
         try:
             r = requests.post(
                 "https://api.groq.com/openai/v1/chat/completions",
-                headers={"Authorization": f"Bearer {key}",
-                         "Content-Type": "application/json"},
-                json={"model": model, "temperature": 0.85,
-                      "response_format": {"type": "json_object"},
-                      "messages": [{"role": "system", "content": SCRIPT_PROMPT},
-                                   {"role": "user", "content": f"Topic: {topic}"}]},
+                headers={
+                    "Authorization": f"Bearer {key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "model": model,
+                    "temperature": 0.85,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {"role": "system", "content": SCRIPT_PROMPT},
+                        {"role": "user", "content": f"Topic: {topic}"},
+                    ],
+                },
                 timeout=90,
             )
-            print(f"  {model} -> HTTP {r.status_code}")
+            print(f"  {model} → HTTP {r.status_code}")
             if r.status_code == 200:
                 data = json.loads(r.json()["choices"][0]["message"]["content"])
                 if data.get("narration") and data.get("scenes"):
@@ -116,29 +128,31 @@ def script_local(topic):
         "The file is still open. It has simply stopped moving.",
         "Whatever happened there was never explained. Only archived.",
     ]
-    narration = (f"{topic.capitalize()}. {rng.choice(openers)} "
-                 f"{rng.choice(middles)} {rng.choice(middles)} "
-                 f"{rng.choice(middles)} {rng.choice(closers)} "
-                 "The more you dig, the less the official story holds together. "
-                 "Follow for the parts of history that never made it into the textbook.")
-    style = ["fog at night", "abandoned interior, dust in light",
-             "cold landscape at dusk", "candlelit room, deep shadow",
-             "empty road in rain", "old photograph grain, dim light",
-             "misty forest at dawn", "dimly lit archive room",
-             "stormy coastline", "flickering street lamp at night",
-             "deserted hallway"]
+    narration = (
+        f"{topic.capitalize()}. {rng.choice(openers)} "
+        f"{rng.choice(middles)} {rng.choice(middles)} "
+        f"{rng.choice(middles)} {rng.choice(closers)} "
+        "The more you dig, the less the official story holds together. "
+        "Follow for the parts of history that never made it into the textbook."
+    )
+    style = [
+        "fog at night", "abandoned interior, dust in light",
+        "cold landscape at dusk", "candlelit room, deep shadow",
+        "empty road in rain", "old photograph grain, dim light",
+        "misty forest at dawn", "dimly lit archive room",
+        "stormy coastline", "flickering street lamp at night",
+        "deserted hallway"
+    ]
     return {
         "title": topic[:90].capitalize(),
         "narration": narration,
         "description": f"The strange story behind {topic}. Keep the lights on. #shorts",
         "tags": ["mystery", "unexplained", "conspiracy", "history", "shorts"],
-        "scenes": [{"prompt": f"{topic}, {style[i % len(style)]}, cinematic, moody"}
-                   for i in range(11)],
+        "scenes": [{"prompt": f"{topic}, {style[i % len(style)]}, cinematic, moody"} for i in range(11)],
     }
 
 
 def ensure_voice(voice_id: str):
-    """Download a Piper voice if it doesn't exist yet."""
     VOICES.mkdir(exist_ok=True)
     onnx = VOICES / f"{voice_id}.onnx"
     cfg = VOICES / f"{voice_id}.onnx.json"
@@ -146,40 +160,32 @@ def ensure_voice(voice_id: str):
     if onnx.exists() and cfg.exists() and onnx.stat().st_size > 1000:
         return onnx
 
-    # Build Hugging Face URL
-    # Example: en_US-libritts_r-medium → en/en_US/libritts_r/medium/
     parts = voice_id.split("-")
-    lang_region = parts[0]          # en_US
-    name = parts[1]                 # libritts_r
-    quality = parts[2]              # medium
-
-    lang = lang_region.split("_")[0]  # en
+    lang_region = parts[0]
+    name = parts[1]
+    quality = parts[2]
+    lang = lang_region.split("_")[0]
 
     base = f"https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/{lang}/{lang_region}/{name}/{quality}/{voice_id}"
 
     print(f"  Downloading voice: {voice_id} ...")
     for dest, ext in ((onnx, ".onnx"), (cfg, ".onnx.json")):
-        url = base + ext
         try:
-            r = requests.get(url, timeout=300)
+            r = requests.get(base + ext, timeout=300)
             if r.status_code == 200:
                 dest.write_bytes(r.content)
                 print(f"    {dest.name} ({len(r.content)//1024} KB)")
             else:
-                print(f"    Failed to download {ext}: HTTP {r.status_code}")
+                print(f"    Failed {ext}: HTTP {r.status_code}")
                 return None
         except Exception as e:
             print(f"    Download error: {e}")
             return None
-
     return onnx if onnx.exists() else None
 
 
-def generate_voiceover(text, out_wav, voice_id=None):
-    """Generate voice using a random safe voice (or the one provided)."""
-    if voice_id is None:
-        voice_id = random.choice(SAFE_VOICES)
-
+def generate_voiceover(text, out_wav):
+    voice_id = random.choice(SAFE_VOICES)
     print(f"  Using voice: {voice_id}")
     onnx = ensure_voice(voice_id)
 
@@ -187,9 +193,7 @@ def generate_voiceover(text, out_wav, voice_id=None):
         try:
             p = subprocess.run(
                 ["piper", "--model", str(onnx), "--output_file", str(out_wav)],
-                input=text,
-                capture_output=True,
-                text=True
+                input=text, capture_output=True, text=True
             )
             if p.returncode == 0 and out_wav.exists() and out_wav.stat().st_size > 10000:
                 print("  voiceover via piper")
@@ -204,8 +208,8 @@ def generate_voiceover(text, out_wav, voice_id=None):
         capture_output=True, text=True
     )
     if p.returncode != 0 or not out_wav.exists():
-        raise SystemExit(f"all TTS failed: {p.stderr[-400:]}")
-    print("  voiceover via espeak-ng (fallback)")
+        raise SystemExit("All TTS methods failed")
+    print("  voiceover via espeak-ng")
     return "espeak-ng"
 
 
@@ -218,28 +222,104 @@ def audio_duration(path):
     return float(p.stdout.strip())
 
 
+def create_fallback_image(text, index):
+    img = Image.new("RGB", (WIDTH, HEIGHT))
+    draw = ImageDraw.Draw(img)
+
+    for y in range(HEIGHT):
+        r = int(15 + (y / HEIGHT) * 35)
+        g = int(15 + (y / HEIGHT) * 25)
+        b = int(35 + (y / HEIGHT) * 55)
+        draw.line([(0, y), (WIDTH, y)], fill=(r, g, b))
+
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 58)
+    except:
+        font = ImageFont.load_default()
+
+    words = text.split()
+    lines, current = [], ""
+    for word in words:
+        test = f"{current} {word}".strip()
+        if draw.textlength(test, font=font) < WIDTH - 120:
+            current = test
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    lines = lines[:7]
+
+    total_h = len(lines) * 72
+    y = (HEIGHT - total_h) // 2
+
+    for line in lines:
+        bbox = draw.textbbox((0, 0), line, font=font)
+        w = bbox[2] - bbox[0]
+        x = (WIDTH - w) // 2
+        draw.text((x + 3, y + 3), line, font=font, fill=(0, 0, 0))
+        draw.text((x, y), line, font=font, fill=(235, 235, 240))
+        y += 72
+
+    return img
+
+
 def fetch_images(prompts, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
-    paths, seed = [], int(time.time()) % 100000
+    paths = []
+    seed = int(time.time()) % 100000
+
     for i, prompt in enumerate(prompts):
-        styled = f"{prompt}, cinematic lighting, shallow depth of field, highly detailed"
-        url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(styled)
-               + f"?width={WIDTH}&height={HEIGHT}&nologo=true&model=flux&seed={seed+i}")
         dest = out_dir / f"scene_{i:02d}.jpg"
-        for attempt in range(3):
+        success = False
+
+        # 1. Pollinations
+        styled = f"{prompt}, cinematic lighting, shallow depth of field, highly detailed"
+        url = (
+            "https://image.pollinations.ai/prompt/"
+            + urllib.parse.quote(styled)
+            + f"?width={WIDTH}&height={HEIGHT}&nologo=true&model=flux&seed={seed+i}"
+        )
+        for attempt in range(2):
             try:
-                r = requests.get(url, timeout=180)
+                r = requests.get(url, timeout=45)
                 if r.status_code == 200 and len(r.content) > 20000:
                     dest.write_bytes(r.content)
-                    print(f"  scene {i+1} ok")
+                    print(f"  scene {i+1} → Pollinations")
+                    success = True
                     break
-                print(f"  scene {i+1} attempt {attempt+1}: HTTP {r.status_code}")
+                print(f"  scene {i+1} Pollinations {attempt+1}: HTTP {r.status_code}")
             except Exception as e:
-                print(f"  scene {i+1} attempt {attempt+1}: {e}")
-            time.sleep(5)
-        if not dest.exists() and not paths:
-            raise SystemExit("no images could be downloaded")
-        paths.append(dest if dest.exists() else paths[-1])
+                print(f"  scene {i+1} Pollinations error: {e}")
+            time.sleep(1.5)
+
+        # 2. Lorem Picsum
+        if not success:
+            try:
+                r = requests.get(f"https://picsum.photos/seed/{seed+i}/{WIDTH}/{HEIGHT}", timeout=25)
+                if r.status_code == 200 and len(r.content) > 8000:
+                    dest.write_bytes(r.content)
+                    print(f"  scene {i+1} → Picsum")
+                    success = True
+            except Exception as e:
+                print(f"  scene {i+1} Picsum failed: {e}")
+
+        # 3. Generated fallback
+        if not success:
+            try:
+                short = prompt.split(",")[0][:55]
+                img = create_fallback_image(short, i)
+                img.save(dest, quality=92)
+                print(f"  scene {i+1} → Generated fallback")
+                success = True
+            except Exception as e:
+                print(f"  scene {i+1} fallback failed: {e}")
+
+        if not success:
+            raise SystemExit("All image sources failed")
+        paths.append(dest)
+
     return paths
 
 
@@ -248,14 +328,17 @@ def render_video(images, audio, out_mp4, title):
     per = total / len(images)
     frames = max(int(per * FPS), 2)
     clips = []
+
     for i, img in enumerate(images):
         clip = WORK / f"clip_{i:02d}.mp4"
         z = ("min(zoom+0.0005,1.18)" if i % 2 == 0
              else "if(lte(zoom,1.0),1.18,max(1.001,zoom-0.0005))")
-        vf = (f"scale={WIDTH*2}:{HEIGHT*2}:force_original_aspect_ratio=increase,"
-              f"crop={WIDTH*2}:{HEIGHT*2},"
-              f"zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
-              f"y='ih/2-(ih/zoom/2)':s={WIDTH}x{HEIGHT}:fps={FPS},format=yuv420p")
+        vf = (
+            f"scale={WIDTH*2}:{HEIGHT*2}:force_original_aspect_ratio=increase,"
+            f"crop={WIDTH*2}:{HEIGHT*2},"
+            f"zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':"
+            f"y='ih/2-(ih/zoom/2)':s={WIDTH}x{HEIGHT}:fps={FPS},format=yuv420p"
+        )
         sh(["ffmpeg", "-y", "-loop", "1", "-i", str(img), "-t", f"{per:.3f}",
             "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-r", str(FPS), "-an", str(clip)])
@@ -264,13 +347,13 @@ def render_video(images, audio, out_mp4, title):
     listing = WORK / "concat.txt"
     listing.write_text("".join(f"file '{c.resolve().as_posix()}'\n" for c in clips))
     silent = WORK / "silent.mp4"
-    sh(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
-        "-c", "copy", str(silent)])
+    sh(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(silent)])
 
     OUT.mkdir(parents=True, exist_ok=True)
     sh(["ffmpeg", "-y", "-i", str(silent), "-i", str(audio),
-        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "copy",
-        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        "-shortest", "-movflags", "+faststart",
         "-metadata", f"title={title}", str(out_mp4)])
     print(f"  rendered {out_mp4.name} ({out_mp4.stat().st_size/1_000_000:.1f} MB)")
 
@@ -294,15 +377,14 @@ def upload_to_youtube(video, meta):
             "title": meta["title"][:100],
             "description": meta.get("description", "")[:4900],
             "tags": meta.get("tags", [])[:15],
-            "categoryId": "24"
+            "categoryId": "24",
         },
         "status": {
             "privacyStatus": os.getenv("YT_PRIVACY", "public"),
-            "selfDeclaredMadeForKids": False
+            "selfDeclaredMadeForKids": False,
         },
     }
-    media = MediaFileUpload(str(video), mimetype="video/mp4",
-                            chunksize=8 * 1024 * 1024, resumable=True)
+    media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8*1024*1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None
     while response is None:
@@ -343,10 +425,10 @@ def main():
         print("[5/5] upload")
         try:
             vid = upload_to_youtube(video, data)
-            print(f"done -> https://youtu.be/{vid}")
+            print(f"done → https://youtu.be/{vid}")
         except Exception as e:
             print(f"Upload failed: {e}")
-            print("Video saved locally in output/")
+            print("Video saved in output/")
         print()
 
 
