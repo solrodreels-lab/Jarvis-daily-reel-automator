@@ -1,0 +1,107 @@
+name: Daily Reel (Español)
+
+on:
+  schedule:
+    # 4 videos a day for Latin America: 8 AM, 12 PM, 4 PM and 8 PM Mexico City time.
+    # Mexico City is UTC-6 all year (no daylight saving), so these UTC times never shift.
+    - cron: "37 14 * * *"   # 8 AM CDMX
+    - cron: "37 18 * * *"   # 12 PM CDMX
+    - cron: "37 22 * * *"   # 4 PM CDMX
+    - cron: "37 2 * * *"    # 8 PM CDMX
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel-es
+  cancel-in-progress: false
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check the Spanish accounts are set up
+        id: ready
+        env:
+          YT_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+          BUFFER: ${{ secrets.BUFFER_KEY_ES }}
+        run: |
+          if [ -z "$YT_TOKEN" ] && [ -z "$BUFFER" ]; then
+            echo "::notice::Spanish accounts not set up yet (no YT_REFRESH_TOKEN_ES or BUFFER_KEY_ES) - skipping this run."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.ready.outputs.ok == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.ready.outputs.ok == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system packages
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Install Piper TTS
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          mkdir -p $HOME/.local/share
+          curl -L https://github.com/rhasspy/piper/releases/download/v1.2.0/piper_amd64.tar.gz | tar xz -C $HOME/.local/share
+          echo "$HOME/.local/share/piper" >> $GITHUB_PATH
+          echo "LD_LIBRARY_PATH=$HOME/.local/share/piper" >> $GITHUB_ENV
+          $HOME/.local/share/piper/piper --version
+
+      - name: Install Python dependencies
+        if: steps.ready.outputs.ok == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Run the reel generator
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          LANGUAGE: es
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_KEY_ES }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+          YT_PRIVACY: public
+          REEL_MODE: topics
+          VIDEOS_PER_RUN: "1"
+          BUFFER_API_KEY: ${{ secrets.BUFFER_KEY_ES }}
+          BUFFER_INSTAGRAM_ID: ${{ secrets.BUFFER_INSTAGRAM_ID_ES }}
+          BUFFER_TIKTOK_ID: ${{ secrets.BUFFER_TIKTOK_ID_ES }}
+          MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+        run: python main.py
+
+      - name: Save topic history and trending topics
+        if: always() && steps.ready.outputs.ok == 'true'
+        run: |
+          if [ -n "$(git status --porcelain used_topics_es.txt trending_es.txt 2>/dev/null)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add used_topics_es.txt trending_es.txt 2>/dev/null || true
+            git commit -m "Update Spanish topic history and trending topics"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Upload videos as artifacts
+        if: always() && steps.ready.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-reels-es-${{ github.run_number }}
+          path: output/*.mp4
+          if-no-files-found: ignore

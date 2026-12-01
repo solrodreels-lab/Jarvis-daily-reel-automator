@@ -25,6 +25,11 @@ from crosspost import crosspost
 MODE = os.getenv("REEL_MODE", "topics")
 VIDEOS_PER_RUN = max(1, int(os.getenv("VIDEOS_PER_RUN", "1")))
 
+# Channel language: "en" (default) or "es" (Latin American Spanish). Each language keeps its
+# own topic list, history and trending file, e.g. topics_es.txt / used_topics_es.txt.
+LANG = os.getenv("LANGUAGE", "en").strip().lower() or "en"
+SUFFIX = "" if LANG == "en" else f"_{LANG}"
+
 # Final video length target (seconds). The voice speed is nudged to land in this window.
 TARGET_MIN_SEC, TARGET_MAX_SEC = 60.0, 70.0
 ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
@@ -38,7 +43,7 @@ MIN_WORDS, MAX_WORDS = 130, 175
 WORK = Path("work")
 OUT = Path("output")
 VOICES = Path(".voices")
-HISTORY = Path("used_topics.txt")
+HISTORY = Path(f"used_topics{SUFFIX}.txt")
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -62,12 +67,20 @@ IMAGE_STYLE = (
 )
 AI_STATE = {"fail": 0}
 
-SAFE_VOICES = [
-    "en_US-libritts_r-medium",
-    "en_US-joe-medium",
-    "en_US-bryce-medium",
-    "en_GB-cori-medium",
-]
+VOICES_BY_LANG = {
+    "en": [
+        "en_US-libritts_r-medium",
+        "en_US-joe-medium",
+        "en_US-bryce-medium",
+        "en_GB-cori-medium",
+    ],
+    "es": [
+        "es_MX-ald-medium",
+        "es_MX-claude-high",
+    ],
+}
+SAFE_VOICES = VOICES_BY_LANG.get(LANG, VOICES_BY_LANG["en"])
+ESPEAK_VOICE = {"en": "en-us", "es": "es-419"}.get(LANG, "en-us")
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
@@ -114,7 +127,7 @@ def http(method, url, retries=3, **kw):
 
 
 def load_topics():
-    f = Path("topics.txt")
+    f = Path(f"topics{SUFFIX}.txt")
     if f.exists():
         lines = [
             l.strip() for l in f.read_text(encoding="utf-8").splitlines()
@@ -230,6 +243,19 @@ Return ONLY valid JSON, no markdown fences:
 Rules:
 - Give exactly 4 parts. Each part has exactly 12 segments, and its narration totals 140-160 words.
 """ + IMAGE_RULES
+
+LANG_RULES = {
+    "es": """
+LANGUAGE: This channel is for Spanish-speaking viewers in Latin America.
+- Write "title", every "narration" line, "description" and "tags" in natural, neutral Latin American Spanish
+  (Mexican usage, "ustedes" not "vosotros"), spelled with correct accents.
+- Keep every "image" and "search" field in ENGLISH (they feed English-language image and stock search tools).
+- Any cliffhanger line must also be in Spanish.
+""",
+}
+if LANG in LANG_RULES:
+    SINGLE_PROMPT += LANG_RULES[LANG]
+    STORY_4PART_PROMPT += LANG_RULES[LANG]
 
 PART_GOALS = [
     "Part 1: hook and the strange discovery or setup. End with a cliffhanger line: Part 2 is on my page.",
@@ -547,7 +573,7 @@ def generate_voiceover(text, out_wav, voice_id=None):
     words = len(text.split())
     wpm = int(min(max(words / (64.4 / 60), 130), 200))
     p = subprocess.run(
-        ["espeak-ng", "-v", "en-us", "-s", str(wpm), "-w", str(out_wav), text],
+        ["espeak-ng", "-v", ESPEAK_VOICE, "-s", str(wpm), "-w", str(out_wav), text],
         capture_output=True, text=True
     )
     if p.returncode != 0 or not out_wav.exists():
@@ -863,6 +889,8 @@ def upload_to_youtube(video, meta):
             "description": meta.get("description", "")[:4900],
             "tags": meta.get("tags", [])[:15],
             "categoryId": "24",
+            "defaultLanguage": LANG,
+            "defaultAudioLanguage": LANG,
         },
         "status": {
             "privacyStatus": os.getenv("YT_PRIVACY", "public"),

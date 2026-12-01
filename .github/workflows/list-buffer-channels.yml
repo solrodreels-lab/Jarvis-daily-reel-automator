@@ -2,6 +2,12 @@ name: List Buffer channels
 
 on:
   workflow_dispatch:
+    inputs:
+      account:
+        description: "Which Buffer account to list"
+        type: choice
+        options: [english, spanish]
+        default: english
 
 jobs:
   list:
@@ -14,5 +20,5 @@ jobs:
       - run: pip install requests
       - name: Show channel IDs
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_KEY }}
+          BUFFER_API_KEY: ${{ inputs.account == 'spanish' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
         run: python crosspost.py --list-channels

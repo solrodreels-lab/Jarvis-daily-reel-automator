@@ -12,6 +12,13 @@ Generates 4 vertical Shorts per day (60-70s, flat 2D cartoon look) at 8 AM, 12 P
 
 The voice speed is nudged automatically so every video lands between 60 and 70 seconds.
 
+## Languages
+The same code runs two sets of channels:
+- **English** — `.github/workflows/daily-video.yml`, 8 AM / 12 PM / 4 PM / 8 PM Mountain. Files: `topics.txt`, `used_topics.txt`, `trending.txt`.
+- **Spanish (Latin America)** — `.github/workflows/daily-video-es.yml` with `LANGUAGE=es`, 8 AM / 12 PM / 4 PM / 8 PM Mexico City. Mexican Piper voices, Latin American trends, Spanish captions. Files: `topics_es.txt`, `used_topics_es.txt`, `trending_es.txt`. Skips itself until its accounts are set up.
+
+Spanish secrets: `YT_REFRESH_TOKEN_ES`, `BUFFER_KEY_ES`, `BUFFER_INSTAGRAM_ID_ES`, `BUFFER_TIKTOK_ID_ES`, `POLLINATIONS_KEY_ES`. Everything else is shared.
+
 ## Modes
 - `REEL_MODE=topics` (default): `VIDEOS_PER_RUN` standalone videos per run (default 1; the schedule runs twice a day).
 - `REEL_MODE=story`: one topic split into 4 parts.

@@ -34,12 +34,21 @@ KEEP_DAYS = 3
 
 # Call-to-action added to every Instagram caption (one picked at random so posts don't look templated).
 # Override with a single line via the IG_CTA environment variable; set IG_CTA=off to disable.
-IG_CTAS = [
-    "🔗 Want to go deeper? Link in bio.",
-    "📚 The full story is in the link in bio.",
-    "🔗 More mysteries like this — link in bio.",
-    "👉 Dig deeper: link in bio.",
-]
+IG_CTAS_BY_LANG = {
+    "en": [
+        "🔗 Want to go deeper? Link in bio.",
+        "📚 The full story is in the link in bio.",
+        "🔗 More mysteries like this — link in bio.",
+        "👉 Dig deeper: link in bio.",
+    ],
+    "es": [
+        "🔗 ¿Quieres saber más? Link en la bio.",
+        "📚 La historia completa está en el link de la bio.",
+        "🔗 Más misterios como este en el link de la bio.",
+        "👉 Descubre más: link en la bio.",
+    ],
+}
+IG_CTAS = IG_CTAS_BY_LANG.get(os.getenv("LANGUAGE", "en").strip().lower() or "en", IG_CTAS_BY_LANG["en"])
 
 
 def _ig_cta():

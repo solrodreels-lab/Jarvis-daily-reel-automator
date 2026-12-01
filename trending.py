@@ -21,7 +21,8 @@ from pathlib import Path
 
 import requests
 
-TRENDING = Path("trending.txt")
+LANG = os.getenv("LANGUAGE", "en").strip().lower() or "en"
+TRENDING = Path("trending.txt" if LANG == "en" else f"trending_{LANG}.txt")
 HOT_SHARE = 0.25          # 1 in 4 videos is a wildcard from the hottest niche
 REFRESH_WHEN_BELOW = 8    # refresh early if fewer unused trending topics remain
 NICHE = "unexplained mysteries, mind-blowing science and space, hidden history, and the psychology of human behavior"
@@ -39,12 +40,27 @@ BLOCKED = [
     r"murder", r"killer", r"kidnap", r"abuse", r"suicide", r"shooting", r"terror", r"assault",
     r"celebrit", r"scandal", r"lawsuit", r"arrested", r"leaked", r"conspiracy", r"they don.t want you",
     r"government is hiding", r"cover.?up", r"nsfw", r"sex\b", r"sexual",
+    # Spanish equivalents
+    r"dinero", r"inversi", r"invertir", r"cripto", r"bolsa de valores", r"hacerte rico", r"ingresos",
+    r"deuda", r"pr.stamo", r"millonari", r"dieta", r"bajar de peso", r"curar", r"cura\b", r"suplemento",
+    r"tratamiento", r"vacuna", r"pol.tic", r"elecci", r"presidente", r"asesin", r"secuestr", r"abuso",
+    r"suicid", r"tiroteo", r"terroris", r"famos", r"esc.ndalo", r"demanda judicial", r"conspiraci",
+    r"encubrimiento", r"te ocultan", r"sexo", r"sexual",
 ]
 _BLOCKED_RE = re.compile(r"\b(?:" + "|".join(BLOCKED) + ")", re.I)
+
+AUDIENCE = {
+    "en": "The audience is English-speaking (mainly the United States). Write every topic in English.",
+    "es": ("The audience is Spanish-speaking viewers in Latin America (Mexico, Colombia, Argentina, Peru, Chile "
+           "and the US Hispanic audience). Research trends in those countries and in Spanish-language "
+           "YouTube/TikTok. Write every topic in natural Latin American Spanish with correct accents. "
+           "Include some topics connected to Latin American history, places and nature."),
+}
 
 PROMPT = """Today is {today}. You plan topics for a faceless YouTube Shorts / TikTok / Instagram Reels
 channel that posts 60-70 second explainer videos told with flat 2D cartoon visuals.
 The channel niche is: {niche}.
+{audience}
 
 {research}
 
@@ -175,7 +191,7 @@ def refresh(existing, gemini_models, groq_models):
 
     res = None
     for search in (True, False):
-        prompt = PROMPT.format(today=today, niche=NICHE, existing=sample,
+        prompt = PROMPT.format(today=today, niche=NICHE, existing=sample, audience=AUDIENCE.get(LANG, AUDIENCE["en"]),
                                research=RESEARCH_SEARCH if search else RESEARCH_NO_SEARCH)
         res = _gemini(prompt, search, gemini_models)
         if res is None and not search:
