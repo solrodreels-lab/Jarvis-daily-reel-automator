@@ -2,13 +2,13 @@ name: Daily Reel
 
 on:
   schedule:
-    - cron: "0 8 * * *"          # 08:00 UTC daily
-  workflow_dispatch:
+    - cron: "0 8 * * *"          # 08:00 UTC every day
+  workflow_dispatch:             # manual "Run workflow" button
 
 jobs:
   build-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35          # needed for 4 × 2-minute videos
 
     steps:
       - name: Checkout
@@ -43,9 +43,9 @@ jobs:
           YT_PRIVACY: public
         run: python main.py
 
-      - name: Upload video as artifact
+      - name: Upload videos as artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: daily-reel
+          name: daily-reels
           path: output/*.mp4
           if-no-files-found: ignore
