@@ -21,6 +21,7 @@ import openrouter
 import trending
 from crosspost import crosspost
 import comfy_wan
+import voicestudio
 
 # "topics" (default) = VIDEOS_PER_RUN standalone videos on different topics
 # "story" = 1 topic split into Parts 1-4
@@ -51,6 +52,16 @@ DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
 QUEUE_DIR = os.getenv("QUEUE_DIR", "").strip()
 RENDER_ONLY = os.getenv("RENDER_ONLY", "0") == "1"
 POST_FROM_QUEUE = os.getenv("POST_FROM_QUEUE", "0") == "1"
+# DUO=1: two hosts talk back and forth - speaker A is the Puerto Rican host (the
+# channel's character), speaker B the Dominican co-host. Voices are cloned with
+# VoiceStudio from G:\Jarvis Wan2.2\voice (falls back to one Piper voice).
+DUO = os.getenv("DUO", "0") == "1"
+# Co-host look per style, used once her reference pictures exist in
+# assets/cohost_<style>_<outfit>.png; until then her lines get scene-only shots.
+COHOST = {
+    "cartoon": os.getenv("COHOST_CARTOON", "a friendly Dominican woman co-host with curly dark hair, warm brown skin and gold hoop earrings"),
+    "blocky": os.getenv("COHOST_BLOCKY", "a blocky game-avatar woman co-host with curly dark hair and gold hoop earrings"),
+}
 # Background music level under the voice (before ducking).
 MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.25"))
 # Voice level in the mix and the final loudness target (LUFS). Lower = softer.
@@ -388,6 +399,35 @@ LANGUAGE: This channel is for Spanish-speaking viewers in Latin America.
 - Any cliffhanger line must also be in Spanish.
 """,
 }
+DUO_RULES = {
+    "es": """
+DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
+- Speaker "A" is the host (a Puerto Rican man). Speaker "B" is his co-host (a Dominican woman).
+- Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
+- A talks in Puerto Rican Spanish (wepa, mano, brutal, diablo, ¿tú sabes?, dímelo). B talks in Dominican Spanish
+  (klk, vaina, mi pana, ¿oíste?, déjame decirte). Real, warm everyday slang, easy to follow for any Latino viewer.
+- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- Segment 1 opens with A's hook. The last segment is A's payoff line.
+""",
+    "en": """
+DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
+- Speaker "A" is the host (a Puerto Rican guy). Speaker "B" is his co-host (a Dominican woman).
+- Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
+- Write in English with light Spanglish flavor: at most one Spanish word or short phrase every couple of lines
+  (A: wepa, mano, brutal; B: klk, mi pana, oye). Everything must stay clear to English-only viewers.
+- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- Segment 1 opens with A's hook. The last segment is A's payoff line.
+""",
+}
+if DUO:
+    LANG_RULES = dict(LANG_RULES)
+    LANG_RULES.pop("es", None)  # the duo speaks Caribbean Spanish, not neutral Mexican Spanish
+    SINGLE_PROMPT += DUO_RULES.get(LANG, DUO_RULES["en"])
+    if LANG == "es":
+        SINGLE_PROMPT += """
+LANGUAGE: Write "title", every "narration" line, "description" and "tags" in Spanish with correct accents.
+Keep every "image", "motion", "music" and "search" field in ENGLISH.
+"""
 if LANG in LANG_RULES:
     SINGLE_PROMPT += LANG_RULES[LANG]
     STORY_4PART_PROMPT += LANG_RULES[LANG]
@@ -430,7 +470,8 @@ def valid_single(d):
         if not narr or not img:
             return False
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
-                      "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False))})
+                      "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
+                      "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A"})
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
         return False
@@ -438,7 +479,9 @@ def valid_single(d):
         return False
     clean[-1]["narration"] = clean[-1]["narration"].rstrip() + " " + CTA.get(LANG, CTA["en"])
     d["narration"] = " ".join(s["narration"] for s in clean)
-    d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"]} for s in clean]
+    d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"],
+                    "speaker": s["speaker"]} for s in clean]
+    d["lines"] = [(s["speaker"], s["narration"]) for s in clean]
     d["outfit"] = str(d.get("outfit", "")).strip().lower()
     if d["outfit"] not in WARDROBE:
         d["outfit"] = DEFAULT_OUTFIT
@@ -971,6 +1014,50 @@ def host_ref(data):
     return None
 
 
+def cohost_ref(data):
+    """Reference picture of the co-host in this video's outfit, or None until she is designed."""
+    outfit = data.get("outfit", DEFAULT_OUTFIT)
+    for name in (f"cohost_{STYLE}_{outfit}.png", f"cohost_{STYLE}_{DEFAULT_OUTFIT}.png"):
+        if (Path("assets") / name).exists():
+            return Path("assets") / name
+    return None
+
+
+def cast_scenes(data):
+    """DUO: put whoever is talking on screen. Lines by B show the co-host when her
+    picture exists, otherwise a scene-only shot (never the wrong character)."""
+    if not DUO:
+        return data["scenes"]
+    b_ref = cohost_ref(data)
+    out = []
+    for sc in data["scenes"]:
+        sc = dict(sc)
+        if sc.get("speaker") == "B" and sc.get("host"):
+            if b_ref:
+                sc["host_ref"] = str(b_ref)
+                sc["host_text"] = COHOST[STYLE]
+            else:
+                sc["host"] = False
+        out.append(sc)
+    return out
+
+
+def duo_voiceover(data, out_wav):
+    """Both hosts' cloned voices. Returns per-line timing weights, or None to fall back to Piper."""
+    if not (DUO and data.get("lines") and voicestudio.available()):
+        return None
+    comfy_wan.free()  # the voice engine and Wan share one 16 GB card
+    lengths = voicestudio.dialogue(data["lines"], out_wav, language=LANG)
+    voicestudio.release()
+    if not lengths:
+        print("  VoiceStudio failed - falling back to one Piper voice")
+        return None
+    before = audio_duration(out_wav)
+    _fit_length(out_wav)
+    k = audio_duration(out_wav) / before if before else 1.0
+    return [x * k for x in lengths]
+
+
 def render_video(media, audio, narration, out_mp4, title, weights=None, music=None):
     dur = audio_duration(audio)
     total = dur + 0.6
@@ -1123,7 +1210,11 @@ def main():
 
                 print("[1/4] voiceover")
                 audio = WORK / "voice.wav"
-                used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
+                duo_w = duo_voiceover(data, audio)
+                if duo_w:
+                    data["weights"], used_voice = duo_w, f"VoiceStudio duo ({voicestudio.ENGINE})"
+                else:
+                    used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
                 print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
                 print("[2/4] scenes")
@@ -1131,7 +1222,7 @@ def main():
                 media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
                 if VIDEO_ENGINE == "wan":
                     durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
-                    media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999),
+                    media = comfy_wan.animate_scenes(media, cast_scenes(data), durs, WORK / "wan", random.randint(1, 999999),
                                                       style=STYLE, host=host_text(data), host_ref=host_ref(data))
                     if comfy_wan.music_ready():
                         music = WORK / "music.mp3"

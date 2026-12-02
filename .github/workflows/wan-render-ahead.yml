@@ -50,6 +50,8 @@ jobs:
           LANGUAGE: ${{ inputs.language || 'en' }}
           VIDEO_ENGINE: wan
           WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
+          DUO: "1"
+          VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
           WAN_MAX_SECONDS: ${{ inputs.max_seconds || '5' }}
           DRY_RUN: "1"
           RENDER_ONLY: "1"

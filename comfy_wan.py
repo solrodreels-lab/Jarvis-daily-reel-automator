@@ -303,7 +303,9 @@ def shot_prompt(scene, style, host):
     look = ANIM_STYLE.get(style, ANIM_STYLE["cartoon"])
     motion = (scene.get("motion") or "").strip().rstrip(".")
     picture = (scene.get("prompt") or "").strip().rstrip(".")
-    parts = [look, f"The host is {host}" if host else "", motion, picture,
+    # Only shots that feature the host describe him; otherwise Wan invents look-alikes.
+    who = f"The host is {host}" if host and scene.get("host") else ""
+    parts = [look, who, motion, picture,
              "lively continuous motion, vertical frame"]
     return ". ".join(p for p in parts if p)
 
@@ -336,6 +338,14 @@ def cta_clip(style, host, host_ref, out_dir: Path, seed: int):
     return clip
 
 
+def free():
+    """Ask ComfyUI to unload its models (before the voice engine needs the GPU)."""
+    try:
+        requests.post(f"{COMFY}/free", json={"unload_models": True, "free_memory": True}, timeout=30)
+    except Exception:
+        pass
+
+
 def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="cartoon", host="", host_ref=None):
     """Replace still images in `media` with Wan clips where possible.
 
@@ -353,7 +363,7 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
 
     # Closing host shot: reuse the cached high-quality end card when we have one.
     last = shots[-1] if shots else None
-    if use_ref and last is not None and scene_of(last).get("host") and last == len(media) - 1:
+    if use_ref and last is not None and scene_of(last).get("host") and not scene_of(last).get("host_ref") and last == len(media) - 1:
         cta = cta_clip(style, host, host_ref, out_dir, seed + 777)
         if cta:
             result[last] = ("wan", cta)
@@ -364,9 +374,10 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
     starts = {}
     for i in shots:
         starts[i] = media[i][1] if WAN_MODE == "i2v" else None
-        if use_ref and scene_of(i).get("host"):
+        ref_i = Path(scene_of(i).get("host_ref") or host_ref or "")
+        if use_ref and scene_of(i).get("host") and ref_i.is_file():
             key = out_dir / f"key_{i:02d}.png"
-            if place_host(Path(host_ref), scene_of(i).get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i):
+            if place_host(ref_i, scene_of(i).get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i):
                 starts[i] = key
 
     # Pass 2: all the Wan clips.
@@ -378,7 +389,8 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
         start = starts[i]
         print(f"  shot {i+1}: Wan2.2 {'from host keyframe' if start and 'key_' in str(start) else WAN_MODE}, {durations[i]:.1f}s")
         clip = out_dir / f"wan_{i:02d}.mp4"
-        if animate(start, shot_prompt(scene_of(i), style, host), durations[i], clip, seed + i):
+        who = scene_of(i).get("host_text") or host
+        if animate(start, shot_prompt(scene_of(i), style, who), durations[i], clip, seed + i):
             result[i] = ("wan", clip)
             fails = 0
         else:

@@ -24,6 +24,10 @@ on:
       max_seconds:
         description: "Max seconds per shot (about 23 s of GPU per second at 544x960)"
         default: "5"
+      duo:
+        description: "Two hosts (Boricua + Dominicana) with cloned voices"
+        type: boolean
+        default: true
       dry_run:
         description: "Dry run (render only, do not post)"
         type: boolean
@@ -43,6 +47,7 @@ jobs:
           command -v ffmpeg && command -v espeak-ng && command -v piper
           python3 --version
           curl -sf http://127.0.0.1:8188/system_stats > /dev/null && echo "ComfyUI is up" || echo "::warning::ComfyUI not reachable - scenes will stay still images"
+          curl -sf http://127.0.0.1:3900/engines/tts > /dev/null && echo "VoiceStudio is up" || echo "::warning::VoiceStudio not reachable - one Piper voice instead of the duo"
 
       - name: Install Python dependencies
         run: |
@@ -54,6 +59,8 @@ jobs:
           LANGUAGE: ${{ inputs.language || 'en' }}
           VIDEO_ENGINE: wan
           WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
+          DUO: ${{ (github.event_name == 'push' || inputs.duo) && '1' || '0' }}
+          VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
           WAN_MAX_SECONDS: ${{ inputs.max_seconds || '5' }}
           DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
           VIDEO_STYLE: ${{ inputs.style || 'cartoon' }}
