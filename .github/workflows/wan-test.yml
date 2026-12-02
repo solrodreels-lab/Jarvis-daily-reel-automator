@@ -5,10 +5,6 @@ name: Wan2.2 test video (PC runner)
 # Dry run by default: the video is rendered and attached to the run, never posted.
 
 on:
-  # Pushing to the wan-video branch runs a dry-run test with the defaults.
-  push:
-    branches: [wan-video]
-    paths-ignore: ["tools/**", "README.md"]
   workflow_dispatch:
     inputs:
       style:
@@ -59,10 +55,10 @@ jobs:
           LANGUAGE: ${{ inputs.language || 'en' }}
           VIDEO_ENGINE: wan
           WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
-          DUO: ${{ (github.event_name == 'push' || inputs.duo) && '1' || '0' }}
+          DUO: ${{ inputs.duo && '1' || '0' }}
           VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
           WAN_MAX_SECONDS: ${{ inputs.max_seconds || '5' }}
-          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           VIDEO_STYLE: ${{ inputs.style || 'cartoon' }}
           REEL_MODE: topics
           VIDEOS_PER_RUN: "1"
