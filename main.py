@@ -48,8 +48,8 @@ DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
 # Background music level under the voice (before ducking).
 MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.25"))
 # Voice level in the mix and the final loudness target (LUFS). Lower = softer.
-VOICE_VOLUME = float(os.getenv("VOICE_VOLUME", "0.7"))
-LOUDNESS = os.getenv("LOUDNESS", "-19")
+VOICE_VOLUME = float(os.getenv("VOICE_VOLUME", "0.55"))
+LOUDNESS = os.getenv("LOUDNESS", "-22")
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
