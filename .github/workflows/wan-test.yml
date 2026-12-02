@@ -5,6 +5,9 @@ name: Wan2.2 test video (PC runner)
 # Dry run by default: the video is rendered and attached to the run, never posted.
 
 on:
+  # Pushing to the wan-video branch runs a dry-run test with the defaults.
+  push:
+    branches: [wan-video]
   workflow_dispatch:
     inputs:
       style:
@@ -47,11 +50,11 @@ jobs:
 
       - name: Render test video
         env:
-          LANGUAGE: ${{ inputs.language }}
+          LANGUAGE: ${{ inputs.language || 'en' }}
           VIDEO_ENGINE: wan
-          WAN_MAX_SECONDS: ${{ inputs.max_seconds }}
-          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-          VIDEO_STYLE: ${{ inputs.style }}
+          WAN_MAX_SECONDS: ${{ inputs.max_seconds || '3' }}
+          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
+          VIDEO_STYLE: ${{ inputs.style || 'cartoon' }}
           REEL_MODE: topics
           VIDEOS_PER_RUN: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -69,6 +72,12 @@ jobs:
           MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
         run: .venv/bin/python main.py
+
+      - name: Copy video to G:\Jarvis Wan2.2\test-videos
+        if: always()
+        run: |
+          dest="/mnt/g/Jarvis Wan2.2/test-videos"
+          mkdir -p "$dest" && cp -v output/*.mp4 "$dest/" 2>/dev/null || echo "no video to copy"
 
       - name: Attach video to the run
         if: always()
