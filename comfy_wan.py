@@ -40,13 +40,16 @@ STEPS = int(os.getenv("WAN_STEPS", "20"))
 # quality and cached here, e.g. "/mnt/g/Jarvis Wan2.2/cache". Empty = no cache.
 CACHE_DIR = os.getenv("WAN_CACHE", "").strip()
 CTA_STEPS = int(os.getenv("WAN_CTA_STEPS", "30"))
+# Every shot starts from a keyframe drawn in the host picture's art style (1 = on).
+STYLE_KEYS = os.getenv("WAN_STYLE_KEYS", "1") == "1"
 CTA_SCENE = ("in his bright cartoon science lab studio, the host faces the camera, smiles, waves goodbye "
              "with one hand and then points at the viewer, friendly and upbeat")
 CFG = float(os.getenv("WAN_CFG", "5"))
 CLIP_TIMEOUT = int(os.getenv("WAN_CLIP_TIMEOUT", "600"))
 NEGATIVE = (
     "static, still image, slideshow, slow motion, frozen pose, blurry, low quality, distorted face, "
-    "extra limbs, text, letters, watermark, logo, flicker, photorealistic, live action"
+    "extra limbs, text, letters, watermark, logo, flicker, photorealistic, live action, "
+    "style change, inconsistent art style, morphing character, changing face, changing outfit"
 )
 
 
@@ -222,13 +225,24 @@ def host_ready():
     return _has_model("diffusion_models", QWEN_EDIT) and _has_model("loras", QWEN_LORA)
 
 
-def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int):
+def style_frame(ref: Path, scene_text: str, look: str, out_path: Path, seed: int):
+    """Keyframe for a shot WITHOUT the host, drawn in the host picture's exact art style,
+    so every shot of the video looks like the same cartoon. Never raises."""
+    prompt = (f"Use this picture only as the art-style reference: copy only how it is drawn and ignore what it shows "
+              f"(its room, objects, sky and background). Draw a completely new picture in exactly the same "
+              f"art style: the same outlines, colors, shading, rendering and level of detail. The new picture shows: "
+              f"{scene_text.strip().rstrip('.')}. The character from the reference is NOT in the new picture. "
+              f"Full vertical 9:16 frame, no text, letters or logos.")
+    return place_host(ref, scene_text, look, out_path, seed, prompt=prompt)
+
+
+def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int, prompt=None):
     """Keyframe with the exact reference character placed into the scene. Never raises."""
     try:
         if ref not in _host_uploads:
             _host_uploads[ref] = _upload(ref)
-        prompt = (f"Keep this exact character: same face, hair, glasses, outfit, colors and proportions. "
-                  f"Place him in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
+        prompt = prompt or (f"Keep this exact character: same face, hair, glasses, jewelry, outfit, colors and proportions. "
+                  f"Place this character in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
                   f"Full vertical 9:16 frame, dynamic pose, no text.")
         g = {
             "1": {"class_type": "LoadImage", "inputs": {"image": _host_uploads[ref]}},
@@ -375,9 +389,16 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
     for i in shots:
         starts[i] = media[i][1] if WAN_MODE == "i2v" else None
         ref_i = Path(scene_of(i).get("host_ref") or host_ref or "")
+        key = out_dir / f"key_{i:02d}.png"
         if use_ref and scene_of(i).get("host") and ref_i.is_file():
-            key = out_dir / f"key_{i:02d}.png"
             if place_host(ref_i, scene_of(i).get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i):
+                starts[i] = key
+        elif use_ref and STYLE_KEYS and starts[i] is None:
+            # scene-only shot: same art style as the host picture instead of free text-to-video
+            # a character-free style plate works best; the host picture is the fallback
+            plate = Path("assets") / f"style_{style}.png"
+            if style_frame(plate if plate.is_file() else Path(host_ref), scene_of(i).get("prompt", ""),
+                           ANIM_STYLE.get(style, ""), key, seed + 100 + i):
                 starts[i] = key
 
     # Pass 2: all the Wan clips.
@@ -387,7 +408,7 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
             print("  Wan: 2 failures in a row - keeping still images for the rest")
             break
         start = starts[i]
-        print(f"  shot {i+1}: Wan2.2 {'from host keyframe' if start and 'key_' in str(start) else WAN_MODE}, {durations[i]:.1f}s")
+        print(f"  shot {i+1}: Wan2.2 {'from keyframe' if start and 'key_' in str(start) else WAN_MODE}, {durations[i]:.1f}s")
         clip = out_dir / f"wan_{i:02d}.mp4"
         who = scene_of(i).get("host_text") or host
         if animate(start, shot_prompt(scene_of(i), style, who), durations[i], clip, seed + i):

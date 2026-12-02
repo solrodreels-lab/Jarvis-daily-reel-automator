@@ -59,8 +59,8 @@ DUO = os.getenv("DUO", "0") == "1"
 # Co-host look per style, used once her reference pictures exist in
 # assets/cohost_<style>_<outfit>.png; until then her lines get scene-only shots.
 COHOST = {
-    "cartoon": os.getenv("COHOST_CARTOON", "a friendly Dominican woman co-host with curly dark hair, warm brown skin and gold hoop earrings"),
-    "blocky": os.getenv("COHOST_BLOCKY", "a blocky game-avatar woman co-host with curly dark hair and gold hoop earrings"),
+    "cartoon": os.getenv("COHOST_CARTOON", "a friendly Dominican woman scientist with long straight black hair, warm brown skin, clear glasses, gold hoop earrings and layered gold necklaces"),
+    "blocky": os.getenv("COHOST_BLOCKY", "a blocky game-avatar woman scientist with a square head, long straight black hair, warm brown skin, clear glasses and gold hoop earrings"),
 }
 # Background music level under the voice (before ducking).
 MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.25"))
