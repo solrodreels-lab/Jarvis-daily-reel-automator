@@ -1185,8 +1185,11 @@ def upload_to_youtube(video, meta):
 
 def main():
     queued = take_from_queue() if POST_FROM_QUEUE else None
+    engine = VIDEO_ENGINE
     if POST_FROM_QUEUE and not queued:
-        print("Queue empty for this slot - making a fresh video now")
+        # stay on time: a fresh animated video takes ~40 min, the still-image look ~3 min
+        engine = "stills"
+        print("Queue empty for this slot - making a quick still-image video so the slot is not missed")
     daily_items = [queued] if queued else generate_daily_scripts()
     story_voice = random.choice(SAFE_VOICES) if MODE == "story" else None
     used_vid_ids = set()
@@ -1220,7 +1223,7 @@ def main():
                 print("[2/4] scenes")
                 music = None
                 media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
-                if VIDEO_ENGINE == "wan":
+                if engine == "wan":
                     durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
                     media = comfy_wan.animate_scenes(media, cast_scenes(data), durs, WORK / "wan", random.randint(1, 999999),
                                                       style=STYLE, host=host_text(data), host_ref=host_ref(data))

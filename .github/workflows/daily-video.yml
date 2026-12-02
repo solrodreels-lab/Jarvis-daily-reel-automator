@@ -3,16 +3,17 @@ name: Daily Reel
 on:
   schedule:
     # 4 videos a day: 8 AM, 12 PM, 4 PM and 8 PM Mountain time. Each run makes and posts 1 video.
+    # BACKUP: runs 45 min after each slot and posts only if the PC (pc-post.yml) did not.
     # Each slot has a winter (MST, UTC-7) and summer (MDT, UTC-6) cron; the gate job lets
     # only the one that matches the current Denver offset proceed.
-    - cron: "7 15 * * *"   # 8 AM MST
-    - cron: "7 14 * * *"   # 8 AM MDT
-    - cron: "7 19 * * *"   # 12 PM MST
-    - cron: "7 18 * * *"   # 12 PM MDT
-    - cron: "7 23 * * *"   # 4 PM MST
-    - cron: "7 22 * * *"   # 4 PM MDT
-    - cron: "7 3 * * *"    # 8 PM MST
-    - cron: "7 2 * * *"    # 8 PM MDT
+    - cron: "52 15 * * *"   # 8 AM MST
+    - cron: "52 14 * * *"   # 8 AM MDT
+    - cron: "52 19 * * *"   # 12 PM MST
+    - cron: "52 18 * * *"   # 12 PM MDT
+    - cron: "52 23 * * *"   # 4 PM MST
+    - cron: "52 22 * * *"   # 4 PM MDT
+    - cron: "52 3 * * *"    # 8 PM MST
+    - cron: "52 2 * * *"    # 8 PM MDT
   workflow_dispatch:
     inputs:
       style:
@@ -48,6 +49,13 @@ jobs:
           local=$(( (cron_hour - offset + 24) % 24 ))
           echo "cron hour $cron_hour UTC -> $local Denver (offset -$offset)"
           if [ "$local" = "8" ] || [ "$local" = "12" ] || [ "$local" = "16" ] || [ "$local" = "20" ]; then
+            # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
+            mark="$(TZ=America/Denver date +%F) $local en"
+            if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+                 "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
+              echo "::notice::The PC posted this slot ($mark) - backup not needed."
+              echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
             echo "run=true" >> "$GITHUB_OUTPUT"
             # Fixed style per slot: 8 AM + 4 PM cartoon, 12 PM + 8 PM blocky
             if [ "$local" = "8" ] || [ "$local" = "16" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
