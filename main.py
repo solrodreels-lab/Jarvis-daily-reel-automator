@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageOps
 import openrouter
 import trending
 from crosspost import crosspost
+import comfy_wan
 
 # "topics" (default) = VIDEOS_PER_RUN standalone videos on different topics
 # "story" = 1 topic split into Parts 1-4
@@ -34,6 +35,11 @@ SUFFIX = "" if LANG == "en" else f"_{LANG}"
 # Final video length target (seconds). The voice speed is nudged to land in this window.
 TARGET_MIN_SEC, TARGET_MAX_SEC = 60.0, 70.0
 ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
+# "wan" animates each scene still with Wan2.2 in a local ComfyUI (self-hosted runner);
+# "stills" (default) keeps the zoom-on-image look. Wan falls back to stills on any failure.
+VIDEO_ENGINE = os.getenv("VIDEO_ENGINE", "stills").strip().lower()
+# DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
+DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
@@ -854,7 +860,20 @@ def render_video(media, audio, narration, out_mp4, title, weights=None):
         clip = WORK / f"clip_{i:02d}.mp4"
         per = durs[i]
         frames = max(int(per * FPS), 2)
-        if kind == "video":
+        if kind == "wan":
+            src = audio_duration(path) or per
+            stretch = max(per / src, 1.0)
+            vf = (
+                f"setpts={stretch:.4f}*PTS,"
+                f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={WIDTH}:{HEIGHT},fps={FPS},format=yuv420p"
+            )
+            sh([
+                "ffmpeg", "-y", "-i", str(path), "-t", f"{per:.3f}",
+                "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-r", str(FPS), "-an", str(clip),
+            ])
+        elif kind == "video":
             vf = (
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
                 f"crop={WIDTH}:{HEIGHT},fps={FPS},format=yuv420p"
@@ -968,6 +987,9 @@ def main():
 
             print("[2/4] scenes")
             media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
+            if VIDEO_ENGINE == "wan":
+                durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
+                media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999))
 
             print("[3/4] render")
             video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
@@ -975,6 +997,10 @@ def main():
         except (Exception, SystemExit) as e:
             print(f"Render failed: {e}")
             failures.append(f"video {idx}: render failed")
+            continue
+
+        if DRY_RUN:
+            print(f"[4/4] DRY_RUN - not uploaded. Video: {video}")
             continue
 
         print("[4/4] upload")
