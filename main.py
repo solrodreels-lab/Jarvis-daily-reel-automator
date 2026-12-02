@@ -38,6 +38,11 @@ ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
 # "wan" animates each scene still with Wan2.2 in a local ComfyUI (self-hosted runner);
 # "stills" (default) keeps the zoom-on-image look. Wan falls back to stills on any failure.
 VIDEO_ENGINE = os.getenv("VIDEO_ENGINE", "stills").strip().lower()
+# Spoken at the end of every video, after the payoff line.
+CTA = {
+    "en": "Follow, like and subscribe for more!",
+    "es": "¡Síguenos, dale like y suscríbete para más!",
+}
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
 
@@ -228,6 +233,11 @@ IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, number
 - Keep every other recurring character looking the same in every scene (for example: the detective in a brown trench coat and hat).
 - Never put text, letters, numbers or logos in an image. Use {kind} characters, not real people's faces.
 - Write for teens and adults, not young children.
+- You are also the animation director. Every "motion" field is a moving shot, never a still: characters run, jump,
+  point, react with big expressions, objects burst, spin, fall or transform. Give each shot one camera move and vary
+  them across the video (tracking shot, fast push-in, whip pan, crane up, orbit, dolly out). Keep "motion" in English.
+- The last segment's motion shows the host waving at the camera with a big smile.
+- Do NOT write a call to action (follow, like, subscribe). One is added automatically after your last line.
 """.format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"])
 
 SINGLE_PROMPT = """You write scripts for 60-70 second vertical YouTube Shorts told with {VISUALS}.
@@ -238,6 +248,7 @@ Return ONLY valid JSON, no markdown fences:
     {
       "narration": "1-2 spoken sentences, 11-14 words, conversational, no emojis",
       "image": "one concrete cartoon scene that shows exactly what this narration says",
+      "motion": "the ANIMATION for this shot, in English, about 25 words: what the host or subject DOES with big continuous action verbs, plus one camera move",
       "search": "1 to 2 simple concrete nouns for a stock footage fallback"
     }
   ],
@@ -329,14 +340,16 @@ def valid_single(d):
         img = str(s.get("image", "")).strip()
         if not narr or not img:
             return False
-        clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip()})
+        clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
+                      "motion": str(s.get("motion", "")).strip()})
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
         return False
     if not str(d.get("title", "")).strip():
         return False
+    clean[-1]["narration"] = clean[-1]["narration"].rstrip() + " " + CTA.get(LANG, CTA["en"])
     d["narration"] = " ".join(s["narration"] for s in clean)
-    d["scenes"] = [{"prompt": s["image"], "search": s["search"]} for s in clean]
+    d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"]} for s in clean]
     d["weights"] = [len(s["narration"].split()) for s in clean]
     d.setdefault("description", "")
     d.setdefault("tags", [])
@@ -989,7 +1002,8 @@ def main():
             media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
             if VIDEO_ENGINE == "wan":
                 durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
-                media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999))
+                media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999),
+                                                  style=STYLE, host=STYLES[STYLE]["host"])
 
             print("[3/4] render")
             video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"

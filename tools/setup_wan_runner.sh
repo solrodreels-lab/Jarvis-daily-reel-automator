@@ -19,7 +19,7 @@ if [ ! -x "$HOME/.local/share/piper/piper" ]; then
 fi
 sudo ln -sf "$HOME/.local/share/piper/piper" /usr/local/bin/piper
 echo "$HOME/.local/share/piper" | sudo tee /etc/ld.so.conf.d/piper.conf > /dev/null
-sudo ldconfig
+sudo ldconfig 2>/dev/null || true
 piper --version
 
 echo "== 3/5 Check ComfyUI is reachable from Ubuntu"
@@ -37,6 +37,8 @@ if [ ! -f ./config.sh ]; then
   curl -sL -o runner.tgz "https://github.com/actions/runner/releases/download/v${VER}/actions-runner-linux-x64-${VER}.tar.gz"
   tar xzf runner.tgz && rm runner.tgz
 fi
+# Fresh Ubuntu lacks libicu and friends that the runner (.NET) needs.
+sudo ./bin/installdependencies.sh
 ./config.sh --unattended --replace --url "$REPO_URL" --token "$TOKEN" \
   --name "zangetsu-wan" --labels "wan,gpu" --work "_work"
 

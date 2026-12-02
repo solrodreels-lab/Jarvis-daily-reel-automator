@@ -8,6 +8,7 @@ on:
   # Pushing to the wan-video branch runs a dry-run test with the defaults.
   push:
     branches: [wan-video]
+    paths-ignore: ["tools/**", "README.md"]
   workflow_dispatch:
     inputs:
       style:
@@ -21,8 +22,8 @@ on:
         options: [en, es]
         default: en
       max_seconds:
-        description: "Seconds of animation per scene (cost ~45 s GPU per second)"
-        default: "3"
+        description: "Max seconds per shot (about 23 s of GPU per second at 544x960)"
+        default: "5"
       dry_run:
         description: "Dry run (render only, do not post)"
         type: boolean
@@ -52,7 +53,7 @@ jobs:
         env:
           LANGUAGE: ${{ inputs.language || 'en' }}
           VIDEO_ENGINE: wan
-          WAN_MAX_SECONDS: ${{ inputs.max_seconds || '3' }}
+          WAN_MAX_SECONDS: ${{ inputs.max_seconds || '5' }}
           DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
           VIDEO_STYLE: ${{ inputs.style || 'cartoon' }}
           REEL_MODE: topics

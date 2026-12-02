@@ -5,6 +5,7 @@ where ComfyUI listens on COMFYUI_URL (default http://127.0.0.1:8188).
 Every function fails soft: if ComfyUI is down or a clip fails, the caller keeps
 the still image for that scene, so a video is always produced.
 """
+import math
 import os
 import time
 import uuid
@@ -16,22 +17,29 @@ COMFY = os.getenv("COMFYUI_URL", "http://127.0.0.1:8188").rstrip("/")
 UNET = os.getenv("WAN_UNET", "wan2.2_ti2v_5B_fp16.safetensors")
 TEXT_ENCODER = os.getenv("WAN_TEXT_ENCODER", "umt5_xxl_fp8_e4m3fn_scaled.safetensors")
 VAE = os.getenv("WAN_VAE", "wan2.2_vae.safetensors")
-# Wan2.2 5B's native vertical size. Clips are scaled to 1080x1920 at render time.
-WAN_W, WAN_H = 704, 1280
+# Render size. 544x960 is about twice as fast as Wan's native 704x1280 and is
+# upscaled to 1080x1920 at render time. Cost on an RTX 5080 at 20 steps is about
+# 23 s of GPU per second of clip, so a full 12-shot Short is about 25 minutes.
+WAN_W = int(os.getenv("WAN_WIDTH", "544"))
+WAN_H = int(os.getenv("WAN_HEIGHT", "960"))
 WAN_FPS = 24
-# Clip length per scene. Cost is roughly 45 s of GPU per second of clip on an
-# RTX 5080 at 20 steps, so 3 s clips keep a 12-scene Short near 18 minutes.
-MAX_SECONDS = float(os.getenv("WAN_MAX_SECONDS", "3"))
+# Each shot is generated at its full on-screen length (no slow-motion stretch), up to this cap.
+MAX_SECONDS = float(os.getenv("WAN_MAX_SECONDS", "5"))
+# "t2v" generates every shot as animation from the shot direction (fluid, cartoon-like).
+# "i2v" animates the scene's still image instead (closer to the still, much less motion).
+WAN_MODE = os.getenv("WAN_MODE", "t2v").strip().lower()
+ANIM_STYLE = {
+    "cartoon": ("Fluid 2D cartoon animation, smooth expressive Disney-style character animation, "
+                "bright saturated colors, clean bold outlines"),
+    "blocky": ("Fluid 3D blocky toy video game animation, characters built from cubes and simple shapes, "
+               "smooth lively character motion, bright saturated colors"),
+}
 STEPS = int(os.getenv("WAN_STEPS", "20"))
 CFG = float(os.getenv("WAN_CFG", "5"))
 CLIP_TIMEOUT = int(os.getenv("WAN_CLIP_TIMEOUT", "600"))
-MOTION = os.getenv(
-    "WAN_MOTION",
-    "smooth natural motion, subtle character movement, slow gentle camera push-in",
-)
 NEGATIVE = (
-    "blurry, low quality, distorted, deformed face, extra limbs, text, letters, "
-    "watermark, logo, static image, flicker, overexposed"
+    "static, still image, slideshow, slow motion, frozen pose, blurry, low quality, distorted face, "
+    "extra limbs, text, letters, watermark, logo, flicker, photorealistic, live action"
 )
 
 
@@ -52,8 +60,8 @@ def available():
 
 
 def frames_for(seconds):
-    """Wan latents need 4n+1 frames."""
-    n = max(1, round(min(seconds, MAX_SECONDS) * WAN_FPS / 4))
+    """Frames to cover the shot's on-screen length. Wan latents need 4n+1 frames."""
+    n = max(1, math.ceil(min(seconds, MAX_SECONDS) * WAN_FPS / 4))
     return 4 * n + 1
 
 
@@ -73,7 +81,7 @@ def _upload(image: Path):
 
 
 def _graph(image_name, prompt, frames, seed, prefix):
-    return {
+    g = {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": UNET, "weight_dtype": "default"}},
         "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": TEXT_ENCODER, "type": "wan", "device": "default"}},
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": VAE}},
@@ -93,15 +101,18 @@ def _graph(image_name, prompt, frames, seed, prefix):
         "11": {"class_type": "SaveVideo", "inputs": {
             "video": ["10", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}},
     }
+    if not image_name:  # text to video: no start image
+        del g["12"]
+        del g["7"]["inputs"]["start_image"]
+    return g
 
 
-def animate(image: Path, scene_prompt: str, seconds: float, out_path: Path, seed: int):
-    """Turn one still into a clip. Returns True on success; never raises."""
+def animate(image, prompt: str, seconds: float, out_path: Path, seed: int):
+    """Make one shot. With an image, animate it; without, generate from text. Never raises."""
     try:
         t0 = time.time()
         frames = frames_for(seconds)
-        name = _upload(image)
-        prompt = f"{scene_prompt.strip().rstrip('.')}. {MOTION}, vertical frame"
+        name = _upload(image) if image else None
         prefix = f"jarvis/{time.strftime('%Y%m%d')}_{uuid.uuid4().hex[:6]}"
         r = requests.post(f"{COMFY}/prompt", json={"prompt": _graph(name, prompt, frames, seed, prefix)}, timeout=30)
         r.raise_for_status()
@@ -145,7 +156,17 @@ def animate(image: Path, scene_prompt: str, seconds: float, out_path: Path, seed
         return False
 
 
-def animate_scenes(media, scenes, durations, out_dir: Path, seed: int):
+def shot_prompt(scene, style, host):
+    """Director's prompt for one shot: look, host, action and camera, then the scene."""
+    look = ANIM_STYLE.get(style, ANIM_STYLE["cartoon"])
+    motion = (scene.get("motion") or "").strip().rstrip(".")
+    picture = (scene.get("prompt") or "").strip().rstrip(".")
+    parts = [look, f"The host is {host}" if host else "", motion, picture,
+             "lively continuous motion, vertical frame"]
+    return ". ".join(p for p in parts if p)
+
+
+def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="cartoon", host=""):
     """Replace still images in `media` with Wan clips where possible.
 
     media: list of (kind, path) from fetch_media. Stock videos are left alone.
@@ -162,11 +183,11 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int):
         if fails >= 2:
             print("  Wan: 2 failures in a row - keeping still images for the rest")
             break
-        scene = scenes[i] if i < len(scenes) else {}
-        prompt = scene.get("prompt", "") if isinstance(scene, dict) else str(scene)
+        scene = scenes[i] if i < len(scenes) and isinstance(scenes[i], dict) else {"prompt": str(scenes[i]) if i < len(scenes) else ""}
+        prompt = shot_prompt(scene, style, host)
         clip = out_dir / f"wan_{i:02d}.mp4"
-        print(f"  scene {i+1}: animating with Wan2.2")
-        if animate(path, prompt, durations[i], clip, seed + i):
+        print(f"  shot {i+1}: Wan2.2 {WAN_MODE}, {durations[i]:.1f}s")
+        if animate(path if WAN_MODE == "i2v" else None, prompt, durations[i], clip, seed + i):
             result[i] = ("wan", clip)
             fails = 0
         else:
