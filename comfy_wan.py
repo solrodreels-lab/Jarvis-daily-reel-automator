@@ -7,6 +7,7 @@ the still image for that scene, so a video is always produced.
 """
 import math
 import os
+import shutil
 import time
 import uuid
 from pathlib import Path
@@ -35,6 +36,12 @@ ANIM_STYLE = {
                "smooth lively character motion, bright saturated colors"),
 }
 STEPS = int(os.getenv("WAN_STEPS", "20"))
+# Reusable end-card shots (host waving) are made once per style+outfit at higher
+# quality and cached here, e.g. "/mnt/g/Jarvis Wan2.2/cache". Empty = no cache.
+CACHE_DIR = os.getenv("WAN_CACHE", "").strip()
+CTA_STEPS = int(os.getenv("WAN_CTA_STEPS", "30"))
+CTA_SCENE = ("in his bright cartoon science lab studio, the host faces the camera, smiles, waves goodbye "
+             "with one hand and then points at the viewer, friendly and upbeat")
 CFG = float(os.getenv("WAN_CFG", "5"))
 CLIP_TIMEOUT = int(os.getenv("WAN_CLIP_TIMEOUT", "600"))
 NEGATIVE = (
@@ -80,7 +87,7 @@ def _upload(image: Path):
     return f"{sub}/{j['name']}" if sub else j["name"]
 
 
-def _graph(image_name, prompt, frames, seed, prefix):
+def _graph(image_name, prompt, frames, seed, prefix, steps=None):
     g = {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": UNET, "weight_dtype": "default"}},
         "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": TEXT_ENCODER, "type": "wan", "device": "default"}},
@@ -94,7 +101,7 @@ def _graph(image_name, prompt, frames, seed, prefix):
             "width": WAN_W, "height": WAN_H, "length": frames, "batch_size": 1}},
         "8": {"class_type": "KSampler", "inputs": {
             "model": ["6", 0], "positive": ["4", 0], "negative": ["5", 0], "latent_image": ["7", 0],
-            "seed": seed, "steps": STEPS, "cfg": CFG, "sampler_name": "uni_pc",
+            "seed": seed, "steps": steps or STEPS, "cfg": CFG, "sampler_name": "uni_pc",
             "scheduler": "simple", "denoise": 1}},
         "9": {"class_type": "VAEDecode", "inputs": {"samples": ["8", 0], "vae": ["3", 0]}},
         "10": {"class_type": "CreateVideo", "inputs": {"images": ["9", 0], "fps": WAN_FPS}},
@@ -107,14 +114,14 @@ def _graph(image_name, prompt, frames, seed, prefix):
     return g
 
 
-def animate(image, prompt: str, seconds: float, out_path: Path, seed: int):
+def animate(image, prompt: str, seconds: float, out_path: Path, seed: int, steps=None):
     """Make one shot. With an image, animate it; without, generate from text. Never raises."""
     try:
         t0 = time.time()
         frames = frames_for(seconds)
         name = _upload(image) if image else None
         prefix = f"jarvis/{time.strftime('%Y%m%d')}_{uuid.uuid4().hex[:6]}"
-        r = requests.post(f"{COMFY}/prompt", json={"prompt": _graph(name, prompt, frames, seed, prefix)}, timeout=30)
+        r = requests.post(f"{COMFY}/prompt", json={"prompt": _graph(name, prompt, frames, seed, prefix, steps)}, timeout=30)
         r.raise_for_status()
         body = r.json()
         if body.get("node_errors"):
@@ -301,6 +308,34 @@ def shot_prompt(scene, style, host):
     return ". ".join(p for p in parts if p)
 
 
+def cta_clip(style, host, host_ref, out_dir: Path, seed: int):
+    """The closing 'host waves' shot, made once per style+outfit and reused.
+
+    Same look every video, so it is rendered at higher quality (CTA_STEPS) and
+    cached in CACHE_DIR. Returns the cached clip path or None.
+    """
+    if not (CACHE_DIR and host_ref and Path(host_ref).exists()):
+        return None
+    cache = Path(CACHE_DIR)
+    clip = cache / f"cta_{Path(host_ref).stem}_{WAN_W}x{WAN_H}.mp4"
+    if clip.exists() and clip.stat().st_size > 10000:
+        print(f"  Wan: reusing cached end shot {clip.name}")
+        return clip
+    if not host_ready():
+        return None
+    cache.mkdir(parents=True, exist_ok=True)
+    key = out_dir / "key_cta.png"
+    if not place_host(Path(host_ref), CTA_SCENE, ANIM_STYLE.get(style, ""), key, seed):
+        return None
+    prompt = shot_prompt({"prompt": CTA_SCENE, "motion": "slow gentle push-in on the host"}, style, host)
+    tmp = out_dir / "cta_new.mp4"
+    print(f"  Wan: making the reusable end shot ({CTA_STEPS} steps, one time per outfit)")
+    if not animate(key, prompt, MAX_SECONDS, tmp, seed, steps=CTA_STEPS):
+        return None
+    shutil.copyfile(tmp, clip)
+    return clip
+
+
 def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="cartoon", host="", host_ref=None):
     """Replace still images in `media` with Wan clips where possible.
 
@@ -312,24 +347,38 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
     out_dir.mkdir(parents=True, exist_ok=True)
     use_ref = bool(host_ref and Path(host_ref).exists() and host_ready())
     print(f"  Wan: host reference {'ON (' + str(host_ref) + ')' if use_ref else 'off'}")
-    fails = 0
     result = list(media)
-    for i, (kind, path) in enumerate(media):
-        if kind != "image":
-            continue
+    shots = [i for i, (kind, _) in enumerate(media) if kind == "image"]
+    scene_of = lambda i: scenes[i] if i < len(scenes) and isinstance(scenes[i], dict) else {"prompt": str(scenes[i]) if i < len(scenes) else ""}
+
+    # Closing host shot: reuse the cached high-quality end card when we have one.
+    last = shots[-1] if shots else None
+    if use_ref and last is not None and scene_of(last).get("host") and last == len(media) - 1:
+        cta = cta_clip(style, host, host_ref, out_dir, seed + 777)
+        if cta:
+            result[last] = ("wan", cta)
+            shots = shots[:-1]
+
+    # Pass 1: every host keyframe (Qwen Edit) in one go, so the GPU loads that
+    # model once instead of swapping with Wan on every shot. Same output, less waiting.
+    starts = {}
+    for i in shots:
+        starts[i] = media[i][1] if WAN_MODE == "i2v" else None
+        if use_ref and scene_of(i).get("host"):
+            key = out_dir / f"key_{i:02d}.png"
+            if place_host(Path(host_ref), scene_of(i).get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i):
+                starts[i] = key
+
+    # Pass 2: all the Wan clips.
+    fails = 0
+    for i in shots:
         if fails >= 2:
             print("  Wan: 2 failures in a row - keeping still images for the rest")
             break
-        scene = scenes[i] if i < len(scenes) and isinstance(scenes[i], dict) else {"prompt": str(scenes[i]) if i < len(scenes) else ""}
-        prompt = shot_prompt(scene, style, host)
-        clip = out_dir / f"wan_{i:02d}.mp4"
-        start = path if WAN_MODE == "i2v" else None
-        if use_ref and scene.get("host"):
-            key = out_dir / f"key_{i:02d}.png"
-            if place_host(Path(host_ref), scene.get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i):
-                start = key
+        start = starts[i]
         print(f"  shot {i+1}: Wan2.2 {'from host keyframe' if start and 'key_' in str(start) else WAN_MODE}, {durations[i]:.1f}s")
-        if animate(start, prompt, durations[i], clip, seed + i):
+        clip = out_dir / f"wan_{i:02d}.mp4"
+        if animate(start, shot_prompt(scene_of(i), style, host), durations[i], clip, seed + i):
             result[i] = ("wan", clip)
             fails = 0
         else:

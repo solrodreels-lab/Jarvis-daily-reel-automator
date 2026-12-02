@@ -45,6 +45,12 @@ CTA = {
 }
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
+# Render-ahead buffer (PC runner). RENDER_ONLY=1 renders videos into QUEUE_DIR
+# instead of posting; POST_FROM_QUEUE=1 posts the oldest queued video for this
+# language+style and only makes a new one if the queue is empty.
+QUEUE_DIR = os.getenv("QUEUE_DIR", "").strip()
+RENDER_ONLY = os.getenv("RENDER_ONLY", "0") == "1"
+POST_FROM_QUEUE = os.getenv("POST_FROM_QUEUE", "0") == "1"
 # Background music level under the voice (before ducking).
 MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.25"))
 # Voice level in the mix and the final loudness target (LUFS). Lower = softer.
@@ -196,9 +202,69 @@ def load_topics():
 
 
 def load_history():
+    used = set()
     if HISTORY.exists():
-        return {l.strip() for l in HISTORY.read_text(encoding="utf-8").splitlines() if l.strip()}
-    return set()
+        used = {l.strip() for l in HISTORY.read_text(encoding="utf-8").splitlines() if l.strip()}
+    return used | queued_topics()  # never render a topic that is already waiting in the queue
+
+
+def queue_dir():
+    return Path(QUEUE_DIR) / f"{LANG}_{STYLE}"
+
+
+def queued_topics():
+    if not QUEUE_DIR or not Path(QUEUE_DIR).exists():
+        return set()
+    out = set()
+    for f in Path(QUEUE_DIR).glob("*/*.json"):
+        try:
+            out.add(json.loads(f.read_text(encoding="utf-8"))["topic"])
+        except Exception:
+            pass
+    return out
+
+
+def add_to_queue(video, topic, data):
+    q = queue_dir()
+    q.mkdir(parents=True, exist_ok=True)
+    stem = f"{time.strftime('%Y%m%d_%H%M%S')}_{random.randint(100, 999)}"
+    shutil.copyfile(video, q / f"{stem}.mp4")
+    (q / f"{stem}.json").write_text(json.dumps({"topic": topic, "data": data}, ensure_ascii=False), encoding="utf-8")
+    print(f"  queued -> {q / (stem + '.mp4')}  ({len(list(q.glob('*.mp4')))} waiting for {LANG}/{STYLE})")
+
+
+def take_from_queue():
+    """Oldest ready video for this language+style, claimed so no other run takes it."""
+    q = queue_dir()
+    if not QUEUE_DIR or not q.exists():
+        return None
+    for meta in sorted(q.glob("*.json")):
+        mp4 = meta.with_suffix(".mp4")
+        if not mp4.exists():
+            continue
+        claim = q / "posting"
+        claim.mkdir(exist_ok=True)
+        try:
+            meta = meta.rename(claim / meta.name)
+            mp4 = mp4.rename(claim / mp4.name)
+        except OSError:
+            continue  # another run got it first
+        item = json.loads(meta.read_text(encoding="utf-8"))
+        item["data"]["_video"] = str(mp4)
+        item["data"]["_meta"] = str(meta)
+        print(f"Posting pre-rendered video from the queue: {mp4.name}")
+        return item["topic"], item["data"]
+    return None
+
+
+def finish_queued(data, posted):
+    """Posted -> move to queue/posted. Not posted -> put it back for the next slot."""
+    mp4, meta = Path(data["_video"]), Path(data["_meta"])
+    dest = queue_dir() / ("posted" if posted else "")
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in (mp4, meta):
+        if f.exists():
+            f.rename(dest / f.name)
 
 
 def record_topics(topics):
@@ -1031,7 +1097,10 @@ def upload_to_youtube(video, meta):
 
 
 def main():
-    daily_items = generate_daily_scripts()
+    queued = take_from_queue() if POST_FROM_QUEUE else None
+    if POST_FROM_QUEUE and not queued:
+        print("Queue empty for this slot - making a fresh video now")
+    daily_items = [queued] if queued else generate_daily_scripts()
     story_voice = random.choice(SAFE_VOICES) if MODE == "story" else None
     used_vid_ids = set()
     used_img_ids = set()
@@ -1044,38 +1113,48 @@ def main():
         print(f"title: {data['title']}")
         print(f"script: {len(data['narration'].split())} words, {len(data['scenes'])} scenes")
 
-        try:
-            if WORK.exists():
-                shutil.rmtree(WORK)
-            WORK.mkdir(parents=True)
+        if data.get("_video"):
+            video = Path(data["_video"])
+        else:
+            try:
+                if WORK.exists():
+                    shutil.rmtree(WORK)
+                WORK.mkdir(parents=True)
 
-            print("[1/4] voiceover")
-            audio = WORK / "voice.wav"
-            used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
-            print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
+                print("[1/4] voiceover")
+                audio = WORK / "voice.wav"
+                used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
+                print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
-            print("[2/4] scenes")
-            music = None
-            media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
-            if VIDEO_ENGINE == "wan":
-                durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
-                media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999),
-                                                  style=STYLE, host=host_text(data), host_ref=host_ref(data))
-                if comfy_wan.music_ready():
-                    music = WORK / "music.mp3"
-                    if not comfy_wan.compose_music(data.get("music", ""), audio_duration(audio), music, random.randint(1, 999999)):
-                        music = None
+                print("[2/4] scenes")
+                music = None
+                media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
+                if VIDEO_ENGINE == "wan":
+                    durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
+                    media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999),
+                                                      style=STYLE, host=host_text(data), host_ref=host_ref(data))
+                    if comfy_wan.music_ready():
+                        music = WORK / "music.mp3"
+                        if not comfy_wan.compose_music(data.get("music", ""), audio_duration(audio), music, random.randint(1, 999999)):
+                            music = None
 
-            print("[3/4] render")
-            video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
-            render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music)
-        except (Exception, SystemExit) as e:
-            print(f"Render failed: {e}")
-            failures.append(f"video {idx}: render failed")
+                print("[3/4] render")
+                video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
+                render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music)
+            except (Exception, SystemExit) as e:
+                print(f"Render failed: {e}")
+                failures.append(f"video {idx}: render failed")
+                continue
+
+        if RENDER_ONLY and QUEUE_DIR:
+            print("[4/4] render-ahead - saving to the queue")
+            add_to_queue(video, topic, {k: v for k, v in data.items() if not k.startswith("_")})
             continue
 
         if DRY_RUN:
             print(f"[4/4] DRY_RUN - not uploaded. Video: {video}")
+            if data.get("_video"):
+                finish_queued(data, posted=False)
             continue
 
         print("[4/4] upload")
@@ -1109,6 +1188,8 @@ def main():
         for platform, status in results.items():
             if status not in ("submitted", "published"):
                 print(f"::warning::{platform} cross-post problem for video {idx}: {status}")
+        if data.get("_video"):
+            finish_queued(data, posted=topic in posted_topics)
         print()
 
     # Record every topic that went out anywhere, so it is never posted twice.

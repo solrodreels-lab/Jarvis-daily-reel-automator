@@ -53,6 +53,7 @@ jobs:
         env:
           LANGUAGE: ${{ inputs.language || 'en' }}
           VIDEO_ENGINE: wan
+          WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
           WAN_MAX_SECONDS: ${{ inputs.max_seconds || '5' }}
           DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
           VIDEO_STYLE: ${{ inputs.style || 'cartoon' }}
@@ -78,7 +79,8 @@ jobs:
         if: always()
         run: |
           dest="/mnt/g/Jarvis Wan2.2/test-videos"
-          mkdir -p "$dest" && cp -v output/*.mp4 "$dest/" 2>/dev/null || echo "no video to copy"
+          mkdir -p "$dest"
+          for f in output/*.mp4; do [ -e "$f" ] && cp -v "$f" "$dest/run${{ github.run_number }}_$(basename "$f")"; done || echo "no video to copy"
 
       - name: Attach video to the run
         if: always()

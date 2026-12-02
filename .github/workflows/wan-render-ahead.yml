@@ -1,0 +1,69 @@
+name: Render ahead (PC runner)
+
+# Fills the render-ahead buffer on the PC: renders animated videos into
+# G:\Jarvis Wan2.2\queue\<language>_<style>\ and NEVER posts anything.
+# A posting slot that runs with POST_FROM_QUEUE=1 takes the oldest one.
+# Manual only for now - a nightly schedule gets added once going live is approved.
+
+on:
+  workflow_dispatch:
+    inputs:
+      style:
+        description: "Image style"
+        type: choice
+        options: [cartoon, blocky]
+        default: cartoon
+      language:
+        description: "Language"
+        type: choice
+        options: [en, es]
+        default: en
+      max_seconds:
+        description: "Max seconds per shot (about 23 s of GPU per second at 544x960)"
+        default: "5"
+      count:
+        description: "How many videos to add to the queue"
+        default: "2"
+
+jobs:
+  render-ahead:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check tools and ComfyUI
+        run: |
+          command -v ffmpeg && command -v espeak-ng && command -v piper
+          python3 --version
+          curl -sf http://127.0.0.1:8188/system_stats > /dev/null && echo "ComfyUI is up" || echo "::warning::ComfyUI not reachable - scenes will stay still images"
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Render videos into the queue
+        env:
+          LANGUAGE: ${{ inputs.language || 'en' }}
+          VIDEO_ENGINE: wan
+          WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
+          WAN_MAX_SECONDS: ${{ inputs.max_seconds || '5' }}
+          DRY_RUN: "1"
+          RENDER_ONLY: "1"
+          QUEUE_DIR: /mnt/g/Jarvis Wan2.2/queue
+          VIDEO_STYLE: ${{ inputs.style || 'cartoon' }}
+          REEL_MODE: topics
+          VIDEOS_PER_RUN: ${{ inputs.count || '2' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ inputs.language == 'es' && secrets.POLLINATIONS_KEY_ES || secrets.SHOCKED }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: .venv/bin/python main.py
+
+      - name: Show the queue
+        if: always()
+        run: ls -la "/mnt/g/Jarvis Wan2.2/queue"/*/ 2>/dev/null || echo "queue empty"
