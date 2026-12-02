@@ -1,0 +1,94 @@
+name: Wan2.2 test video (PC runner)
+
+# Manual test of the Wan2.2 animated-scenes engine. Runs on the self-hosted
+# runner on the user's PC (WSL Ubuntu, label "wan"), next to ComfyUI.
+# Dry run by default: the video is rendered and attached to the run, never posted.
+
+on:
+  workflow_dispatch:
+    inputs:
+      style:
+        description: "Image style"
+        type: choice
+        options: [cartoon, blocky]
+        default: cartoon
+      language:
+        description: "Language"
+        type: choice
+        options: [en, es]
+        default: en
+      max_seconds:
+        description: "Max seconds per shot (about 23 s of GPU per second at 544x960)"
+        default: "5"
+      duo:
+        description: "Two hosts (Boricua + Dominicana) with cloned voices"
+        type: boolean
+        default: true
+      dry_run:
+        description: "Dry run (render only, do not post)"
+        type: boolean
+        default: true
+
+jobs:
+  wan-test:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check tools and ComfyUI
+        run: |
+          command -v ffmpeg && command -v espeak-ng && command -v piper
+          python3 --version
+          curl -sf http://127.0.0.1:8188/system_stats > /dev/null && echo "ComfyUI is up" || echo "::warning::ComfyUI not reachable - scenes will stay still images"
+          curl -sf http://127.0.0.1:3900/engines/tts > /dev/null && echo "VoiceStudio is up" || echo "::warning::VoiceStudio not reachable - one Piper voice instead of the duo"
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Render test video
+        env:
+          LANGUAGE: ${{ inputs.language || 'en' }}
+          VIDEO_ENGINE: wan
+          WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
+          DUO: ${{ inputs.duo && '1' || '0' }}
+          VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
+          WAN_MAX_SECONDS: ${{ inputs.max_seconds || '5' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          VIDEO_STYLE: ${{ inputs.style || 'cartoon' }}
+          REEL_MODE: topics
+          VIDEOS_PER_RUN: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ inputs.language == 'es' && secrets.POLLINATIONS_KEY_ES || secrets.SHOCKED }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ inputs.language == 'es' && secrets.YT_REFRESH_TOKEN_ES || secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: public
+          BUFFER_API_KEY: ${{ inputs.language == 'es' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
+          BUFFER_INSTAGRAM_ID: ${{ inputs.language == 'es' && secrets.BUFFER_INSTAGRAM_ID_ES || secrets.BUFFER_INSTAGRAM_ID }}
+          BUFFER_TIKTOK_ID: ${{ inputs.language == 'es' && secrets.BUFFER_TIKTOK_ID_ES || secrets.BUFFER_TIKTOK_ID }}
+          MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+        run: .venv/bin/python main.py
+
+      - name: Copy video to G:\Jarvis Wan2.2\test-videos
+        if: always()
+        run: |
+          dest="/mnt/g/Jarvis Wan2.2/test-videos"
+          mkdir -p "$dest"
+          for f in output/*.mp4; do [ -e "$f" ] && cp -v "$f" "$dest/run${{ github.run_number }}_$(basename "$f")"; done || echo "no video to copy"
+
+      - name: Attach video to the run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wan-test-${{ github.run_number }}
+          path: output/*.mp4
+          if-no-files-found: ignore

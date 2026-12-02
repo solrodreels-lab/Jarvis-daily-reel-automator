@@ -20,6 +20,8 @@ from PIL import Image, ImageDraw, ImageOps
 import openrouter
 import trending
 from crosspost import crosspost
+import comfy_wan
+import voicestudio
 
 # "topics" (default) = VIDEOS_PER_RUN standalone videos on different topics
 # "story" = 1 topic split into Parts 1-4
@@ -34,6 +36,37 @@ SUFFIX = "" if LANG == "en" else f"_{LANG}"
 # Final video length target (seconds). The voice speed is nudged to land in this window.
 TARGET_MIN_SEC, TARGET_MAX_SEC = 60.0, 70.0
 ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
+# "wan" animates each scene still with Wan2.2 in a local ComfyUI (self-hosted runner);
+# "stills" (default) keeps the zoom-on-image look. Wan falls back to stills on any failure.
+VIDEO_ENGINE = os.getenv("VIDEO_ENGINE", "stills").strip().lower()
+# Spoken at the end of every video, after the payoff line.
+CTA = {
+    "en": "Follow, like and subscribe for more!",
+    "es": "¡Síguenos, dale like y suscríbete para más!",
+}
+# DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
+DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
+# Render-ahead buffer (PC runner). RENDER_ONLY=1 renders videos into QUEUE_DIR
+# instead of posting; POST_FROM_QUEUE=1 posts the oldest queued video for this
+# language+style and only makes a new one if the queue is empty.
+QUEUE_DIR = os.getenv("QUEUE_DIR", "").strip()
+RENDER_ONLY = os.getenv("RENDER_ONLY", "0") == "1"
+POST_FROM_QUEUE = os.getenv("POST_FROM_QUEUE", "0") == "1"
+# DUO=1: two hosts talk back and forth - speaker A is the Puerto Rican host (the
+# channel's character), speaker B the Dominican co-host. Voices are cloned with
+# VoiceStudio from G:\Jarvis Wan2.2\voice (falls back to one Piper voice).
+DUO = os.getenv("DUO", "0") == "1"
+# Co-host look per style, used once her reference pictures exist in
+# assets/cohost_<style>_<outfit>.png; until then her lines get scene-only shots.
+COHOST = {
+    "cartoon": os.getenv("COHOST_CARTOON", "a friendly Dominican woman scientist with long straight black hair, warm brown skin, clear glasses, gold hoop earrings and layered gold necklaces"),
+    "blocky": os.getenv("COHOST_BLOCKY", "a blocky game-avatar woman scientist with a square head, long straight black hair, warm brown skin, clear glasses and gold hoop earrings"),
+}
+# Background music level under the voice (before ducking).
+MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.25"))
+# Voice level in the mix and the final loudness target (LUFS). Lower = softer.
+VOICE_VOLUME = float(os.getenv("VOICE_VOLUME", "0.55"))
+LOUDNESS = os.getenv("LOUDNESS", "-26")
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
@@ -71,8 +104,8 @@ STYLES = {
                   "vertical 9:16, no text, no letters, no numbers, no watermark"),
         "visuals": "flat 2D cartoon visuals",
         "kind": "flat 2D cartoon",
-        "host": ("a curious young explorer with messy brown hair, round glasses, an orange hoodie, "
-                 "blue jeans and a small brown backpack"),
+        "host": ("a friendly scientist with short black hair in a faded side part, a neat full black beard, "
+                 "warm brown skin, dark eyes, a stocky build and a thin gold chain"),
     },
     "blocky": {
         "image": ("blocky 3D game-avatar characters built from simple cubes and cylinders, square heads with "
@@ -81,10 +114,22 @@ STYLES = {
                   "no text, no letters, no numbers, no logos, no brand names, no watermark"),
         "visuals": "blocky 3D game-avatar visuals (characters built from cubes, like a toy video game)",
         "kind": "blocky 3D game-avatar",
-        "host": ("a cube-headed explorer avatar with a big friendly printed smile, an orange hoodie, "
-                 "blue jeans and a small brown backpack"),
+        "host": ("a blocky game-avatar scientist with a square head, short swept brown hair, a light beard, "
+                 "a friendly smile, block hands and a thin gold chain"),
     },
 }
+
+# The host's wardrobe. The script writer picks one outfit per video to fit its tone.
+# Each outfit has a reference picture per style in assets/host_<style>_<outfit>.png.
+WARDROBE = {
+    "lab": ("a white lab coat with an original monogram pattern of tiny atoms and beakers and a black dripping-paint "
+            "hem, a black shirt with a small atom logo, black pants, a black belt and black-and-white high-top sneakers"),
+    "detective": "a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots",
+    "explorer": "an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack",
+    "space": "a white and orange astronaut suit with mission patches, holding the helmet under one arm",
+    "winter": "a puffy red parka with a fur-lined hood, a knit beanie, dark snow pants and snow boots",
+}
+DEFAULT_OUTFIT = "lab"
 STYLE = os.getenv("VIDEO_STYLE", "cartoon").strip().lower()
 if STYLE not in STYLES:
     STYLE = "cartoon"
@@ -168,9 +213,69 @@ def load_topics():
 
 
 def load_history():
+    used = set()
     if HISTORY.exists():
-        return {l.strip() for l in HISTORY.read_text(encoding="utf-8").splitlines() if l.strip()}
-    return set()
+        used = {l.strip() for l in HISTORY.read_text(encoding="utf-8").splitlines() if l.strip()}
+    return used | queued_topics()  # never render a topic that is already waiting in the queue
+
+
+def queue_dir():
+    return Path(QUEUE_DIR) / f"{LANG}_{STYLE}"
+
+
+def queued_topics():
+    if not QUEUE_DIR or not Path(QUEUE_DIR).exists():
+        return set()
+    out = set()
+    for f in Path(QUEUE_DIR).glob("*/*.json"):
+        try:
+            out.add(json.loads(f.read_text(encoding="utf-8"))["topic"])
+        except Exception:
+            pass
+    return out
+
+
+def add_to_queue(video, topic, data):
+    q = queue_dir()
+    q.mkdir(parents=True, exist_ok=True)
+    stem = f"{time.strftime('%Y%m%d_%H%M%S')}_{random.randint(100, 999)}"
+    shutil.copyfile(video, q / f"{stem}.mp4")
+    (q / f"{stem}.json").write_text(json.dumps({"topic": topic, "data": data}, ensure_ascii=False), encoding="utf-8")
+    print(f"  queued -> {q / (stem + '.mp4')}  ({len(list(q.glob('*.mp4')))} waiting for {LANG}/{STYLE})")
+
+
+def take_from_queue():
+    """Oldest ready video for this language+style, claimed so no other run takes it."""
+    q = queue_dir()
+    if not QUEUE_DIR or not q.exists():
+        return None
+    for meta in sorted(q.glob("*.json")):
+        mp4 = meta.with_suffix(".mp4")
+        if not mp4.exists():
+            continue
+        claim = q / "posting"
+        claim.mkdir(exist_ok=True)
+        try:
+            meta = meta.rename(claim / meta.name)
+            mp4 = mp4.rename(claim / mp4.name)
+        except OSError:
+            continue  # another run got it first
+        item = json.loads(meta.read_text(encoding="utf-8"))
+        item["data"]["_video"] = str(mp4)
+        item["data"]["_meta"] = str(meta)
+        print(f"Posting pre-rendered video from the queue: {mp4.name}")
+        return item["topic"], item["data"]
+    return None
+
+
+def finish_queued(data, posted):
+    """Posted -> move to queue/posted. Not posted -> put it back for the next slot."""
+    mp4, meta = Path(data["_video"]), Path(data["_meta"])
+    dest = queue_dir() / ("posted" if posted else "")
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in (mp4, meta):
+        if f.exists():
+            f.rename(dest / f.name)
 
 
 def record_topics(topics):
@@ -218,11 +323,19 @@ def normalize_for_reel(path: Path):
 
 IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, numbers and dates. The last segment lands the payoff.
 - Each image field describes ONE {kind} scene: the characters, what they are doing, the key props and the setting. It must match its own narration line, never be generic.
-- The channel has ONE recurring host who appears in the first and last scenes and whenever a guide figure fits: {host}. Describe the host with exactly those words every time.
+- The channel has ONE recurring host who appears in the first and last scenes and whenever a guide figure fits: {host}. Describe the host with exactly those words every time, plus his outfit for this video.
+- Pick the host's outfit for the whole video from this wardrobe, to fit the topic's tone: {outfits}. Put its name in "outfit".
 - Keep every other recurring character looking the same in every scene (for example: the detective in a brown trench coat and hat).
 - Never put text, letters, numbers or logos in an image. Use {kind} characters, not real people's faces.
 - Write for teens and adults, not young children.
-""".format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"])
+- You are also the animation director. Every "motion" field is a moving shot, never a still: characters run, jump,
+  point, react with big expressions, objects burst, spin, fall or transform. Give each shot one camera move and vary
+  them across the video (tracking shot, fast push-in, whip pan, crane up, orbit, dolly out). Keep "motion" in English.
+- The last segment's motion shows the host waving at the camera with a big smile.
+- Set "host" to true when the host is on screen in that shot (at least the first, last and about half of the shots), false otherwise.
+- Do NOT write a call to action (follow, like, subscribe). One is added automatically after your last line.
+""".format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"],
+           outfits="; ".join(f"{k} ({v})" for k, v in WARDROBE.items()))
 
 SINGLE_PROMPT = """You write scripts for 60-70 second vertical YouTube Shorts told with {VISUALS}.
 Return ONLY valid JSON, no markdown fences:
@@ -232,9 +345,13 @@ Return ONLY valid JSON, no markdown fences:
     {
       "narration": "1-2 spoken sentences, 11-14 words, conversational, no emojis",
       "image": "one concrete cartoon scene that shows exactly what this narration says",
+      "motion": "the ANIMATION for this shot, in English, about 25 words: what the host or subject DOES with big continuous action verbs, plus one camera move",
+      "host": true,
       "search": "1 to 2 simple concrete nouns for a stock footage fallback"
     }
   ],
+  "outfit": "one wardrobe name",
+  "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the topic",
   "description": "2-3 sentences with #shorts",
   "tags": ["tag1","tag2","tag3","tag4","tag5"]
 }
@@ -282,6 +399,35 @@ LANGUAGE: This channel is for Spanish-speaking viewers in Latin America.
 - Any cliffhanger line must also be in Spanish.
 """,
 }
+DUO_RULES = {
+    "es": """
+DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
+- Speaker "A" is the host (a Puerto Rican man). Speaker "B" is his co-host (a Dominican woman).
+- Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
+- A talks in Puerto Rican Spanish (wepa, mano, brutal, diablo, ¿tú sabes?, dímelo). B talks in Dominican Spanish
+  (klk, vaina, mi pana, ¿oíste?, déjame decirte). Real, warm everyday slang, easy to follow for any Latino viewer.
+- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- Segment 1 opens with A's hook. The last segment is A's payoff line.
+""",
+    "en": """
+DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
+- Speaker "A" is the host (a Puerto Rican guy). Speaker "B" is his co-host (a Dominican woman).
+- Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
+- Write in plain, natural everyday English only: no Spanish words, no slang phrases, no Spanglish.
+  Their personalities come through in tone - A is hyped and playful, B is witty and teasing.
+- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- Segment 1 opens with A's hook. The last segment is A's payoff line.
+""",
+}
+if DUO:
+    LANG_RULES = dict(LANG_RULES)
+    LANG_RULES.pop("es", None)  # the duo speaks Caribbean Spanish, not neutral Mexican Spanish
+    SINGLE_PROMPT += DUO_RULES.get(LANG, DUO_RULES["en"])
+    if LANG == "es":
+        SINGLE_PROMPT += """
+LANGUAGE: Write "title", every "narration" line, "description" and "tags" in Spanish with correct accents.
+Keep every "image", "motion", "music" and "search" field in ENGLISH.
+"""
 if LANG in LANG_RULES:
     SINGLE_PROMPT += LANG_RULES[LANG]
     STORY_4PART_PROMPT += LANG_RULES[LANG]
@@ -323,14 +469,23 @@ def valid_single(d):
         img = str(s.get("image", "")).strip()
         if not narr or not img:
             return False
-        clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip()})
+        clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
+                      "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
+                      "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A"})
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
         return False
     if not str(d.get("title", "")).strip():
         return False
+    clean[-1]["narration"] = clean[-1]["narration"].rstrip() + " " + CTA.get(LANG, CTA["en"])
     d["narration"] = " ".join(s["narration"] for s in clean)
-    d["scenes"] = [{"prompt": s["image"], "search": s["search"]} for s in clean]
+    d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"],
+                    "speaker": s["speaker"]} for s in clean]
+    d["lines"] = [(s["speaker"], s["narration"]) for s in clean]
+    d["outfit"] = str(d.get("outfit", "")).strip().lower()
+    if d["outfit"] not in WARDROBE:
+        d["outfit"] = DEFAULT_OUTFIT
+    d["music"] = str(d.get("music", "")).strip() or "light cinematic documentary score, curious mood, soft piano and strings"
     d["weights"] = [len(s["narration"].split()) for s in clean]
     d.setdefault("description", "")
     d.setdefault("tags", [])
@@ -844,7 +999,66 @@ def scene_durations(n, total, weights):
     return [total / n] * n
 
 
-def render_video(media, audio, narration, out_mp4, title, weights=None):
+def host_text(data):
+    """The host's identity plus this video's outfit, for every shot prompt."""
+    outfit = data.get("outfit", DEFAULT_OUTFIT)
+    return f"{STYLES[STYLE]['host']}, wearing {WARDROBE.get(outfit, WARDROBE[DEFAULT_OUTFIT])}"
+
+
+def host_ref(data):
+    """Reference picture of the host in this video's outfit (falls back to the signature outfit)."""
+    outfit = data.get("outfit", DEFAULT_OUTFIT)
+    for name in (f"host_{STYLE}_{outfit}.png", f"host_{STYLE}_{DEFAULT_OUTFIT}.png", f"host_{STYLE}.png"):
+        if (Path("assets") / name).exists():
+            return Path("assets") / name
+    return None
+
+
+def cohost_ref(data):
+    """Reference picture of the co-host in this video's outfit, or None until she is designed."""
+    outfit = data.get("outfit", DEFAULT_OUTFIT)
+    for name in (f"cohost_{STYLE}_{outfit}.png", f"cohost_{STYLE}_{DEFAULT_OUTFIT}.png"):
+        if (Path("assets") / name).exists():
+            return Path("assets") / name
+    return None
+
+
+def cast_scenes(data):
+    """DUO: put whoever is talking on screen. Lines by B show the co-host when her
+    picture exists, otherwise a scene-only shot (never the wrong character)."""
+    if not DUO:
+        return data["scenes"]
+    b_ref = cohost_ref(data)
+    out = []
+    for sc in data["scenes"]:
+        sc = dict(sc)
+        if sc.get("speaker") == "B" and sc.get("host"):
+            if b_ref:
+                sc["host_ref"] = str(b_ref)
+                sc["host_text"] = COHOST[STYLE]
+            else:
+                sc["host"] = False
+        out.append(sc)
+    return out
+
+
+def duo_voiceover(data, out_wav):
+    """Both hosts' cloned voices. Returns per-line timing weights, or None to fall back to Piper."""
+    if not (DUO and data.get("lines") and voicestudio.available()):
+        return None
+    comfy_wan.free()  # the voice engine and Wan share one 16 GB card
+    lengths = voicestudio.dialogue(data["lines"], out_wav, language=LANG)
+    voicestudio.release()
+    if not lengths:
+        print("  VoiceStudio failed - falling back to one Piper voice")
+        return None
+    before = audio_duration(out_wav)
+    _fit_length(out_wav)
+    k = audio_duration(out_wav) / before if before else 1.0
+    return [x * k for x in lengths]
+
+
+def render_video(media, audio, narration, out_mp4, title, weights=None, music=None):
     dur = audio_duration(audio)
     total = dur + 0.6
     durs = scene_durations(len(media), total, weights)
@@ -854,7 +1068,20 @@ def render_video(media, audio, narration, out_mp4, title, weights=None):
         clip = WORK / f"clip_{i:02d}.mp4"
         per = durs[i]
         frames = max(int(per * FPS), 2)
-        if kind == "video":
+        if kind == "wan":
+            src = audio_duration(path) or per
+            stretch = max(per / src, 1.0)
+            vf = (
+                f"setpts={stretch:.4f}*PTS,"
+                f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={WIDTH}:{HEIGHT},fps={FPS},format=yuv420p"
+            )
+            sh([
+                "ffmpeg", "-y", "-i", str(path), "-t", f"{per:.3f}",
+                "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-r", str(FPS), "-an", str(clip),
+            ])
+        elif kind == "video":
             vf = (
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
                 f"crop={WIDTH}:{HEIGHT},fps={FPS},format=yuv420p"
@@ -892,10 +1119,24 @@ def render_video(media, audio, narration, out_mp4, title, weights=None):
     ass_escaped = ass_path.resolve().as_posix().replace(":", "\\:")
 
     OUT.mkdir(parents=True, exist_ok=True)
+    if music and Path(music).exists():
+        # Music bed: quiet, ducked under the voice (sidechain), faded in and out.
+        fade_out = max(total - 2.5, 0)
+        audio_args = [
+            "-stream_loop", "-1", "-i", str(music),
+            "-filter_complex",
+            f"[1:a]volume={VOICE_VOLUME},asplit=2[v1][v2];"
+            f"[2:a]volume={MUSIC_VOLUME},afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=2.5[m];"
+            f"[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=500[md];"
+            f"[v2][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I={LOUDNESS}:TP=-2:LRA=11[a]",
+            "-map", "0:v", "-map", "[a]",
+        ]
+    else:
+        audio_args = ["-af", f"loudnorm=I={LOUDNESS}:TP=-2:LRA=11"]
     sh([
-        "ffmpeg", "-y", "-i", str(silent), "-i", str(audio),
+        "ffmpeg", "-y", "-i", str(silent), "-i", str(audio), *audio_args[:4 if music and Path(music).exists() else 0],
         "-vf", f"ass='{ass_escaped}'",
-        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+        *audio_args[4 if music and Path(music).exists() else 0:],
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
         "-c:a", "aac", "-b:a", "192k",
         "-shortest", "-movflags", "+faststart",
@@ -943,7 +1184,13 @@ def upload_to_youtube(video, meta):
 
 
 def main():
-    daily_items = generate_daily_scripts()
+    queued = take_from_queue() if POST_FROM_QUEUE else None
+    engine = VIDEO_ENGINE
+    if POST_FROM_QUEUE and not queued:
+        # stay on time: a fresh animated video takes ~40 min, the still-image look ~3 min
+        engine = "stills"
+        print("Queue empty for this slot - making a quick still-image video so the slot is not missed")
+    daily_items = [queued] if queued else generate_daily_scripts()
     story_voice = random.choice(SAFE_VOICES) if MODE == "story" else None
     used_vid_ids = set()
     used_img_ids = set()
@@ -956,25 +1203,52 @@ def main():
         print(f"title: {data['title']}")
         print(f"script: {len(data['narration'].split())} words, {len(data['scenes'])} scenes")
 
-        try:
-            if WORK.exists():
-                shutil.rmtree(WORK)
-            WORK.mkdir(parents=True)
+        if data.get("_video"):
+            video = Path(data["_video"])
+        else:
+            try:
+                if WORK.exists():
+                    shutil.rmtree(WORK)
+                WORK.mkdir(parents=True)
 
-            print("[1/4] voiceover")
-            audio = WORK / "voice.wav"
-            used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
-            print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
+                print("[1/4] voiceover")
+                audio = WORK / "voice.wav"
+                duo_w = duo_voiceover(data, audio)
+                if duo_w:
+                    data["weights"], used_voice = duo_w, f"VoiceStudio duo ({voicestudio.ENGINE})"
+                else:
+                    used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
+                print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
-            print("[2/4] scenes")
-            media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
+                print("[2/4] scenes")
+                music = None
+                media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
+                if engine == "wan":
+                    durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
+                    media = comfy_wan.animate_scenes(media, cast_scenes(data), durs, WORK / "wan", random.randint(1, 999999),
+                                                      style=STYLE, host=host_text(data), host_ref=host_ref(data))
+                    if comfy_wan.music_ready():
+                        music = WORK / "music.mp3"
+                        if not comfy_wan.compose_music(data.get("music", ""), audio_duration(audio), music, random.randint(1, 999999)):
+                            music = None
 
-            print("[3/4] render")
-            video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
-            render_video(media, audio, data["narration"], video, data["title"], data.get("weights"))
-        except (Exception, SystemExit) as e:
-            print(f"Render failed: {e}")
-            failures.append(f"video {idx}: render failed")
+                print("[3/4] render")
+                video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
+                render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music)
+            except (Exception, SystemExit) as e:
+                print(f"Render failed: {e}")
+                failures.append(f"video {idx}: render failed")
+                continue
+
+        if RENDER_ONLY and QUEUE_DIR:
+            print("[4/4] render-ahead - saving to the queue")
+            add_to_queue(video, topic, {k: v for k, v in data.items() if not k.startswith("_")})
+            continue
+
+        if DRY_RUN:
+            print(f"[4/4] DRY_RUN - not uploaded. Video: {video}")
+            if data.get("_video"):
+                finish_queued(data, posted=False)
             continue
 
         print("[4/4] upload")
@@ -1008,6 +1282,8 @@ def main():
         for platform, status in results.items():
             if status not in ("submitted", "published"):
                 print(f"::warning::{platform} cross-post problem for video {idx}: {status}")
+        if data.get("_video"):
+            finish_queued(data, posted=topic in posted_topics)
         print()
 
     # Record every topic that went out anywhere, so it is never posted twice.

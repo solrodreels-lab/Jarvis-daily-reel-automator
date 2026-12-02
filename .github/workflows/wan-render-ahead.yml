@@ -1,0 +1,81 @@
+name: Render ahead (PC runner)
+
+# Nightly on the PC: fills the render-ahead queues in G:\Jarvis Wan2.2\queue
+# (en_cartoon, en_blocky, es_cartoon, es_blocky) up to TARGET videos each, one
+# animated duo video at a time, round-robin so every queue gets one before any
+# gets two. Never posts. Stops starting new videos at 5:00 AM Mountain so the
+# PC is free for the first posting slot (6:37 AM Mountain = 8:37 AM Eastern).
+
+on:
+  schedule:
+    - cron: "15 5 * * *"   # 10:15 PM MST (11:15 PM MDT)
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Videos to keep ready per language+style"
+        default: "2"
+
+concurrency:
+  group: pc-render-ahead
+  cancel-in-progress: false
+
+jobs:
+  render-ahead:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 480
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check tools, ComfyUI and VoiceStudio
+        run: |
+          command -v ffmpeg && command -v piper
+          curl -sf http://127.0.0.1:8188/system_stats > /dev/null && echo "ComfyUI is up" || { echo "::error::ComfyUI not reachable - nothing to render with"; exit 1; }
+          curl -sf http://127.0.0.1:3900/engines/tts > /dev/null && echo "VoiceStudio is up" || echo "::warning::VoiceStudio not reachable - videos get one Piper voice"
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Fill the queues
+        env:
+          TARGET: ${{ inputs.target || '2' }}
+          ES_READY: ${{ secrets.YT_REFRESH_TOKEN_ES }}${{ secrets.BUFFER_KEY_ES }}
+          QUEUE_DIR: /mnt/g/Jarvis Wan2.2/queue
+          RENDER_ONLY: "1"
+          DRY_RUN: "1"
+          VIDEO_ENGINE: wan
+          DUO: "1"
+          VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
+          WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
+          WAN_MAX_SECONDS: "5"
+          REEL_MODE: topics
+          VIDEOS_PER_RUN: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          POLLINATIONS_EN: ${{ secrets.SHOCKED }}
+          POLLINATIONS_ES: ${{ secrets.POLLINATIONS_KEY_ES }}
+        run: |
+          queues="en_cartoon en_blocky"
+          [ -n "$ES_READY" ] && queues="es_cartoon es_blocky $queues"
+          count() { ls "$QUEUE_DIR/$1"/*.mp4 2>/dev/null | wc -l; }
+          for round in $(seq 1 "$TARGET"); do
+            for q in $queues; do
+              hour=$(TZ=America/Denver date +%H | sed 's/^0//')
+              if [ "$hour" -ge 5 ] && [ "$hour" -lt 20 ]; then
+                echo "It's $(TZ=America/Denver date +%H:%M) Mountain - stopping so the posting slots have the PC."; exit 0
+              fi
+              have=$(count "$q")
+              [ "$have" -ge "$round" ] && { echo "$q: $have ready"; continue; }
+              lang=${q%_*}; style=${q#*_}
+              echo "::group::$q (has $have) - rendering one"
+              if [ "$lang" = es ]; then export POLLINATIONS_API_KEY="$POLLINATIONS_ES"; else export POLLINATIONS_API_KEY="$POLLINATIONS_EN"; fi
+              LANGUAGE=$lang VIDEO_STYLE=$style .venv/bin/python main.py || echo "::warning::$q render failed"
+              echo "::endgroup::"
+            done
+          done
+          for q in $queues; do echo "$q: $(count $q) ready"; done

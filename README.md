@@ -44,3 +44,11 @@ Leave a Buffer channel ID unset to skip that platform.
 
 ## Run manually
 Actions tab > Daily Reel > Run workflow.
+
+## Animated scenes with Wan2.2 (optional, PC runner)
+With `VIDEO_ENGINE=wan`, each scene's still image is animated into a short clip by Wan2.2 5B running in ComfyUI on the PC (RTX 5080), through a self-hosted GitHub Actions runner in WSL Ubuntu (label `wan`). Any failure, or ComfyUI being off, falls back to the still image for that scene, so a video is always produced.
+- Code: `comfy_wan.py`. Settings: `COMFYUI_URL`, `WAN_MAX_SECONDS` (default 3), `WAN_STEPS` (20), `WAN_CLIP_TIMEOUT` (600).
+- Cost on the RTX 5080: about 45 s of GPU per second of clip, so roughly 18 minutes per 12-scene Short at 3 s per scene.
+- `DRY_RUN=1` renders without uploading or cross-posting.
+- Test: Actions > "Wan2.2 test video (PC runner)" > Run workflow. The video is attached to the run.
+- Runner setup: `tools/setup_wan_runner.sh <token>` inside WSL Ubuntu.
