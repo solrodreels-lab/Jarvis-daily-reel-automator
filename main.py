@@ -46,7 +46,10 @@ CTA = {
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
 # Background music level under the voice (before ducking).
-MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.22"))
+MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.25"))
+# Voice level in the mix and the final loudness target (LUFS). Lower = softer.
+VOICE_VOLUME = float(os.getenv("VOICE_VOLUME", "0.7"))
+LOUDNESS = os.getenv("LOUDNESS", "-19")
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
@@ -84,8 +87,8 @@ STYLES = {
                   "vertical 9:16, no text, no letters, no numbers, no watermark"),
         "visuals": "flat 2D cartoon visuals",
         "kind": "flat 2D cartoon",
-        "host": ("a curious young explorer with messy brown hair, round glasses, an orange hoodie, "
-                 "blue jeans and a small brown backpack"),
+        "host": ("a friendly scientist with short black hair in a faded side part, a neat full black beard, "
+                 "warm brown skin, dark eyes, a stocky build and a thin gold chain"),
     },
     "blocky": {
         "image": ("blocky 3D game-avatar characters built from simple cubes and cylinders, square heads with "
@@ -94,10 +97,22 @@ STYLES = {
                   "no text, no letters, no numbers, no logos, no brand names, no watermark"),
         "visuals": "blocky 3D game-avatar visuals (characters built from cubes, like a toy video game)",
         "kind": "blocky 3D game-avatar",
-        "host": ("a cube-headed explorer avatar with a big friendly printed smile, an orange hoodie, "
-                 "blue jeans and a small brown backpack"),
+        "host": ("a blocky game-avatar scientist with a square head, short swept brown hair, a light beard, "
+                 "a friendly smile, block hands and a thin gold chain"),
     },
 }
+
+# The host's wardrobe. The script writer picks one outfit per video to fit its tone.
+# Each outfit has a reference picture per style in assets/host_<style>_<outfit>.png.
+WARDROBE = {
+    "lab": ("a white lab coat with an original monogram pattern of tiny atoms and beakers and a black dripping-paint "
+            "hem, a black shirt with a small atom logo, black pants, a black belt and black-and-white high-top sneakers"),
+    "detective": "a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots",
+    "explorer": "an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack",
+    "space": "a white and orange astronaut suit with mission patches, holding the helmet under one arm",
+    "winter": "a puffy red parka with a fur-lined hood, a knit beanie, dark snow pants and snow boots",
+}
+DEFAULT_OUTFIT = "lab"
 STYLE = os.getenv("VIDEO_STYLE", "cartoon").strip().lower()
 if STYLE not in STYLES:
     STYLE = "cartoon"
@@ -231,7 +246,8 @@ def normalize_for_reel(path: Path):
 
 IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, numbers and dates. The last segment lands the payoff.
 - Each image field describes ONE {kind} scene: the characters, what they are doing, the key props and the setting. It must match its own narration line, never be generic.
-- The channel has ONE recurring host who appears in the first and last scenes and whenever a guide figure fits: {host}. Describe the host with exactly those words every time.
+- The channel has ONE recurring host who appears in the first and last scenes and whenever a guide figure fits: {host}. Describe the host with exactly those words every time, plus his outfit for this video.
+- Pick the host's outfit for the whole video from this wardrobe, to fit the topic's tone: {outfits}. Put its name in "outfit".
 - Keep every other recurring character looking the same in every scene (for example: the detective in a brown trench coat and hat).
 - Never put text, letters, numbers or logos in an image. Use {kind} characters, not real people's faces.
 - Write for teens and adults, not young children.
@@ -241,7 +257,8 @@ IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, number
 - The last segment's motion shows the host waving at the camera with a big smile.
 - Set "host" to true when the host is on screen in that shot (at least the first, last and about half of the shots), false otherwise.
 - Do NOT write a call to action (follow, like, subscribe). One is added automatically after your last line.
-""".format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"])
+""".format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"],
+           outfits="; ".join(f"{k} ({v})" for k, v in WARDROBE.items()))
 
 SINGLE_PROMPT = """You write scripts for 60-70 second vertical YouTube Shorts told with {VISUALS}.
 Return ONLY valid JSON, no markdown fences:
@@ -256,6 +273,7 @@ Return ONLY valid JSON, no markdown fences:
       "search": "1 to 2 simple concrete nouns for a stock footage fallback"
     }
   ],
+  "outfit": "one wardrobe name",
   "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the topic",
   "description": "2-3 sentences with #shorts",
   "tags": ["tag1","tag2","tag3","tag4","tag5"]
@@ -355,6 +373,9 @@ def valid_single(d):
     clean[-1]["narration"] = clean[-1]["narration"].rstrip() + " " + CTA.get(LANG, CTA["en"])
     d["narration"] = " ".join(s["narration"] for s in clean)
     d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"]} for s in clean]
+    d["outfit"] = str(d.get("outfit", "")).strip().lower()
+    if d["outfit"] not in WARDROBE:
+        d["outfit"] = DEFAULT_OUTFIT
     d["music"] = str(d.get("music", "")).strip() or "light cinematic documentary score, curious mood, soft piano and strings"
     d["weights"] = [len(s["narration"].split()) for s in clean]
     d.setdefault("description", "")
@@ -869,6 +890,21 @@ def scene_durations(n, total, weights):
     return [total / n] * n
 
 
+def host_text(data):
+    """The host's identity plus this video's outfit, for every shot prompt."""
+    outfit = data.get("outfit", DEFAULT_OUTFIT)
+    return f"{STYLES[STYLE]['host']}, wearing {WARDROBE.get(outfit, WARDROBE[DEFAULT_OUTFIT])}"
+
+
+def host_ref(data):
+    """Reference picture of the host in this video's outfit (falls back to the signature outfit)."""
+    outfit = data.get("outfit", DEFAULT_OUTFIT)
+    for name in (f"host_{STYLE}_{outfit}.png", f"host_{STYLE}_{DEFAULT_OUTFIT}.png", f"host_{STYLE}.png"):
+        if (Path("assets") / name).exists():
+            return Path("assets") / name
+    return None
+
+
 def render_video(media, audio, narration, out_mp4, title, weights=None, music=None):
     dur = audio_duration(audio)
     total = dur + 0.6
@@ -936,14 +972,14 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
         audio_args = [
             "-stream_loop", "-1", "-i", str(music),
             "-filter_complex",
-            f"[1:a]asplit=2[v1][v2];"
+            f"[1:a]volume={VOICE_VOLUME},asplit=2[v1][v2];"
             f"[2:a]volume={MUSIC_VOLUME},afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=2.5[m];"
-            f"[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=500[md];"
-            f"[v2][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+            f"[m][v1]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=500[md];"
+            f"[v2][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I={LOUDNESS}:TP=-2:LRA=11[a]",
             "-map", "0:v", "-map", "[a]",
         ]
     else:
-        audio_args = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
+        audio_args = ["-af", f"loudnorm=I={LOUDNESS}:TP=-2:LRA=11"]
     sh([
         "ffmpeg", "-y", "-i", str(silent), "-i", str(audio), *audio_args[:4 if music and Path(music).exists() else 0],
         "-vf", f"ass='{ass_escaped}'",
@@ -1024,8 +1060,7 @@ def main():
             if VIDEO_ENGINE == "wan":
                 durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
                 media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999),
-                                                  style=STYLE, host=STYLES[STYLE]["host"],
-                                                  host_ref=Path("assets") / f"host_{STYLE}.png")
+                                                  style=STYLE, host=host_text(data), host_ref=host_ref(data))
                 if comfy_wan.music_ready():
                     music = WORK / "music.mp3"
                     if not comfy_wan.compose_music(data.get("music", ""), audio_duration(audio), music, random.randint(1, 999999)):
