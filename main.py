@@ -911,10 +911,10 @@ def upload_to_youtube(video, meta):
 
     creds = Credentials(
         token=None,
-        refresh_token=os.environ["YT_REFRESH_TOKEN"],
+        refresh_token=os.environ["YT_REFRESH_TOKEN"].strip(),
         token_uri=YT_TOKEN_URI,
-        client_id=os.environ["YT_CLIENT_ID"],
-        client_secret=os.environ["YT_CLIENT_SECRET"],
+        client_id=os.environ["YT_CLIENT_ID"].strip(),
+        client_secret=os.environ["YT_CLIENT_SECRET"].strip(),
         scopes=[YT_SCOPE],
     )
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
