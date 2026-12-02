@@ -982,23 +982,29 @@ def main():
             print("  Fallback script - NOT uploaded (set ALLOW_FALLBACK_UPLOAD=1 to override)")
             failures.append(f"video {idx}: LLM failed, fallback content not uploaded")
             continue
-        try:
-            vid = upload_to_youtube(video, data)
-            print(f"done -> https://youtu.be/{vid}")
-            posted_topics.append(topic)
-        except Exception as e:
-            print(f"Upload failed: {e}")
-            print("Video saved in output/")
-            failures.append(f"video {idx}: upload failed ({e})")
+        yt_via_buffer = bool(os.environ.get("BUFFER_YOUTUBE_ID", "").strip())
+        if yt_via_buffer:
+            print("  YouTube goes through Buffer (BUFFER_YOUTUBE_ID is set)")
+        else:
+            try:
+                vid = upload_to_youtube(video, data)
+                print(f"done -> https://youtu.be/{vid}")
+                posted_topics.append(topic)
+            except Exception as e:
+                print(f"Upload failed: {e}")
+                print("Video saved in output/")
+                failures.append(f"video {idx}: upload failed ({e})")
 
         # Instagram Reels + TikTok. Problems here never fail the run, so they
         # can't cause the same topic to be re-posted on YouTube; they show up
         # as yellow warnings on the Actions run instead.
-        print("[+] cross-post to Instagram / TikTok")
+        print("[+] cross-post through Buffer")
         desc = re.sub(r"#shorts\b", "", data.get("description", ""), flags=re.I).strip()
         results = crosspost(str(video), data["title"], desc, hashtags=data.get("tags", []))
         if any(s in ("submitted", "published") for s in results.values()) and topic not in posted_topics:
             posted_topics.append(topic)
+        if yt_via_buffer and results.get("youtube") not in ("submitted", "published"):
+            failures.append(f"video {idx}: YouTube via Buffer failed ({results.get('youtube') or results.get('error')})")
         for platform, status in results.items():
             if status not in ("submitted", "published"):
                 print(f"::warning::{platform} cross-post problem for video {idx}: {status}")

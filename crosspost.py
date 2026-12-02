@@ -15,6 +15,7 @@ Environment variables (GitHub secrets):
     BUFFER_API_KEY       - publish.buffer.com/settings/api
     BUFFER_INSTAGRAM_ID  - channel id (run: python crosspost.py --list-channels)
     BUFFER_TIKTOK_ID     - channel id
+    BUFFER_YOUTUBE_ID    - channel id; when set, YouTube Shorts go through Buffer instead of the YouTube API
     MEDIA_REPO           - public repo used for hosting, e.g. yourname/jarvis-media
     MEDIA_TOKEN          - fine-grained GitHub token with Contents: read & write on MEDIA_REPO
 Leave a channel id empty to skip that platform.
@@ -165,13 +166,14 @@ def _post(channel_id, text, video_url, metadata):
 
 
 def crosspost(video_path, title, description="", hashtags=None, ai_generated=True):
-    """Post one video to Instagram + TikTok. Returns {platform: 'submitted' | 'failed: ...'}. Never raises."""
+    """Post one video to Instagram + TikTok (+ YouTube when BUFFER_YOUTUBE_ID is set). Returns {platform: 'submitted' | 'failed: ...'}. Never raises."""
     results = {}
     try:
         missing = [k for k in ("BUFFER_API_KEY", "MEDIA_REPO", "MEDIA_TOKEN") if not os.environ.get(k, "").strip()]
         ig = os.environ.get("BUFFER_INSTAGRAM_ID", "").strip()
         tt = os.environ.get("BUFFER_TIKTOK_ID", "").strip()
-        if missing or not (ig or tt):
+        yt = os.environ.get("BUFFER_YOUTUBE_ID", "").strip()
+        if missing or not (ig or tt or yt):
             _log(f"not set up yet (missing: {', '.join(missing) or 'channel ids'}) - skipping Instagram/TikTok")
             return results
 
@@ -187,6 +189,11 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
         if tt:
             jobs.append(("tiktok", tt, f"{title} {tags}".strip()[:2000],
                          {"tiktok": {"isAiGenerated": bool(ai_generated)}}))
+        if yt:
+            yt_text = "\n\n".join(p for p in (description, tags, "#shorts") if p)
+            jobs.append(("youtube", yt, yt_text[:4900],
+                         {"youtube": {"title": title[:100], "categoryId": "24", "type": "short",
+                                      "madeForKids": False, "isAiGenerated": bool(ai_generated)}}))
 
         for name, cid, text, meta in jobs:
             try:

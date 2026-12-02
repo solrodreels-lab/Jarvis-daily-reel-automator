@@ -103,6 +103,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_KEY }}
           BUFFER_INSTAGRAM_ID: ${{ secrets.BUFFER_INSTAGRAM_ID }}
           BUFFER_TIKTOK_ID: ${{ secrets.BUFFER_TIKTOK_ID }}
+          BUFFER_YOUTUBE_ID: ${{ secrets.BUFFER_YOUTUBE_ID }}
           MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
         run: python main.py
