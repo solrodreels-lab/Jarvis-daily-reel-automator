@@ -413,8 +413,8 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
 DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
 - Speaker "A" is the host (a Puerto Rican guy). Speaker "B" is his co-host (a Dominican woman).
 - Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
-- Write in English with light Spanglish flavor: at most one Spanish word or short phrase every couple of lines
-  (A: wepa, mano, brutal; B: klk, mi pana, oye). Everything must stay clear to English-only viewers.
+- Write in plain, natural everyday English only: no Spanish words, no slang phrases, no Spanglish.
+  Their personalities come through in tone - A is hyped and playful, B is witty and teasing.
 - No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
