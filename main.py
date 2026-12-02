@@ -17,6 +17,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageOps
 
+import openrouter
 import trending
 from crosspost import crosspost
 
@@ -424,6 +425,12 @@ def llm_candidates(system_prompt: str, user_prompt: str):
                     print(f"    detail: {r.text[:140]}")
             except Exception as e:
                 print(f"  Groq {model} error: {e}")
+
+    for text in openrouter.chat(messages):
+        try:
+            yield parse_json_response(text)
+        except Exception as e:  # noqa: BLE001
+            print(f"  OpenRouter reply not usable: {e}")
 
     try:
         pol_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()

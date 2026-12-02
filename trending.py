@@ -21,6 +21,8 @@ from pathlib import Path
 
 import requests
 
+import openrouter
+
 LANG = os.getenv("LANGUAGE", "en").strip().lower() or "en"
 TRENDING = Path("trending.txt" if LANG == "en" else f"trending_{LANG}.txt")
 HOT_SHARE = 0.25          # 1 in 4 videos is a wildcard from the hottest niche
@@ -196,6 +198,14 @@ def refresh(existing, gemini_models, groq_models):
         res = _gemini(prompt, search, gemini_models)
         if res is None and not search:
             res = _groq(prompt, groq_models)
+        if res is None and not search:
+            for text in openrouter.chat([{"role": "user", "content": prompt}], 0.9, 6000):
+                try:
+                    res = _parse(text)
+                except Exception as e:  # noqa: BLE001
+                    _log(f"OpenRouter reply not usable: {e}")
+                if res:
+                    break
         if res:
             _log("researched with live Google Search" if search else "generated without live search")
             break
