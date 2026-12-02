@@ -156,6 +156,141 @@ def animate(image, prompt: str, seconds: float, out_path: Path, seed: int):
         return False
 
 
+# ---------- shared runner ----------
+
+def _run(graph, out_node, out_path: Path, timeout):
+    """Queue a graph, wait, and save its first output file. Returns True on success."""
+    t0 = time.time()
+    r = requests.post(f"{COMFY}/prompt", json={"prompt": graph}, timeout=30)
+    r.raise_for_status()
+    body = r.json()
+    if body.get("node_errors"):
+        print(f"  ComfyUI workflow error {body['node_errors']}")
+        return False
+    pid = body["prompt_id"]
+    entry = None
+    while time.time() - t0 < timeout:
+        time.sleep(2)
+        h = requests.get(f"{COMFY}/history/{pid}", timeout=15).json()
+        if pid in h:
+            entry = h[pid]
+            break
+    if not entry:
+        requests.post(f"{COMFY}/interrupt", timeout=10)
+        print(f"  ComfyUI job timed out after {timeout}s")
+        return False
+    if entry.get("status", {}).get("status_str") != "success":
+        print(f"  ComfyUI job failed ({entry.get('status', {}).get('status_str')})")
+        return False
+    outs = entry.get("outputs", {}).get(out_node, {})
+    files = next((v for v in outs.values() if isinstance(v, list) and v and isinstance(v[0], dict) and "filename" in v[0]), None)
+    if not files:
+        print("  ComfyUI job produced no file")
+        return False
+    f = files[0]
+    v = requests.get(f"{COMFY}/view", params={"filename": f["filename"], "subfolder": f.get("subfolder", ""),
+                                              "type": f.get("type", "output")}, timeout=120)
+    v.raise_for_status()
+    out_path.write_bytes(v.content)
+    return len(v.content) > 5000
+
+
+def _has_model(folder, name):
+    try:
+        return name in requests.get(f"{COMFY}/models/{folder}", timeout=5).json()
+    except Exception:
+        return False
+
+
+# ---------- consistent host: Qwen Image Edit 2511 places the reference character in each shot ----------
+
+QWEN_EDIT = os.getenv("QWEN_EDIT_UNET", "qwen_image_edit_2511_int8_convrot.safetensors")
+QWEN_TE = "qwen_2.5_vl_7b_fp8_scaled.safetensors"
+QWEN_VAE = "qwen_image_vae.safetensors"
+QWEN_LORA = "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+_host_uploads = {}
+
+
+def host_ready():
+    return _has_model("diffusion_models", QWEN_EDIT) and _has_model("loras", QWEN_LORA)
+
+
+def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int):
+    """Keyframe with the exact reference character placed into the scene. Never raises."""
+    try:
+        if ref not in _host_uploads:
+            _host_uploads[ref] = _upload(ref)
+        prompt = (f"Keep this exact character: same face, hair, glasses, outfit, colors and proportions. "
+                  f"Place him in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
+                  f"Full vertical 9:16 frame, dynamic pose, no text.")
+        g = {
+            "1": {"class_type": "LoadImage", "inputs": {"image": _host_uploads[ref]}},
+            "2": {"class_type": "FluxKontextImageScale", "inputs": {"image": ["1", 0]}},
+            "3": {"class_type": "UNETLoader", "inputs": {"unet_name": QWEN_EDIT, "weight_dtype": "default"}},
+            "4": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["3", 0], "shift": 3.1}},
+            "5": {"class_type": "CFGNorm", "inputs": {"model": ["4", 0], "strength": 1}},
+            "6": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["5", 0], "lora_name": QWEN_LORA, "strength_model": 1}},
+            "7": {"class_type": "CLIPLoader", "inputs": {"clip_name": QWEN_TE, "type": "qwen_image", "device": "default"}},
+            "8": {"class_type": "VAELoader", "inputs": {"vae_name": QWEN_VAE}},
+            "9": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["7", 0], "vae": ["8", 0], "image1": ["2", 0], "prompt": prompt}},
+            "10": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"clip": ["7", 0], "vae": ["8", 0], "image1": ["2", 0], "prompt": ""}},
+            "11": {"class_type": "FluxKontextMultiReferenceLatentMethod", "inputs": {"conditioning": ["9", 0], "reference_latents_method": "index_timestep_zero"}},
+            "12": {"class_type": "FluxKontextMultiReferenceLatentMethod", "inputs": {"conditioning": ["10", 0], "reference_latents_method": "index_timestep_zero"}},
+            "13": {"class_type": "VAEEncode", "inputs": {"pixels": ["2", 0], "vae": ["8", 0]}},
+            "14": {"class_type": "KSampler", "inputs": {"model": ["6", 0], "positive": ["11", 0], "negative": ["12", 0],
+                   "latent_image": ["13", 0], "seed": seed, "steps": 4, "cfg": 1, "sampler_name": "euler",
+                   "scheduler": "simple", "denoise": 1}},
+            "15": {"class_type": "VAEDecode", "inputs": {"samples": ["14", 0], "vae": ["8", 0]}},
+            "16": {"class_type": "SaveImage", "inputs": {"images": ["15", 0], "filename_prefix": "jarvis/key"}},
+        }
+        return _run(g, "16", out_path, 300)
+    except Exception as e:
+        print(f"  host keyframe error ({e})")
+        return False
+
+
+# ---------- background music: ACE-Step 1.5 XL Turbo ----------
+
+ACE_UNET = "acestep_v1.5_xl_turbo_bf16.safetensors"
+
+
+def music_ready():
+    return _has_model("diffusion_models", ACE_UNET)
+
+
+def compose_music(description: str, seconds: float, out_path: Path, seed: int):
+    """Original instrumental bed for the whole video. Never raises."""
+    try:
+        secs = int(min(max(seconds + 3, 30), 120))
+        tags = f"{description.strip().rstrip('.')}, instrumental, no vocals, background score for narration"
+        g = {
+            "1": {"class_type": "UNETLoader", "inputs": {"unet_name": ACE_UNET, "weight_dtype": "default"}},
+            "2": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["1", 0], "shift": 3, "sampling": "flow"}},
+            "3": {"class_type": "DualCLIPLoader", "inputs": {"clip_name1": "qwen_0.6b_ace15.safetensors",
+                  "clip_name2": "qwen_4b_ace15.safetensors", "type": "ace", "device": "default"}},
+            "4": {"class_type": "VAELoader", "inputs": {"vae_name": "ace_1.5_vae.safetensors"}},
+            "5": {"class_type": "TextEncodeAceStepAudio1.5", "inputs": {"clip": ["3", 0], "tags": tags,
+                  "lyrics": "[Instrumental]", "seed": seed, "bpm": 100, "duration": secs, "timesignature": "4",
+                  "language": "en", "keyscale": "C major", "generate_audio_codes": True, "cfg_scale": 2,
+                  "temperature": 0.85, "top_p": 0.9, "top_k": 0, "min_p": 0}},
+            "6": {"class_type": "ConditioningZeroOut", "inputs": {"conditioning": ["5", 0]}},
+            "7": {"class_type": "EmptyAceStep1.5LatentAudio", "inputs": {"seconds": secs, "batch_size": 1}},
+            "8": {"class_type": "KSampler", "inputs": {"model": ["2", 0], "positive": ["5", 0], "negative": ["6", 0],
+                  "latent_image": ["7", 0], "seed": seed, "steps": 8, "cfg": 1, "sampler_name": "euler",
+                  "scheduler": "simple", "denoise": 1}},
+            "9": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["8", 0], "vae": ["4", 0]}},
+            "10": {"class_type": "SaveAudioAdvanced", "inputs": {"audio": ["9", 0], "filename_prefix": "jarvis/music",
+                   "format": "mp3", "format.quality": "V0"}},
+        }
+        ok = _run(g, "10", out_path, 600)
+        if ok:
+            print(f"  music: {secs}s instrumental ({description[:60]})")
+        return ok
+    except Exception as e:
+        print(f"  music error ({e})")
+        return False
+
+
 def shot_prompt(scene, style, host):
     """Director's prompt for one shot: look, host, action and camera, then the scene."""
     look = ANIM_STYLE.get(style, ANIM_STYLE["cartoon"])
@@ -166,7 +301,7 @@ def shot_prompt(scene, style, host):
     return ". ".join(p for p in parts if p)
 
 
-def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="cartoon", host=""):
+def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="cartoon", host="", host_ref=None):
     """Replace still images in `media` with Wan clips where possible.
 
     media: list of (kind, path) from fetch_media. Stock videos are left alone.
@@ -175,6 +310,8 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
     if not available():
         return media
     out_dir.mkdir(parents=True, exist_ok=True)
+    use_ref = bool(host_ref and Path(host_ref).exists() and host_ready())
+    print(f"  Wan: host reference {'ON (' + str(host_ref) + ')' if use_ref else 'off'}")
     fails = 0
     result = list(media)
     for i, (kind, path) in enumerate(media):
@@ -186,8 +323,13 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
         scene = scenes[i] if i < len(scenes) and isinstance(scenes[i], dict) else {"prompt": str(scenes[i]) if i < len(scenes) else ""}
         prompt = shot_prompt(scene, style, host)
         clip = out_dir / f"wan_{i:02d}.mp4"
-        print(f"  shot {i+1}: Wan2.2 {WAN_MODE}, {durations[i]:.1f}s")
-        if animate(path if WAN_MODE == "i2v" else None, prompt, durations[i], clip, seed + i):
+        start = path if WAN_MODE == "i2v" else None
+        if use_ref and scene.get("host"):
+            key = out_dir / f"key_{i:02d}.png"
+            if place_host(Path(host_ref), scene.get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i):
+                start = key
+        print(f"  shot {i+1}: Wan2.2 {'from host keyframe' if start and 'key_' in str(start) else WAN_MODE}, {durations[i]:.1f}s")
+        if animate(start, prompt, durations[i], clip, seed + i):
             result[i] = ("wan", clip)
             fails = 0
         else:

@@ -45,6 +45,8 @@ CTA = {
 }
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
+# Background music level under the voice (before ducking).
+MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.22"))
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
@@ -237,6 +239,7 @@ IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, number
   point, react with big expressions, objects burst, spin, fall or transform. Give each shot one camera move and vary
   them across the video (tracking shot, fast push-in, whip pan, crane up, orbit, dolly out). Keep "motion" in English.
 - The last segment's motion shows the host waving at the camera with a big smile.
+- Set "host" to true when the host is on screen in that shot (at least the first, last and about half of the shots), false otherwise.
 - Do NOT write a call to action (follow, like, subscribe). One is added automatically after your last line.
 """.format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"])
 
@@ -249,9 +252,11 @@ Return ONLY valid JSON, no markdown fences:
       "narration": "1-2 spoken sentences, 11-14 words, conversational, no emojis",
       "image": "one concrete cartoon scene that shows exactly what this narration says",
       "motion": "the ANIMATION for this shot, in English, about 25 words: what the host or subject DOES with big continuous action verbs, plus one camera move",
+      "host": true,
       "search": "1 to 2 simple concrete nouns for a stock footage fallback"
     }
   ],
+  "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the topic",
   "description": "2-3 sentences with #shorts",
   "tags": ["tag1","tag2","tag3","tag4","tag5"]
 }
@@ -341,7 +346,7 @@ def valid_single(d):
         if not narr or not img:
             return False
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
-                      "motion": str(s.get("motion", "")).strip()})
+                      "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False))})
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
         return False
@@ -349,7 +354,8 @@ def valid_single(d):
         return False
     clean[-1]["narration"] = clean[-1]["narration"].rstrip() + " " + CTA.get(LANG, CTA["en"])
     d["narration"] = " ".join(s["narration"] for s in clean)
-    d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"]} for s in clean]
+    d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"]} for s in clean]
+    d["music"] = str(d.get("music", "")).strip() or "light cinematic documentary score, curious mood, soft piano and strings"
     d["weights"] = [len(s["narration"].split()) for s in clean]
     d.setdefault("description", "")
     d.setdefault("tags", [])
@@ -863,7 +869,7 @@ def scene_durations(n, total, weights):
     return [total / n] * n
 
 
-def render_video(media, audio, narration, out_mp4, title, weights=None):
+def render_video(media, audio, narration, out_mp4, title, weights=None, music=None):
     dur = audio_duration(audio)
     total = dur + 0.6
     durs = scene_durations(len(media), total, weights)
@@ -924,10 +930,24 @@ def render_video(media, audio, narration, out_mp4, title, weights=None):
     ass_escaped = ass_path.resolve().as_posix().replace(":", "\\:")
 
     OUT.mkdir(parents=True, exist_ok=True)
+    if music and Path(music).exists():
+        # Music bed: quiet, ducked under the voice (sidechain), faded in and out.
+        fade_out = max(total - 2.5, 0)
+        audio_args = [
+            "-stream_loop", "-1", "-i", str(music),
+            "-filter_complex",
+            f"[1:a]asplit=2[v1][v2];"
+            f"[2:a]volume={MUSIC_VOLUME},afade=t=in:d=1.5,afade=t=out:st={fade_out:.2f}:d=2.5[m];"
+            f"[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=500[md];"
+            f"[v2][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+            "-map", "0:v", "-map", "[a]",
+        ]
+    else:
+        audio_args = ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
     sh([
-        "ffmpeg", "-y", "-i", str(silent), "-i", str(audio),
+        "ffmpeg", "-y", "-i", str(silent), "-i", str(audio), *audio_args[:4 if music and Path(music).exists() else 0],
         "-vf", f"ass='{ass_escaped}'",
-        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+        *audio_args[4 if music and Path(music).exists() else 0:],
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
         "-c:a", "aac", "-b:a", "192k",
         "-shortest", "-movflags", "+faststart",
@@ -999,15 +1019,21 @@ def main():
             print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
 
             print("[2/4] scenes")
+            music = None
             media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
             if VIDEO_ENGINE == "wan":
                 durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
                 media = comfy_wan.animate_scenes(media, data["scenes"], durs, WORK / "wan", random.randint(1, 999999),
-                                                  style=STYLE, host=STYLES[STYLE]["host"])
+                                                  style=STYLE, host=STYLES[STYLE]["host"],
+                                                  host_ref=Path("assets") / f"host_{STYLE}.png")
+                if comfy_wan.music_ready():
+                    music = WORK / "music.mp3"
+                    if not comfy_wan.compose_music(data.get("music", ""), audio_duration(audio), music, random.randint(1, 999999)):
+                        music = None
 
             print("[3/4] render")
             video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
-            render_video(media, audio, data["narration"], video, data["title"], data.get("weights"))
+            render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music)
         except (Exception, SystemExit) as e:
             print(f"Render failed: {e}")
             failures.append(f"video {idx}: render failed")
