@@ -2,9 +2,10 @@ name: Jarvis day (PC - render at 1 AM, post all day)
 
 # The PC's whole day in one job (tools/pc_day.sh):
 #  - starts in the evening and waits until exactly 1:00 AM Mountain
-#  - renders the day's 8 animated duo videos in posting order (done by about 9:45 AM)
-#  - closes ComfyUI and VoiceStudio when rendering ends (9:50 AM at the latest)
-#  - posts every slot at its exact time (still-image version if a video isn't ready)
+#  - renders all of the day's 8 animated duo videos in posting order (about 65 min each)
+#  - closes ComfyUI and VoiceStudio as soon as the last video is finished
+#  - posts every slot at its exact time; if a video isn't finished yet it waits and posts
+#    it late (only animated videos, never the still-image version)
 # GitHub can start scheduled runs hours late, so this starts early (two crons; the second
 # exits if the first already has the day) and the job itself waits for 1:00 AM.
 # pc-post.yml and the GitHub-hosted Daily Reel runs stay as backups for days this doesn't run.
