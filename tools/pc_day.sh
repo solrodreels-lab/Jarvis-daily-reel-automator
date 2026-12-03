@@ -7,9 +7,9 @@
 #  3. Closes ComfyUI and VoiceStudio on Windows as soon as the last video is finished,
 #     so the PC is back to normal. Ubuntu and this runner stay on.
 #  4. Posts every slot at its exact time all day (a background poster), from a separate
-#     copy of the repo so it never touches the render's files. Only animated videos are
-#     posted: if a slot's video isn't finished yet, the poster waits for it and posts it
-#     late. No still-image videos.
+#     copy of the repo so it never touches the render's files. If a slot's video isn't
+#     finished yet, the poster waits for it and posts it late. A slot is never skipped:
+#     if a render failed, that slot gets the quick still-image version.
 #  Each posted slot is written to pc_slots.txt first, so the GitHub-hosted backups and
 #  pc-post.yml skip it.
 set -u
@@ -91,7 +91,8 @@ poster() {
     if ! ls "$q"/*.mp4 >/dev/null 2>&1; then log "poster: $mark video not finished yet - waiting for it"; fi
     while ! ls "$q"/*.mp4 >/dev/null 2>&1 && [ ! -e "$RENDER_DONE" ]; do sleep 30; done
     if ! ls "$q"/*.mp4 >/dev/null 2>&1; then
-      echo "::warning::No animated video for $mark (its render failed) - nothing posted for this slot"; continue
+      # never skip a slot: no animated video (its render failed) -> post the quick still-image version
+      echo "::warning::No animated video for $mark (its render failed) - posting the quick version so the slot isn't missed"
     fi
     log "poster: posting $mark ($style)"
     ( use_lang $lang
@@ -122,7 +123,7 @@ fi
 
 if true; then
   if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
-    echo "::error::ComfyUI isn't running on the PC - no animated videos tonight, so nothing gets posted today"
+    echo "::error::ComfyUI isn't running on the PC - no animated videos tonight; slots get the quick version"
   else
     curl -sf http://127.0.0.1:3900/engines/tts > /dev/null || echo "::warning::VoiceStudio isn't running - videos get one Piper voice"
     log "Rendering starts"
