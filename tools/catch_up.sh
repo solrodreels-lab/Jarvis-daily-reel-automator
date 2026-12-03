@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Catch-up poster: posts EVERY slot of today whose time has passed and that isn't in
+# pc_slots.txt yet, however late it is. Used by pc_day.sh (every few minutes all day)
+# and by pc-post.yml (each scheduled or manual run), so a finished video is never skipped.
+#
+#  - A slot is posted from the queue (the animated video). If its video isn't in the queue:
+#      * tonight's render is still running  -> wait, a later sweep posts it
+#      * the render finished, failed or never ran -> post the quick still-image version
+#  - Two posts on the same language are kept at least POST_GAP_MIN minutes apart.
+#  - Run from a checkout of the repo; needs the same env as pc_day.sh (POLL_EN, YT_RT_EN, BUF_EN, ...).
+#  - Exit code 0; prints how many of today's slots are still open as "OPEN=<n>" on the last line.
+set -u
+cd "$(dirname "$0")/.."
+PY="${PY:-$PWD/.venv/bin/python}"
+QUEUE_DIR="${QUEUE_DIR:-/mnt/g/Jarvis Wan2.2/queue}"; export QUEUE_DIR
+GAP=$(( ${POST_GAP_MIN:-20} * 60 ))
+MT=America/Denver; ET=America/New_York
+now() { date +%s; }
+log() { echo "[$(TZ=$MT date +%H:%M:%S)] $*"; }
+DAY_MT=$(TZ=$MT date +%F)
+
+# one sweep at a time (pc_day.sh and pc-post.yml can overlap)
+exec 9>/tmp/jarvis-post.lock
+if ! flock -n 9; then log "another poster is running - leaving it to that one"; echo "OPEN=?"; exit 0; fi
+
+use_lang() {
+  export LANGUAGE=$1
+  if [ "$1" = es ]; then
+    export POLLINATIONS_API_KEY="${POLL_ES:-}" YT_REFRESH_TOKEN="${YT_RT_ES:-}" BUFFER_API_KEY="${BUF_ES:-}" \
+      BUFFER_INSTAGRAM_ID="${BUF_IG_ES:-}" BUFFER_TIKTOK_ID="${BUF_TT_ES:-}" BUFFER_YOUTUBE_ID="${BUF_YT_ES:-}"
+  else
+    export POLLINATIONS_API_KEY="${POLL_EN:-}" YT_REFRESH_TOKEN="${YT_RT_EN:-}" BUFFER_API_KEY="${BUF_EN:-}" \
+      BUFFER_INSTAGRAM_ID="${BUF_IG_EN:-}" BUFFER_TIKTOK_ID="${BUF_TT_EN:-}" BUFFER_YOUTUBE_ID="${BUF_YT_EN:-}"
+  fi
+}
+push_retry() { for i in 1 2 3 4 5; do git pull --rebase -q < /dev/null && git push -q && return 0; sleep $((i * 5)); done; return 1; }
+
+langs="en"; [ -n "${ES_READY:-}" ] && langs="es en"
+# today's slots that are due: "<epoch> <date> <lang> <style> <hour>", oldest first
+SLOTS=$(
+  for lang in $langs; do
+    tz=$MT; [ "$lang" = es ] && tz=$ET
+    d=$(TZ=$tz date +%F)
+    for h in 8 12 16 20; do
+      style=blocky; { [ $h = 8 ] || [ $h = 16 ]; } && style=cartoon
+      echo "$(TZ=$tz date -d "$d $(printf %02d $h):00" +%s) $d $lang $style $h"
+    done
+  done | sort -n
+)
+render_running() {  # tonight's render started (day marker) but hasn't finished (no done marker)
+  [ -e "$QUEUE_DIR/.day_$DAY_MT" ] && [ ! -e "$QUEUE_DIR/.render_done_$DAY_MT" ]
+}
+
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+declare -A last
+open=0
+while read -r -u 3 e d lang style h; do
+  [ -z "$e" ] && continue
+  mark="$d $h $lang"
+  git pull --rebase -q < /dev/null || true
+  grep -q "^$mark " pc_slots.txt 2>/dev/null && continue          # already posted
+  if [ "$(now)" -lt "$e" ]; then open=$((open + 1)); continue; fi  # not due yet
+  q="$QUEUE_DIR/${lang}_${style}"
+  if ! ls "$q"/*.mp4 >/dev/null 2>&1; then
+    if render_running; then log "$mark: video still rendering - will post it as soon as it's ready"; open=$((open + 1)); continue; fi
+    echo "::warning::No animated video for $mark - posting the quick still-image version so the slot isn't missed"
+  fi
+  wait_s=$(( ${last[$lang]:-0} + GAP - $(now) ))
+  if [ "$wait_s" -gt 0 ]; then log "$mark: waiting $((wait_s / 60)) min so $lang posts stay ${GAP}s apart"; sleep "$wait_s"; fi
+  late=$(( ($(now) - e) / 60 ))
+  echo "$mark pc" >> pc_slots.txt
+  tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
+  git add pc_slots.txt && git commit -qm "PC posting $mark" && push_retry
+  log "posting $mark ($style), $late min after its slot"
+  ( use_lang "$lang"
+    VIDEO_STYLE=$style POST_FROM_QUEUE=1 VIDEO_ENGINE=wan DUO=1 REEL_MODE=topics VIDEOS_PER_RUN=1 YT_PRIVACY=public \
+      timeout 3000 "$PY" main.py < /dev/null ) || echo "::warning::post $mark had a problem (see log above)"
+  last[$lang]=$(now)
+  if [ -n "$(git status --porcelain used_topics*.txt trending*.txt 2>/dev/null)" ]; then
+    git add used_topics*.txt trending*.txt 2>/dev/null; git commit -qm "Update topic history (PC $mark)"; push_retry
+  fi
+done 3<<< "$SLOTS"
+echo "OPEN=$open"

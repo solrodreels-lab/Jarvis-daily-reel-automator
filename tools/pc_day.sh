@@ -6,10 +6,10 @@
 #     first) into G:\Jarvis Wan2.2\queue, however long it takes (about 65 min each).
 #  3. Closes ComfyUI and VoiceStudio on Windows as soon as the last video is finished,
 #     so the PC is back to normal. Ubuntu and this runner stay on.
-#  4. Posts every slot at its exact time all day (a background poster), from a separate
-#     copy of the repo so it never touches the render's files. If a slot's video isn't
-#     finished yet, the poster waits for it and posts it late. A slot is never skipped:
-#     if a render failed, that slot gets the quick still-image version.
+#  4. Posts every slot all day (a background poster running tools/catch_up.sh every 2 min),
+#     from a separate copy of the repo so it never touches the render's files. A slot whose
+#     time has passed is posted as soon as its video is ready, however late. A slot is never
+#     skipped: if a render failed, that slot gets the quick still-image version.
 #  Each posted slot is written to pc_slots.txt first, so the GitHub-hosted backups and
 #  pc-post.yml skip it.
 set -u
@@ -75,34 +75,17 @@ rm -rf "$POSTDIR"; mkdir -p "$POSTDIR"
 tar --exclude=./.venv --exclude=./work --exclude=./output -cf - . | tar -xf - -C "$POSTDIR"
 
 poster() {
+  # Catch-up sweeps all day (tools/catch_up.sh): every due slot that isn't posted yet goes
+  # out, however late, from the queue. A slot is never skipped.
   cd "$POSTDIR"
-  git config user.name "github-actions[bot]"
-  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  while read -r -u 3 e lang style h; do
-    while [ "$(now)" -lt "$e" ]; do sleep 20; done
-    mark="$DAY $h $lang"
-    git pull --rebase -q < /dev/null || true
-    if grep -q "^$mark " pc_slots.txt 2>/dev/null; then log "poster: $mark already posted - skipping"; continue; fi
-    echo "$mark pc" >> pc_slots.txt
-    tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
-    git add pc_slots.txt && git commit -qm "PC posting $mark" && push_retry
-    # only animated videos: wait for this slot's video if it isn't finished yet
-    q="$QUEUE_DIR/${lang}_${style}"
-    if ! ls "$q"/*.mp4 >/dev/null 2>&1; then log "poster: $mark video not finished yet - waiting for it"; fi
-    while ! ls "$q"/*.mp4 >/dev/null 2>&1 && [ ! -e "$RENDER_DONE" ]; do sleep 30; done
-    if ! ls "$q"/*.mp4 >/dev/null 2>&1; then
-      # never skip a slot: no animated video (its render failed) -> post the quick still-image version
-      echo "::warning::No animated video for $mark (its render failed) - posting the quick version so the slot isn't missed"
-    fi
-    log "poster: posting $mark ($style)"
-    ( use_lang $lang
-      VIDEO_STYLE=$style POST_FROM_QUEUE=1 VIDEO_ENGINE=wan DUO=1 REEL_MODE=topics VIDEOS_PER_RUN=1 YT_PRIVACY=public \
-        timeout 3000 "$PY" main.py < /dev/null ) || echo "::warning::post $mark had a problem (see log above)"
-    if [ -n "$(git status --porcelain used_topics*.txt trending*.txt 2>/dev/null)" ]; then
-      git add used_topics*.txt trending*.txt 2>/dev/null; git commit -qm "Update topic history (PC $mark)"; push_retry
-    fi
-  done 3<<< "$SLOTS"
-  log "poster: all of today's slots are done"
+  local stop; stop=$(TZ=$MT date -d "$DAY 23:59" +%s)
+  while [ "$(now)" -lt "$stop" ]; do
+    out=$(PY="$PY" bash tools/catch_up.sh 2>&1); echo "$out" | grep -v '^OPEN=' || true
+    open=$(echo "$out" | sed -n 's/^OPEN=//p' | tail -1)
+    if [ "$open" = "0" ]; then log "poster: all of today's slots are posted"; return; fi
+    sleep 120
+  done
+  log "poster: day over"
 }
 poster > "$REPO/poster.log" 2>&1 &
 POSTER=$!

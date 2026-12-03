@@ -1,15 +1,13 @@
 name: Post from PC (animated duo)
 
-# Posting slots run on the PC runner (WSL Ubuntu on zangetsu, label "wan").
-# It posts the oldest pre-rendered animated video for the slot's language +
-# style from G:\Jarvis Wan2.2\queue; if the queue is empty it makes a quick
-# still-image video instead so the slot is never missed.
-#
-# It writes "<date> <hour> <lang>" to pc_slots.txt first. The GitHub-hosted
-# Daily Reel workflows run 45 minutes later as a backup and only post when that
-# line is missing (PC off, asleep, or offline). A run that starts more than
-# 3 hours late does nothing, and a slot already listed in pc_slots.txt (posted by
-# pc-day.yml or a backup) is skipped, so a slot never posts twice.
+# Catch-up posting on the PC runner (WSL Ubuntu on zangetsu, label "wan").
+# Every run (scheduled or manual) runs tools/catch_up.sh: it posts EVERY slot of
+# today whose time has passed and that isn't in pc_slots.txt yet, however late,
+# from G:\Jarvis Wan2.2\queue (the animated videos). A slot is never skipped: if
+# its video doesn't exist and no render is running, it gets the quick still-image
+# version. Posts on the same language stay 20+ minutes apart.
+# The GitHub-hosted Daily Reel workflows are the last resort: they run 3 hours
+# after each slot and only post if the slot still isn't in pc_slots.txt (PC off).
 
 on:
   schedule:
@@ -31,6 +29,7 @@ on:
     - cron: "37 20 * * *"
     - cron: "37 1 * * *"
     - cron: "37 0 * * *"
+  workflow_dispatch:   # "Run workflow" = post everything that's overdue right now
 
 permissions:
   contents: write
@@ -42,101 +41,41 @@ concurrency:
 jobs:
   post:
     runs-on: [self-hosted, linux, wan]
-    timeout-minutes: 50
+    timeout-minutes: 300
 
     steps:
-      - name: Work out the slot (and skip if this run started too late)
-        id: slot
-        env:
-          ES_READY: ${{ secrets.YT_REFRESH_TOKEN_ES }}${{ secrets.BUFFER_KEY_ES }}
-        run: |
-          sched="${{ github.event.schedule }}"
-          min=$(echo "$sched" | awk '{print $1}'); hour=$(echo "$sched" | awk '{print $2}')
-          if [ "$min" = "7" ]; then lang=en; tz=America/Denver; else lang=es; tz=America/New_York; fi
-          offset=$(TZ=$tz date +%z | cut -c2-3 | sed 's/^0//')
-          local=$(( (hour - offset + 24) % 24 ))
-          if [ "$lang" = "es" ] && [ -z "$ES_READY" ]; then
-            echo "::notice::Spanish accounts not set up - skipping."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          case "$local" in
-            8|16) style=cartoon ;;
-            12|20) style=blocky ;;
-            *) echo "Not this season's cron for $lang - skipping."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
-          esac
-          # minutes since the scheduled time (UTC)
-          now=$(date -u +%s); due=$(date -u -d "$(date -u +%F) $hour:$min" +%s)
-          [ $due -gt $now ] && due=$((due - 86400))
-          late=$(( (now - due) / 60 ))
-          echo "slot: $lang $style at $local:00 local, started $late min late"
-          if [ $late -gt 180 ]; then
-            echo "::notice::Started $late min late - too late for this slot. Skipping."
-            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          # skip if this slot was already posted (by pc-day.yml or a GitHub backup)
-          mark="$(TZ=$tz date -d "-$late min" +%F) $local $lang"
-          if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
-               "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
-            echo "::notice::$mark was already posted - skipping."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          echo "run=true" >> "$GITHUB_OUTPUT"
-          echo "lang=$lang" >> "$GITHUB_OUTPUT"; echo "style=$style" >> "$GITHUB_OUTPUT"
-          echo "mark=$mark" >> "$GITHUB_OUTPUT"
-
       - name: Checkout
-        if: steps.slot.outputs.run == 'true'
         uses: actions/checkout@v4
 
-      - name: Claim the slot (tells the GitHub backup not to post)
-        if: steps.slot.outputs.run == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "${{ steps.slot.outputs.mark }} pc" >> pc_slots.txt
-          tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
-          git add pc_slots.txt && git commit -m "PC posting ${{ steps.slot.outputs.mark }}"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-
       - name: Install Python dependencies
-        if: steps.slot.outputs.run == 'true'
         run: |
           python3 -m venv .venv
           .venv/bin/pip install -q -r requirements.txt
 
-      - name: Post the next video
-        if: steps.slot.outputs.run == 'true'
+      - name: Post every overdue slot (catch-up)
         env:
-          LANGUAGE: ${{ steps.slot.outputs.lang }}
-          VIDEO_STYLE: ${{ steps.slot.outputs.style }}
-          POST_FROM_QUEUE: "1"
+          ES_READY: ${{ secrets.YT_REFRESH_TOKEN_ES }}${{ secrets.BUFFER_KEY_ES }}
           QUEUE_DIR: /mnt/g/Jarvis Wan2.2/queue
-          VIDEO_ENGINE: wan
-          DUO: "1"
           VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
           WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
-          REEL_MODE: topics
-          VIDEOS_PER_RUN: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          POLLINATIONS_API_KEY: ${{ steps.slot.outputs.lang == 'es' && secrets.POLLINATIONS_KEY_ES || secrets.SHOCKED }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ steps.slot.outputs.lang == 'es' && secrets.YT_REFRESH_TOKEN_ES || secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: public
-          BUFFER_API_KEY: ${{ steps.slot.outputs.lang == 'es' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
-          BUFFER_INSTAGRAM_ID: ${{ steps.slot.outputs.lang == 'es' && secrets.BUFFER_INSTAGRAM_ID_ES || secrets.BUFFER_INSTAGRAM_ID }}
-          BUFFER_TIKTOK_ID: ${{ steps.slot.outputs.lang == 'es' && secrets.BUFFER_TIKTOK_ID_ES || secrets.BUFFER_TIKTOK_ID }}
-          BUFFER_YOUTUBE_ID: ${{ steps.slot.outputs.lang == 'es' && secrets.BUFFER_YOUTUBE_ID_ES || secrets.BUFFER_YOUTUBE_ID }}
           MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
-        run: .venv/bin/python main.py
-
-      - name: Save topic history
-        if: always() && steps.slot.outputs.run == 'true'
-        run: |
-          if [ -n "$(git status --porcelain used_topics*.txt trending*.txt 2>/dev/null)" ]; then
-            git add used_topics*.txt trending*.txt 2>/dev/null || true
-            git commit -m "Update topic history (PC)"
-            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-          fi
+          POLL_EN: ${{ secrets.SHOCKED }}
+          POLL_ES: ${{ secrets.POLLINATIONS_KEY_ES }}
+          YT_RT_EN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_RT_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+          BUF_EN: ${{ secrets.BUFFER_KEY }}
+          BUF_ES: ${{ secrets.BUFFER_KEY_ES }}
+          BUF_IG_EN: ${{ secrets.BUFFER_INSTAGRAM_ID }}
+          BUF_IG_ES: ${{ secrets.BUFFER_INSTAGRAM_ID_ES }}
+          BUF_TT_EN: ${{ secrets.BUFFER_TIKTOK_ID }}
+          BUF_TT_ES: ${{ secrets.BUFFER_TIKTOK_ID_ES }}
+          BUF_YT_EN: ${{ secrets.BUFFER_YOUTUBE_ID }}
+          BUF_YT_ES: ${{ secrets.BUFFER_YOUTUBE_ID_ES }}
+        run: bash tools/catch_up.sh

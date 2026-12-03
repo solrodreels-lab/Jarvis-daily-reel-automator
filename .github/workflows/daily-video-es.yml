@@ -3,18 +3,17 @@ name: Daily Reel (Español)
 on:
   schedule:
     # 4 videos a day: 8 AM, 12 PM, 4 PM and 8 PM Eastern Time (New York).
-    # BACKUP: runs 45 min after each slot (minute 22 of the next hour) and posts only if
-    # the PC (pc-post.yml) did not.
+    # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (EST, UTC-5) and summer (EDT, UTC-4) cron; the first step lets
     # only the one matching the current Eastern offset proceed.
-    - cron: "22 14 * * *"   # 8 AM EST
-    - cron: "22 13 * * *"   # 8 AM EDT
-    - cron: "22 18 * * *"   # 12 PM EST
-    - cron: "22 17 * * *"   # 12 PM EDT
-    - cron: "22 22 * * *"   # 4 PM EST
-    - cron: "22 21 * * *"   # 4 PM EDT
-    - cron: "22 2 * * *"    # 8 PM EST
-    - cron: "22 1 * * *"    # 8 PM EDT
+    - cron: "40 16 * * *"   # 8 AM EST slot
+    - cron: "40 15 * * *"   # 8 AM EDT slot
+    - cron: "40 20 * * *"   # 12 PM EST slot
+    - cron: "40 19 * * *"   # 12 PM EDT slot
+    - cron: "40 0 * * *"    # 4 PM EST slot
+    - cron: "40 23 * * *"   # 4 PM EDT slot
+    - cron: "40 4 * * *"    # 8 PM EST slot
+    - cron: "40 3 * * *"    # 8 PM EDT slot
   workflow_dispatch:
     inputs:
       style:
@@ -46,7 +45,7 @@ jobs:
             # Use the cron's own hour so a late start still counts once.
             cron_hour=$(echo "${{ github.event.schedule }}" | awk '{print $2}')
             offset=$(TZ=America/New_York date +%z | cut -c2-3 | sed 's/^0//')
-            local=$(( (cron_hour - 1 - offset + 24) % 24 ))  # backup runs in the hour after the slot
+            local=$(( (cron_hour - 3 - offset + 24) % 24 ))  # backup runs 3 h after the slot
             echo "cron hour $cron_hour UTC -> slot $local:00 Eastern (offset -$offset)"
             case "$local" in
               8|16) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
@@ -54,7 +53,7 @@ jobs:
               *) echo "Not this season's slot - skipping."; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
-            mark="$(TZ=America/New_York date -d '-4 hours' +%F) $local es"
+            mark="$(TZ=America/New_York date -d '-6 hours' +%F) $local es"
             if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
                  "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
