@@ -146,7 +146,10 @@ if true; then
 fi
 
 touch "$RENDER_DONE"
-# ComfyUI/VoiceStudio are only needed for rendering: close them as soon as the last video is done
+# ComfyUI/VoiceStudio are only needed for rendering: close them as soon as the last video is done.
+# The Windows task "Jarvis Close Apps" watches for this marker and closes them (calling Windows
+# programs from the runner isn't reliable); the taskkill below is a second try.
+date > "$QUEUE_DIR/.render_done_$DAY"
 close_apps
 
 log "Waiting for the rest of today's posts"
