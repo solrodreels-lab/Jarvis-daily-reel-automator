@@ -269,13 +269,21 @@ def take_from_queue():
 
 
 def finish_queued(data, posted):
-    """Posted -> move to queue/posted. Not posted -> put it back for the next slot."""
+    """Posted (YouTube took it, or Buffer accepted it for any platform) -> delete it from
+    the PC: Buffer keeps its own copy, so the file isn't needed. Nothing went out ->
+    put it back in the queue for the next slot."""
     mp4, meta = Path(data["_video"]), Path(data["_meta"])
-    dest = queue_dir() / ("posted" if posted else "")
+    if posted:
+        for f in (mp4, meta):
+            f.unlink(missing_ok=True)
+        print(f"  posted - deleted {mp4.name} from the PC")
+        return
+    dest = queue_dir()
     dest.mkdir(parents=True, exist_ok=True)
     for f in (mp4, meta):
         if f.exists():
             f.rename(dest / f.name)
+    print(f"  not posted anywhere - {mp4.name} kept in the queue for the next slot")
 
 
 def record_topics(topics):
