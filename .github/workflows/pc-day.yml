@@ -1,0 +1,69 @@
+name: Jarvis day (PC - render at 1 AM, post all day)
+
+# The PC's whole day in one job (tools/pc_day.sh):
+#  - starts in the evening and waits until exactly 1:00 AM Mountain
+#  - renders the day's 8 animated duo videos in posting order (done by about 9:45 AM)
+#  - closes ComfyUI and VoiceStudio when rendering ends (9:50 AM at the latest)
+#  - posts every slot at its exact time (still-image version if a video isn't ready)
+# GitHub can start scheduled runs hours late, so this starts early (two crons; the second
+# exits if the first already has the day) and the job itself waits for 1:00 AM.
+# pc-post.yml and the GitHub-hosted Daily Reel runs stay as backups for days this doesn't run.
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # 9:30 PM MST (10:30 PM MDT)
+    - cron: "30 6 * * *"   # 11:30 PM MST - second try if the first didn't start
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if today's day already started (1 = yes)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pc-day
+  cancel-in-progress: false
+
+jobs:
+  day:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 1440
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Render at 1 AM and post all day
+        env:
+          FORCE: ${{ inputs.force || '0' }}
+          ES_READY: ${{ secrets.YT_REFRESH_TOKEN_ES }}${{ secrets.BUFFER_KEY_ES }}
+          VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
+          WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          POLL_EN: ${{ secrets.SHOCKED }}
+          POLL_ES: ${{ secrets.POLLINATIONS_KEY_ES }}
+          YT_RT_EN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_RT_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+          BUF_EN: ${{ secrets.BUFFER_KEY }}
+          BUF_ES: ${{ secrets.BUFFER_KEY_ES }}
+          BUF_IG_EN: ${{ secrets.BUFFER_INSTAGRAM_ID }}
+          BUF_IG_ES: ${{ secrets.BUFFER_INSTAGRAM_ID_ES }}
+          BUF_TT_EN: ${{ secrets.BUFFER_TIKTOK_ID }}
+          BUF_TT_ES: ${{ secrets.BUFFER_TIKTOK_ID_ES }}
+          BUF_YT_EN: ${{ secrets.BUFFER_YOUTUBE_ID }}
+          BUF_YT_ES: ${{ secrets.BUFFER_YOUTUBE_ID_ES }}
+        run: bash tools/pc_day.sh

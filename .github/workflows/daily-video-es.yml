@@ -54,12 +54,13 @@ jobs:
               *) echo "Not this season's slot - skipping."; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
-            mark="$(TZ=America/New_York date +%F) $local es"
+            mark="$(TZ=America/New_York date -d '-4 hours' +%F) $local es"
             if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
                  "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
               echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
+            echo "mark=$mark" >> "$GITHUB_OUTPUT"
           else
             echo "style=${{ inputs.style || 'cartoon' }}" >> "$GITHUB_OUTPUT"
           fi
@@ -73,6 +74,16 @@ jobs:
       - name: Checkout
         if: steps.ready.outputs.ok == 'true'
         uses: actions/checkout@v4
+
+      - name: Claim the slot (so the PC doesn't post it too)
+        if: steps.ready.outputs.ok == 'true' && steps.ready.outputs.mark != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "${{ steps.ready.outputs.mark }} backup" >> pc_slots.txt
+          tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
+          git add pc_slots.txt && git commit -m "Backup posting ${{ steps.ready.outputs.mark }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
 
       - name: Set up Python
         if: steps.ready.outputs.ok == 'true'

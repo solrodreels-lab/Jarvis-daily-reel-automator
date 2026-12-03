@@ -52,3 +52,11 @@ With `VIDEO_ENGINE=wan`, each scene's still image is animated into a short clip 
 - `DRY_RUN=1` renders without uploading or cross-posting.
 - Test: Actions > "Wan2.2 test video (PC runner)" > Run workflow. The video is attached to the run.
 - Runner setup: `tools/setup_wan_runner.sh <token>` inside WSL Ubuntu.
+
+## Nightly PC schedule (pc-day.yml)
+- One job a day on the PC runner (`tools/pc_day.sh`). It starts in the evening (9:30 PM and 11:30 PM Mountain crons, because GitHub can start scheduled runs hours late) and waits until exactly **1:00 AM Mountain**.
+- It renders the day's 8 animated duo videos in posting order (Spanish 8 AM Eastern = 6 AM Mountain first). No new render starts after 8:40 AM, and a running one is stopped at 9:45 AM.
+- When rendering ends it closes ComfyUI and VoiceStudio on Windows (9:50 AM at the latest). Ubuntu and the runner stay on.
+- A background poster posts every slot at its exact time from a separate copy of the repo. A slot with no rendered video gets the quick still-image version.
+- Every post (PC or backup) is written to `pc_slots.txt` first, so a slot never posts twice. `pc-post.yml` and the GitHub-hosted Daily Reel runs remain backups for days the PC job doesn't run.
+- On the PC, `G:\Jarvis Wan2.2\autostart\Jarvis Night Mode.bat` gets everything ready for the night.

@@ -6,9 +6,8 @@ name: Render ahead (PC runner)
 # gets two. Never posts. Stops starting new videos at 5:00 AM Mountain so the
 # PC is free for the first posting slot (6:37 AM Mountain = 8:37 AM Eastern).
 
+# Manual only now: pc-day.yml does the nightly render at 1 AM.
 on:
-  schedule:
-    - cron: "15 5 * * *"   # 10:15 PM MST (11:15 PM MDT)
   workflow_dispatch:
     inputs:
       target:

@@ -35,6 +35,7 @@ jobs:
     outputs:
       run: ${{ steps.check.outputs.run }}
       style: ${{ steps.check.outputs.style }}
+      mark: ${{ steps.check.outputs.mark }}
     steps:
       - name: Check this is an 8 AM / 12 PM / 4 PM / 8 PM Mountain slot
         id: check
@@ -50,13 +51,14 @@ jobs:
           echo "cron hour $cron_hour UTC -> $local Denver (offset -$offset)"
           if [ "$local" = "8" ] || [ "$local" = "12" ] || [ "$local" = "16" ] || [ "$local" = "20" ]; then
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
-            mark="$(TZ=America/Denver date +%F) $local en"
+            mark="$(TZ=America/Denver date -d '-4 hours' +%F) $local en"
             if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
                  "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
               echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
             echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "mark=$mark" >> "$GITHUB_OUTPUT"
             # Fixed style per slot: 8 AM + 4 PM cartoon, 12 PM + 8 PM blocky
             if [ "$local" = "8" ] || [ "$local" = "16" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
           else
@@ -72,6 +74,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Claim the slot (so the PC doesn't post it too)
+        if: needs.gate.outputs.mark != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "${{ needs.gate.outputs.mark }} backup" >> pc_slots.txt
+          tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
+          git add pc_slots.txt && git commit -m "Backup posting ${{ needs.gate.outputs.mark }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
 
       - name: Set up Python
         uses: actions/setup-python@v5

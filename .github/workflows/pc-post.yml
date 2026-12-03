@@ -8,7 +8,8 @@ name: Post from PC (animated duo)
 # It writes "<date> <hour> <lang>" to pc_slots.txt first. The GitHub-hosted
 # Daily Reel workflows run 45 minutes later as a backup and only post when that
 # line is missing (PC off, asleep, or offline). A run that starts more than
-# 40 minutes late (PC came back online) does nothing, so a slot never posts twice.
+# 3 hours late does nothing, and a slot already listed in pc_slots.txt (posted by
+# pc-day.yml or a backup) is skipped, so a slot never posts twice.
 
 on:
   schedule:
@@ -67,13 +68,19 @@ jobs:
           [ $due -gt $now ] && due=$((due - 86400))
           late=$(( (now - due) / 60 ))
           echo "slot: $lang $style at $local:00 local, started $late min late"
-          if [ $late -gt 40 ]; then
-            echo "::notice::Started $late min late - the GitHub backup handles this slot. Skipping."
+          if [ $late -gt 180 ]; then
+            echo "::notice::Started $late min late - too late for this slot. Skipping."
             echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # skip if this slot was already posted (by pc-day.yml or a GitHub backup)
+          mark="$(TZ=$tz date -d "-$late min" +%F) $local $lang"
+          if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+               "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
+            echo "::notice::$mark was already posted - skipping."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
           echo "lang=$lang" >> "$GITHUB_OUTPUT"; echo "style=$style" >> "$GITHUB_OUTPUT"
-          echo "mark=$(TZ=$tz date +%F) $local $lang" >> "$GITHUB_OUTPUT"
+          echo "mark=$mark" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
         if: steps.slot.outputs.run == 'true'
