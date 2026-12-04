@@ -8,6 +8,7 @@ because of a notification.
 Also keeps virality_log.csv: one row per finished video with its virality score.
 """
 import csv
+import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,12 @@ LOG_FIELDS = ["time_utc", "lang", "style", "event", "score", "title", "topic", "
 def send(title, message, priority="default", tags="", click=""):
     topic = os.getenv("NTFY_TOPIC", "").strip()
     print(f"  [notify] {title}: {message}")
+    digest = os.getenv("NOTIFY_DIGEST", "").strip()
+    if digest:
+        # overnight render: collect everything into one morning summary (tools/send_digest.py)
+        with open(digest, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"title": title, "message": message, "tags": tags}, ensure_ascii=False) + "\n")
+        return True
     if not topic:
         return False
     headers = {"Title": title.encode("utf-8"), "Priority": priority}
@@ -61,11 +68,11 @@ def log_row(lang, style, event, data, link=""):
 
 
 def video_ready(lang, style, slot, data):
-    """After a render: title + virality score."""
+    """After a render: title + virality score + fact-check result."""
     v = data.get("virality") or {}
     score = v.get("score")
     head = f"{slot or lang.upper()} {style} ready - {score if score is not None else '?'}/100"
-    body = data.get("title", "")
+    body = data.get("title", "") + ("  [fact-check: verified]" if data.get("verified") else "  [fact-check: NOT verified]")
     if v.get("tip"):
         body += f"\nWeakest spot: {v['tip']}"
     send(head, body, tags=score_tag(score))

@@ -108,6 +108,13 @@ close_apps() {
   done
 }
 
+# Overnight messages go into one summary sent at about 9 AM (tools/send_digest.py).
+export NOTIFY_DIGEST="$QUEUE_DIR/.digest_$DAY.jsonl"
+RENDER_LOG="$QUEUE_DIR/.render_$DAY.log"
+rm -f "$NOTIFY_DIGEST" "$RENDER_LOG"
+exec 5>&1                                   # the real job log
+exec > >(tee -a "$RENDER_LOG") 2>&1         # everything from now on also goes to RENDER_LOG
+
 if [ "$(now)" -lt "$RENDER_START" ]; then
   log "Waiting until 1:00 AM Mountain to start rendering"
   while [ "$(now)" -lt "$RENDER_START" ]; do sleep 15; done
@@ -115,8 +122,7 @@ fi
 
 if true; then
   if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
-    echo "::error::ComfyUI isn't running on the PC - no animated videos tonight"
-    [ -n "${NTFY_TOPIC:-}" ] && curl -s -H "Title: Jarvis: ComfyUI is not running" -H "Tags: rotating_light" -d "No videos can be made tonight. Start Night Mode on the PC." "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
+    echo "::error::ComfyUI isn't running on the PC - no animated videos tonight (today's slots use reserve videos)"
   else
     curl -sf http://127.0.0.1:3900/engines/tts > /dev/null || echo "::warning::VoiceStudio isn't running - videos will be held until it is (no Piper fallback)"
     log "Rendering starts"
@@ -136,7 +142,9 @@ if true; then
       covered[$q]=$(( ${covered[$q]:-0} + 1 ))
     done 3<<< "$SLOTS"
     # Second try for any slot that still has no video (a failed render), while there's time.
-    RETRY_UNTIL=$(at $MT 08:40)
+    RETRY_UNTIL=$(at $MT 07:50)   # last start for second tries / reserve (~65 min each)
+    HARD_STOP=$(at $MT 08:58)     # everything is done before the 9:00 AM summary
+    left() { local s=$(( HARD_STOP - $(now) )); [ $s -gt 60 ] && echo $s || echo 60; }
     while read -r -u 3 e lang style h; do
       q="${lang}_${style}"
       [ "$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)" -gt 0 ] && continue
@@ -144,7 +152,7 @@ if true; then
       log "Second try: rendering $lang $h:00 ($style)"
       ( use_lang $lang
         SLOT_LABEL="$lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
-          timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::second render for $lang $h:00 failed too"
+          timeout $(left) "$PY" main.py < /dev/null ) || echo "::warning::second render for $lang $h:00 failed too"
     done 3<<< "$SLOTS"
     # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,
     # so no slot is ever empty. RESERVE_TARGET per language and style.
@@ -156,13 +164,21 @@ if true; then
         log "Reserve: rendering a spare $lang $style video ($have/${RESERVE_TARGET:-3})"
         ( use_lang $lang
           RESERVE=1 SLOT_LABEL="reserve" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
-            timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::reserve render for $lang $style failed"
+            timeout $(left) "$PY" main.py < /dev/null ) || echo "::warning::reserve render for $lang $style failed or was stopped at 8:58"
       done; done
     done
     "$PY" tools/reserve.py sync "$QUEUE_DIR" || echo "::warning::could not upload the reserve videos"
     log "Rendering finished"
   fi
 fi
+
+# One summary message at 9:00 AM sharp (every render is finished or stopped by 8:58).
+exec 1>&5 2>&5                              # stop copying output to RENDER_LOG
+SUMMARY_AT=$(at $MT 09:00)
+if [ "$(now)" -lt "$SUMMARY_AT" ]; then log "Summary message goes out at 9:00 AM"; fi
+( while [ "$(now)" -lt "$SUMMARY_AT" ]; do sleep 30; done
+  NOTIFY_DIGEST= "$PY" tools/send_digest.py "$NOTIFY_DIGEST" "$RENDER_LOG" "$DAY" ) &
+unset NOTIFY_DIGEST
 
 touch "$RENDER_DONE"
 # ComfyUI/VoiceStudio are only needed for rendering: close them as soon as the last video is done.
