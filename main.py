@@ -449,8 +449,10 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
   Dominican Spanish (keloke, vaina, mi pana, ¿oíste?, déjame decirte, tremendo). Always spell it "keloke",
   never "klk" or "qué lo qué", so the voice pronounces it right. Real, warm everyday slang,
   easy to follow for any Latino viewer.
-- Use slang lightly: about one expression every two or three lines, never the same one twice in a video, and never
-  open the video with a greeting or catchphrase ("keloke", "mano", "mi pana") - open with the question or the bet itself.
+- Use slang lightly: about one expression every two or three lines, never the same one twice in a video. No greeting
+  or catchphrase ("keloke", "mano", "mi pana") in the first three lines - open with the question or the bet itself,
+  and B's first reply is about the question, not a greeting. Vary the slang from video to video.
+- Every "narration" is the exact words that host says out loud, in first person. Never write "A dice..." or "B asegura...".
 - No profanity at all (no coño, carajo, mierda, puñeta or similar) and no insults. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
@@ -529,6 +531,16 @@ def valid_single(d):
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
                       "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
                       "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A"})
+    if DUO:
+        # both hosts must really talk (a script with every line on one host had slipped through)
+        if min(sum(s["speaker"] == w for s in clean) for w in "AB") < 4:
+            print("  script doesn't alternate the two hosts - rejected")
+            return False
+        # lines must be spoken, not narrated about the hosts ("B asegura que...", "A says...")
+        if any(re.match(r"\s*[AB]\b\s*(?::|dice|asegura|muestra|cita|exclama|reconoce|sugiere|says|shows|argues|claims)",
+                        s["narration"]) for s in clean):
+            print("  script narrates the hosts in third person - rejected")
+            return False
     if any(PROFANITY_RE.search(s["narration"]) for s in clean) or PROFANITY_RE.search(str(d.get("title", ""))):
         print("  script has profanity - rejected")
         return False

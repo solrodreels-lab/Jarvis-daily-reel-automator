@@ -81,6 +81,7 @@ BLOCKED = [
     r"medicin", r"medicament", r"pastilla", r"m.dico", r"doctor", r"terapia",
     r"calor.as", r"metabolismo", r"veneno", r"venenos", r"t.xic", r"tu cuerpo",
     r"leche materna", r"beb.s?\b", r"estado de .nimo", r"huesos .*sanan", r"sanan",
+    r"antioxid", r"nutrient", r"vitamin",
     r"c.mo (?:curar|quitar|evitar|prevenir|mejorar|dormir)",
     r"pol.tic", r"elecci", r"presidente", r"abogad", r"asesin", r"secuestr", r"abuso", r"crimen",
     r"suicid", r"tiroteo", r"terroris", r"famos", r"esc.ndalo", r"demanda judicial", r"conspiraci",
