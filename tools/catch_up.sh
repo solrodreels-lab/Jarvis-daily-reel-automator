@@ -40,10 +40,11 @@ langs="en"; [ -n "${ES_READY:-}" ] && langs="es en"
 # today's slots that are due: "<epoch> <date> <lang> <style> <hour>", oldest first
 SLOTS=$(
   for lang in $langs; do
-    tz=$MT; [ "$lang" = es ] && tz=$ET
+    # each channel posts in its audience's time zone: English = US Eastern, Spanish = Mexico City
+    tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
     d=$(TZ=$tz date +%F)
-    for h in ${SLOT_HOURS:-16 20}; do
-      style=blocky; { [ $h = 8 ] || [ $h = 16 ]; } && style=cartoon
+    for h in ${SLOT_HOURS:-13 20}; do
+      style=blocky; [ $h = 13 ] && style=cartoon   # 1 PM cartoon, 8 PM blocky
       echo "$(TZ=$tz date -d "$d $(printf %02d $h):00" +%s) $d $lang $style $h"
     done
   done | sort -n

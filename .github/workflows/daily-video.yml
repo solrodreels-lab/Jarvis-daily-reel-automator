@@ -6,10 +6,10 @@ on:
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (MST, UTC-7) and summer (MDT, UTC-6) cron; the gate job lets
     # only the one that matches the current Denver offset proceed.
-    - cron: "10 2 * * *"    # 4 PM MST slot
-    - cron: "10 1 * * *"    # 4 PM MDT slot
-    - cron: "10 6 * * *"    # 8 PM MST slot
-    - cron: "10 5 * * *"    # 8 PM MDT slot
+    - cron: "10 21 * * *"   # 1 PM EST slot (+3 h)
+    - cron: "10 20 * * *"   # 1 PM EDT slot
+    - cron: "10 4 * * *"    # 8 PM EST slot
+    - cron: "10 3 * * *"    # 8 PM EDT slot
   workflow_dispatch:
     inputs:
       style:
@@ -33,7 +33,7 @@ jobs:
       style: ${{ steps.check.outputs.style }}
       mark: ${{ steps.check.outputs.mark }}
     steps:
-      - name: Check the 4 PM / 8 PM Mountain slot was posted (alert only)
+      - name: Check the 1 PM / 8 PM Eastern slot was posted (else post a reserve video)
         id: check
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -44,12 +44,12 @@ jobs:
           fi
           # Use the cron's own hour (not the clock) so a late-starting run still counts once.
           cron_hour=$(echo "${{ github.event.schedule }}" | awk '{print $2}')
-          offset=$(TZ=America/Denver date +%z | cut -c2-3 | sed 's/^0//')
+          offset=$(TZ=America/New_York date +%z | cut -c2-3 | sed 's/^0//')
           local=$(( (cron_hour - 3 - offset + 24) % 24 ))  # backup runs 3 h after the slot
-          echo "cron hour $cron_hour UTC -> slot $local:00 Denver (offset -$offset)"
-          if [ "$local" = "16" ] || [ "$local" = "20" ]; then
+          echo "cron hour $cron_hour UTC -> slot $local:00 Eastern (offset -$offset)"
+          if [ "$local" = "13" ] || [ "$local" = "20" ]; then
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
-            mark="$(TZ=America/Denver date -d '-6 hours' +%F) $local en"
+            mark="$(TZ=America/New_York date -d '-6 hours' +%F) $local en"
             if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
                  "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
@@ -59,7 +59,7 @@ jobs:
             echo "::warning::Slot $mark not posted by the PC 3 hours later - posting a reserve video."
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "mark=$mark" >> "$GITHUB_OUTPUT"
-            if [ "$local" = "16" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
+            if [ "$local" = "13" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi

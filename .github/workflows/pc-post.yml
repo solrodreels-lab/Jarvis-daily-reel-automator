@@ -11,16 +11,14 @@ name: Post from PC (animated duo)
 
 on:
   schedule:
-    # English: 4 PM and 8 PM Mountain (minute 7; MST + MDT crons)
-    - cron: "7 23 * * *"
-    - cron: "7 22 * * *"
-    - cron: "7 3 * * *"
-    - cron: "7 2 * * *"
-    # Spanish: 4 PM and 8 PM Eastern (minute 37; EST + EDT crons)
-    - cron: "37 21 * * *"
-    - cron: "37 20 * * *"
-    - cron: "37 1 * * *"
-    - cron: "37 0 * * *"
+    # English: 1 PM and 8 PM US Eastern (minute 7; EST + EDT crons)
+    - cron: "7 18 * * *"
+    - cron: "7 17 * * *"
+    - cron: "7 1 * * *"
+    - cron: "7 0 * * *"
+    # Spanish: 1 PM and 8 PM Mexico City (UTC-6 all year; minute 37)
+    - cron: "37 19 * * *"
+    - cron: "37 2 * * *"
   workflow_dispatch:   # "Run workflow" = post everything that's overdue right now
 
 permissions:

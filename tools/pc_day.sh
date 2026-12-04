@@ -50,9 +50,10 @@ langs="en"
 # slots: "<epoch> <lang> <style> <local hour>", sorted by time
 SLOTS=$(
   for lang in $langs; do
-    tz=$MT; [ "$lang" = es ] && tz=$ET
-    for h in ${SLOT_HOURS:-16 20}; do
-      style=blocky; { [ $h = 8 ] || [ $h = 16 ]; } && style=cartoon
+    # each channel posts in its audience's time zone: English = US Eastern, Spanish = Mexico City
+    tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
+    for h in ${SLOT_HOURS:-13 20}; do
+      style=blocky; [ $h = 13 ] && style=cartoon   # 1 PM cartoon, 8 PM blocky
       echo "$(at $tz $(printf %02d $h):00) $lang $style $h"
     done
   done | sort -n

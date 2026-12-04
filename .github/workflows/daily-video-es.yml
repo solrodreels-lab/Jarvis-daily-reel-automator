@@ -6,10 +6,8 @@ on:
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (EST, UTC-5) and summer (EDT, UTC-4) cron; the first step lets
     # only the one matching the current Eastern offset proceed.
-    - cron: "40 0 * * *"    # 4 PM EST slot
-    - cron: "40 23 * * *"   # 4 PM EDT slot
-    - cron: "40 4 * * *"    # 8 PM EST slot
-    - cron: "40 3 * * *"    # 8 PM EDT slot
+    - cron: "40 22 * * *"   # 1 PM Mexico City slot (+3 h)
+    - cron: "40 5 * * *"    # 8 PM Mexico City slot (+3 h)
   workflow_dispatch:
     inputs:
       style:
@@ -41,16 +39,16 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             # Use the cron's own hour so a late start still counts once.
             cron_hour=$(echo "${{ github.event.schedule }}" | awk '{print $2}')
-            offset=$(TZ=America/New_York date +%z | cut -c2-3 | sed 's/^0//')
+            offset=$(TZ=America/Mexico_City date +%z | cut -c2-3 | sed 's/^0//')
             local=$(( (cron_hour - 3 - offset + 24) % 24 ))  # backup runs 3 h after the slot
-            echo "cron hour $cron_hour UTC -> slot $local:00 Eastern (offset -$offset)"
+            echo "cron hour $cron_hour UTC -> slot $local:00 Mexico City (offset -$offset)"
             case "$local" in
-              16) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
+              13) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
               20) echo "style=blocky" >> "$GITHUB_OUTPUT" ;;
               *) echo "Not this season's slot - skipping."; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
-            mark="$(TZ=America/New_York date -d '-6 hours' +%F) $local es"
+            mark="$(TZ=America/Mexico_City date -d '-6 hours' +%F) $local es"
             if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
                  "https://api.github.com/repos/${{ github.repository }}/contents/pc_slots.txt" | grep -q "^$mark "; then
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
