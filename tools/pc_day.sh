@@ -192,6 +192,12 @@ if true; then
     # Second try for any slot that still has no video (a failed render), while there's time.
     RETRY_UNTIL=$(at $MT 07:50)   # last start for second tries / reserve (~65 min each)
     HARD_STOP=$(at $MT 08:58)     # everything is done before the 9:00 AM summary
+    DAYTIME=0
+    if [ "$(now)" -ge "$RETRY_UNTIL" ] && [ "${FORCE:-0}" = "1" ]; then
+      # a forced rerun during the day: one second try for a failed video, no spare videos
+      # (the PC is wanted back for gaming)
+      DAYTIME=1; RETRY_UNTIL=$(( $(now) + 3*3600 )); HARD_STOP=$(( RETRY_UNTIL + 3600 ))
+    fi
     left() { local s=$(( HARD_STOP - $(now) )); [ $s -gt 60 ] && echo $s || echo 60; }
     while read -r -u 3 e lang style h; do
       q="${lang}_${style}"
@@ -205,7 +211,7 @@ if true; then
     done 3<<< "$SLOTS"
     # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,
     # so no slot is ever empty. RESERVE_TARGET per language and style.
-    for pass in 1 2 3; do
+    [ "$DAYTIME" = 1 ] || for pass in 1 2 3; do
       for lang in $langs; do for style in cartoon blocky; do
         [ "$(now)" -ge "$RETRY_UNTIL" ] && continue
         have=$("$PY" tools/reserve.py count "$QUEUE_DIR" $lang $style)

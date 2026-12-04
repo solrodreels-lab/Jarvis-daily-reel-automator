@@ -612,6 +612,13 @@ def valid_single(d):
         if min(sum(s["speaker"] == w for s in clean) for w in "AB") < 4:
             print("  script doesn't alternate the two hosts - rejected")
             return False
+        # the hosts' letters A/B are labels, not names: drop them when a line calls the other host
+        # "A" or "B" ("B, I bet you..." -> "I bet you...", "Open it, B!" -> "Open it!")
+        for s in clean:
+            t = re.sub(r"^(\s*[¡¿]?)[AB]\s*,\s*", r"\1", s["narration"])
+            t = re.sub(r"\s*,\s*[AB]\s*(?=[!?.,;:]|$)", "", t)
+            if t != s["narration"] and t.strip():
+                s["narration"] = re.sub(r"^(\W*)(\w)", lambda m: m.group(1) + m.group(2).upper(), t)
         # lines must be spoken, not narrated about the hosts ("B asegura que...", "A says...")
         if any(re.match(r"\s*[AB]\b\s*(?::|dice|asegura|muestra|cita|exclama|reconoce|sugiere|says|shows|argues|claims)",
                         s["narration"]) for s in clean):

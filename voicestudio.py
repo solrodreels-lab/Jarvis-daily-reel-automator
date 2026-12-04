@@ -84,7 +84,10 @@ def speak(text, speaker, out_wav: Path, language="en", seed=7):
                 print(f"  VoiceStudio: {dropped} chunk(s) came out silent - retrying")
                 seed += 1
                 continue
-            return out_wav.stat().st_size > 2000
+            if out_wav.stat().st_size > 2000:
+                return True
+            print(f"  VoiceStudio: empty audio for this line - retrying with another seed")
+            seed += 1
         except Exception as e:
             print(f"  VoiceStudio line failed ({e})")
             time.sleep(5)
