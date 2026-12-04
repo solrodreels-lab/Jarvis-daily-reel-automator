@@ -163,7 +163,7 @@ if ensure_ollama; then
       VIDEO_STYLE=$style DUO=1 BANK_TARGET=${LOCAL_BANK_TARGET:-2} BANK_MAX_NEW=4 \
         timeout 1500 "$PY" tools/bank_scripts.py < /dev/null ) || echo "::warning::script writing for $lang $style stopped"
     save_topics
-  done < <(echo "$SLOTS" | awk '{print $2, $3}' | sort -u)
+  done < <(echo "$SLOTS" | while read -r e l st h; do grep -q "^$DAY $h $l " pc_slots.txt 2>/dev/null || echo "$l $st"; done | sort -u)
   "$PY" local.py unload
 fi
 
@@ -176,6 +176,7 @@ if true; then
     declare -A covered
     while read -r -u 3 e lang style h; do
       q="${lang}_${style}"
+      grep -q "^$DAY $h $lang " pc_slots.txt 2>/dev/null && { log "$lang $h:00 is already posted"; continue; }
       have=$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)
       if [ "${covered[$q]:-0}" -lt "$have" ]; then
         covered[$q]=$(( ${covered[$q]:-0} + 1 )); log "$lang $h:00 $style: a ready video is already queued"; continue
@@ -194,6 +195,7 @@ if true; then
     left() { local s=$(( HARD_STOP - $(now) )); [ $s -gt 60 ] && echo $s || echo 60; }
     while read -r -u 3 e lang style h; do
       q="${lang}_${style}"
+      grep -q "^$DAY $h $lang " pc_slots.txt 2>/dev/null && continue
       [ "$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)" -gt 0 ] && continue
       [ "$(now)" -ge "$RETRY_UNTIL" ] && { log "no time left for a second try on $lang $h:00"; continue; }
       log "Second try: rendering $lang $h:00 ($style)"
