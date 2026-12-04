@@ -146,6 +146,20 @@ if true; then
         SLOT_LABEL="$lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
           timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::second render for $lang $h:00 failed too"
     done 3<<< "$SLOTS"
+    # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,
+    # so no slot is ever empty. RESERVE_TARGET per language and style.
+    for pass in 1 2 3; do
+      for lang in $langs; do for style in cartoon blocky; do
+        [ "$(now)" -ge "$RETRY_UNTIL" ] && continue
+        have=$("$PY" tools/reserve.py count "$QUEUE_DIR" $lang $style)
+        [ "$have" -ge "${RESERVE_TARGET:-3}" ] && continue
+        log "Reserve: rendering a spare $lang $style video ($have/${RESERVE_TARGET:-3})"
+        ( use_lang $lang
+          RESERVE=1 SLOT_LABEL="reserve" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+            timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::reserve render for $lang $style failed"
+      done; done
+    done
+    "$PY" tools/reserve.py sync "$QUEUE_DIR" || echo "::warning::could not upload the reserve videos"
     log "Rendering finished"
   fi
 fi

@@ -1,0 +1,70 @@
+# month: 2026-12
+# status: draft
+# generated: 2026-12-04
+# 64 debate questions, one per video. Edit or delete lines freely.
+# To approve: change 'status: draft' to 'status: approved'.
+
+¿Pueden los árboles comunicarse entre sí mediante una red subterránea de hongos?
+¿Sienten las plantas dolor cuando una hoja es arrancada por un animal?
+¿Tienen los cuervos la capacidad de fabricar herramientas complejas para conseguir comida?
+¿Sobreviviría una rana congelada por completo durante el invierno si vuelve a derretirse?
+¿Poseen las medusas un cerebro central que les permita planificar sus movimientos?
+¿Duermen los delfines con un ojo abierto para vigilar a los depredadores?
+¿Emiten las plantas sonidos audibles cuando sufren por falta de agua?
+¿Tienen los pulpos tres corazones que bombean sangre azul?
+¿Alcanzan las jirafas un sueño profundo estando de pie en la sabana africana?
+¿Crecen las uñas de las manos más rápido que las uñas de los pies?
+¿Parpadean los ojos humanos con la misma frecuencia durante todo el día?
+¿Crece el cerebro de los taxistas de Londres debido a su memoria espacial?
+¿Contiene la atmósfera terrestre más oxígeno en la cima del Everest que en una playa?
+¿Gira Júpiter tan rápido que un día en ese planeta dura menos de diez horas?
+¿Posee Saturno anillos formados principalmente por bloques gigantes de hielo puro?
+¿Llegan los rayos del Sol a la superficie de Marte con el mismo color que en la Tierra?
+¿Caen lluvias de diamantes en el interior de los planetas gigantes gaseosos?
+¿Orbita la Luna alrededor de la Tierra en un círculo perfecto cada mes?
+¿Tienen las estrellas fugaces el tamaño de una roca grande al entrar en la atmósfera?
+¿Vuela la Estación Espacial Internacional a la misma altura que los aviones comerciales?
+¿Tiene la superficie de Venus temperaturas capaces de derretir el plomo fácilmente?
+¿Llega la luz del Sol a Plutón con la misma intensidad que en una tarde nublada terrestre?
+¿Tienen los agujeros negros una masa infinita comprimida en un punto diminuto?
+¿Inventaron los antiguos romanos un concreto que aún hoy resiste al mar?
+¿Llegaron los caballos a América junto con los primeros exploradores europeos?
+¿Construyeron las civilizaciones mesoamericanas calendarios más precisos que los europeos de su época?
+¿Usaban los ejércitos griegos espejos gigantes para quemar barcos enemigos a distancia?
+¿Cruzaron los ejércitos de Aníbal los Alpes usando elefantes?
+¿Inventaron los chinos la pólvora buscando un elixir para la vida eterna?
+¿Crecen los arrecifes de coral más rápido en aguas frías que en aguas tropicales?
+¿Es el río Amazonas más ancho que la distancia entre Madrid y Barcelona?
+¿Tiene la selva amazónica la capacidad de producir su propia lluvia?
+¿Viven más especies de aves en los bosques tropicales de Sudamérica que en Norteamérica?
+¿Alcanzan los volcanes de los Andes una altura superior a la de muchas nubes?
+¿Tienen las tortugas marinas la capacidad de regresar a la misma playa donde nacieron?
+¿Brillan las estrellas con más intensidad en las noches frías de diciembre que en verano?
+¿Alcanzan las mareas de los océanos su punto máximo durante las noches de luna llena?
+¿Gira la Tierra más lento durante los meses de invierno?
+¿Refleja la nieve fresca más luz solar que cualquier otra superficie natural?
+¿Tienen todos los copos de nieve una simetría perfecta?
+¿Sienten las aves migratorias el campo magnético de la Tierra para volar al sur?
+¿Nadan las ballenas jorobadas desde los polos hasta el Caribe sin detenerse a comer?
+¿Tienen los camellos pestañas dobles para proteger sus ojos de la arena?
+¿Sobreviven los osos pardos al invierno durmiendo sin despertar ni una sola vez?
+¿Cambian los zorros árticos el color de su pelaje durante el verano?
+¿Corren los flamencos sobre el agua antes de despegar?
+¿Tienen las serpientes orejas escondidas para escuchar pasos?
+¿Nadan los tiburones blancos sin parar para poder respirar?
+¿Tienen los erizos de mar dientes con forma de linterna para raspar rocas?
+¿Son idénticas las huellas dactilares de la mano derecha y la izquierda?
+¿Produce el cerebro humano suficiente electricidad para encender un bombillo pequeño?
+¿Gira el remolino del cabello según el hemisferio donde naces?
+¿Pueden las iguanas marinas de Galápagos estornudar sal?
+¿Nacen los flamencos rosados de color blanco?
+¿Hace llover el bosque de El Yunque?
+¿Es el coquí la rana más ruidosa de su tamaño en el mundo?
+¿Brilla la bahía bioluminiscente de Vieques todas las noches del año?
+¿Es el lago Enriquillo más salado que el mar?
+¿Viajan los huracanes del Caribe más rápido que un carro en la autopista?
+¿Puede un colibrí cubano ser más pequeño que una abeja?
+¿Es el Pico Duarte la montaña más alta del Caribe?
+¿Sobrevive un ajolote si le cortan una pata?
+¿Cantan las ballenas jorobadas la misma canción todos los años?
+¿Hay más estrellas en la Vía Láctea que árboles en el Amazonas?

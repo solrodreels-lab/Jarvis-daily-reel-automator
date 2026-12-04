@@ -21,6 +21,7 @@ import openrouter
 import trending
 from crosspost import crosspost
 import comfy_wan
+import factcheck
 import notify
 import voicestudio
 
@@ -221,8 +222,13 @@ def load_history():
     return used | queued_topics()  # never render a topic that is already waiting in the queue
 
 
+# RESERVE=1 renders a spare, fact-checked video on a timeless topic into the reserve
+# (tools/reserve.py), used for any slot that ends up without a video.
+RESERVE = os.getenv("RESERVE", "0") == "1"
+
+
 def queue_dir():
-    return Path(QUEUE_DIR) / f"{LANG}_{STYLE}"
+    return Path(QUEUE_DIR) / (f"reserve_{LANG}_{STYLE}" if RESERVE else f"{LANG}_{STYLE}")
 
 
 def queued_topics():
@@ -263,6 +269,14 @@ def take_from_queue():
         except OSError:
             continue  # another run got it first
         item = json.loads(meta.read_text(encoding="utf-8"))
+        if not item["data"].get("verified"):
+            # rendered before the fact-check existed (or not verified): never post it
+            old = q / "unverified"
+            old.mkdir(exist_ok=True)
+            meta.rename(old / meta.name)
+            mp4.rename(old / mp4.name)
+            print(f"  {mp4.name} was never fact-checked - moved to {old}, not posted")
+            continue
         item["data"]["_video"] = str(mp4)
         item["data"]["_meta"] = str(meta)
         print(f"Posting pre-rendered video from the queue: {mp4.name}")
@@ -297,6 +311,12 @@ def record_topics(topics):
 def pick_topics(n=4):
     lines = load_topics()
     used = load_history()
+    if RESERVE:
+        # reserve videos may wait weeks: timeless evergreen questions only, never this month's seasonal list
+        pool = [t for t in lines if t not in used and trending.safe(t)]
+        random.shuffle(pool)
+        if len(pool) >= n:
+            return pool[:n]
 
     # Trending topics first (refreshed monthly with live Google Search), evergreen list as backup.
     try:
@@ -386,7 +406,8 @@ Return ONLY valid JSON, no markdown fences:
   "outfit": "one wardrobe name",
   "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the topic",
   "description": "2 sentences: the question as a hook, then what the hosts argue about. Do not give away the answer.",
-  "tags": ["3 to 5 specific tags about THIS topic, never generic words like science, facts, shorts, viral"]
+  "tags": ["3 to 5 specific tags about THIS topic, never generic words like science, facts, shorts, viral"],
+  "sources": ["2 to 4 exact ENGLISH Wikipedia article titles that back up the facts you used"]
 }
 Rules:
 - Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
@@ -569,6 +590,7 @@ def valid_single(d):
     d["weights"] = [len(s["narration"].split()) for s in clean]
     desc = re.sub(r"#\w+", "", str(d.get("description", ""))).strip()
     d["description"] = f"{desc}\n\n{CHANNEL_PITCH.get(LANG, CHANNEL_PITCH['en'])}\n#shorts".strip()
+    d["sources"] = [str(x).strip() for x in (d.get("sources") or []) if str(x).strip()][:4]
     generic = {"science", "facts", "fact", "shorts", "short", "viral", "fyp", "trending", "funny", "education",
                "ciencia", "datos", "curiosidades", "viral", "educación"}
     tags = [str(t).strip().lstrip("#") for t in (d.get("tags") or []) if str(t).strip()]
@@ -747,7 +769,8 @@ def fallback_single(topic, part_label=""):
 # keeps every score so it can be checked against real views later and recalibrated.
 MIN_SCORE = int(os.getenv("MIN_VIRALITY", "60"))   # below this the script is rewritten
 SCRIPT_TRIES = int(os.getenv("SCRIPT_TRIES", "3"))  # most scripts written per video
-SWAP_BELOW = int(os.getenv("SWAP_TOPIC_BELOW", "45"))  # this weak after all tries -> try the next topic once
+SWAP_BELOW = int(os.getenv("SWAP_TOPIC_BELOW", "45"))  # verified but this weak -> try the next topic
+TOPIC_TRIES = int(os.getenv("TOPIC_TRIES", "3"))       # most topics tried per video
 SCORE_PARTS = {"hook": 25, "tension": 20, "payoff": 15, "broad_appeal": 15, "pacing": 10, "title": 10, "originality": 5}
 PENALTIES = {"health_or_money_advice": 30, "shock_bait": 15, "generic_template": 15, "inaccurate": 25, "spoken_cta": 10}
 
@@ -811,33 +834,11 @@ def score_script(data):
     return None
 
 
-FACT_PROMPT = """You are a strict fact-checker for an educational science and history channel.
-Check EVERY factual claim in this script: names, dates, numbers, places, quotes, "studies show", "records prove".
-Jokes, bets and the hosts' opinions are fine. A host stating a myth is fine ONLY if the script later shows it is wrong.
-Flag a claim if it is false, invented, exaggerated, or not supported by well-established sources.
-Return ONLY JSON: {"errors": [{"claim": "the wrong claim, short", "fix": "what is actually true, short"}]}
-Return {"errors": []} if everything is accurate."""
-
-
-def _valid_facts(d):
-    return isinstance(d, dict) and isinstance(d.get("errors"), list)
-
-
-def fact_check(data):
-    """List of {"claim", "fix"} for wrong facts ([] if clean), or None if no checker answered.
-    Uses Gemini with live Google Search when that quota allows, otherwise a plain AI check."""
-    script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
-    full = f"{FACT_PROMPT}\n\nTITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
-    res = None
-    try:
-        res = trending._gemini(full, True, gemini_models())
-    except Exception as e:  # noqa: BLE001
-        print(f"  fact-check with search failed: {e}")
-    if not _valid_facts(res):
-        res = call_llm(FACT_PROMPT, f"TITLE: {data.get('title', '')}\nSCRIPT:\n{script}", _valid_facts, attempts=1)
-    if not _valid_facts(res):
-        return None
-    return [e for e in res["errors"] if isinstance(e, dict) and str(e.get("claim", "")).strip()]
+def fact_check(data, topic):
+    """Multi-layer check (factcheck.py). Returns (verified, errors)."""
+    gk = os.environ.get("GROQ_API_KEY", "").strip()
+    res = factcheck.check(data, topic, LANG, gemini_models(), groq_models(gk) if gk else DEFAULT_GROQ_MODELS)
+    return res["verified"], res["errors"]
 
 
 def channel_lessons(max_chars=1200):
@@ -872,9 +873,10 @@ def write_and_score(topic):
         if not res:
             continue
         res["shape"], res["_topic"] = shape, topic
-        errors = fact_check(res)
-        res["_accurate"] = errors == []  # None = no checker answered: not proven accurate
-        res["fact_errors"] = errors or []
+        verified, errors = fact_check(res, topic)
+        res["_accurate"] = verified   # False also when too few checkers answered: never assumed accurate
+        res["verified"] = verified
+        res["fact_errors"] = errors
         res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
         if errors:
             v = res["virality"]
@@ -883,7 +885,7 @@ def write_and_score(topic):
             v["flags"] = sorted(set(v["flags"]) | {"inaccurate"})
         sc = res["virality"]["score"]
         print(f"  script {attempt}: virality {sc if sc is not None else '?'}/100  "
-              f"facts {'OK' if errors == [] else (str(len(errors)) + ' wrong' if errors else 'unchecked')}  {res['title']}")
+              f"facts {'VERIFIED' if verified else (str(len(errors)) + ' flagged' if errors else 'not verified')}  {res['title']}")
         for e in res["fact_errors"]:
             print(f"    wrong: {e.get('claim')} -> {e.get('fix')}")
         if best is None or rank(res) > rank(best):
@@ -896,10 +898,6 @@ def write_and_score(topic):
                 f"{e.get('claim')} (true: {e.get('fix')})" for e in res["fact_errors"])
         if res["virality"].get("tip"):
             notes += f"\nAn editor said the last draft's weakest spot was: {res['virality']['tip']} Fix that."
-    if best and not best["_accurate"]:
-        notify.send(f"{LANG.upper()} script has unverified facts",
-                    f"{best['title']}\nNo fully fact-checked version after {SCRIPT_TRIES} tries - review before it posts.",
-                    tags="warning")
     if best:
         best.pop("_accurate", None)
     return best
@@ -923,21 +921,37 @@ def generate_daily_scripts():
     print(f"MODE: {VIDEOS_PER_RUN} topic(s): {topics} | style: {STYLE}\n")
     results = []
     for t in topics:
-        res = write_and_score(t)
-        sc = ((res or {}).get("virality") or {}).get("score")
-        if res and sc is not None and sc < SWAP_BELOW:
-            # a weak question rarely becomes a strong video - try the next topic once
+        res, tried = None, [t]
+        for n in range(TOPIC_TRIES):
+            cand = write_and_score(tried[-1])
+            ok = bool(cand and cand.get("verified"))
+            sc = ((cand or {}).get("virality") or {}).get("score") or 0
+            if ok and (res is None or sc > ((res.get("virality") or {}).get("score") or 0)):
+                res, t = cand, tried[-1]
+            if res and ((res.get("virality") or {}).get("score") or 0) >= SWAP_BELOW:
+                break
+            if n == TOPIC_TRIES - 1:
+                break
+            # not verified, or verified but weak: try the next topic
             try:
-                alt = trending.pick(1, load_topics(), load_history() | set(topics) | {t})
+                skip = load_history() | set(topics) | set(tried)
+                if RESERVE:
+                    alt = [x for x in load_topics() if x not in skip and trending.safe(x)][:1]
+                else:
+                    alt = trending.pick(1, load_topics(), skip)
             except Exception:
                 alt = []
-            if alt:
-                print(f"  best score {sc}/100 is weak - trying the next topic: {alt[0]}")
-                res2 = write_and_score(alt[0])
-                sc2 = ((res2 or {}).get("virality") or {}).get("score")
-                if res2 and (sc2 or 0) > sc:
-                    t, res = alt[0], res2
-        results.append((t, res if res else fallback_single(t)))
+            if not alt:
+                break
+            print(f"  {'no verified script' if not ok else f'weak score {sc}/100'} for '{tried[-1]}' - trying: {alt[0]}")
+            tried.append(alt[0])
+        if res is None:
+            print("  NO VERIFIED SCRIPT - nothing will be rendered for this slot (the reserve covers it)")
+            notify.send(f"{LANG.upper()} {STYLE}: no verified script",
+                        f"Tried {len(tried)} topics; none passed the fact-check. The slot will use a reserve video.",
+                        tags="warning")
+            continue
+        results.append((t, res))
     return results
 
 
@@ -1514,7 +1528,11 @@ def main():
         if RENDER_ONLY and QUEUE_DIR:
             print("[4/4] render-ahead - saving to the queue")
             add_to_queue(video, topic, {k: v for k, v in data.items() if not k.startswith("_")})
-            notify.video_ready(LANG, STYLE, os.getenv("SLOT_LABEL", ""), data)
+            if RESERVE:
+                notify.send(f"{LANG.upper()} {STYLE}: reserve video ready - "
+                            f"{(data.get('virality') or {}).get('score', '?')}/100", data.get("title", ""), tags="package")
+            else:
+                notify.video_ready(LANG, STYLE, os.getenv("SLOT_LABEL", ""), data)
             continue
 
         if DRY_RUN:
