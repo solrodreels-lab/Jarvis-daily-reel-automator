@@ -131,6 +131,7 @@ NEVER: money or investing, health/diet/medical advice or anything about fixing a
 real crimes or victims, real living people, conspiracy theories, or myths presented as true (a myth is fine only
 as the side that loses the debate).
 Do not repeat or closely rephrase any of these past topics: {existing}
+{lessons}
 
 Return ONLY valid JSON, no markdown:
 {{"questions": ["...", "..."]}}
@@ -286,6 +287,15 @@ def _ask(prompt_kw, gemini_models, groq_models):
     return []
 
 
+def _lessons():
+    f = Path("insights/latest.md")
+    if not f.exists():
+        return ""
+    m = re.search(r"^## Lessons\s*\n(.*?)(?=^## |\Z)", f.read_text(encoding="utf-8"), re.M | re.S)
+    body = (m.group(1) if m else "").strip()
+    return "" if not body or "No data yet" in body else body[:1200]
+
+
 def generate(month, existing, gemini_models, groq_models):
     """A cleaned list of debate questions for `month`, or [] if it couldn't reach TOPICS_MIN."""
     month_name = datetime.strptime(month + "-01", "%Y-%m-%d").strftime("%B %Y")
@@ -295,7 +305,9 @@ def generate(month, existing, gemini_models, groq_models):
         need = TOPICS_WANTED - len(items)
         if need <= 0:
             break
-        got = _ask(dict(today=_today().strftime("%B %d, %Y"), month_name=month_name, count=need + 8,
+        lessons = _lessons()
+        got = _ask(dict(lessons=("What the channel's real analytics show so far (guidance only):\n" + lessons) if lessons else "",
+                        today=_today().strftime("%B %d, %Y"), month_name=month_name, count=need + 8,
                         premise=PREMISE.get(LANG, PREMISE["en"]), niche=NICHE,
                         audience=AUDIENCE.get(LANG, AUDIENCE["en"]),
                         existing=sample + ("; " + "; ".join(items) if items else "")),

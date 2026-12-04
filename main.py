@@ -446,10 +446,11 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
 - Speaker "A" is the host (a Puerto Rican man). Speaker "B" is his co-host (a Dominican woman).
 - Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
 - A talks in Puerto Rican Spanish (wepa, mano, brutal, diablo, ¿tú sabes?, dímelo, chévere, ahora sí). B talks in
-  Dominican Spanish (klk, vaina, mi pana, ¿oíste?, déjame decirte, qué lo qué, tremendo). Real, warm everyday slang,
+  Dominican Spanish (keloke, vaina, mi pana, ¿oíste?, déjame decirte, tremendo). Always spell it "keloke",
+  never "klk" or "qué lo qué", so the voice pronounces it right. Real, warm everyday slang,
   easy to follow for any Latino viewer.
 - Use slang lightly: about one expression every two or three lines, never the same one twice in a video, and never
-  open the video with a greeting or catchphrase ("klk", "mano", "mi pana") - open with the question or the bet itself.
+  open the video with a greeting or catchphrase ("keloke", "mano", "mi pana") - open with the question or the bet itself.
 - No profanity at all (no coño, carajo, mierda, puñeta or similar) and no insults. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
@@ -519,6 +520,9 @@ def valid_single(d):
         if not isinstance(s, dict):
             return False
         narr = str(s.get("narration", "")).strip()
+        # the voice reads "klk" letter by letter - always write it the way it's said
+        narr = re.sub(r"\b(?:klk|qu[eé] lo qu[eé])\b", lambda m: "Keloke" if m.group(0)[0].isupper() else "keloke",
+                      narr, flags=re.I)
         img = str(s.get("image", "")).strip()
         if not narr or not img:
             return False
@@ -816,6 +820,19 @@ def fact_check(data):
     return [e for e in res["errors"] if isinstance(e, dict) and str(e.get("claim", "")).strip()]
 
 
+def channel_lessons(max_chars=1200):
+    """The '## Lessons' part of insights/latest.md (written daily from the real analytics)."""
+    f = Path("insights/latest.md")
+    if not f.exists():
+        return ""
+    text = f.read_text(encoding="utf-8")
+    m = re.search(r"^## Lessons\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    body = (m.group(1) if m else "").strip()
+    if not body or "No data yet" in body:
+        return ""
+    return body[:max_chars]
+
+
 def write_and_score(topic):
     """Write up to SCRIPT_TRIES scripts for a topic and keep the best-scoring one."""
     """Every script is fact-checked first: a script with wrong facts never wins over an
@@ -823,8 +840,14 @@ def write_and_score(topic):
     shape = pick_shape()
     best, notes = None, ""
     rank = lambda d: (d["_accurate"], d["virality"]["score"] or 0)
+    lessons = channel_lessons()
+    if lessons:
+        print("  using lessons from the channel's real analytics")
     for attempt in range(1, SCRIPT_TRIES + 1):
         user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
+        if lessons:
+            user += ("\nWhat the channel's real analytics show so far (use as guidance, never mention it, "
+                     "never break the rules above for it):\n" + lessons)
         res = call_llm(SINGLE_PROMPT, user, valid_single)
         if not res:
             continue
