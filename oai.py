@@ -33,9 +33,12 @@ def chat(messages, max_tokens=8000):
                 print("    OpenAI returned an empty reply")
             else:
                 print(f"    detail: {r.text[:160]}")
-                if r.status_code in (401, 403, 429):  # bad key, no access or no credit: stop asking
+                if r.status_code in (401, 403) or "credit" in r.text or "quota" in r.text:  # bad key / no credit
                     limits.OUT.add("openai")
                     print(f"  [limits] openai unavailable (HTTP {r.status_code}) - skipping it for the rest of this run")
+                    return
+                if r.status_code == 429:
+                    limits.hit("openai", 429, r.text)
                     return
         except Exception as e:  # noqa: BLE001
             print(f"  OpenAI {model} error: {e}")

@@ -190,7 +190,7 @@ def _gemini(prompt, models):
                 else:
                     _log(f"Gemini {model} (search={search}) -> HTTP {r.status_code}")
                     if r.status_code == 429 and not search:
-                        limits.hit("gemini", 429, "fact-check")
+                        limits.hit("gemini", 429, r.text)
             except Exception as e:  # noqa: BLE001
                 _log(f"Gemini error: {e}")
     return None
@@ -215,7 +215,7 @@ def _groq(prompt, models):
                     return d
             else:
                 _log(f"Groq {model} -> HTTP {r.status_code}")
-                limits.hit("groq", r.status_code, "fact-check")
+                limits.hit("groq", r.status_code, r.text)
         except Exception as e:  # noqa: BLE001
             _log(f"Groq error: {e}")
     return None
@@ -273,6 +273,7 @@ def check(data, topic, lang, gemini_models, groq_models):
     # one flag = not verified (the writer will fix it), or ENOUGH clean answers = verified.
     enough = MIN_CHECKERS + 1
     errors, answered = [], []
+    limits.wait_for_any(["gemini", "groq", "openrouter", "openai"])
     for name, fn in (("Gemini", lambda: _gemini(prompt, gemini_models)),
                      ("Groq", lambda: _groq(prompt, groq_models)),
                      ("OpenRouter", lambda: _openrouter(prompt)),

@@ -37,6 +37,7 @@ jobs:
           GOOGLE_FACTCHECK_KEY: ${{ secrets.GOOGLE_FACTCHECK_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          POLLINATIONS_API_KEY: ${{ secrets.SHOCKED }}
         run: |
           for lang in es en; do
             for style in cartoon blocky; do

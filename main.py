@@ -776,6 +776,7 @@ def llm_candidates(system_prompt: str, user_prompt: str):
 
 def call_llm(system_prompt: str, user_prompt: str, validate, attempts=2):
     for attempt in range(1, attempts + 1):
+        limits.wait_for_any(["gemini", "groq", "openrouter", "openai"])
         for res in llm_candidates(system_prompt, user_prompt):
             if validate(res):
                 return res

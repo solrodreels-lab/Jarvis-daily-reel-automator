@@ -17,6 +17,7 @@ import limits  # noqa: E402
 import main  # noqa: E402
 import trending  # noqa: E402
 
+MIN_BANK_SCORE = int(os.getenv("MIN_BANK_SCORE", "45"))  # weaker scripts aren't worth a night of GPU
 TARGET = int(os.getenv("BANK_TARGET", "4"))   # 2 days of this language/style at 2 videos a day
 MAX_NEW = int(os.getenv("BANK_MAX_NEW", "3"))  # cap per run, to spread the AI load over the day
 
@@ -26,7 +27,7 @@ have = len(list(d.glob("*.json")))
 print(f"bank {d}: {have}/{TARGET}")
 made = 0
 while have < TARGET and made < MAX_NEW:
-    if all(limits.out(p) for p in ("gemini", "groq", "openrouter", "openai")):
+    if not limits.wait_for_any(["gemini", "groq", "openrouter", "openai"]):
         print("every AI service is out of quota for now - the next run will continue")
         break
     try:
@@ -41,6 +42,10 @@ while have < TARGET and made < MAX_NEW:
     made += 1  # count attempts too, so a bad run stops
     if not res or not res.get("verified"):
         print(f"no usable script for: {topics[0]}")
+        continue
+    score = (res.get("virality") or {}).get("score")
+    if score is None or score < MIN_BANK_SCORE:
+        print(f"not banked - score {score} is under {MIN_BANK_SCORE}: {res.get('title')}")
         continue
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     slug = re.sub(r"[^a-z0-9]+", "-", topics[0].lower())[:40].strip("-")
