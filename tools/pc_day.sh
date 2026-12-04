@@ -31,12 +31,15 @@ log() { echo "[$(mt +%H:%M:%S)] $*"; }
 
 # The day we're preparing: started in the evening -> tomorrow, after midnight -> today.
 if [ "$(mt +%H | sed 's/^0//')" -ge 12 ]; then DAY=$(mt -d tomorrow +%F); else DAY=$(mt +%F); fi
+# A forced rerun during the day (FORCE=1 before 6 PM) remakes TODAY's videos, posted late
+if [ "${FORCE:-0}" = "1" ] && [ "$(mt +%H | sed 's/^0//')" -lt 18 ]; then DAY=$(mt +%F); fi
 mkdir -p "$QUEUE_DIR"
 MARK="$QUEUE_DIR/.day_$DAY"
 if [ -e "$MARK" ] && [ "${FORCE:-0}" != "1" ]; then
   echo "::notice::Day $DAY is already being handled by another run - nothing to do."; exit 0
 fi
 date > "$MARK"
+[ "${FORCE:-0}" = "1" ] && rm -f "$QUEUE_DIR/.render_done_$DAY"   # a rerun renders again: posts wait for it
 log "Preparing Jarvis day $DAY"
 
 at() { TZ=$1 date -d "$DAY $2" +%s; }   # epoch of a local time on DAY
