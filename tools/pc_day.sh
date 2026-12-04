@@ -233,6 +233,8 @@ touch "$RENDER_DONE"
 # programs from the runner isn't reliable); the taskkill below is a second try.
 date > "$QUEUE_DIR/.render_done_$DAY"
 close_apps
+"$PY" local.py unload || true
+"$PY" -c "import notify; notify.send('PC is free for gaming', 'Rendering is done and ComfyUI/VoiceStudio are closed. Next render: 1 AM.', tags='video_game')" || true
 
 log "Waiting for the rest of today's posts"
 wait $POSTER
