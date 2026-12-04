@@ -45,7 +45,9 @@ def chat(messages, model=None, temperature=0.8, max_tokens=8000, json_mode=True)
     if json_mode:
         body["format"] = "json"
     if model.startswith("gpt-oss"):
-        body["think"] = os.getenv("LOCAL_THINK", "low")
+        body["think"] = os.getenv("LOCAL_THINK", "low")   # gpt-oss always thinks; keep it short
+    elif os.getenv("LOCAL_CHECKER_THINK", "0") != "1":
+        body["think"] = False                             # gemma4 thinks by default - skip it, JSON only
     try:
         r = requests.post(f"{URL}/api/chat", json=body, timeout=600)
         print(f"  Local {model} -> HTTP {r.status_code}")
