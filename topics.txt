@@ -1,59 +1,45 @@
-True Crime & Unexplained Mysteries
-Scary & Horror Story Narration
-AI Tools & Tech Explainers
-Reddit Stories & Internet Drama
-History & Military Documentaries
-Space, Physics & Mind-Blowing Science
-Dark Psychology & Human Behavior
-Ancient Philosophy & Stoicism
-Business Origin Stories
-Moral & Life Lesson Stories
-General Knowledge, Puzzles & Fun Facts
-Self-Improvement & Discipline
-Book Summaries & 1-Minute Micro-Learning
-Top-10 Lists & Pop Culture Rankings
-Legal & Courtroom Drama Analysis
-Career Growth & Interview Scripts
-Why most people fail at building habits
-The 3-second rule that changes everything
-How AI is quietly rewriting education
-One simple trick to remember names forever
-The science of why we procrastinate
-why time seems to speed up as you get older
-the mysterious Voynich manuscript that no one can read
-what happens to your brain when you sleep
-the terrifying physics of falling into a black hole
-the secret history of how GPS was invented by accident
-the strange reason flamingoes are pink
-what the deepest part of the ocean actually sounds like
-how a single password protected half the internet
-why your brain creates fake memories while you sleep
-the lost city found hidden under the Amazon rainforest
-how algorithms decide who you fall in love with online
-the bizarre science of why humans need dreams
-why gold is valuable and where it actually came from
-the physics trick behind how cats always land on their feet
-what astronauts smell when they come back inside from space
-why some people have photographic memory
-the strange phenomenon of deja vu explained by science
-how ancient Egyptians built the pyramids without wheels
-the psychology of why bad news spreads faster online
-how honey was used as medicine in ancient Egypt
-why high-speed rail changed the world forever
-the secret underground network that fungi use to talk
-why humans are the only animals that blush
-what would happen if the Earth stopped spinning for one second
-the mystery of the Bermuda Triangle solved by modern science
-why sleep deprivation can literally cause hallucinations
-the eerie mystery of the Dyatlov Pass incident
-what astronauts heard on the dark side of the moon
-the strange disappearance of the lighthouse keepers on Eilean Mor
-the uncanny valley phenomenon and why our brains are wired to fear it
-the mysterious radio station UVB-76 that has been broadcasting static and buzzing for decades
-the eerie true story behind the Voynich manuscript illustrations
-the unexplained hum heard worldwide that only some people can hear
-the bizarre case of the Somerton Man found on an Australian beach with a secret code
-the uncanny synchronization of twin siblings separated at birth
-the terrifying reality of sleep paralysis and shadow people
-the mysterious disappearance of the entire Roanoke colony
-the strange town in Pennsylvania where a coal mine fire has been burning underground for 60 years
+# Evergreen debate questions - used only when this month's approved list runs out.
+Could a penguin's feet freeze to the ice?
+Did Vikings really wear horned helmets?
+Is a teaspoon of neutron star heavier than Mount Everest?
+Could you hear an explosion in space?
+Do goldfish really have a three-second memory?
+Was Napoleon actually short?
+Does lightning ever strike the same place twice?
+Which is older: sharks or trees?
+Could a person outrun a T. rex?
+Is glass actually a slow-moving liquid?
+Do bulls really hate the color red?
+Would a coin dropped from a skyscraper hurt someone below?
+Is the Great Wall of China visible from space?
+Did people in the Middle Ages think the Earth was flat?
+Can an octopus taste with its arms?
+Which planet would you weigh the most on?
+Do camels store water in their humps?
+Could the Moon ever crash into the Earth?
+Is Pluto bigger than the United States?
+Did Cleopatra live closer in time to the Moon landing or the pyramids?
+Can a cockroach survive without its head?
+Are bananas more radioactive than a phone?
+Could you dig a tunnel straight through the Earth?
+Do sunflowers really follow the sun?
+Is it hotter on Venus or on Mercury?
+Did dinosaurs and woolly mammoths ever meet?
+Can a hummingbird fly backwards?
+Would you float higher in the Dead Sea or a swimming pool?
+Which is hotter: lightning or the surface of the Sun?
+Are there more stars in the universe or grains of sand on Earth?
+Did the Titanic really have no binoculars on lookout?
+Can ants survive a fall from a skyscraper?
+Is a tomato a fruit or a vegetable?
+Could a bee sting a bee?
+Do koalas sleep more than cats?
+Was there ever a year with only ten months?
+Can sound travel through a vacuum if it's loud enough?
+Would a pencil write on the Moon?
+Who built the first robot, ancient Greeks or modern engineers?
+Can a snail sleep for three years?
+Is a shrimp's heart in its head?
+Which falls faster in a vacuum: a feather or a bowling ball?
+Do polar bears have white fur?
+Did ancient Egyptians use toothpaste?

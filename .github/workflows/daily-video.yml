@@ -6,10 +6,6 @@ on:
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (MST, UTC-7) and summer (MDT, UTC-6) cron; the gate job lets
     # only the one that matches the current Denver offset proceed.
-    - cron: "10 18 * * *"   # 8 AM MST slot
-    - cron: "10 17 * * *"   # 8 AM MDT slot
-    - cron: "10 22 * * *"   # 12 PM MST slot
-    - cron: "10 21 * * *"   # 12 PM MDT slot
     - cron: "10 2 * * *"    # 4 PM MST slot
     - cron: "10 1 * * *"    # 4 PM MDT slot
     - cron: "10 6 * * *"    # 8 PM MST slot
@@ -37,8 +33,10 @@ jobs:
       style: ${{ steps.check.outputs.style }}
       mark: ${{ steps.check.outputs.mark }}
     steps:
-      - name: Check this is an 8 AM / 12 PM / 4 PM / 8 PM Mountain slot
+      - name: Check the 4 PM / 8 PM Mountain slot was posted (alert only)
         id: check
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
@@ -49,7 +47,7 @@ jobs:
           offset=$(TZ=America/Denver date +%z | cut -c2-3 | sed 's/^0//')
           local=$(( (cron_hour - 3 - offset + 24) % 24 ))  # backup runs 3 h after the slot
           echo "cron hour $cron_hour UTC -> slot $local:00 Denver (offset -$offset)"
-          if [ "$local" = "8" ] || [ "$local" = "12" ] || [ "$local" = "16" ] || [ "$local" = "20" ]; then
+          if [ "$local" = "16" ] || [ "$local" = "20" ]; then
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
             mark="$(TZ=America/Denver date -d '-6 hours' +%F) $local en"
             if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
@@ -57,10 +55,11 @@ jobs:
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
               echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
+            # PC didn't post it: post a fact-checked RESERVE video from MEDIA_REPO (never a slideshow).
+            echo "::warning::Slot $mark not posted by the PC 3 hours later - posting a reserve video."
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "mark=$mark" >> "$GITHUB_OUTPUT"
-            # Fixed style per slot: 8 AM + 4 PM cartoon, 12 PM + 8 PM blocky
-            if [ "$local" = "8" ] || [ "$local" = "16" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
+            if [ "$local" = "16" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
@@ -106,7 +105,29 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
+      - name: Take a fact-checked reserve video
+        id: reserve
+        if: github.event_name == 'schedule'
+        env:
+          MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if python tools/reserve.py take "$RUNNER_TEMP/q" en "${{ needs.gate.outputs.style }}"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: EN slot posted from the online reserve" -H "Tags: package" \
+              -d "The PC didn't post ${{ needs.gate.outputs.mark }}, so a fact-checked reserve video went out. Check the PC." \
+              "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || true
+          else
+            echo "::error::No reserve video online - slot ${{ needs.gate.outputs.mark }} stays empty"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: EN slot SKIPPED" -H "Tags: rotating_light" -H "Priority: high" \
+              -d "The PC didn't post ${{ needs.gate.outputs.mark }} and the online reserve is empty." \
+              "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || true
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run the reel generator
+        if: github.event_name != 'schedule' || steps.reserve.outputs.ok == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -126,15 +147,18 @@ jobs:
           BUFFER_YOUTUBE_ID: ${{ secrets.BUFFER_YOUTUBE_ID }}
           MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          QUEUE_DIR: ${{ github.event_name == 'schedule' && format('{0}/q', runner.temp) || '' }}
+          POST_FROM_QUEUE: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python main.py
 
       - name: Save topic history and trending topics
         if: always()
         run: |
-          if [ -n "$(git status --porcelain used_topics.txt trending.txt 2>/dev/null)" ]; then
+          if [ -n "$(git status --porcelain used_topics.txt trending.txt virality_log.csv 2>/dev/null)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add used_topics.txt trending.txt 2>/dev/null || true
+            git add used_topics.txt trending.txt virality_log.csv 2>/dev/null || true
             git commit -m "Update topic history and trending topics"
             git pull --rebase
             git push

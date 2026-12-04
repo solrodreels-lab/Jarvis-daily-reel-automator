@@ -21,6 +21,8 @@ import openrouter
 import trending
 from crosspost import crosspost
 import comfy_wan
+import factcheck
+import notify
 import voicestudio
 
 # "topics" (default) = VIDEOS_PER_RUN standalone videos on different topics
@@ -34,15 +36,16 @@ LANG = os.getenv("LANGUAGE", "en").strip().lower() or "en"
 SUFFIX = "" if LANG == "en" else f"_{LANG}"
 
 # Final video length target (seconds). The voice speed is nudged to land in this window.
-TARGET_MIN_SEC, TARGET_MAX_SEC = 60.0, 70.0
+TARGET_MIN_SEC, TARGET_MAX_SEC = 62.0, 68.0   # ~65 s; TikTok only pays for videos over 60 s
 ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
 # "wan" animates each scene still with Wan2.2 in a local ComfyUI (self-hosted runner);
 # "stills" (default) keeps the zoom-on-image look. Wan falls back to stills on any failure.
 VIDEO_ENGINE = os.getenv("VIDEO_ENGINE", "stills").strip().lower()
-# Spoken at the end of every video, after the payoff line.
-CTA = {
-    "en": "Follow, like and subscribe for more!",
-    "es": "¡Síguenos, dale like y suscríbete para más!",
+# No spoken call to action: Shorts that end on the payoff keep viewers to the last second.
+# "Follow for more" lives in the description instead (CHANNEL_PITCH).
+CHANNEL_PITCH = {
+    "en": "Two Caribbean scientists argue about weird science until the evidence settles it. Follow for a new debate every day.",
+    "es": "Dos científicos caribeños discuten ciencia rara hasta que la evidencia decide quién tiene la razón. Síguenos para un debate nuevo cada día.",
 }
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
@@ -71,8 +74,8 @@ LOUDNESS = os.getenv("LOUDNESS", "-26")
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
 
-# Narration length accepted from the LLM (about 2.6 words per second -> 60-70s)
-MIN_WORDS, MAX_WORDS = 130, 175
+# Narration length accepted from the LLM (about 2.6 words per second -> ~65 s)
+MIN_WORDS, MAX_WORDS = 140, 180
 
 WORK = Path("work")
 OUT = Path("output")
@@ -219,8 +222,13 @@ def load_history():
     return used | queued_topics()  # never render a topic that is already waiting in the queue
 
 
+# RESERVE=1 renders a spare, fact-checked video on a timeless topic into the reserve
+# (tools/reserve.py), used for any slot that ends up without a video.
+RESERVE = os.getenv("RESERVE", "0") == "1"
+
+
 def queue_dir():
-    return Path(QUEUE_DIR) / f"{LANG}_{STYLE}"
+    return Path(QUEUE_DIR) / (f"reserve_{LANG}_{STYLE}" if RESERVE else f"{LANG}_{STYLE}")
 
 
 def queued_topics():
@@ -261,6 +269,14 @@ def take_from_queue():
         except OSError:
             continue  # another run got it first
         item = json.loads(meta.read_text(encoding="utf-8"))
+        if not item["data"].get("verified"):
+            # rendered before the fact-check existed (or not verified): never post it
+            old = q / "unverified"
+            old.mkdir(exist_ok=True)
+            meta.rename(old / meta.name)
+            mp4.rename(old / mp4.name)
+            print(f"  {mp4.name} was never fact-checked - moved to {old}, not posted")
+            continue
         item["data"]["_video"] = str(mp4)
         item["data"]["_meta"] = str(meta)
         print(f"Posting pre-rendered video from the queue: {mp4.name}")
@@ -295,6 +311,12 @@ def record_topics(topics):
 def pick_topics(n=4):
     lines = load_topics()
     used = load_history()
+    if RESERVE:
+        # reserve videos may wait weeks: timeless evergreen questions only, never this month's seasonal list
+        pool = [t for t in lines if t not in used and trending.safe(t)]
+        random.shuffle(pool)
+        if len(pool) >= n:
+            return pool[:n]
 
     # Trending topics first (refreshed monthly with live Google Search), evergreen list as backup.
     try:
@@ -329,9 +351,9 @@ def normalize_for_reel(path: Path):
         fitted.save(path, format="JPEG", quality=92)
 
 
-IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, numbers and dates. The last segment lands the payoff.
+IMAGE_RULES = """- Use specific facts, names, numbers and dates, all well established. Never give health, medical, money or legal advice.
 - Each image field describes ONE {kind} scene: the characters, what they are doing, the key props and the setting. It must match its own narration line, never be generic.
-- The channel has ONE recurring host who appears in the first and last scenes and whenever a guide figure fits: {host}. Describe the host with exactly those words every time, plus his outfit for this video.
+- The channel has ONE recurring host who appears in the first scene and whenever a guide figure fits: {host}. Describe the host with exactly those words every time, plus his outfit for this video.
 - Pick the host's outfit for the whole video from this wardrobe, to fit the topic's tone: {outfits}. Put its name in "outfit".
 - Keep every other recurring character looking the same in every scene (for example: the detective in a brown trench coat and hat).
 - Never put text, letters, numbers or logos in an image. Use {kind} characters, not real people's faces.
@@ -339,19 +361,42 @@ IMAGE_RULES = """- Segment 1 is a strong hook. Use specific facts, names, number
 - You are also the animation director. Every "motion" field is a moving shot, never a still: characters run, jump,
   point, react with big expressions, objects burst, spin, fall or transform. Give each shot one camera move and vary
   them across the video (tracking shot, fast push-in, whip pan, crane up, orbit, dolly out). Keep "motion" in English.
-- The last segment's motion shows the host waving at the camera with a big smile.
-- Set "host" to true when the host is on screen in that shot (at least the first, last and about half of the shots), false otherwise.
-- Do NOT write a call to action (follow, like, subscribe). One is added automatically after your last line.
+- The last shot shows the big reaction to the answer (the winner celebrating, the loser's face). Nobody waves goodbye.
+- Set "host" to true when the host is on screen in that shot (at least the first shot and about half of the shots), false otherwise.
 """.format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"],
            outfits="; ".join(f"{k} ({v})" for k, v in WARDROBE.items()))
 
-SINGLE_PROMPT = """You write scripts for 60-70 second vertical YouTube Shorts told with {VISUALS}.
+# Episode shapes rotate so no two videos in a row are built the same way (YouTube's
+# "generic or repetitive" rule looks for one template on every upload).
+SHAPES = {
+    "bet": ("THE BET: in the first line A bets B on the answer and names a silly stake. Each side argues; the evidence "
+            "comes in piece by piece; the last line reveals who won and the loser gets the stake."),
+    "guess": ("GUESS FIRST: A asks the question straight to the viewer and B, with a 3-second guess. Three clues follow, "
+              "each flipping who seems right. The last line is the reveal."),
+    "myth": ("MYTH SHOWDOWN: B confidently states what most people believe. A says it's wrong (or the reverse). They "
+             "test it with real evidence, a twist lands two-thirds in, and the last line settles it."),
+    "experiment": ("EXPERIMENT GONE WRONG: they try to test the question in the lab and it goes sideways in a funny, "
+                   "safe, cartoon way. What went wrong is the clue to the real answer, revealed in the last line."),
+    "story": ("ONE MOMENT IN HISTORY: tell the answer through one real person or one moment (a sailor, an inventor, a "
+              "single day), not an overview. A and B disagree about what really happened; the last line settles it."),
+}
+
+
+def pick_shape():
+    """Rotate shapes by how many videos this language has made, offset per style."""
+    n = len(HISTORY.read_text(encoding="utf-8").splitlines()) if HISTORY.exists() else 0
+    keys = list(SHAPES)
+    return keys[(n + (0 if STYLE == "cartoon" else 2)) % len(keys)]
+
+
+SINGLE_PROMPT = """You write scripts for ~65 second vertical YouTube Shorts told with {VISUALS}.
+The channel premise: two Caribbean scientists argue about one weird question, and the evidence settles who's right.
 Return ONLY valid JSON, no markdown fences:
 {
-  "title": "catchy title under 90 characters",
+  "title": "the debate question or the bet, under 70 characters",
   "segments": [
     {
-      "narration": "1-2 spoken sentences, 11-14 words, conversational, no emojis",
+      "narration": "1-2 spoken sentences, 10-16 words, conversational, no emojis",
       "image": "one concrete cartoon scene that shows exactly what this narration says",
       "motion": "the ANIMATION for this shot, in English, about 25 words: what the host or subject DOES with big continuous action verbs, plus one camera move",
       "host": true,
@@ -360,11 +405,20 @@ Return ONLY valid JSON, no markdown fences:
   ],
   "outfit": "one wardrobe name",
   "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the topic",
-  "description": "2-3 sentences with #shorts",
-  "tags": ["tag1","tag2","tag3","tag4","tag5"]
+  "description": "2 sentences: the question as a hook, then what the hosts argue about. Do not give away the answer.",
+  "tags": ["3 to 5 specific tags about THIS topic, never generic words like science, facts, shorts, viral"],
+  "sources": ["2 to 4 exact ENGLISH Wikipedia article titles that back up the facts you used"]
 }
 Rules:
-- Give exactly 12 segments. The narration across all segments must total 140-160 words.
+- Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
+- HOOK: segment 1 must make someone who knows nothing about science stop scrolling within 2 seconds: ask the
+  question, make the bet or state the problem. Never open with a greeting, "did you know", "today we" or a topic announcement.
+- SIDES: by segment 3 the two hosts have committed to opposite answers. Keep it a real argument, with some teasing.
+- MIDDLE: every segment adds a new piece of evidence or a turn. No filler, no repeating a point.
+- ENDING: the last segment is the payoff - who was right and one punchy reaction line - and the video ends there.
+  No goodbye, no recap, no "follow/like/subscribe", no "see you next time", no question to the comments.
+- TITLE: plain and specific, the question or the bet. No filler words like terrifying, bizarre, secret, weird,
+  strange, surprising, hidden, shocking, mind-blowing. No ALL CAPS, no emojis.
 """ + IMAGE_RULES
 
 STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with {VISUALS}.
@@ -412,9 +466,16 @@ DUO_RULES = {
 DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
 - Speaker "A" is the host (a Puerto Rican man). Speaker "B" is his co-host (a Dominican woman).
 - Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
-- A talks in Puerto Rican Spanish (wepa, mano, brutal, diablo, ¿tú sabes?, dímelo). B talks in Dominican Spanish
-  (klk, vaina, mi pana, ¿oíste?, déjame decirte). Real, warm everyday slang, easy to follow for any Latino viewer.
-- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- A talks in Puerto Rican Spanish (wepa, mano, brutal, diablo, ¿tú sabes?, dímelo, chévere, ahora sí). B talks in
+  Dominican Spanish (keloke, vaina, mi pana, ¿oíste?, déjame decirte, tremendo). Always spell it "keloke",
+  never "klk" or "qué lo qué", so the voice pronounces it right. Real, warm everyday slang,
+  easy to follow for any Latino viewer.
+- Use slang lightly: about one expression every two or three lines, never the same one twice in a video. No greeting
+  or catchphrase ("keloke", "mano", "mi pana") in the first three lines - open with the question or the bet itself,
+  and B's first reply is about the question, not a greeting. Vary the slang from video to video.
+- Every "narration" is the exact words that host says out loud, in first person. Never write "A dice..." or "B asegura...".
+- Casual swearing (coño, diablo, carajo...) is OK now and then for flavor, never aimed at anyone, never an insult,
+  and never in the title or the first two lines. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
     "en": """
@@ -423,10 +484,14 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
 - Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
 - Write in plain, natural everyday English only: no Spanish words, no slang phrases, no Spanglish.
   Their personalities come through in tone - A is hyped and playful, B is witty and teasing.
-- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- Mild swearing is OK now and then, never aimed at anyone, never in the title or the first two lines. No insults. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
 }
+ACCURACY_RULE = """
+FACTS: only use facts you are sure are well established. Never invent a study, a university, a year, a statistic
+or a quote. If you are not sure of an exact number or year, say it in general words ("scientists found...")."""
+SINGLE_PROMPT += ACCURACY_RULE
 if DUO:
     LANG_RULES = dict(LANG_RULES)
     LANG_RULES.pop("es", None)  # the duo speaks Caribbean Spanish, not neutral Mexican Spanish
@@ -462,6 +527,14 @@ def parse_json_response(text: str):
         return json.loads(body)
 
 
+# Casual swearing is fine (the owner's call), but never insults aimed at someone.
+INSULT_RE = re.compile(r"\b(?:pendej|cabr[oó]n|hijo de puta|puta\b|mamag[uü]ev|est[uú]pid|idiota|imb[eé]cil|"
+                       r"bitch|bastard|idiot|stupid|moron|dumbass|asshole|loser\b)", re.I)
+# YouTube limits ads when swearing is in the title or the first ~7 seconds, so keep it out of those.
+PROFANITY_RE = re.compile(r"\b(?:co[ñn]o|carajo|mierda|pu[ñn]eta|joder|chingad|verga|culo|damn|shit|hell\b|"
+                          r"crap|wtf|fuck)", re.I)
+
+
 def valid_single(d):
     """Check one video script and derive narration, scenes and timing weights from segments."""
     if not isinstance(d, dict):
@@ -474,18 +547,38 @@ def valid_single(d):
         if not isinstance(s, dict):
             return False
         narr = str(s.get("narration", "")).strip()
+        # the voice reads "klk" letter by letter - always write it the way it's said
+        narr = re.sub(r"\b(?:klk|qu[eé] lo qu[eé])\b", lambda m: "Keloke" if m.group(0)[0].isupper() else "keloke",
+                      narr, flags=re.I)
         img = str(s.get("image", "")).strip()
         if not narr or not img:
             return False
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
                       "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
                       "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A"})
+    if DUO:
+        # both hosts must really talk (a script with every line on one host had slipped through)
+        if min(sum(s["speaker"] == w for s in clean) for w in "AB") < 4:
+            print("  script doesn't alternate the two hosts - rejected")
+            return False
+        # lines must be spoken, not narrated about the hosts ("B asegura que...", "A says...")
+        if any(re.match(r"\s*[AB]\b\s*(?::|dice|asegura|muestra|cita|exclama|reconoce|sugiere|says|shows|argues|claims)",
+                        s["narration"]) for s in clean):
+            print("  script narrates the hosts in third person - rejected")
+            return False
+    if any(INSULT_RE.search(s["narration"]) for s in clean) or INSULT_RE.search(str(d.get("title", ""))):
+        print("  script has an insult - rejected")
+        return False
+    if PROFANITY_RE.search(str(d.get("title", ""))) or any(PROFANITY_RE.search(s["narration"]) for s in clean[:2]):
+        print("  swearing in the title or first lines (YouTube limits ads for that) - rejected")
+        return False
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
         return False
     if not str(d.get("title", "")).strip():
         return False
-    clean[-1]["narration"] = clean[-1]["narration"].rstrip() + " " + CTA.get(LANG, CTA["en"])
+    if trending._FILLER_RE.search(str(d["title"])):
+        return False  # "terrifying/bizarre/secret..." titles all look alike
     d["narration"] = " ".join(s["narration"] for s in clean)
     d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"],
                     "speaker": s["speaker"]} for s in clean]
@@ -495,8 +588,13 @@ def valid_single(d):
         d["outfit"] = DEFAULT_OUTFIT
     d["music"] = str(d.get("music", "")).strip() or "light cinematic documentary score, curious mood, soft piano and strings"
     d["weights"] = [len(s["narration"].split()) for s in clean]
-    d.setdefault("description", "")
-    d.setdefault("tags", [])
+    desc = re.sub(r"#\w+", "", str(d.get("description", ""))).strip()
+    d["description"] = f"{desc}\n\n{CHANNEL_PITCH.get(LANG, CHANNEL_PITCH['en'])}\n#shorts".strip()
+    d["sources"] = [str(x).strip() for x in (d.get("sources") or []) if str(x).strip()][:4]
+    generic = {"science", "facts", "fact", "shorts", "short", "viral", "fyp", "trending", "funny", "education",
+               "ciencia", "datos", "curiosidades", "viral", "educación"}
+    tags = [str(t).strip().lstrip("#") for t in (d.get("tags") or []) if str(t).strip()]
+    d["tags"] = [t for t in tags if t.lower() not in generic][:5]
     return True
 
 
@@ -665,6 +763,146 @@ def fallback_single(topic, part_label=""):
     }
 
 
+# ---------------------------------------------------------------- virality score
+# A second AI pass grades each script against the channel's niche, 0-100. It is an
+# estimate to compare videos with each other, not a promise of views: virality_log.csv
+# keeps every score so it can be checked against real views later and recalibrated.
+MIN_SCORE = int(os.getenv("MIN_VIRALITY", "60"))   # below this the script is rewritten
+SCRIPT_TRIES = int(os.getenv("SCRIPT_TRIES", "3"))  # most scripts written per video
+SWAP_BELOW = int(os.getenv("SWAP_TOPIC_BELOW", "45"))  # verified but this weak -> try the next topic
+TOPIC_TRIES = int(os.getenv("TOPIC_TRIES", "3"))       # most topics tried per video
+SCORE_PARTS = {"hook": 25, "tension": 20, "payoff": 15, "broad_appeal": 15, "pacing": 10, "title": 10, "originality": 5}
+PENALTIES = {"health_or_money_advice": 30, "shock_bait": 15, "generic_template": 15, "inaccurate": 25, "spoken_cta": 10}
+
+JUDGE_PROMPT = """You are a strict YouTube Shorts editor. You grade one script for a channel whose premise is:
+two Caribbean scientists argue about one weird science, nature, space or history question, and the evidence settles who's right.
+Judge how likely the video is to keep a random Shorts viewer watching to the end and to be shared, compared with the
+best Shorts in this niche. Most scripts deserve 40-70; only exceptional ones earn 85+.
+
+Score each part (integers, never above the maximum):
+- hook (0-25): would someone who knows nothing about science stop scrolling in the first 2 seconds?
+- tension (0-20): do the hosts take real opposite sides, with turns that make you want the answer?
+- payoff (0-15): is the ending a satisfying, surprising answer that ends the video cleanly?
+- broad_appeal (0-15): does it connect to things everyone knows (animals, food, the sky, famous history)?
+- pacing (0-10): does every line add something, with no filler or repetition?
+- title (0-10): is the title specific, honest and click-worthy without clickbait words?
+- originality (0-5): does it feel different from these recent videos on the channel: {recent}
+
+List any of these flags that apply (else an empty list): health_or_money_advice, shock_bait, generic_template,
+inaccurate, spoken_cta.
+
+Return ONLY JSON:
+{{"hook": 0, "tension": 0, "payoff": 0, "broad_appeal": 0, "pacing": 0, "title": 0, "originality": 0,
+  "flags": [], "tip": "one short sentence: the single weakest spot and how to fix it"}}"""
+
+
+def recent_titles(k=15):
+    titles = []
+    try:
+        import csv
+        with open(notify.LOG, encoding="utf-8") as f:
+            titles = [r["title"] for r in csv.DictReader(f) if r.get("lang") == LANG and r.get("title")]
+    except Exception:
+        pass
+    if len(titles) < k and HISTORY.exists():
+        titles += HISTORY.read_text(encoding="utf-8").splitlines()
+    return titles[-k:]
+
+
+def _valid_score(d):
+    if not isinstance(d, dict):
+        return False
+    try:
+        parts = {k: max(0, min(int(round(float(d.get(k, 0)))), mx)) for k, mx in SCORE_PARTS.items()}
+    except (TypeError, ValueError):
+        return False
+    flags = [str(f).strip() for f in (d.get("flags") or []) if str(f).strip() in PENALTIES]
+    d["parts"], d["flags"] = parts, flags
+    d["score"] = max(0, min(100, sum(parts.values()) - sum(PENALTIES[f] for f in flags)))
+    d["tip"] = str(d.get("tip", "")).strip()[:160]
+    return True
+
+
+def score_script(data):
+    """{"score": 0-100, "parts": {...}, "flags": [...], "tip": "..."} or None if no AI answered."""
+    script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
+    user = f"TITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
+    prompt = JUDGE_PROMPT.format(recent="; ".join(recent_titles()) or "none yet")
+    res = call_llm(prompt, user, _valid_score, attempts=1)
+    if res:
+        return {k: res[k] for k in ("score", "parts", "flags", "tip")}
+    return None
+
+
+def fact_check(data, topic):
+    """Multi-layer check (factcheck.py). Returns (verified, errors)."""
+    gk = os.environ.get("GROQ_API_KEY", "").strip()
+    res = factcheck.check(data, topic, LANG, gemini_models(), groq_models(gk) if gk else DEFAULT_GROQ_MODELS)
+    return res["verified"], res["errors"]
+
+
+def channel_lessons(max_chars=1200):
+    """The '## Lessons' part of insights/latest.md (written daily from the real analytics)."""
+    f = Path("insights/latest.md")
+    if not f.exists():
+        return ""
+    text = f.read_text(encoding="utf-8")
+    m = re.search(r"^## Lessons\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    body = (m.group(1) if m else "").strip()
+    if not body or "No data yet" in body:
+        return ""
+    return body[:max_chars]
+
+
+def write_and_score(topic):
+    """Write up to SCRIPT_TRIES scripts for a topic and keep the best-scoring one."""
+    """Every script is fact-checked first: a script with wrong facts never wins over an
+    accurate one, whatever its score (YouTube won't pay for AI that misleads people)."""
+    shape = pick_shape()
+    best, notes = None, ""
+    rank = lambda d: (d["_accurate"], d["virality"]["score"] or 0)
+    lessons = channel_lessons()
+    if lessons:
+        print("  using lessons from the channel's real analytics")
+    for attempt in range(1, SCRIPT_TRIES + 1):
+        user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
+        if lessons:
+            user += ("\nWhat the channel's real analytics show so far (use as guidance, never mention it, "
+                     "never break the rules above for it):\n" + lessons)
+        res = call_llm(SINGLE_PROMPT, user, valid_single)
+        if not res:
+            continue
+        res["shape"], res["_topic"] = shape, topic
+        verified, errors = fact_check(res, topic)
+        res["_accurate"] = verified   # False also when too few checkers answered: never assumed accurate
+        res["verified"] = verified
+        res["fact_errors"] = errors
+        res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
+        if errors:
+            v = res["virality"]
+            if v["score"] is not None and "inaccurate" not in v["flags"]:  # don't take the points off twice
+                v["score"] = max(0, v["score"] - PENALTIES["inaccurate"])
+            v["flags"] = sorted(set(v["flags"]) | {"inaccurate"})
+        sc = res["virality"]["score"]
+        print(f"  script {attempt}: virality {sc if sc is not None else '?'}/100  "
+              f"facts {'VERIFIED' if verified else (str(len(errors)) + ' flagged' if errors else 'not verified')}  {res['title']}")
+        for e in res["fact_errors"]:
+            print(f"    wrong: {e.get('claim')} -> {e.get('fix')}")
+        if best is None or rank(res) > rank(best):
+            best = res
+        if res["_accurate"] and (sc is None or sc >= MIN_SCORE):
+            break
+        notes = ""
+        if res["fact_errors"]:
+            notes += "\nThe last draft had WRONG FACTS - do not repeat them: " + "; ".join(
+                f"{e.get('claim')} (true: {e.get('fix')})" for e in res["fact_errors"])
+        if res["virality"].get("tip"):
+            notes += f"\nAn editor said the last draft's weakest spot was: {res['virality']['tip']} Fix that."
+    if best:
+        best.pop("_accurate", None)
+    return best
+
+
 def generate_daily_scripts():
     if MODE == "story":
         topic = pick_topics(1)[0]
@@ -683,8 +921,37 @@ def generate_daily_scripts():
     print(f"MODE: {VIDEOS_PER_RUN} topic(s): {topics} | style: {STYLE}\n")
     results = []
     for t in topics:
-        res = call_llm(SINGLE_PROMPT, f"Topic: {t}", valid_single)
-        results.append((t, res if res else fallback_single(t)))
+        res, tried = None, [t]
+        for n in range(TOPIC_TRIES):
+            cand = write_and_score(tried[-1])
+            ok = bool(cand and cand.get("verified"))
+            sc = ((cand or {}).get("virality") or {}).get("score") or 0
+            if ok and (res is None or sc > ((res.get("virality") or {}).get("score") or 0)):
+                res, t = cand, tried[-1]
+            if res and ((res.get("virality") or {}).get("score") or 0) >= SWAP_BELOW:
+                break
+            if n == TOPIC_TRIES - 1:
+                break
+            # not verified, or verified but weak: try the next topic
+            try:
+                skip = load_history() | set(topics) | set(tried)
+                if RESERVE:
+                    alt = [x for x in load_topics() if x not in skip and trending.safe(x)][:1]
+                else:
+                    alt = trending.pick(1, load_topics(), skip)
+            except Exception:
+                alt = []
+            if not alt:
+                break
+            print(f"  {'no verified script' if not ok else f'weak score {sc}/100'} for '{tried[-1]}' - trying: {alt[0]}")
+            tried.append(alt[0])
+        if res is None:
+            print("  NO VERIFIED SCRIPT - nothing will be rendered for this slot (the reserve covers it)")
+            notify.send(f"{LANG.upper()} {STYLE}: no verified script",
+                        f"Tried {len(tried)} topics; none passed the fact-check. The slot will use a reserve video.",
+                        tags="warning")
+            continue
+        results.append((t, res))
     return results
 
 
@@ -738,13 +1005,13 @@ def _target_scale(dur, current=1.0):
 
 
 def _fit_length(wav):
-    """Last resort: speed up / slow down the finished audio (pitch kept) to land in 60-70s."""
+    """Last resort: speed up / slow down the finished audio (pitch kept) to land in 62-68 s."""
     dur = audio_duration(wav)
     total = dur + 0.6
     if TARGET_MIN_SEC <= total <= TARGET_MAX_SEC:
         return
     goal = (TARGET_MIN_SEC + TARGET_MAX_SEC) / 2 - 0.6
-    tempo = min(max(dur / goal, 0.9), 1.2)
+    tempo = min(max(dur / goal, 0.85), 1.2)
     tmp = wav.with_name("voice_tempo.wav")
     sh(["ffmpeg", "-y", "-i", str(wav), "-filter:a", f"atempo={tempo:.4f}", str(tmp)])
     tmp.replace(wav)
@@ -1056,9 +1323,13 @@ def duo_voiceover(data, out_wav):
         return None
     comfy_wan.free()  # the voice engine and Wan share one 16 GB card
     lengths = voicestudio.dialogue(data["lines"], out_wav, language=LANG)
+    if not lengths:
+        print("  VoiceStudio failed - trying once more")
+        time.sleep(20)
+        lengths = voicestudio.dialogue(data["lines"], out_wav, language=LANG)
     voicestudio.release()
     if not lengths:
-        print("  VoiceStudio failed - falling back to one Piper voice")
+        print("  VoiceStudio failed twice")
         return None
     before = audio_duration(out_wav)
     _fit_length(out_wav)
@@ -1195,9 +1466,12 @@ def main():
     queued = take_from_queue() if POST_FROM_QUEUE else None
     engine = VIDEO_ENGINE
     if POST_FROM_QUEUE and not queued:
-        # stay on time: a fresh animated video takes ~40 min, the still-image look ~3 min
+        # No slideshow fallback any more: a still-image video with a voice on top is exactly the
+        # "mass-produced" look YouTube won't pay for. The slot waits for a real video instead.
+        if os.getenv("ALLOW_STILLS", "0") != "1":
+            print("Queue empty for this slot - no animated video ready, nothing posted (ALLOW_STILLS=1 overrides)")
+            sys.exit(3)
         engine = "stills"
-        print("Queue empty for this slot - making a quick still-image video so the slot is not missed")
     daily_items = [queued] if queued else generate_daily_scripts()
     story_voice = random.choice(SAFE_VOICES) if MODE == "story" else None
     used_vid_ids = set()
@@ -1224,6 +1498,9 @@ def main():
                 duo_w = duo_voiceover(data, audio)
                 if duo_w:
                     data["weights"], used_voice = duo_w, f"VoiceStudio duo ({voicestudio.ENGINE})"
+                elif DUO and os.getenv("ALLOW_PIPER", "0") != "1":
+                    # A stock robot voice is the "AI farm" sound; better a late video than that one.
+                    raise SystemExit("the two hosts' voices could not be made - video held (ALLOW_PIPER=1 overrides)")
                 else:
                     used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
                 print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
@@ -1251,6 +1528,11 @@ def main():
         if RENDER_ONLY and QUEUE_DIR:
             print("[4/4] render-ahead - saving to the queue")
             add_to_queue(video, topic, {k: v for k, v in data.items() if not k.startswith("_")})
+            if RESERVE:
+                notify.send(f"{LANG.upper()} {STYLE}: reserve video ready - "
+                            f"{(data.get('virality') or {}).get('score', '?')}/100", data.get("title", ""), tags="package")
+            else:
+                notify.video_ready(LANG, STYLE, os.getenv("SLOT_LABEL", ""), data)
             continue
 
         if DRY_RUN:
@@ -1272,6 +1554,7 @@ def main():
                 vid = upload_to_youtube(video, data)
                 print(f"done -> https://youtu.be/{vid}")
                 posted_topics.append(topic)
+                data["_link"] = f"https://youtu.be/{vid}"
             except Exception as e:
                 print(f"Upload failed: {e}")
                 print("Video saved in output/")
@@ -1290,6 +1573,12 @@ def main():
         for platform, status in results.items():
             if status not in ("submitted", "published"):
                 print(f"::warning::{platform} cross-post problem for video {idx}: {status}")
+        if topic in posted_topics:
+            data["_topic"] = topic
+            v = (data.get("virality") or {}).get("score")
+            print(f"  virality score: {v if v is not None else '?'}/100")
+            notify.log_row(LANG, STYLE, "posted", data, data.get("_link", ""))
+            notify.video_posted(LANG, STYLE, data, data.get("_link", ""))
         if data.get("_video"):
             finish_queued(data, posted=topic in posted_topics)
         print()

@@ -2,19 +2,23 @@
 # One PC "day" for Jarvis (run by .github/workflows/pc-day.yml on the zangetsu runner).
 #
 #  1. Waits until exactly 1:00 AM Mountain.
-#  2. Renders all of that day's 8 animated videos in posting order (Spanish 8 AM Eastern
-#     first) into G:\Jarvis Wan2.2\queue, however long it takes (about 65 min each).
+#  2. Renders that day's 4 animated videos (2 per language: 4 PM cartoon, 8 PM blocky) in
+#     posting order into G:\Jarvis Wan2.2\queue (about 65 min each), then a second try for
+#     any slot whose render failed. Each finished video sends a phone message (ntfy) with its
+#     title and virality score.
 #  3. Closes ComfyUI and VoiceStudio on Windows as soon as the last video is finished,
 #     so the PC is back to normal. Ubuntu and this runner stay on.
 #  4. Posts every slot all day (a background poster running tools/catch_up.sh every 2 min),
 #     from a separate copy of the repo so it never touches the render's files. A slot whose
-#     time has passed is posted as soon as its video is ready, however late. A slot is never
-#     skipped: if a render failed, that slot gets the quick still-image version.
+#     time has passed is posted as soon as its video is ready, however late. There is no
+#     slideshow fallback: a slot with no finished video is skipped and the owner is told.
 #  Each posted slot is written to pc_slots.txt first, so the GitHub-hosted backups and
 #  pc-post.yml skip it.
 set -u
 cd "$(dirname "$0")/.."
 REPO=$PWD
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 PY="$REPO/.venv/bin/python"
 QUEUE_DIR="/mnt/g/Jarvis Wan2.2/queue"
 export QUEUE_DIR
@@ -47,7 +51,7 @@ langs="en"
 SLOTS=$(
   for lang in $langs; do
     tz=$MT; [ "$lang" = es ] && tz=$ET
-    for h in 8 12 16 20; do
+    for h in ${SLOT_HOURS:-16 20}; do
       style=blocky; { [ $h = 8 ] || [ $h = 16 ]; } && style=cartoon
       echo "$(at $tz $(printf %02d $h):00) $lang $style $h"
     done
@@ -68,6 +72,11 @@ use_lang() {  # pick the account and keys for a language
 }
 
 push_retry() { for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && return 0; sleep $((i * 5)); done; return 1; }
+save_topics() {  # the render may have made a new monthly topic list or draft - keep it on GitHub
+  if [ -n "$(git status --porcelain trending*.txt 2>/dev/null)" ]; then
+    git add trending*.txt && git commit -qm "Topic list update (PC render)" && push_retry || echo "::warning::could not push the topic list"
+  fi
+}
 
 # ---------------------------------------------------------------- poster (background)
 POSTDIR="${RUNNER_TEMP:-/tmp}/jarvis-poster"
@@ -106,9 +115,10 @@ fi
 
 if true; then
   if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
-    echo "::error::ComfyUI isn't running on the PC - no animated videos tonight; slots get the quick version"
+    echo "::error::ComfyUI isn't running on the PC - no animated videos tonight"
+    [ -n "${NTFY_TOPIC:-}" ] && curl -s -H "Title: Jarvis: ComfyUI is not running" -H "Tags: rotating_light" -d "No videos can be made tonight. Start Night Mode on the PC." "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
   else
-    curl -sf http://127.0.0.1:3900/engines/tts > /dev/null || echo "::warning::VoiceStudio isn't running - videos get one Piper voice"
+    curl -sf http://127.0.0.1:3900/engines/tts > /dev/null || echo "::warning::VoiceStudio isn't running - videos will be held until it is (no Piper fallback)"
     log "Rendering starts"
     declare -A covered
     while read -r -u 3 e lang style h; do
@@ -120,10 +130,36 @@ if true; then
       git pull --rebase -q 2>/dev/null || true   # newest used topics from the poster
       log "Rendering $lang $h:00 ($style)"
       ( use_lang $lang
-        VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+        SLOT_LABEL="$lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
           timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::render for $lang $h:00 failed or was stopped"
+      save_topics
       covered[$q]=$(( ${covered[$q]:-0} + 1 ))
     done 3<<< "$SLOTS"
+    # Second try for any slot that still has no video (a failed render), while there's time.
+    RETRY_UNTIL=$(at $MT 08:40)
+    while read -r -u 3 e lang style h; do
+      q="${lang}_${style}"
+      [ "$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)" -gt 0 ] && continue
+      [ "$(now)" -ge "$RETRY_UNTIL" ] && { log "no time left for a second try on $lang $h:00"; continue; }
+      log "Second try: rendering $lang $h:00 ($style)"
+      ( use_lang $lang
+        SLOT_LABEL="$lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+          timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::second render for $lang $h:00 failed too"
+    done 3<<< "$SLOTS"
+    # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,
+    # so no slot is ever empty. RESERVE_TARGET per language and style.
+    for pass in 1 2 3; do
+      for lang in $langs; do for style in cartoon blocky; do
+        [ "$(now)" -ge "$RETRY_UNTIL" ] && continue
+        have=$("$PY" tools/reserve.py count "$QUEUE_DIR" $lang $style)
+        [ "$have" -ge "${RESERVE_TARGET:-3}" ] && continue
+        log "Reserve: rendering a spare $lang $style video ($have/${RESERVE_TARGET:-3})"
+        ( use_lang $lang
+          RESERVE=1 SLOT_LABEL="reserve" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+            timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::reserve render for $lang $style failed"
+      done; done
+    done
+    "$PY" tools/reserve.py sync "$QUEUE_DIR" || echo "::warning::could not upload the reserve videos"
     log "Rendering finished"
   fi
 fi

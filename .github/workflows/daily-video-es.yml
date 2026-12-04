@@ -6,10 +6,6 @@ on:
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (EST, UTC-5) and summer (EDT, UTC-4) cron; the first step lets
     # only the one matching the current Eastern offset proceed.
-    - cron: "40 16 * * *"   # 8 AM EST slot
-    - cron: "40 15 * * *"   # 8 AM EDT slot
-    - cron: "40 20 * * *"   # 12 PM EST slot
-    - cron: "40 19 * * *"   # 12 PM EDT slot
     - cron: "40 0 * * *"    # 4 PM EST slot
     - cron: "40 23 * * *"   # 4 PM EDT slot
     - cron: "40 4 * * *"    # 8 PM EST slot
@@ -40,6 +36,7 @@ jobs:
         env:
           YT_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_ES }}
           BUFFER: ${{ secrets.BUFFER_KEY_ES }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             # Use the cron's own hour so a late start still counts once.
@@ -48,8 +45,8 @@ jobs:
             local=$(( (cron_hour - 3 - offset + 24) % 24 ))  # backup runs 3 h after the slot
             echo "cron hour $cron_hour UTC -> slot $local:00 Eastern (offset -$offset)"
             case "$local" in
-              8|16) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
-              12|20) echo "style=blocky" >> "$GITHUB_OUTPUT" ;;
+              16) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
+              20) echo "style=blocky" >> "$GITHUB_OUTPUT" ;;
               *) echo "Not this season's slot - skipping."; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
@@ -59,6 +56,8 @@ jobs:
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
               echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
+            # PC didn't post it: post a fact-checked RESERVE video from MEDIA_REPO (never a slideshow).
+            echo "::warning::Slot $mark not posted by the PC 3 hours later - posting a reserve video."
             echo "mark=$mark" >> "$GITHUB_OUTPUT"
           else
             echo "style=${{ inputs.style || 'cartoon' }}" >> "$GITHUB_OUTPUT"
@@ -109,8 +108,29 @@ jobs:
         if: steps.ready.outputs.ok == 'true'
         run: pip install -r requirements.txt
 
+      - name: Take a fact-checked reserve video
+        id: reserve
+        if: steps.ready.outputs.ok == 'true' && github.event_name == 'schedule'
+        env:
+          MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if python tools/reserve.py take "$RUNNER_TEMP/q" es "${{ steps.ready.outputs.style }}"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: ES slot posted from the online reserve" -H "Tags: package" \
+              -d "The PC didn't post ${{ steps.ready.outputs.mark }}, so a fact-checked reserve video went out. Check the PC." \
+              "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || true
+          else
+            echo "::error::No reserve video online - slot ${{ steps.ready.outputs.mark }} stays empty"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: ES slot SKIPPED" -H "Tags: rotating_light" -H "Priority: high" \
+              -d "The PC didn't post ${{ steps.ready.outputs.mark }} and the online reserve is empty." \
+              "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || true
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run the reel generator
-        if: steps.ready.outputs.ok == 'true'
+        if: steps.ready.outputs.ok == 'true' && (github.event_name != 'schedule' || steps.reserve.outputs.ok == 'true')
         env:
           LANGUAGE: es
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -131,15 +151,18 @@ jobs:
           BUFFER_YOUTUBE_ID: ${{ secrets.BUFFER_YOUTUBE_ID_ES }}
           MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          QUEUE_DIR: ${{ github.event_name == 'schedule' && format('{0}/q', runner.temp) || '' }}
+          POST_FROM_QUEUE: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python main.py
 
       - name: Save topic history and trending topics
         if: always() && steps.ready.outputs.ok == 'true'
         run: |
-          if [ -n "$(git status --porcelain used_topics_es.txt trending_es.txt 2>/dev/null)" ]; then
+          if [ -n "$(git status --porcelain used_topics_es.txt trending_es.txt virality_log.csv 2>/dev/null)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add used_topics_es.txt trending_es.txt 2>/dev/null || true
+            git add used_topics_es.txt trending_es.txt virality_log.csv 2>/dev/null || true
             git commit -m "Update Spanish topic history and trending topics"
             git pull --rebase
             git push
