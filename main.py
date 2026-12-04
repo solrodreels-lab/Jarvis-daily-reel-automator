@@ -22,6 +22,8 @@ import trending
 from crosspost import crosspost
 import comfy_wan
 import factcheck
+import limits
+import oai
 import notify
 import voicestudio
 
@@ -44,8 +46,8 @@ VIDEO_ENGINE = os.getenv("VIDEO_ENGINE", "stills").strip().lower()
 # No spoken call to action: Shorts that end on the payoff keep viewers to the last second.
 # "Follow for more" lives in the description instead (CHANNEL_PITCH).
 CHANNEL_PITCH = {
-    "en": "Two Caribbean scientists argue about weird science until the evidence settles it. Follow for a new debate every day.",
-    "es": "Dos científicos caribeños discuten ciencia rara hasta que la evidencia decide quién tiene la razón. Síguenos para un debate nuevo cada día.",
+    "en": "Two Caribbean scientists, one wild question, one impossible adventure to find the answer. Follow for a new adventure every day.",
+    "es": "Dos científicos caribeños, una pregunta loca y una aventura imposible para encontrar la respuesta. Síguenos para una aventura nueva cada día.",
 }
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
@@ -219,7 +221,46 @@ def load_history():
     used = set()
     if HISTORY.exists():
         used = {l.strip() for l in HISTORY.read_text(encoding="utf-8").splitlines() if l.strip()}
-    return used | queued_topics()  # never render a topic that is already waiting in the queue
+    return used | queued_topics() | bank_topics()  # never reuse a topic already queued or banked
+
+
+# Script bank (tools/bank_scripts.py, workflow script-bank.yml): scripts written and checked ahead of
+# time on GitHub's free runners, so a night when every free AI service is out still has scripts.
+BANK_DIR = Path("script_bank")
+
+
+def bank_dir(lang=None, style=None):
+    return BANK_DIR / f"{lang or LANG}_{style or STYLE}"
+
+
+def bank_topics():
+    out = set()
+    for f in BANK_DIR.glob("*/*.json"):
+        try:
+            out.add(json.loads(f.read_text(encoding="utf-8"))["topic"])
+        except Exception:
+            pass
+    return out
+
+
+def take_from_bank():
+    """Oldest banked script for this language/style that wasn't posted yet, removed from the bank."""
+    d = bank_dir()
+    if RESERVE or not d.exists():
+        return None
+    posted = set(HISTORY.read_text(encoding="utf-8").splitlines()) if HISTORY.exists() else set()
+    for f in sorted(d.glob("*.json")):
+        try:
+            item = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            f.unlink(missing_ok=True)
+            continue
+        f.unlink(missing_ok=True)
+        if item.get("topic") in posted or not (item.get("data") or {}).get("verified"):
+            continue
+        print(f"  using a banked script (written {item.get('written', '?')}): {item['data'].get('title')}")
+        return item["topic"], item["data"]
+    return None
 
 
 # RESERVE=1 renders a spare, fact-checked video on a timeless topic into the reserve
@@ -358,27 +399,32 @@ IMAGE_RULES = """- Use specific facts, names, numbers and dates, all well establ
 - Keep every other recurring character looking the same in every scene (for example: the detective in a brown trench coat and hat).
 - Never put text, letters, numbers or logos in an image. Use {kind} characters, not real people's faces.
 - Write for teens and adults, not young children.
-- You are also the animation director. Every "motion" field is a moving shot, never a still: characters run, jump,
-  point, react with big expressions, objects burst, spin, fall or transform. Give each shot one camera move and vary
-  them across the video (tracking shot, fast push-in, whip pan, crane up, orbit, dolly out). Keep "motion" in English.
-- The last shot shows the big reaction to the answer (the winner celebrating, the loser's face). Nobody waves goodbye.
+- You are also the animation director. Every "motion" field is a moving shot, never a still: characters walk, point,
+  react with clear expressions, objects float, glow, grow or transform. Give each shot one smooth camera move and vary
+  them across the video (slow push-in, tracking shot, gentle pan, crane up, dolly out). No whip pans, no flashing,
+  no shaking camera - viewers said fast flashy shots give them a headache. Keep "motion" in English.
+- The last shot shows the big reaction to the answer. Nobody waves goodbye.
 - Set "host" to true when the host is on screen in that shot (at least the first shot and about half of the shots), false otherwise.
 """.format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"],
            outfits="; ".join(f"{k} ({v})" for k, v in WARDROBE.items()))
 
 # Episode shapes rotate so no two videos in a row are built the same way (YouTube's
 # "generic or repetitive" rule looks for one template on every upload).
+# Format since 2026-12-04: made-up ADVENTURE STORIES starring the two hosts, with a few light real
+# facts (real places, animals, the true answer). YouTube allows AI used to bring invented characters
+# and stories to life; same characters every episode is fine as long as each story is new.
 SHAPES = {
-    "bet": ("THE BET: in the first line A bets B on the answer and names a silly stake. Each side argues; the evidence "
-            "comes in piece by piece; the last line reveals who won and the loser gets the stake."),
-    "guess": ("GUESS FIRST: A asks the question straight to the viewer and B, with a 3-second guess. Three clues follow, "
-              "each flipping who seems right. The last line is the reveal."),
-    "myth": ("MYTH SHOWDOWN: B confidently states what most people believe. A says it's wrong (or the reverse). They "
-             "test it with real evidence, a twist lands two-thirds in, and the last line settles it."),
-    "experiment": ("EXPERIMENT GONE WRONG: they try to test the question in the lab and it goes sideways in a funny, "
-                   "safe, cartoon way. What went wrong is the clue to the real answer, revealed in the last line."),
-    "story": ("ONE MOMENT IN HISTORY: tell the answer through one real person or one moment (a sailor, an inventor, a "
-              "single day), not an overview. A and B disagree about what really happened; the last line settles it."),
+    "trip": ("THE IMPOSSIBLE TRIP: the hosts disagree about the question and jump into an impossible trip to find out "
+             "(shrink down, fly into space, dive to the sea floor, go inside a volcano). One thing goes wrong on the way; "
+             "the last line is the answer they discover."),
+    "time": ("TIME MACHINE: a lab gadget throws them back to one real place and moment in history. They have to get "
+             "home, and the way home depends on the answer to the question."),
+    "bet": ("THE BET: one host bets the other on the answer with a silly stake, and they set off on a wild mission to "
+            "settle it. The last line reveals who won and the loser pays the stake."),
+    "rescue": ("THE RESCUE: an animal or a friend is in trouble somewhere real (a reef, a jungle, a frozen lake) and "
+               "solving the question is the only way to save them."),
+    "mystery": ("THE MYSTERY: something strange happens in the lab or in a real town, the hosts follow clues like "
+                "detectives, and the question's answer is the twist that solves it."),
 }
 
 
@@ -389,36 +435,40 @@ def pick_shape():
     return keys[(n + (0 if STYLE == "cartoon" else 2)) % len(keys)]
 
 
-SINGLE_PROMPT = """You write scripts for ~65 second vertical YouTube Shorts told with {VISUALS}.
-The channel premise: two Caribbean scientists argue about one weird question, and the evidence settles who's right.
+SINGLE_PROMPT = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: short animated ADVENTURE STORIES.
+The channel: two Caribbean scientists (the two hosts) disagree about one curious question and go on a made-up
+adventure to find out. The story is fiction - impossible trips, gadgets and talking animals are all fine - but it
+contains a few small REAL facts (a real place, a real animal, the true answer) that must be correct.
 Return ONLY valid JSON, no markdown fences:
 {
-  "title": "the debate question or the bet, under 70 characters",
+  "title": "the question or the adventure as a short hook, under 70 characters",
   "segments": [
     {
       "narration": "1-2 spoken sentences, 10-16 words, conversational, no emojis",
       "image": "one concrete cartoon scene that shows exactly what this narration says",
-      "motion": "the ANIMATION for this shot, in English, about 25 words: what the host or subject DOES with big continuous action verbs, plus one camera move",
+      "motion": "the ANIMATION for this shot, in English, about 25 words: what the characters DO with clear, smooth action, plus one calm camera move",
       "host": true,
       "search": "1 to 2 simple concrete nouns for a stock footage fallback"
     }
   ],
   "outfit": "one wardrobe name",
-  "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the topic",
-  "description": "2 sentences: the question as a hook, then what the hosts argue about. Do not give away the answer.",
-  "tags": ["3 to 5 specific tags about THIS topic, never generic words like science, facts, shorts, viral"],
-  "sources": ["2 to 4 exact ENGLISH Wikipedia article titles that back up the facts you used"]
+  "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the story",
+  "description": "2 sentences: the hook question, then where the adventure goes. Do not give away the answer.",
+  "tags": ["3 to 5 specific tags about THIS story, never generic words like science, facts, shorts, viral"],
+  "sources": ["1 to 3 exact ENGLISH Wikipedia article titles for the real facts used (the place, the animal, the answer)"]
 }
 Rules:
 - Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
-- HOOK: segment 1 must make someone who knows nothing about science stop scrolling within 2 seconds: ask the
-  question, make the bet or state the problem. Never open with a greeting, "did you know", "today we" or a topic announcement.
-- SIDES: by segment 3 the two hosts have committed to opposite answers. Keep it a real argument, with some teasing.
-- MIDDLE: every segment adds a new piece of evidence or a turn. No filler, no repeating a point.
-- ENDING: the last segment is the payoff - who was right and one punchy reaction line - and the video ends there.
+- HOOK: segment 1 throws the viewer into the story within 2 seconds - the question, the bet or the danger. Never open
+  with a greeting, a date, "did you know", "scientists discovered" or a topic announcement.
+- STORY: a clear beginning, one problem or twist in the middle, and a satisfying end. Every segment moves the story.
+- REAL FACTS: use at most 3 small real facts (where a place is, what an animal does, the true answer). Only facts you
+  are sure of - never invent a study, a statistic, a year or a quote. Everything else is clearly make-believe.
+- ENDING: the last segment is the payoff - the answer and a punchy reaction - and the video ends there.
   No goodbye, no recap, no "follow/like/subscribe", no "see you next time", no question to the comments.
-- TITLE: plain and specific, the question or the bet. No filler words like terrifying, bizarre, secret, weird,
+- TITLE: plain and specific, a question works best. No filler words like terrifying, bizarre, secret, weird,
   strange, surprising, hidden, shocking, mind-blowing. No ALL CAPS, no emojis.
+- Keep the pacing calm enough to follow: no flashing, no rapid-fire scene changes.
 """ + IMAGE_RULES
 
 STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with {VISUALS}.
@@ -637,8 +687,10 @@ def llm_candidates(system_prompt: str, user_prompt: str):
     ]
 
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if gem_key:
+    if gem_key and not limits.out("gemini"):
         for model in gemini_models():
+            if limits.out("gemini"):
+                break
             try:
                 r = http(
                     "POST", GEMINI_URL.format(model=model),
@@ -660,12 +712,15 @@ def llm_candidates(system_prompt: str, user_prompt: str):
                     yield parse_json_response(raw)
                 else:
                     print(f"    detail: {r.text[:140]}")
+                    limits.hit("gemini", r.status_code, r.text)
             except Exception as e:
                 print(f"  Gemini {model} error: {e}")
 
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if groq_key:
+    if groq_key and not limits.out("groq"):
         for model in groq_models(groq_key):
+            if limits.out("groq"):
+                break
             try:
                 r = http(
                     "POST", GROQ_URL,
@@ -684,6 +739,7 @@ def llm_candidates(system_prompt: str, user_prompt: str):
                     yield parse_json_response(r.json()["choices"][0]["message"]["content"])
                 else:
                     print(f"    detail: {r.text[:140]}")
+                    limits.hit("groq", r.status_code, r.text)
             except Exception as e:
                 print(f"  Groq {model} error: {e}")
 
@@ -692,6 +748,13 @@ def llm_candidates(system_prompt: str, user_prompt: str):
             yield parse_json_response(text)
         except Exception as e:  # noqa: BLE001
             print(f"  OpenRouter reply not usable: {e}")
+
+    # OpenAI (paid, cheap): the dependable backup when the free tiers are out
+    for text in oai.chat(messages):
+        try:
+            yield parse_json_response(text)
+        except Exception as e:  # noqa: BLE001
+            print(f"  OpenAI reply not usable: {e}")
 
     try:
         pol_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
@@ -768,20 +831,21 @@ def fallback_single(topic, part_label=""):
 # estimate to compare videos with each other, not a promise of views: virality_log.csv
 # keeps every score so it can be checked against real views later and recalibrated.
 MIN_SCORE = int(os.getenv("MIN_VIRALITY", "60"))   # below this the script is rewritten
-SCRIPT_TRIES = int(os.getenv("SCRIPT_TRIES", "3"))  # most scripts written per video
+SCRIPT_TRIES = int(os.getenv("SCRIPT_TRIES", "2"))  # most scripts written per video
 SWAP_BELOW = int(os.getenv("SWAP_TOPIC_BELOW", "45"))  # verified but this weak -> try the next topic
-TOPIC_TRIES = int(os.getenv("TOPIC_TRIES", "3"))       # most topics tried per video
+TOPIC_TRIES = int(os.getenv("TOPIC_TRIES", "2"))       # most topics tried per video
 SCORE_PARTS = {"hook": 25, "tension": 20, "payoff": 15, "broad_appeal": 15, "pacing": 10, "title": 10, "originality": 5}
 PENALTIES = {"health_or_money_advice": 30, "shock_bait": 15, "generic_template": 15, "inaccurate": 25, "spoken_cta": 10}
 
 JUDGE_PROMPT = """You are a strict YouTube Shorts editor. You grade one script for a channel whose premise is:
-two Caribbean scientists argue about one weird science, nature, space or history question, and the evidence settles who's right.
+two Caribbean scientists disagree about one curious science, nature, space or history question and go on a made-up
+adventure (fiction is fine) to find the real answer.
 Judge how likely the video is to keep a random Shorts viewer watching to the end and to be shared, compared with the
 best Shorts in this niche. Most scripts deserve 40-70; only exceptional ones earn 85+.
 
 Score each part (integers, never above the maximum):
 - hook (0-25): would someone who knows nothing about science stop scrolling in the first 2 seconds?
-- tension (0-20): do the hosts take real opposite sides, with turns that make you want the answer?
+- tension (0-20): is there a real story - a problem, a twist, stakes - that makes you want to see the end?
 - payoff (0-15): is the ending a satisfying, surprising answer that ends the video cleanly?
 - broad_appeal (0-15): does it connect to things everyone knows (animals, food, the sky, famous history)?
 - pacing (0-10): does every line add something, with no filler or repetition?
@@ -838,6 +902,8 @@ def fact_check(data, topic):
     """Multi-layer check (factcheck.py). Returns (verified, errors)."""
     gk = os.environ.get("GROQ_API_KEY", "").strip()
     res = factcheck.check(data, topic, LANG, gemini_models(), groq_models(gk) if gk else DEFAULT_GROQ_MODELS)
+    data["fact_status"] = res.get("status", "verified" if res["verified"] else "flagged")
+    data["fact_checkers"] = res.get("checkers", [])
     return res["verified"], res["errors"]
 
 
@@ -904,6 +970,10 @@ def write_and_score(topic):
 
 
 def generate_daily_scripts():
+    if MODE != "story" and VIDEOS_PER_RUN == 1:
+        banked = take_from_bank()
+        if banked:
+            return [banked]
     if MODE == "story":
         topic = pick_topics(1)[0]
         print(f"MODE: 4-Part Story | Topic: {topic}\n")

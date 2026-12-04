@@ -46,10 +46,11 @@ DRAFT_FROM_DAY = 24                        # start next month's draft on this da
 GRACE_DAYS = 3                             # an unreviewed draft is used after this many days
 
 PREMISE = {
-    "en": ("Two Caribbean scientists - a hyped Puerto Rican guy and a witty Dominican woman - argue about one weird "
-           "science, nature, space or history question, and the evidence settles who's right."),
-    "es": ("Dos científicos caribeños - un boricua bien hyped y una dominicana bien ocurrente - discuten una pregunta "
-           "rara de ciencia, naturaleza, espacio o historia, y la evidencia decide quién tiene la razón."),
+    "en": ("Two Caribbean scientists - a hyped Puerto Rican guy and a witty Dominican woman - disagree about one curious "
+           "science, nature, space or history question and go on a made-up adventure to find the real answer."),
+    "es": ("Dos científicos caribeños - un boricua bien hyped y una dominicana bien ocurrente - no se ponen de acuerdo "
+           "sobre una pregunta curiosa de ciencia, naturaleza, espacio o historia y se van a una aventura inventada para "
+           "descubrir la respuesta real."),
 }
 NICHE = "weird science, nature and animals, space, the human body's everyday quirks (not health advice), and surprising history"
 

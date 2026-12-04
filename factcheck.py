@@ -26,19 +26,21 @@ import re
 
 import requests
 
+import limits
 import openrouter
 
-MIN_CHECKERS = int(os.getenv("FACT_MIN_CHECKERS", "2"))
+MIN_CHECKERS = int(os.getenv("FACT_MIN_CHECKERS", "1"))
 UA = {"User-Agent": "JarvisReelBot/1.0 (https://github.com/solrodreels-lab/Jarvis-daily-reel-automator)"}
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 
-CHECK_PROMPT = """You are a strict fact-checker for an educational science, nature, space and history channel.
-Below is REFERENCE material from Wikipedia and web sources, then a SCRIPT.
-Check EVERY factual claim in the script: names, dates, numbers, places, records, "studies show", "scientists found".
-Jokes, bets, the hosts' opinions and silly lab experiments are fine. A host stating a myth is fine ONLY if the
-script later shows it is wrong.
+CHECK_PROMPT = """You are a fact-checker for a cartoon channel. The SCRIPT is a made-up adventure story (time travel,
+shrinking, talking animals, impossible trips are all fine - that is fiction, never flag it). Only check the few REAL
+facts the story states as true about the real world: real places and where they are, real animals, real historical
+events and dates, real science, and the final answer to the question.
+Below is REFERENCE material from Wikipedia and web sources, then the SCRIPT.
+A host stating a myth is fine ONLY if the story later shows it is wrong.
 Flag a claim if it is false, invented, exaggerated, or if it is a specific detail (number, date, study, institution,
 quote) that neither the REFERENCE nor well-established knowledge you are certain of supports.
 Also check that the final answer of the debate is correct.
@@ -167,10 +169,12 @@ def _valid(d):
 
 def _gemini(prompt, models):
     key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key:
+    if not key or limits.out("gemini"):
         return None
     for search in (True, False):
         for model in models:
+            if limits.out("gemini"):
+                return None
             body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": 0.1, "maxOutputTokens": 4000}}
             if search:
@@ -185,6 +189,8 @@ def _gemini(prompt, models):
                         return d
                 else:
                     _log(f"Gemini {model} (search={search}) -> HTTP {r.status_code}")
+                    if r.status_code == 429 and not search:
+                        limits.hit("gemini", 429, "fact-check")
             except Exception as e:  # noqa: BLE001
                 _log(f"Gemini error: {e}")
     return None
@@ -192,9 +198,11 @@ def _gemini(prompt, models):
 
 def _groq(prompt, models):
     key = os.getenv("GROQ_API_KEY", "").strip()
-    if not key:
+    if not key or limits.out("groq"):
         return None
     for model in models:
+        if limits.out("groq"):
+            return None
         try:
             r = requests.post(GROQ_URL, timeout=120,
                               headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
@@ -207,6 +215,7 @@ def _groq(prompt, models):
                     return d
             else:
                 _log(f"Groq {model} -> HTTP {r.status_code}")
+                limits.hit("groq", r.status_code, "fact-check")
         except Exception as e:  # noqa: BLE001
             _log(f"Groq error: {e}")
     return None
@@ -239,26 +248,17 @@ def _claude(prompt):
 
 
 def _openai(prompt):
-    key = os.getenv("OPENAI_API_KEY", "").strip()
-    if not key:
+    if not os.getenv("OPENAI_API_KEY", "").strip():
+        _log("OpenAI: no OPENAI_API_KEY in this run")
         return None
-    models = [m.strip() for m in os.getenv("OPENAI_MODELS", "gpt-5-mini,gpt-4.1-mini,gpt-4o-mini").split(",") if m.strip()]
-    for model in models:  # model names change; try the next one if a name is gone
-        try:
-            r = requests.post("https://api.openai.com/v1/chat/completions", timeout=120,
-                              headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                              json={"model": model, "response_format": {"type": "json_object"},
-                                    "messages": [{"role": "user", "content": prompt}]})
-            if r.status_code == 200:
-                d = _parse(r.json()["choices"][0]["message"]["content"])
-                if _valid(d):
-                    return d
-            else:
-                _log(f"OpenAI {model} -> HTTP {r.status_code}")
-                if r.status_code in (401, 429):
-                    return None  # bad key or out of credit: no point trying other models
-        except Exception as e:  # noqa: BLE001
-            _log(f"OpenAI error: {e}")
+    if limits.out("openai"):
+        return None
+    import oai
+    for text in oai.chat([{"role": "user", "content": prompt}], max_tokens=3000):
+        d = _parse(text)
+        if _valid(d):
+            return d
+        _log(f"OpenAI reply wasn't the expected JSON: {text[:120]}")
     return None
 
 
@@ -295,7 +295,14 @@ def check(data, topic, lang, gemini_models, groq_models):
         if k not in seen:
             seen.add(k)
             uniq.append(e)
-    verified = bool(evidence) and len(answered) >= MIN_CHECKERS and not uniq
-    _log(f"checkers answered: {', '.join(answered) or 'none'} | flagged: {len(uniq)} | "
-         f"{'VERIFIED' if verified else 'not verified'}")
-    return {"verified": verified, "errors": uniq, "checkers": answered, "evidence": len(evidence)}
+    # Story format (Dec 2026): only a few light real facts, so a check that nobody could run does not
+    # block the video - but anything a checker flags must be fixed before the script is used.
+    if uniq:
+        status = "flagged"
+    elif len(answered) >= MIN_CHECKERS:
+        status = "verified"
+    else:
+        status = "unchecked"
+    _log(f"checkers answered: {', '.join(answered) or 'none'} | flagged: {len(uniq)} | {status.upper()}")
+    return {"verified": status != "flagged", "status": status, "errors": uniq, "checkers": answered,
+            "evidence": len(evidence)}

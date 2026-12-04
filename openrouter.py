@@ -37,10 +37,13 @@ def models():
 
 def chat(messages, temperature=0.85, max_tokens=8000):
     """Yield the reply text from each free model that answers. Yields nothing without a key."""
+    import limits
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not key:
+    if not key or limits.out("openrouter"):
         return
     for model in models():
+        if limits.out("openrouter"):
+            return
         try:
             r = requests.post(CHAT_URL, timeout=150,
                               headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
@@ -54,5 +57,7 @@ def chat(messages, temperature=0.85, max_tokens=8000):
                     yield text
             else:
                 print(f"    detail: {r.text[:140]}")
+                if "free-models-per-day" in r.text:  # account-wide daily cap: every free model is out
+                    limits.hit("openrouter", 429, "free-models-per-day")
         except Exception as e:  # noqa: BLE001
             print(f"  OpenRouter {model} error: {e}")

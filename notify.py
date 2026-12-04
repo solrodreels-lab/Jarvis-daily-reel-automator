@@ -72,7 +72,10 @@ def video_ready(lang, style, slot, data):
     v = data.get("virality") or {}
     score = v.get("score")
     head = f"{slot or lang.upper()} {style} ready - {score if score is not None else '?'}/100"
-    body = data.get("title", "") + ("  [fact-check: verified]" if data.get("verified") else "  [fact-check: NOT verified]")
+    fs = data.get("fact_status") or ("verified" if data.get("verified") else "flagged")
+    label = {"verified": "facts checked", "unchecked": "facts not checked (checkers were out)",
+             "flagged": "FACTS FLAGGED"}.get(fs, fs)
+    body = data.get("title", "") + f"  [{label}]"
     if v.get("tip"):
         body += f"\nWeakest spot: {v['tip']}"
     send(head, body, tags=score_tag(score))
