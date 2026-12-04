@@ -1,0 +1,50 @@
+name: Script preview (no render, no posting)
+
+# Manual only. Makes a topic draft for this month and writes sample scripts with their
+# virality scores, so changes to the writer can be checked before they go live.
+# Nothing is rendered, uploaded or committed: results are in the log and the artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      scripts:
+        description: "Scripts per style per language"
+        default: "2"
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, es]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r requirements.txt
+      - name: Topic draft for this month
+        env:
+          LANGUAGE: ${{ matrix.lang }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python trending.py draft
+      - name: Sample scripts with virality scores
+        env:
+          LANGUAGE: ${{ matrix.lang }}
+          DUO: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          VIDEO_STYLE=cartoon python tools/preview_scripts.py ${{ inputs.scripts }}
+          VIDEO_STYLE=blocky python tools/preview_scripts.py ${{ inputs.scripts }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-${{ matrix.lang }}
+          path: |
+            preview/
+            trending_next*.txt

@@ -5,7 +5,8 @@
 #
 #  - A slot is posted from the queue (the animated video). If its video isn't in the queue:
 #      * tonight's render is still running  -> wait, a later sweep posts it
-#      * the render finished, failed or never ran -> post the quick still-image version
+#      * the render finished, failed or never ran -> skip the slot (no slideshow fallback any
+#        more) and send the owner a phone message
 #  - Two posts on the same language are kept at least POST_GAP_MIN minutes apart.
 #  - Run from a checkout of the repo; needs the same env as pc_day.sh (POLL_EN, YT_RT_EN, BUF_EN, ...).
 #  - Exit code 0; prints how many of today's slots are still open as "OPEN=<n>" on the last line.
@@ -41,7 +42,7 @@ SLOTS=$(
   for lang in $langs; do
     tz=$MT; [ "$lang" = es ] && tz=$ET
     d=$(TZ=$tz date +%F)
-    for h in 8 12 16 20; do
+    for h in ${SLOT_HOURS:-16 20}; do
       style=blocky; { [ $h = 8 ] || [ $h = 16 ]; } && style=cartoon
       echo "$(TZ=$tz date -d "$d $(printf %02d $h):00" +%s) $d $lang $style $h"
     done
@@ -64,7 +65,12 @@ while read -r -u 3 e d lang style h; do
   q="$QUEUE_DIR/${lang}_${style}"
   if ! ls "$q"/*.mp4 >/dev/null 2>&1; then
     if render_running; then log "$mark: video still rendering - will post it as soon as it's ready"; open=$((open + 1)); continue; fi
-    echo "::warning::No animated video for $mark - posting the quick still-image version so the slot isn't missed"
+    echo "::warning::No animated video for $mark - skipping this slot (no slideshow fallback)"
+    echo "$mark skipped" >> pc_slots.txt
+    git add pc_slots.txt && git commit -qm "Skipped $mark (no video)" && push_retry
+    [ -n "${NTFY_TOPIC:-}" ] && curl -s -H "Title: $lang $h:00 slot skipped" -H "Tags: warning" \
+      -d "No finished video for $mark (render failed). Nothing was posted." "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
+    continue
   fi
   wait_s=$(( ${last[$lang]:-0} + GAP - $(now) ))
   if [ "$wait_s" -gt 0 ]; then log "$mark: waiting $((wait_s / 60)) min so $lang posts stay ${GAP}s apart"; sleep "$wait_s"; fi
@@ -77,8 +83,8 @@ while read -r -u 3 e d lang style h; do
     VIDEO_STYLE=$style POST_FROM_QUEUE=1 VIDEO_ENGINE=wan DUO=1 REEL_MODE=topics VIDEOS_PER_RUN=1 YT_PRIVACY=public \
       timeout 3000 "$PY" main.py < /dev/null ) || echo "::warning::post $mark had a problem (see log above)"
   last[$lang]=$(now)
-  if [ -n "$(git status --porcelain used_topics*.txt trending*.txt 2>/dev/null)" ]; then
-    git add used_topics*.txt trending*.txt 2>/dev/null; git commit -qm "Update topic history (PC $mark)"; push_retry
+  if [ -n "$(git status --porcelain used_topics*.txt trending*.txt virality_log.csv 2>/dev/null)" ]; then
+    git add used_topics*.txt trending*.txt virality_log.csv 2>/dev/null; git commit -qm "Update topic history (PC $mark)"; push_retry
   fi
 done 3<<< "$SLOTS"
 echo "OPEN=$open"

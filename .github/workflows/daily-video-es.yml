@@ -6,10 +6,6 @@ on:
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (EST, UTC-5) and summer (EDT, UTC-4) cron; the first step lets
     # only the one matching the current Eastern offset proceed.
-    - cron: "40 16 * * *"   # 8 AM EST slot
-    - cron: "40 15 * * *"   # 8 AM EDT slot
-    - cron: "40 20 * * *"   # 12 PM EST slot
-    - cron: "40 19 * * *"   # 12 PM EDT slot
     - cron: "40 0 * * *"    # 4 PM EST slot
     - cron: "40 23 * * *"   # 4 PM EDT slot
     - cron: "40 4 * * *"    # 8 PM EST slot
@@ -40,6 +36,7 @@ jobs:
         env:
           YT_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_ES }}
           BUFFER: ${{ secrets.BUFFER_KEY_ES }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             # Use the cron's own hour so a late start still counts once.
@@ -48,8 +45,8 @@ jobs:
             local=$(( (cron_hour - 3 - offset + 24) % 24 ))  # backup runs 3 h after the slot
             echo "cron hour $cron_hour UTC -> slot $local:00 Eastern (offset -$offset)"
             case "$local" in
-              8|16) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
-              12|20) echo "style=blocky" >> "$GITHUB_OUTPUT" ;;
+              16) echo "style=cartoon" >> "$GITHUB_OUTPUT" ;;
+              20) echo "style=blocky" >> "$GITHUB_OUTPUT" ;;
               *) echo "Not this season's slot - skipping."; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
@@ -59,7 +56,12 @@ jobs:
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
               echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
-            echo "mark=$mark" >> "$GITHUB_OUTPUT"
+            # No slideshow backup any more (YouTube's "mass-produced" rule): just tell the owner.
+            echo "::warning::Slot $mark has not been posted 3 hours later - is the PC on? Nothing posted by the backup."
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: ES $local:00 ET slot not posted" -H "Tags: warning" \
+              -d "3 hours late and the PC hasn't posted it. Check the PC (Night Mode, ComfyUI, VoiceStudio)." \
+              "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || true
+            echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
           else
             echo "style=${{ inputs.style || 'cartoon' }}" >> "$GITHUB_OUTPUT"
           fi

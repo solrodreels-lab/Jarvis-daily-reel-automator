@@ -67,4 +67,5 @@ jobs:
           BUF_TT_ES: ${{ secrets.BUFFER_TIKTOK_ID_ES }}
           BUF_YT_EN: ${{ secrets.BUFFER_YOUTUBE_ID }}
           BUF_YT_ES: ${{ secrets.BUFFER_YOUTUBE_ID_ES }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: bash tools/pc_day.sh

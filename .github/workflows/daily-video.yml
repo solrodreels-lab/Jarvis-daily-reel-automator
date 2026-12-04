@@ -6,10 +6,6 @@ on:
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (MST, UTC-7) and summer (MDT, UTC-6) cron; the gate job lets
     # only the one that matches the current Denver offset proceed.
-    - cron: "10 18 * * *"   # 8 AM MST slot
-    - cron: "10 17 * * *"   # 8 AM MDT slot
-    - cron: "10 22 * * *"   # 12 PM MST slot
-    - cron: "10 21 * * *"   # 12 PM MDT slot
     - cron: "10 2 * * *"    # 4 PM MST slot
     - cron: "10 1 * * *"    # 4 PM MDT slot
     - cron: "10 6 * * *"    # 8 PM MST slot
@@ -37,8 +33,10 @@ jobs:
       style: ${{ steps.check.outputs.style }}
       mark: ${{ steps.check.outputs.mark }}
     steps:
-      - name: Check this is an 8 AM / 12 PM / 4 PM / 8 PM Mountain slot
+      - name: Check the 4 PM / 8 PM Mountain slot was posted (alert only)
         id: check
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
@@ -49,7 +47,7 @@ jobs:
           offset=$(TZ=America/Denver date +%z | cut -c2-3 | sed 's/^0//')
           local=$(( (cron_hour - 3 - offset + 24) % 24 ))  # backup runs 3 h after the slot
           echo "cron hour $cron_hour UTC -> slot $local:00 Denver (offset -$offset)"
-          if [ "$local" = "8" ] || [ "$local" = "12" ] || [ "$local" = "16" ] || [ "$local" = "20" ]; then
+          if [ "$local" = "16" ] || [ "$local" = "20" ]; then
             # Backup only: skip when the PC runner already claimed this slot (pc-post.yml).
             mark="$(TZ=America/Denver date -d '-6 hours' +%F) $local en"
             if curl -sf -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
@@ -57,10 +55,12 @@ jobs:
               echo "::notice::The PC posted this slot ($mark) - backup not needed."
               echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "mark=$mark" >> "$GITHUB_OUTPUT"
-            # Fixed style per slot: 8 AM + 4 PM cartoon, 12 PM + 8 PM blocky
-            if [ "$local" = "8" ] || [ "$local" = "16" ]; then echo "style=cartoon" >> "$GITHUB_OUTPUT"; else echo "style=blocky" >> "$GITHUB_OUTPUT"; fi
+            # No slideshow backup any more (YouTube's "mass-produced" rule): just tell the owner.
+            echo "::warning::Slot $mark has not been posted 3 hours later - is the PC on? Nothing posted by the backup."
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: EN $local:00 slot not posted" -H "Tags: warning" \
+              -d "3 hours late and the PC hasn't posted it. Check the PC (Night Mode, ComfyUI, VoiceStudio)." \
+              "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || true
+            echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi

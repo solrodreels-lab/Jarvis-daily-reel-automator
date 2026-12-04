@@ -1,136 +1,214 @@
-"""Monthly trending topics for Jarvis.
+"""Monthly topic list for Jarvis - one debate question per video, approved by the owner.
 
-Once a month (or when unused trending topics run low) this asks Gemini, with live
-Google Search, what is trending on short-form video right now and writes a fresh
-list to trending.txt:
+The channel premise: two Caribbean scientists argue about one weird science, nature, space or
+history question, and the evidence settles who's right. Every topic is a question the two hosts
+can take opposite sides on, with a clear, well-established answer.
 
-    niche|<topic>   trending inside the channel niche (mysteries, science, history, psychology)
-    hot|<topic>     a wildcard from this month's hottest short-video niche
+Files (per language, "_es" suffix for Spanish):
+    trending.txt        the ACTIVE list for this month (what pick() uses)
+    trending_next.txt   a DRAFT for the coming month, made from the 24th, waiting for approval
 
-pick() then chooses ~75% niche / ~25% hot, preferring fresh trending topics over the
-evergreen list in topics.txt. Everything passes a safety filter so the channel stays
-monetizable and doesn't spread myths.
+Header lines in both:
+    # month: 2027-01
+    # status: draft | approved
+    # generated: 2026-12-24
+
+Approval: change "# status: draft" to "# status: approved" (on GitHub, or ask Claude). Lines can
+be edited or deleted freely. A draft that nobody reviews is used anyway once it is GRACE_DAYS
+old, so the channel never stalls - the owner gets a phone message either way.
+
+Every list is checked before it is saved or used: blocked subjects (money, health advice,
+politics, crime...), clickbait filler words, and too many questions opening the same way.
 """
 import json
 import os
 import random
 import re
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
 
+import notify
 import openrouter
 
 LANG = os.getenv("LANGUAGE", "en").strip().lower() or "en"
-TRENDING = Path("trending.txt" if LANG == "en" else f"trending_{LANG}.txt")
-HOT_SHARE = 0.25          # 1 in 4 videos is a wildcard from the hottest niche
-REFRESH_WHEN_BELOW = 8    # refresh early if fewer unused trending topics remain
-NICHE = "unexplained mysteries, mind-blowing science and space, hidden history, and the psychology of human behavior"
+SUF = "" if LANG == "en" else f"_{LANG}"
+TRENDING = Path(f"trending{SUF}.txt")
+NEXT = Path(f"trending_next{SUF}.txt")
+REPO_URL = "https://github.com/solrodreels-lab/Jarvis-daily-reel-automator/blob/main/"
+
+VIDEOS_PER_DAY = int(os.getenv("VIDEOS_PER_DAY", "2"))
+TOPICS_WANTED = 31 * VIDEOS_PER_DAY + 10   # a full month plus spares for edits and filter drops
+TOPICS_MIN = 31 * VIDEOS_PER_DAY           # never save a list shorter than a month
+DRAFT_FROM_DAY = 24                        # start next month's draft on this day
+GRACE_DAYS = 3                             # an unreviewed draft is used after this many days
+
+PREMISE = {
+    "en": ("Two Caribbean scientists - a hyped Puerto Rican guy and a witty Dominican woman - argue about one weird "
+           "science, nature, space or history question, and the evidence settles who's right."),
+    "es": ("Dos científicos caribeños - un boricua bien hyped y una dominicana bien ocurrente - discuten una pregunta "
+           "rara de ciencia, naturaleza, espacio o historia, y la evidencia decide quién tiene la razón."),
+}
+NICHE = "weird science, nature and animals, space, the human body's everyday quirks (not health advice), and surprising history"
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
-# Topics matching these are dropped: not monetizable, or high risk of misinformation.
-# Each is matched at a word start (so "politic" also catches "politics", but "rich" won't catch "Richard").
+# Subjects that are not monetizable, or that would be "AI personas giving expert advice" on
+# health, money, law or politics (YouTube's inauthentic-content rules). Matched at a word start.
 BLOCKED = [
+    # money / finance
     r"invest", r"stocks?\b", r"crypto", r"bitcoin", r"money", r"get rich", r"side hustle", r"passive income",
     r"income\b", r"salary", r"budget", r"debt", r"loans?\b", r"trading\b", r"forex", r"millionaire", r"billionaire",
-    r"diet\b", r"weight loss", r"cures?\b", r"supplement", r"medical", r"treatment", r"detox", r"vaccin",
-    r"politic", r"election", r"president", r"senator", r"congress", r"trump", r"biden", r"war in\b",
-    r"murder", r"killer", r"kidnap", r"abuse", r"suicide", r"shooting", r"terror", r"assault",
+    # health advice and medical topics
+    r"diet\b", r"weight loss", r"lose weight", r"cures?\b", r"supplement", r"medical", r"medicine", r"treatment",
+    r"detox", r"vaccin", r"sick\b", r"illness", r"disease", r"symptom", r"immun", r"infection", r"virus",
+    r"fatigue", r"depress", r"anxiety", r"pills?\b", r"doctor", r"healthier", r"heal\b", r"therapy",
+    r"how to (?:fix|reset|cure|treat|beat|stop|prevent|heal|boost|improve|sleep)",
+    # politics / law / crime / scandal / conspiracy
+    r"politic", r"election", r"president", r"senator", r"congress", r"trump", r"biden", r"war in\b", r"lawyer",
+    r"murder", r"killer", r"kidnap", r"abuse", r"suicide", r"shooting", r"terror", r"assault", r"crime",
     r"celebrit", r"scandal", r"lawsuit", r"arrested", r"leaked", r"conspiracy", r"they don.t want you",
     r"government is hiding", r"cover.?up", r"nsfw", r"sex\b", r"sexual",
     # Spanish equivalents
     r"dinero", r"inversi", r"invertir", r"cripto", r"bolsa de valores", r"hacerte rico", r"ingresos",
-    r"deuda", r"pr.stamo", r"millonari", r"dieta", r"bajar de peso", r"curar", r"cura\b", r"suplemento",
-    r"tratamiento", r"vacuna", r"pol.tic", r"elecci", r"presidente", r"asesin", r"secuestr", r"abuso",
+    r"deuda", r"pr.stamo", r"millonari", r"dieta", r"bajar de peso", r"adelgaz", r"curar", r"cura\b", r"suplemento",
+    r"tratamiento", r"vacuna", r"enferm", r"s.ntoma", r"inmun", r"infecci", r"fatiga", r"depresi", r"ansiedad",
+    r"medicin", r"medicament", r"pastilla", r"m.dico", r"doctor", r"terapia",
+    r"c.mo (?:curar|quitar|evitar|prevenir|mejorar|dormir)",
+    r"pol.tic", r"elecci", r"presidente", r"abogad", r"asesin", r"secuestr", r"abuso", r"crimen",
     r"suicid", r"tiroteo", r"terroris", r"famos", r"esc.ndalo", r"demanda judicial", r"conspiraci",
     r"encubrimiento", r"te ocultan", r"sexo", r"sexual",
 ]
 _BLOCKED_RE = re.compile(r"\b(?:" + "|".join(BLOCKED) + ")", re.I)
 
+# Clickbait filler that makes every title sound the same (the "swap test" YouTube reviewers use).
+FILLER = [
+    r"terrifying", r"bizarre", r"secret", r"weird", r"strange", r"surprising", r"hidden", r"mysterious",
+    r"incredible", r"fascinating", r"shocking", r"mind.?blowing", r"insane", r"creepy", r"eerie", r"unbelievable",
+    r"aterrador", r"extra.o", r"secret[oa]", r"misterios", r"sorprendente", r"ocult[oa]", r"incre.ble",
+    r"fascinante", r"impactante", r"rar[oa]s?\b", r"escalofriante", r"inquietante",
+]
+_FILLER_RE = re.compile(r"\b(?:" + "|".join(FILLER) + ")", re.I)
+MAX_SAME_OPENER = 0.15   # at most 15% of the list may start with the same two words
+
 AUDIENCE = {
-    "en": "The audience is English-speaking (mainly the United States). Write every topic in English.",
-    "es": ("The audience is Spanish-speaking viewers in Latin America (Mexico, Colombia, Argentina, Peru, Chile "
-           "and the US Hispanic audience). Research trends in those countries and in Spanish-language "
-           "YouTube/TikTok. Write every topic in natural Latin American Spanish with correct accents. "
-           "Include some topics connected to Latin American history, places and nature."),
+    "en": "The audience is English-speaking (mainly the United States). Write every question in plain English, no slang.",
+    "es": ("The audience is Spanish-speaking viewers in Latin America and the US Hispanic audience, with a Caribbean "
+           "flavor. Write every question in natural Spanish with correct accents and ¿ ?. Include some questions "
+           "connected to Latin American and Caribbean nature, places and history."),
 }
 
-PROMPT = """Today is {today}. You plan topics for a faceless YouTube Shorts / TikTok / Instagram Reels
-channel that posts 60-70 second explainer videos told with flat 2D cartoon visuals.
-The channel niche is: {niche}.
+PROMPT = """Today is {today}. You plan {count} videos for {month_name} for a YouTube Shorts / TikTok / Instagram Reels
+channel. The whole channel is one premise:
+  {premise}
+Subjects: {niche}.
 {audience}
 
 {research}
 
-Return ONLY valid JSON, no markdown:
-{{
-  "hot_niche": "name of this month's hottest short-form niche (outside the channel niche if possible)",
-  "niche_topics": ["30 specific video topics trending NOW inside the channel niche"],
-  "hot_topics": ["10 specific video topics from the hot niche, adapted to a 60-second cartoon explainer"]
-}}
+Write {count} DEBATE QUESTIONS, one per video. Each must be:
+- A question two smart friends could honestly disagree on before seeing the evidence
+  (e.g. "Could a penguin's feet freeze to the ice?", "Did Vikings really wear horned helmets?",
+  "Is a teaspoon of neutron star heavier than Mount Everest?").
+- Answerable with well-established facts - one host ends up clearly right.
+- Interesting to someone who knows nothing about science: everyday objects, animals, places, food, the sky,
+  famous moments in history. Never require prior knowledge to care.
+- 6-16 words. Vary how they open: mix "Could", "Is", "Does", "Which", "What if", "Who", "Would", "Can",
+  "Did", "Why"... no opening used for more than 1 in 8 questions.
+- Plain and honest: NO filler words like terrifying, bizarre, secret, weird, strange, surprising, hidden,
+  mysterious, shocking, mind-blowing (or their Spanish versions).
+- About {month_name} where it fits naturally (seasons, holidays, anniversaries, space events, new discoveries),
+  but never copy another channel's trend or format.
 
-Rules for every topic:
-- One specific, curiosity-driven idea per line, 6-16 words, written like a video idea
-  (e.g. "why the 3I/ATLAS comet is moving faster than expected"), not a broad category.
-- Tie topics to what people are searching and watching this month (new discoveries, anniversaries,
-  launches, viral questions, seasonal events), but every topic must be explainable with well-established facts.
-- NEVER: financial or investing advice, money-making schemes, medical or diet advice, politics or elections,
-  real crimes or victims, real living people's private lives or scandals, conspiracy theories, or claims
-  presented as true that are actually myths or creepypasta.
-- No duplicates of these existing topics: {existing}
+NEVER: money or investing, health/diet/medical advice or anything about fixing a body problem, politics, law,
+real crimes or victims, real living people, conspiracy theories, or myths presented as true (a myth is fine only
+as the side that loses the debate).
+Do not repeat or closely rephrase any of these past topics: {existing}
+
+Return ONLY valid JSON, no markdown:
+{{"questions": ["...", "..."]}}
 """
 
-RESEARCH_SEARCH = """First use Google Search to research what is trending this month: rising YouTube Shorts and
-TikTok topics, Google Trends breakouts, new science and space news, history anniversaries this month, and viral
-curiosity questions. Base the topics on what you find."""
-
-RESEARCH_NO_SEARCH = """Use your knowledge of seasonal interest for this time of year, recurring anniversaries and
-evergreen viral curiosity questions."""
+RESEARCH_SEARCH = """First use Google Search to see what people are curious about this month: science and space news,
+nature events, anniversaries and seasonal questions. Use it for ideas, then write original questions."""
+RESEARCH_NO_SEARCH = "Use seasonal interest for that month, anniversaries and evergreen curiosity questions."
 
 
 def _log(msg):
     print(f"  [topics] {msg}", flush=True)
 
 
-def _month():
-    return datetime.now(timezone.utc).strftime("%Y-%m")
+def _today():
+    return datetime.now(timezone.utc).date()
+
+
+def _month(d=None):
+    return (d or _today()).strftime("%Y-%m")
+
+
+def _next_month(d=None):
+    d = d or _today()
+    return (d.replace(day=1) + timedelta(days=32)).strftime("%Y-%m")
 
 
 def _norm(t):
-    return re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()
+    return re.sub(r"[^a-z0-9áéíóúñü ]", "", t.lower()).strip()
 
 
 def safe(topic):
-    return 15 <= len(topic) <= 140 and not _BLOCKED_RE.search(topic)
+    return 15 <= len(topic) <= 140 and not _BLOCKED_RE.search(topic) and not _FILLER_RE.search(topic)
 
 
-def read():
-    """Returns (month, [(kind, topic), ...]) from trending.txt."""
-    if not TRENDING.exists():
-        return None, []
-    month, items = None, []
-    for line in TRENDING.read_text(encoding="utf-8").splitlines():
+def _opener(t):
+    return " ".join(_norm(t).replace("¿", "").split()[:2])
+
+
+def clean_list(topics, seen=()):
+    """Drop unsafe, filler, duplicate and over-repeated-opener questions."""
+    seen = {_norm(t) for t in seen}
+    out, openers = [], {}
+    cap = max(3, int(TOPICS_WANTED * MAX_SAME_OPENER))
+    for t in topics:
+        t = re.sub(r"\s+", " ", str(t)).strip().strip('"').strip()
+        n = _norm(t)
+        if not t or n in seen or not safe(t):
+            continue
+        o = _opener(t)
+        if openers.get(o, 0) >= cap:
+            continue
+        openers[o] = openers.get(o, 0) + 1
+        seen.add(n)
+        out.append(t)
+    return out
+
+
+# ----------------------------------------------------------------- file format
+def read(path=TRENDING):
+    """Returns (header dict, [topics])."""
+    head, items = {}, []
+    if not path.exists():
+        return head, items
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
-        if line.startswith("# month:"):
-            month = line.split(":", 1)[1].strip()
-        elif "|" in line and not line.startswith("#"):
-            kind, topic = line.split("|", 1)
-            if kind in ("niche", "hot") and topic.strip():
-                items.append((kind, topic.strip()))
-    return month, items
+        m = re.match(r"#\s*(\w+):\s*(.*)", line)
+        if m:
+            head[m.group(1).lower()] = m.group(2).strip()
+        elif line and not line.startswith("#"):
+            items.append(line.split("|", 1)[1].strip() if re.match(r"^(niche|hot|q)\|", line) else line)
+    return head, items
 
 
-def _write(month, hot_niche, items):
-    lines = [f"# month: {month}", f"# hot niche: {hot_niche}",
-             "# Auto-generated by trending.py. Edit or delete lines freely.", ""]
-    lines += [f"{k}|{t}" for k, t in items]
-    TRENDING.write_text("\n".join(lines) + "\n", encoding="utf-8")
+def write(path, month, status, items, generated=None):
+    lines = [f"# month: {month}", f"# status: {status}", f"# generated: {generated or _today().isoformat()}",
+             f"# {len(items)} debate questions, one per video. Edit or delete lines freely.",
+             "# To approve: change 'status: draft' to 'status: approved'.", ""]
+    path.write_text("\n".join(lines + items) + "\n", encoding="utf-8")
 
 
+# ----------------------------------------------------------------- generation
 def _parse(text):
     text = text.strip()
     s, e = text.find("{"), text.rfind("}")
@@ -149,11 +227,11 @@ def _gemini(prompt, search, models):
         return None
     for model in models:
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 1.0, "maxOutputTokens": 8000}}
+                "generationConfig": {"temperature": 1.0, "maxOutputTokens": 12000}}
         if search:
             body["tools"] = [{"google_search": {}}]
         try:
-            r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=180,
+            r = requests.post(GEMINI_URL.format(model=model), json=body, timeout=240,
                               headers={"x-goog-api-key": key, "Content-Type": "application/json"})
             _log(f"Gemini {model} (search={search}) -> HTTP {r.status_code}")
             if r.status_code == 200:
@@ -171,9 +249,9 @@ def _groq(prompt, models):
         return None
     for model in models:
         try:
-            r = requests.post(GROQ_URL, timeout=120,
+            r = requests.post(GROQ_URL, timeout=180,
                               headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                              json={"model": model, "temperature": 0.9, "max_tokens": 6000,
+                              json={"model": model, "temperature": 0.9, "max_tokens": 8000,
                                     "response_format": {"type": "json_object"},
                                     "messages": [{"role": "user", "content": prompt}]})
             _log(f"Groq {model} -> HTTP {r.status_code}")
@@ -184,22 +262,14 @@ def _groq(prompt, models):
     return None
 
 
-def refresh(existing, gemini_models, groq_models):
-    """Generate this month's trending topics. Returns True if trending.txt was rewritten."""
-    month = _month()
-    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    seen = {_norm(t) for t in existing}
-    sample = "; ".join(random.sample(list(existing), min(len(existing), 60))) or "none"
-
-    res = None
+def _ask(prompt_kw, gemini_models, groq_models):
     for search in (True, False):
-        prompt = PROMPT.format(today=today, niche=NICHE, existing=sample, audience=AUDIENCE.get(LANG, AUDIENCE["en"]),
-                               research=RESEARCH_SEARCH if search else RESEARCH_NO_SEARCH)
+        prompt = PROMPT.format(research=RESEARCH_SEARCH if search else RESEARCH_NO_SEARCH, **prompt_kw)
         res = _gemini(prompt, search, gemini_models)
         if res is None and not search:
             res = _groq(prompt, groq_models)
         if res is None and not search:
-            for text in openrouter.chat([{"role": "user", "content": prompt}], 0.9, 6000):
+            for text in openrouter.chat([{"role": "user", "content": prompt}], 0.9, 8000):
                 try:
                     res = _parse(text)
                 except Exception as e:  # noqa: BLE001
@@ -207,57 +277,113 @@ def refresh(existing, gemini_models, groq_models):
                 if res:
                     break
         if res:
-            _log("researched with live Google Search" if search else "generated without live search")
-            break
+            return [str(q) for q in (res.get("questions") or [])]
         time.sleep(2)
-    if not res:
-        _log("could not generate trending topics - using the evergreen list")
-        return False
+    return []
 
+
+def generate(month, existing, gemini_models, groq_models):
+    """A cleaned list of debate questions for `month`, or [] if it couldn't reach TOPICS_MIN."""
+    month_name = datetime.strptime(month + "-01", "%Y-%m-%d").strftime("%B %Y")
+    sample = "; ".join(random.sample(list(existing), min(len(existing), 80))) or "none"
     items = []
-    for kind, key in (("niche", "niche_topics"), ("hot", "hot_topics")):
-        for t in res.get(key, []) or []:
-            t = re.sub(r"\s+", " ", str(t)).strip().strip('"').rstrip(".")
-            n = _norm(t)
-            if t and n not in seen and safe(t):
-                seen.add(n)
-                items.append((kind, t))
-    if len([i for i in items if i[0] == "niche"]) < 5:
-        _log(f"only {len(items)} usable topics came back - keeping the old list")
-        return False
-    hot_niche = re.sub(r"\s+", " ", str(res.get("hot_niche", "unknown"))).strip()[:80]
-    _write(month, hot_niche, items)
-    _log(f"{month}: {sum(k == 'niche' for k, _ in items)} niche + "
-         f"{sum(k == 'hot' for k, _ in items)} hot topics (hot niche: {hot_niche})")
-    return True
+    for attempt in range(3):  # ask again for the shortfall if filters dropped too many
+        need = TOPICS_WANTED - len(items)
+        if need <= 0:
+            break
+        got = _ask(dict(today=_today().strftime("%B %d, %Y"), month_name=month_name, count=need + 8,
+                        premise=PREMISE.get(LANG, PREMISE["en"]), niche=NICHE,
+                        audience=AUDIENCE.get(LANG, AUDIENCE["en"]),
+                        existing=sample + ("; " + "; ".join(items) if items else "")),
+                   gemini_models, groq_models)
+        items = clean_list(items + got, seen=existing)[:TOPICS_WANTED]
+        _log(f"attempt {attempt + 1}: {len(items)} usable questions")
+    return items if len(items) >= TOPICS_MIN else []
+
+
+# ----------------------------------------------------------------- monthly cycle
+def _usable(head):
+    """A list can be used if approved, or if it's a draft older than GRACE_DAYS."""
+    if head.get("status", "approved") == "approved":
+        return True
+    try:
+        gen = date.fromisoformat(head.get("generated", ""))
+    except ValueError:
+        return True
+    return (_today() - gen).days >= GRACE_DAYS
 
 
 def ensure_fresh(evergreen, used, gemini_models, groq_models):
-    month, items = read()
-    unused = [t for _, t in items if t not in used]
-    if month == _month() and len(unused) >= REFRESH_WHEN_BELOW:
+    """Keep this month's list active and next month's draft ready. Never raises."""
+    today, month, nxt = _today(), _month(), _next_month()
+    head, items = read(TRENDING)
+    nhead, nitems = read(NEXT)
+    lang = LANG.upper()
+
+    # 1. A draft for this month (made last month, or this month as a first run) -> promote when usable.
+    if nhead.get("month") == month and nitems:
+        if _usable(nhead):
+            auto = nhead.get("status") != "approved"
+            write(TRENDING, month, "approved", nitems, nhead.get("generated"))
+            NEXT.unlink(missing_ok=True)
+            _log(f"{month} list is now active ({len(nitems)} questions{', auto-approved' if auto else ''})")
+            if auto:
+                notify.send(f"{lang} topics auto-approved",
+                            f"Nobody reviewed the {month} list within {GRACE_DAYS} days, so Jarvis started using it.",
+                            tags="calendar")
+            head, items = read(TRENDING)
+        else:
+            _log(f"{month} draft is waiting for approval - still using the old list for now")
+
+    # 2. No list at all for this month and no draft -> make one now as a draft.
+    if head.get("month") != month and nhead.get("month") != month:
+        _make_draft(month, evergreen, used, items, gemini_models, groq_models)
+
+    # 3. From the 24th, prepare next month's draft.
+    if today.day >= DRAFT_FROM_DAY and nhead.get("month") != nxt and read(NEXT)[0].get("month") != nxt:
+        _make_draft(nxt, evergreen, used, items, gemini_models, groq_models)
+
+
+def _make_draft(month, evergreen, used, current, gemini_models, groq_models):
+    _log(f"making the {month} topic draft")
+    new = generate(month, set(evergreen) | set(used) | set(current), gemini_models, groq_models)
+    if not new:
+        _log("could not make a full month of questions - will try again on the next run")
         return
-    why = "new month" if month != _month() else f"only {len(unused)} unused left"
-    _log(f"refreshing trending topics ({why})")
-    refresh(set(evergreen) | used | {t for _, t in items}, gemini_models, groq_models)
+    write(NEXT, month, "draft", new)
+    notify.send(f"{LANG.upper()} topics for {month} ready to review",
+                f"{len(new)} questions. Approve within {GRACE_DAYS} days or they start automatically.",
+                tags="memo", click=REPO_URL + NEXT.name)
 
 
 def pick(n, evergreen, used):
-    """Pick n topics: trending first (about 1 in 4 from the hot niche), evergreen as backup."""
-    _, items = read()
-    niche = [t for k, t in items if k == "niche" and t not in used]
-    hot = [t for k, t in items if k == "hot" and t not in used]
-    ever = [t for t in evergreen if t not in used]
+    """n unused topics: this month's approved list first, then the evergreen list."""
+    head, items = read(TRENDING)
+    active = items if _usable(head) else []
+    fresh = [t for t in active if t not in used and safe(t)]
+    ever = [t for t in evergreen if t not in used and safe(t)]
     chosen = []
     for _ in range(n):
-        want_hot = random.random() < HOT_SHARE
-        for pool, label in ((hot, "hot") if want_hot else (niche, "niche"),
-                            (niche, "niche") if want_hot else (hot, "hot"),
-                            (ever, "evergreen")):
+        for pool, label in ((fresh, "monthly"), (ever, "evergreen")):
             pool = [t for t in pool if t not in chosen]
             if pool:
-                t = random.choice(pool)
+                t = pool[0] if label == "monthly" else random.choice(pool)  # monthly list runs in order
                 chosen.append(t)
                 _log(f"picked {label} topic: {t}")
                 break
     return chosen
+
+
+if __name__ == "__main__":
+    # python trending.py draft [YYYY-MM]  - make a topic draft now (for review), no matter the date
+    import sys
+    if len(sys.argv) >= 2 and sys.argv[1] == "draft":
+        import main as _m  # model lists and the evergreen file
+        month = sys.argv[2] if len(sys.argv) > 2 else _month()
+        gk = os.environ.get("GROQ_API_KEY", "").strip()
+        _, cur = read(TRENDING)
+        hist = Path(f"used_topics{SUF}.txt")
+        used = set(hist.read_text(encoding="utf-8").splitlines()) if hist.exists() else set()
+        _make_draft(month, _m.load_topics(), used, cur, _m.gemini_models(),
+                    _m.groq_models(gk) if gk else _m.DEFAULT_GROQ_MODELS)
+        print(NEXT.read_text(encoding="utf-8") if NEXT.exists() else "no draft made")

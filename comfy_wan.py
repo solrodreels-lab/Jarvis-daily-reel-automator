@@ -40,6 +40,8 @@ STEPS = int(os.getenv("WAN_STEPS", "20"))
 # quality and cached here, e.g. "/mnt/g/Jarvis Wan2.2/cache". Empty = no cache.
 CACHE_DIR = os.getenv("WAN_CACHE", "").strip()
 CTA_STEPS = int(os.getenv("WAN_CTA_STEPS", "30"))
+# The old "host waves goodbye" end card. Off: videos now end on the payoff shot written by the script.
+END_WAVE = os.getenv("END_WAVE", "0") == "1"
 # Every shot starts from a keyframe drawn in the host picture's art style (1 = on).
 STYLE_KEYS = os.getenv("WAN_STYLE_KEYS", "1") == "1"
 CTA_SCENE = ("in his bright cartoon science lab studio, the host faces the camera, smiles, waves goodbye "
@@ -377,7 +379,7 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
 
     # Closing host shot: reuse the cached high-quality end card when we have one.
     last = shots[-1] if shots else None
-    if use_ref and last is not None and scene_of(last).get("host") and not scene_of(last).get("host_ref") and last == len(media) - 1:
+    if END_WAVE and use_ref and last is not None and scene_of(last).get("host") and not scene_of(last).get("host_ref") and last == len(media) - 1:
         cta = cta_clip(style, host, host_ref, out_dir, seed + 777)
         if cta:
             result[last] = ("wan", cta)

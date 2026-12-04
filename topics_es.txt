@@ -1,55 +1,45 @@
-por qué el tiempo parece pasar más rápido cuando creces
-qué le pasa a tu cerebro mientras duermes
-la física aterradora de caer en un agujero negro
-el manuscrito Voynich que nadie ha podido leer
-la ciudad perdida descubierta bajo la selva amazónica
-cómo los mayas predijeron eclipses sin telescopios
-el eco de Chichén Itzá que suena como el canto del quetzal
-cómo se construyó Teotihuacan sin ruedas ni animales de carga
-las líneas de Nazca que solo se entienden desde el cielo
-por qué el ajolote puede regenerar casi cualquier parte de su cuerpo
-la migración de la mariposa monarca de Canadá a Michoacán
-el desierto de Atacama, el lugar más seco del planeta fuera de los polos
-por qué el lago Titicaca es el lago navegable más alto del mundo
-cómo los incas enviaban mensajes con nudos llamados quipus
-el misterio de las esferas de piedra de Costa Rica
-el meteorito que acabó con los dinosaurios y cayó en Yucatán
-cómo Tenochtitlan fue construida sobre un lago
-por qué los aztecas pagaban con granos de cacao
-el árbol del Tule, uno de los troncos más anchos del mundo
-la cueva de los cristales gigantes de Naica
-por qué el río Amazonas no tiene ningún puente
-cómo el telescopio ALMA en Chile escucha el universo frío
-el misterio de la desaparición de la colonia de Roanoke
-la extraña historia del hombre de Somerton y su código secreto
-el incidente del paso Dyatlov que sigue generando preguntas
-la desaparición de los fareros de las islas Flannan
-el zumbido que solo algunas personas en el mundo pueden oír
-la estación de radio UVB-76 que transmite ruido desde hace décadas
-el incendio subterráneo que lleva más de 60 años en Centralia
-por qué los humanos somos los únicos animales que se sonrojan
-la ciencia del déjà vu explicada
-por qué algunas personas recuerdan casi todo lo que ven
-por qué tu cerebro crea recuerdos falsos
-la parálisis del sueño y las sombras que la gente dice ver
-por qué las malas noticias se esparcen más rápido en internet
-por qué procrastinamos aunque sepamos que nos hace daño
-la regla de los dos minutos para empezar cualquier hábito
-cómo se construyeron las pirámides de Egipto
-cómo los antiguos egipcios usaban la miel en la medicina
-cómo se inventó el GPS casi por accidente
-por qué los gatos siempre caen de pie
-qué huelen los astronautas al volver de una caminata espacial
-qué pasaría si la Tierra dejara de girar un segundo
-la red subterránea de hongos que conecta a los árboles
-por qué los flamencos son rosados
-por qué el oro es tan valioso y de dónde vino
-cómo suena el punto más profundo del océano
-por qué la falta de sueño puede causar alucinaciones
-el valle inquietante y por qué ciertos robots nos dan miedo
-qué es la materia oscura y por qué no podemos verla
-por qué la Luna siempre nos muestra la misma cara
-el volcán Paricutín que nació en un campo de maíz en 1943
-cómo los quetzales fueron sagrados para los mayas y aztecas
-el cenote: los pozos sagrados que esconden ríos subterráneos
-por qué el Salar de Uyuni se convierte en un espejo gigante
+# Preguntas de debate siempre vigentes - solo se usan si se acaba la lista aprobada del mes.
+¿Se le pueden congelar las patas a un pingüino en el hielo?
+¿De verdad los vikingos usaban cascos con cuernos?
+¿Pesa más una cucharadita de estrella de neutrones que el monte Everest?
+¿Se puede escuchar una explosión en el espacio?
+¿Los mayas predijeron eclipses sin telescopios?
+¿El coquí solo canta en Puerto Rico?
+¿Puede un ajolote regenerar su corazón?
+¿Qué es más viejo: los tiburones o los árboles?
+¿Podría una persona ganarle una carrera a un T. rex?
+¿La Gran Muralla China se ve desde el espacio?
+¿Los toros de verdad odian el color rojo?
+¿Una moneda lanzada desde un rascacielos podría herir a alguien?
+¿La mariposa monarca viaja más lejos que muchos aviones pequeños?
+¿Los camellos guardan agua en la joroba?
+¿Podría la Luna chocar contra la Tierra?
+¿Plutón es más grande que México?
+¿Cleopatra vivió más cerca de la llegada a la Luna que de las pirámides?
+¿Una cucaracha puede vivir sin cabeza?
+¿Un plátano es más radiactivo que un celular?
+¿Se podría cavar un túnel que atraviese la Tierra?
+¿Hace más calor en Venus o en Mercurio?
+¿Los dinosaurios y los mamuts llegaron a conocerse?
+¿Un colibrí puede volar hacia atrás?
+¿Qué es más caliente: un rayo o la superficie del Sol?
+¿Hay más estrellas en el universo que granos de arena en la Tierra?
+¿Teotihuacan se construyó sin ruedas ni animales de carga?
+¿El lago Titicaca es el lago navegable más alto del mundo?
+¿Los incas mandaban mensajes con nudos?
+¿Una hormiga sobrevive si cae desde un rascacielos?
+¿El tomate es fruta o verdura?
+¿Los koalas duermen más que los gatos?
+¿Un caracol puede dormir tres años?
+¿El corazón de un camarón está en su cabeza?
+¿Qué cae más rápido en el vacío: una pluma o una bola de boliche?
+¿Los osos polares tienen el pelo blanco?
+¿La bahía bioluminiscente de Vieques brilla todas las noches?
+¿Los huracanes giran al revés en el hemisferio sur?
+¿El desierto de Atacama es más seco que la Antártida?
+¿Las esferas de piedra de Costa Rica son naturales?
+¿Un lápiz escribiría en la Luna?
+¿El Pico Duarte es la montaña más alta del Caribe?
+¿Los murciélagos son ciegos?
+¿Los antiguos egipcios usaban pasta de dientes?
+¿Una abeja puede picar a otra abeja?
