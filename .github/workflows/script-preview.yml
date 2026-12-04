@@ -36,6 +36,7 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           GOOGLE_FACTCHECK_KEY: ${{ secrets.GOOGLE_FACTCHECK_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI }}
         run: python trending.py draft
       - name: Sample scripts with virality scores
         env:
@@ -48,6 +49,7 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           GOOGLE_FACTCHECK_KEY: ${{ secrets.GOOGLE_FACTCHECK_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI }}
         run: |
           VIDEO_STYLE=cartoon python tools/preview_scripts.py ${{ inputs.scripts || 2 }}
           VIDEO_STYLE=blocky python tools/preview_scripts.py ${{ inputs.scripts || 2 }}

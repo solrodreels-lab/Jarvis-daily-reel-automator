@@ -15,6 +15,7 @@ Independent checkers (each judges the script against the evidence, separately):
   - Gemini (with live Google Search when that quota allows)   GEMINI_API_KEY
   - Groq (OpenAI's open model)                                 GROQ_API_KEY
   - OpenRouter free model (a third company)                    OPENROUTER_API_KEY
+  - OpenAI (paid, cheap)                                       OPENAI_API_KEY (GitHub secret "OPENAI")
   - Claude (optional, paid, strongest)                         ANTHROPIC_API_KEY
 If one provider is out of quota the others still count; with fewer than MIN_CHECKERS answers the
 script is NOT verified (never posted unverified).
@@ -237,6 +238,30 @@ def _claude(prompt):
     return None
 
 
+def _openai(prompt):
+    key = os.getenv("OPENAI_API_KEY", "").strip()
+    if not key:
+        return None
+    models = [m.strip() for m in os.getenv("OPENAI_MODELS", "gpt-5-mini,gpt-4.1-mini,gpt-4o-mini").split(",") if m.strip()]
+    for model in models:  # model names change; try the next one if a name is gone
+        try:
+            r = requests.post("https://api.openai.com/v1/chat/completions", timeout=120,
+                              headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                              json={"model": model, "response_format": {"type": "json_object"},
+                                    "messages": [{"role": "user", "content": prompt}]})
+            if r.status_code == 200:
+                d = _parse(r.json()["choices"][0]["message"]["content"])
+                if _valid(d):
+                    return d
+            else:
+                _log(f"OpenAI {model} -> HTTP {r.status_code}")
+                if r.status_code in (401, 429):
+                    return None  # bad key or out of credit: no point trying other models
+        except Exception as e:  # noqa: BLE001
+            _log(f"OpenAI error: {e}")
+    return None
+
+
 def check(data, topic, lang, gemini_models, groq_models):
     """Returns {"verified": bool, "errors": [...], "checkers": [names that answered], "evidence": n}."""
     evidence = gather_evidence(data, topic, lang)
@@ -248,6 +273,7 @@ def check(data, topic, lang, gemini_models, groq_models):
     for name, fn in (("Gemini", lambda: _gemini(prompt, gemini_models)),
                      ("Groq", lambda: _groq(prompt, groq_models)),
                      ("OpenRouter", lambda: _openrouter(prompt)),
+                     ("OpenAI", lambda: _openai(prompt)),
                      ("Claude", lambda: _claude(prompt))):
         res = fn()
         if res is None:
