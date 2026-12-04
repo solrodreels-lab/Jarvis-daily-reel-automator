@@ -453,7 +453,8 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
   or catchphrase ("keloke", "mano", "mi pana") in the first three lines - open with the question or the bet itself,
   and B's first reply is about the question, not a greeting. Vary the slang from video to video.
 - Every "narration" is the exact words that host says out loud, in first person. Never write "A dice..." or "B asegura...".
-- No profanity at all (no coño, carajo, mierda, puñeta or similar) and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- Casual swearing (coño, diablo, carajo...) is OK now and then for flavor, never aimed at anyone, never an insult,
+  and never in the title or the first two lines. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
     "en": """
@@ -462,7 +463,7 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
 - Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
 - Write in plain, natural everyday English only: no Spanish words, no slang phrases, no Spanglish.
   Their personalities come through in tone - A is hyped and playful, B is witty and teasing.
-- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- Mild swearing is OK now and then, never aimed at anyone, never in the title or the first two lines. No insults. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
 }
@@ -505,9 +506,12 @@ def parse_json_response(text: str):
         return json.loads(body)
 
 
-# Words that never go out, in either language (the hosts' rule: no profanity).
-PROFANITY_RE = re.compile(r"\b(?:co[ñn]o|carajo|mierda|pu[ñn]eta|cabr[oó]n|joder|pendej|chingad|verga|culo|"
-                          r"hijo de puta|puta|maldito|damn|shit|hell\b|crap|bitch|ass\b|wtf|fuck|bastard)", re.I)
+# Casual swearing is fine (the owner's call), but never insults aimed at someone.
+INSULT_RE = re.compile(r"\b(?:pendej|cabr[oó]n|hijo de puta|puta\b|mamag[uü]ev|est[uú]pid|idiota|imb[eé]cil|"
+                       r"bitch|bastard|idiot|stupid|moron|dumbass|asshole|loser\b)", re.I)
+# YouTube limits ads when swearing is in the title or the first ~7 seconds, so keep it out of those.
+PROFANITY_RE = re.compile(r"\b(?:co[ñn]o|carajo|mierda|pu[ñn]eta|joder|chingad|verga|culo|damn|shit|hell\b|"
+                          r"crap|wtf|fuck)", re.I)
 
 
 def valid_single(d):
@@ -541,8 +545,11 @@ def valid_single(d):
                         s["narration"]) for s in clean):
             print("  script narrates the hosts in third person - rejected")
             return False
-    if any(PROFANITY_RE.search(s["narration"]) for s in clean) or PROFANITY_RE.search(str(d.get("title", ""))):
-        print("  script has profanity - rejected")
+    if any(INSULT_RE.search(s["narration"]) for s in clean) or INSULT_RE.search(str(d.get("title", ""))):
+        print("  script has an insult - rejected")
+        return False
+    if PROFANITY_RE.search(str(d.get("title", ""))) or any(PROFANITY_RE.search(s["narration"]) for s in clean[:2]):
+        print("  swearing in the title or first lines (YouTube limits ads for that) - rejected")
         return False
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
