@@ -27,6 +27,7 @@ import re
 import requests
 
 import limits
+import local
 import openrouter
 
 MIN_CHECKERS = int(os.getenv("FACT_MIN_CHECKERS", "1"))
@@ -262,6 +263,19 @@ def _openai(prompt):
     return None
 
 
+def _local(prompt):
+    """gemma4:12b on the PC - a different model from the writer, so it's an independent check."""
+    if not local.has(local.CHECKER):
+        return None
+    for text in local.chat([{"role": "user", "content": prompt}], model=local.CHECKER,
+                           temperature=0.1, max_tokens=3000):
+        d = _parse(text)
+        if _valid(d):
+            return d
+        _log(f"Local checker reply wasn't the expected JSON: {text[:120]}")
+    return None
+
+
 def check(data, topic, lang, gemini_models, groq_models):
     """Returns {"verified": bool, "errors": [...], "checkers": [names that answered], "evidence": n}."""
     evidence = gather_evidence(data, topic, lang)
@@ -273,8 +287,10 @@ def check(data, topic, lang, gemini_models, groq_models):
     # one flag = not verified (the writer will fix it), or ENOUGH clean answers = verified.
     enough = MIN_CHECKERS + 1
     errors, answered = [], []
-    limits.wait_for_any(["gemini", "groq", "openrouter", "openai"])
-    for name, fn in (("Gemini", lambda: _gemini(prompt, gemini_models)),
+    if not local.has(local.CHECKER):
+        limits.wait_for_any(["gemini", "groq", "openrouter", "openai"])
+    for name, fn in (("Local", lambda: _local(prompt)),
+                     ("Gemini", lambda: _gemini(prompt, gemini_models)),
                      ("Groq", lambda: _groq(prompt, groq_models)),
                      ("OpenRouter", lambda: _openrouter(prompt)),
                      ("OpenAI", lambda: _openai(prompt)),

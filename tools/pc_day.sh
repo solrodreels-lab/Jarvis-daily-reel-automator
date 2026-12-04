@@ -142,6 +142,31 @@ ensure_apps() {
 }
 ensure_apps
 
+# Local AI (Ollama on F:): write and fact-check all of tonight's scripts first, while the GPU
+# is free, then unload the models so ComfyUI/Wan gets the whole card.
+ensure_ollama() {
+  curl -sf http://127.0.0.1:11434/api/tags > /dev/null && return 0
+  log "Ollama isn't running - starting it"
+  /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -Command \
+    "\$env:OLLAMA_MODELS='F:\AI models\Ollama\models'; Start-Process -WindowStyle Hidden -FilePath 'F:\AI models\Ollama\ollama.exe' -ArgumentList 'serve'" \
+    >/dev/null 2>&1 < /dev/null
+  for i in $(seq 1 24); do curl -sf http://127.0.0.1:11434/api/tags > /dev/null && return 0; sleep 5; done
+  echo "::warning::Ollama didn't start - scripts will use the online AI services"; return 1
+}
+if ensure_ollama; then
+  curl -sf -X POST http://127.0.0.1:8188/free -H 'Content-Type: application/json' \
+    -d '{"unload_models":true,"free_memory":true}' > /dev/null 2>&1 || true
+  log "Writing tonight's scripts with the local AI"
+  while read -r lang style; do
+    git pull --rebase -q 2>/dev/null || true
+    ( use_lang $lang
+      VIDEO_STYLE=$style DUO=1 BANK_TARGET=${LOCAL_BANK_TARGET:-2} BANK_MAX_NEW=4 \
+        timeout 1500 "$PY" tools/bank_scripts.py < /dev/null ) || echo "::warning::script writing for $lang $style stopped"
+    save_topics
+  done < <(echo "$SLOTS" | awk '{print $2, $3}' | sort -u)
+  "$PY" local.py unload
+fi
+
 if true; then
   if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
     echo "::error::ComfyUI isn't running on the PC - no animated videos tonight (today's slots use reserve videos)"

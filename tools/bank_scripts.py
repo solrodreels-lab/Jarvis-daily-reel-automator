@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import limits  # noqa: E402
+import local  # noqa: E402
 import main  # noqa: E402
 import trending  # noqa: E402
 
@@ -27,7 +28,7 @@ have = len(list(d.glob("*.json")))
 print(f"bank {d}: {have}/{TARGET}")
 made = 0
 while have < TARGET and made < MAX_NEW:
-    if not limits.wait_for_any(["gemini", "groq", "openrouter", "openai"]):
+    if not local.available() and not limits.wait_for_any(["gemini", "groq", "openrouter", "openai"]):
         print("every AI service is out of quota for now - the next run will continue")
         break
     try:

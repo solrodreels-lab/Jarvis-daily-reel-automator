@@ -23,6 +23,7 @@ from crosspost import crosspost
 import comfy_wan
 import factcheck
 import limits
+import local
 import oai
 import notify
 import voicestudio
@@ -686,6 +687,13 @@ def llm_candidates(system_prompt: str, user_prompt: str):
         {"role": "user", "content": user_prompt},
     ]
 
+    # Local AI on the PC first (free, no daily limit), then the online services as backups.
+    for text in local.chat(messages, temperature=0.85):
+        try:
+            yield parse_json_response(text)
+        except Exception as e:  # noqa: BLE001
+            print(f"  Local reply not usable: {e}")
+
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gem_key and not limits.out("gemini"):
         for model in gemini_models():
@@ -776,7 +784,8 @@ def llm_candidates(system_prompt: str, user_prompt: str):
 
 def call_llm(system_prompt: str, user_prompt: str, validate, attempts=2):
     for attempt in range(1, attempts + 1):
-        limits.wait_for_any(["gemini", "groq", "openrouter", "openai"])
+        if not local.available():
+            limits.wait_for_any(["gemini", "groq", "openrouter", "openai"])
         for res in llm_candidates(system_prompt, user_prompt):
             if validate(res):
                 return res
@@ -1543,7 +1552,13 @@ def main():
             print("Queue empty for this slot - no animated video ready, nothing posted (ALLOW_STILLS=1 overrides)")
             sys.exit(3)
         engine = "stills"
+    if not queued and local.available():
+        try:  # ComfyUI may still hold Wan from the last video - free the GPU for the local writer
+            requests.post("http://127.0.0.1:8188/free", json={"unload_models": True, "free_memory": True}, timeout=20)
+        except Exception:  # noqa: BLE001
+            pass
     daily_items = [queued] if queued else generate_daily_scripts()
+    local.unload_all()  # free the GPU before VoiceStudio / ComfyUI
     story_voice = random.choice(SAFE_VOICES) if MODE == "story" else None
     used_vid_ids = set()
     used_img_ids = set()

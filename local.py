@@ -1,0 +1,80 @@
+"""Local AI on the PC (Ollama, F:\\AI models\\Ollama) - free, no daily limits.
+
+Writer/judge: gpt-oss:20b. Fact checker: gemma4:12b (a different model, so the check is independent).
+Only used where Ollama answers on 127.0.0.1:11434 (the PC runner); GitHub's runners skip it.
+Models must be unloaded (unload_all) before ComfyUI/Wan needs the GPU.
+"""
+import os
+
+import requests
+
+URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
+WRITER = os.getenv("LOCAL_WRITER", "gpt-oss:20b")
+CHECKER = os.getenv("LOCAL_CHECKER", "gemma4:12b")
+NUM_CTX = int(os.getenv("LOCAL_NUM_CTX", "16384"))
+_state = {}
+
+
+def available():
+    """True if Ollama is running and has the writer model (checked once per run)."""
+    if os.getenv("LOCAL_LLM", "1") == "0":
+        return False
+    if "ok" not in _state:
+        try:
+            r = requests.get(f"{URL}/api/tags", timeout=4)
+            names = {m.get("name", "") for m in r.json().get("models", [])}
+            _state["models"] = names
+            _state["ok"] = r.status_code == 200 and WRITER in names
+            print(f"  [local] Ollama {'ready' if _state['ok'] else 'running but missing ' + WRITER}: {', '.join(sorted(names)) or 'no models'}")
+        except Exception:  # noqa: BLE001
+            _state["ok"] = False
+    return _state["ok"]
+
+
+def has(model):
+    return available() and model in _state.get("models", set())
+
+
+def chat(messages, model=None, temperature=0.8, max_tokens=8000, json_mode=True):
+    """Yield the reply text once (or nothing on failure)."""
+    model = model or WRITER
+    if not has(model):
+        return
+    body = {"model": model, "messages": messages, "stream": False, "keep_alive": "10m",
+            "options": {"temperature": temperature, "num_predict": max_tokens, "num_ctx": NUM_CTX}}
+    if json_mode:
+        body["format"] = "json"
+    if model.startswith("gpt-oss"):
+        body["think"] = os.getenv("LOCAL_THINK", "low")
+    try:
+        r = requests.post(f"{URL}/api/chat", json=body, timeout=600)
+        print(f"  Local {model} -> HTTP {r.status_code}")
+        if r.status_code == 200:
+            text = (r.json().get("message", {}).get("content") or "").strip()
+            if text:
+                yield text
+            else:
+                print("    local model returned an empty reply")
+        else:
+            print(f"    detail: {r.text[:160]}")
+    except Exception as e:  # noqa: BLE001
+        print(f"  Local {model} error: {e}")
+
+
+def unload_all():
+    """Free the GPU for ComfyUI/Wan: unload every model Ollama has loaded."""
+    try:
+        r = requests.get(f"{URL}/api/ps", timeout=4)
+        for m in r.json().get("models", []):
+            requests.post(f"{URL}/api/generate", json={"model": m["name"], "keep_alive": 0}, timeout=60)
+            print(f"  [local] unloaded {m['name']} to free the GPU")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["unload"]:
+        unload_all()
+    else:
+        print("ready" if available() else "not available")
