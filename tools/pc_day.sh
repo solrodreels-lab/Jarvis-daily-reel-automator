@@ -124,6 +124,24 @@ if [ "$(now)" -lt "$RENDER_START" ]; then
   while [ "$(now)" -lt "$RENDER_START" ]; do sleep 15; done
 fi
 
+# ComfyUI / VoiceStudio close every morning; start them again if they're not running.
+start_win_app() {  # $1 = exe path on Windows
+  /mnt/c/Windows/System32/cmd.exe /c start "" "$1" >/dev/null 2>&1 &
+}
+ensure_apps() {
+  if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
+    log "ComfyUI isn't running - starting it"
+    start_win_app 'G:\Jarvis Wan2.2\Comfy Desktop\Comfy Desktop.exe'
+    for i in $(seq 1 36); do curl -sf http://127.0.0.1:8188/system_stats > /dev/null && break; sleep 5; done
+  fi
+  if ! curl -sf http://127.0.0.1:3900/engines/tts > /dev/null; then
+    log "VoiceStudio isn't running - starting it"
+    start_win_app 'G:\New folder\VoiceStudio\VoiceStudio.exe'
+    for i in $(seq 1 24); do curl -sf http://127.0.0.1:3900/engines/tts > /dev/null && break; sleep 5; done
+  fi
+}
+ensure_apps
+
 if true; then
   if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
     echo "::error::ComfyUI isn't running on the PC - no animated videos tonight (today's slots use reserve videos)"
