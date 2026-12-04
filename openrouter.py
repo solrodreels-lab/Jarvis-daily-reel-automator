@@ -21,8 +21,14 @@ def models():
     if _cache is None:
         _cache = PREFERRED
         try:  # free model names change often, so check what exists today
-            live = [m["id"] for m in requests.get(MODELS_URL, timeout=30).json()["data"]
-                    if m["id"].endswith(":free")]
+            data = requests.get(MODELS_URL, timeout=30).json()["data"]
+            # free chat models only: skip tool-calling-only / tiny models that can't write JSON text
+            live = [m["id"] for m in data if m["id"].endswith(":free") and "tool" not in m["id"].lower()
+                    and "temperature" in (m.get("supported_parameters") or ["temperature"])
+                    and (m.get("context_length") or 0) >= 32000]
+            known = ("deepseek", "llama", "qwen", "gemma", "mistral", "gpt-oss", "glm", "kimi")
+            live.sort(key=lambda i: (not any(k in i for k in known), -next(
+                (m.get("context_length") or 0) for m in data if m["id"] == i)))
             _cache = [m for m in PREFERRED if m in live] or live[:3] or PREFERRED
         except Exception as e:  # noqa: BLE001
             print(f"  OpenRouter model list error: {e}")

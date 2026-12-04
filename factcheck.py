@@ -266,9 +266,12 @@ def check(data, topic, lang, gemini_models, groq_models):
     """Returns {"verified": bool, "errors": [...], "checkers": [names that answered], "evidence": n}."""
     evidence = gather_evidence(data, topic, lang)
     script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
-    ref = "\n\n".join(evidence)[:18000] or "(no reference found - rely only on facts you are certain of)"
+    ref = "\n\n".join(evidence)[:9000] or "(no reference found - rely only on facts you are certain of)"
     prompt = f"{CHECK_PROMPT}\n\nREFERENCE:\n{ref}\n\nTITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
 
+    # Order: free first, paid last. Stop as soon as the answer is clear, to save quota:
+    # one flag = not verified (the writer will fix it), or ENOUGH clean answers = verified.
+    enough = MIN_CHECKERS + 1
     errors, answered = [], []
     for name, fn in (("Gemini", lambda: _gemini(prompt, gemini_models)),
                      ("Groq", lambda: _groq(prompt, groq_models)),
@@ -283,6 +286,8 @@ def check(data, topic, lang, gemini_models, groq_models):
             if isinstance(e, dict) and str(e.get("claim", "")).strip():
                 e["by"] = name
                 errors.append(e)
+        if errors or len(answered) >= enough:
+            break
     # de-duplicate the same claim flagged by several checkers
     seen, uniq = set(), []
     for e in errors:
