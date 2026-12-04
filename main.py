@@ -740,6 +740,7 @@ def fallback_single(topic, part_label=""):
 # keeps every score so it can be checked against real views later and recalibrated.
 MIN_SCORE = int(os.getenv("MIN_VIRALITY", "60"))   # below this the script is rewritten
 SCRIPT_TRIES = int(os.getenv("SCRIPT_TRIES", "3"))  # most scripts written per video
+SWAP_BELOW = int(os.getenv("SWAP_TOPIC_BELOW", "45"))  # this weak after all tries -> try the next topic once
 SCORE_PARTS = {"hook": 25, "tension": 20, "payoff": 15, "broad_appeal": 15, "pacing": 10, "title": 10, "originality": 5}
 PENALTIES = {"health_or_money_advice": 30, "shock_bait": 15, "generic_template": 15, "inaccurate": 25, "spoken_cta": 10}
 
@@ -916,6 +917,19 @@ def generate_daily_scripts():
     results = []
     for t in topics:
         res = write_and_score(t)
+        sc = ((res or {}).get("virality") or {}).get("score")
+        if res and sc is not None and sc < SWAP_BELOW:
+            # a weak question rarely becomes a strong video - try the next topic once
+            try:
+                alt = trending.pick(1, load_topics(), load_history() | set(topics) | {t})
+            except Exception:
+                alt = []
+            if alt:
+                print(f"  best score {sc}/100 is weak - trying the next topic: {alt[0]}")
+                res2 = write_and_score(alt[0])
+                sc2 = ((res2 or {}).get("virality") or {}).get("score")
+                if res2 and (sc2 or 0) > sc:
+                    t, res = alt[0], res2
         results.append((t, res if res else fallback_single(t)))
     return results
 
