@@ -445,9 +445,12 @@ DUO_RULES = {
 DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
 - Speaker "A" is the host (a Puerto Rican man). Speaker "B" is his co-host (a Dominican woman).
 - Add "speaker": "A" or "B" to every segment. Alternate naturally: they react to each other, tease, ask and answer.
-- A talks in Puerto Rican Spanish (wepa, mano, brutal, diablo, ¿tú sabes?, dímelo). B talks in Dominican Spanish
-  (klk, vaina, mi pana, ¿oíste?, déjame decirte). Real, warm everyday slang, easy to follow for any Latino viewer.
-- No profanity and no insults. Keep the facts accurate and specific; the humor rides on top of them.
+- A talks in Puerto Rican Spanish (wepa, mano, brutal, diablo, ¿tú sabes?, dímelo, chévere, ahora sí). B talks in
+  Dominican Spanish (klk, vaina, mi pana, ¿oíste?, déjame decirte, qué lo qué, tremendo). Real, warm everyday slang,
+  easy to follow for any Latino viewer.
+- Use slang lightly: about one expression every two or three lines, never the same one twice in a video, and never
+  open the video with a greeting or catchphrase ("klk", "mano", "mi pana") - open with the question or the bet itself.
+- No profanity at all (no coño, carajo, mierda, puñeta or similar) and no insults. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
     "en": """
@@ -460,6 +463,10 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
 """,
 }
+ACCURACY_RULE = """
+FACTS: only use facts you are sure are well established. Never invent a study, a university, a year, a statistic
+or a quote. If you are not sure of an exact number or year, say it in general words ("scientists found...")."""
+SINGLE_PROMPT += ACCURACY_RULE
 if DUO:
     LANG_RULES = dict(LANG_RULES)
     LANG_RULES.pop("es", None)  # the duo speaks Caribbean Spanish, not neutral Mexican Spanish
@@ -495,6 +502,11 @@ def parse_json_response(text: str):
         return json.loads(body)
 
 
+# Words that never go out, in either language (the hosts' rule: no profanity).
+PROFANITY_RE = re.compile(r"\b(?:co[ñn]o|carajo|mierda|pu[ñn]eta|cabr[oó]n|joder|pendej|chingad|verga|culo|"
+                          r"hijo de puta|puta|maldito|damn|shit|hell\b|crap|bitch|ass\b|wtf|fuck|bastard)", re.I)
+
+
 def valid_single(d):
     """Check one video script and derive narration, scenes and timing weights from segments."""
     if not isinstance(d, dict):
@@ -513,6 +525,9 @@ def valid_single(d):
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
                       "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
                       "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A"})
+    if any(PROFANITY_RE.search(s["narration"]) for s in clean) or PROFANITY_RE.search(str(d.get("title", ""))):
+        print("  script has profanity - rejected")
+        return False
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
         return False
@@ -772,26 +787,78 @@ def score_script(data):
     return None
 
 
+FACT_PROMPT = """You are a strict fact-checker for an educational science and history channel.
+Check EVERY factual claim in this script: names, dates, numbers, places, quotes, "studies show", "records prove".
+Jokes, bets and the hosts' opinions are fine. A host stating a myth is fine ONLY if the script later shows it is wrong.
+Flag a claim if it is false, invented, exaggerated, or not supported by well-established sources.
+Return ONLY JSON: {"errors": [{"claim": "the wrong claim, short", "fix": "what is actually true, short"}]}
+Return {"errors": []} if everything is accurate."""
+
+
+def _valid_facts(d):
+    return isinstance(d, dict) and isinstance(d.get("errors"), list)
+
+
+def fact_check(data):
+    """List of {"claim", "fix"} for wrong facts ([] if clean), or None if no checker answered.
+    Uses Gemini with live Google Search when that quota allows, otherwise a plain AI check."""
+    script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
+    full = f"{FACT_PROMPT}\n\nTITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
+    res = None
+    try:
+        res = trending._gemini(full, True, gemini_models())
+    except Exception as e:  # noqa: BLE001
+        print(f"  fact-check with search failed: {e}")
+    if not _valid_facts(res):
+        res = call_llm(FACT_PROMPT, f"TITLE: {data.get('title', '')}\nSCRIPT:\n{script}", _valid_facts, attempts=1)
+    if not _valid_facts(res):
+        return None
+    return [e for e in res["errors"] if isinstance(e, dict) and str(e.get("claim", "")).strip()]
+
+
 def write_and_score(topic):
     """Write up to SCRIPT_TRIES scripts for a topic and keep the best-scoring one."""
+    """Every script is fact-checked first: a script with wrong facts never wins over an
+    accurate one, whatever its score (YouTube won't pay for AI that misleads people)."""
     shape = pick_shape()
-    best = None
+    best, notes = None, ""
+    rank = lambda d: (d["_accurate"], d["virality"]["score"] or 0)
     for attempt in range(1, SCRIPT_TRIES + 1):
-        user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}"
-        if best and best.get("virality", {}).get("tip"):
-            user += f"\nAn editor said the last draft's weakest spot was: {best['virality']['tip']} Fix that."
+        user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
         res = call_llm(SINGLE_PROMPT, user, valid_single)
         if not res:
             continue
         res["shape"], res["_topic"] = shape, topic
+        errors = fact_check(res)
+        res["_accurate"] = errors == []  # None = no checker answered: not proven accurate
+        res["fact_errors"] = errors or []
         res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
+        if errors:
+            v = res["virality"]
+            if v["score"] is not None and "inaccurate" not in v["flags"]:  # don't take the points off twice
+                v["score"] = max(0, v["score"] - PENALTIES["inaccurate"])
+            v["flags"] = sorted(set(v["flags"]) | {"inaccurate"})
         sc = res["virality"]["score"]
         print(f"  script {attempt}: virality {sc if sc is not None else '?'}/100  "
-              f"{res['virality']['flags'] or ''} {res['title']}")
-        if best is None or (sc or 0) > (best["virality"]["score"] or 0):
+              f"facts {'OK' if errors == [] else (str(len(errors)) + ' wrong' if errors else 'unchecked')}  {res['title']}")
+        for e in res["fact_errors"]:
+            print(f"    wrong: {e.get('claim')} -> {e.get('fix')}")
+        if best is None or rank(res) > rank(best):
             best = res
-        if sc is None or sc >= MIN_SCORE:
+        if res["_accurate"] and (sc is None or sc >= MIN_SCORE):
             break
+        notes = ""
+        if res["fact_errors"]:
+            notes += "\nThe last draft had WRONG FACTS - do not repeat them: " + "; ".join(
+                f"{e.get('claim')} (true: {e.get('fix')})" for e in res["fact_errors"])
+        if res["virality"].get("tip"):
+            notes += f"\nAn editor said the last draft's weakest spot was: {res['virality']['tip']} Fix that."
+    if best and not best["_accurate"]:
+        notify.send(f"{LANG.upper()} script has unverified facts",
+                    f"{best['title']}\nNo fully fact-checked version after {SCRIPT_TRIES} tries - review before it posts.",
+                    tags="warning")
+    if best:
+        best.pop("_accurate", None)
     return best
 
 

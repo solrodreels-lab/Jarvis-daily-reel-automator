@@ -66,6 +66,8 @@ BLOCKED = [
     r"diet\b", r"weight loss", r"lose weight", r"cures?\b", r"supplement", r"medical", r"medicine", r"treatment",
     r"detox", r"vaccin", r"sick\b", r"illness", r"disease", r"symptom", r"immun", r"infection", r"virus",
     r"fatigue", r"depress", r"anxiety", r"pills?\b", r"doctor", r"healthier", r"heal\b", r"therapy",
+    r"calorie", r"burn fat", r"metabolism", r"poison", r"toxic", r"your body", r"bones? repair",
+    r"breast ?milk", r"babies", r"infant", r"mood\b", r"stomach acid",
     r"how to (?:fix|reset|cure|treat|beat|stop|prevent|heal|boost|improve|sleep)",
     # politics / law / crime / scandal / conspiracy
     r"politic", r"election", r"president", r"senator", r"congress", r"trump", r"biden", r"war in\b", r"lawyer",
@@ -77,6 +79,8 @@ BLOCKED = [
     r"deuda", r"pr.stamo", r"millonari", r"dieta", r"bajar de peso", r"adelgaz", r"curar", r"cura\b", r"suplemento",
     r"tratamiento", r"vacuna", r"enferm", r"s.ntoma", r"inmun", r"infecci", r"fatiga", r"depresi", r"ansiedad",
     r"medicin", r"medicament", r"pastilla", r"m.dico", r"doctor", r"terapia",
+    r"calor.as", r"metabolismo", r"veneno", r"venenos", r"t.xic", r"tu cuerpo",
+    r"leche materna", r"beb.s?\b", r"estado de .nimo", r"huesos .*sanan", r"sanan",
     r"c.mo (?:curar|quitar|evitar|prevenir|mejorar|dormir)",
     r"pol.tic", r"elecci", r"presidente", r"abogad", r"asesin", r"secuestr", r"abuso", r"crimen",
     r"suicid", r"tiroteo", r"terroris", r"famos", r"esc.ndalo", r"demanda judicial", r"conspiraci",
