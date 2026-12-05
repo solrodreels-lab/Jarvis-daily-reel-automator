@@ -243,7 +243,8 @@ def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int,
     try:
         if ref not in _host_uploads:
             _host_uploads[ref] = _upload(ref)
-        prompt = prompt or (f"Keep this exact character: same face, hair, glasses, jewelry, outfit, colors and proportions. "
+        prompt = prompt or (f"Keep this exact character: same face, hair, glasses, jewelry, colors and proportions, and "
+                  f"EXACTLY the same outfit as in the picture (ignore any other clothing the scene mentions). "
                   f"Place this character in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
                   f"Full vertical 9:16 frame, dynamic pose, no text.")
         g = {

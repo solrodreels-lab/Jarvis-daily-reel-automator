@@ -396,7 +396,11 @@ def normalize_for_reel(path: Path):
 IMAGE_RULES = """- Use specific facts, names, numbers and dates, all well established. Never give health, medical, money or legal advice.
 - Each image field describes ONE {kind} scene: the characters, what they are doing, the key props and the setting. It must match its own narration line, never be generic.
 - The channel has ONE recurring host who appears in the first scene and whenever a guide figure fits: {host}. Describe the host with exactly those words every time, plus his outfit for this video.
-- Pick the host's outfit for the whole video from this wardrobe, to fit the topic's tone: {outfits}. Put its name in "outfit".
+- Pick ONE outfit for both hosts for the whole video from this wardrobe, matching where the episode takes place:
+  space for planets, stars and the Moon; winter for snow, ice and the poles; explorer for maps, rivers, mountains,
+  jungles, oceans and animals in the wild; detective for history and ancient civilizations; lab for everything else.
+  Wardrobe: {outfits}. Put its name in "outfit". Both hosts wear that same outfit in EVERY scene - never describe
+  other clothes, never change outfits mid-video.
 - Keep every other recurring character looking the same in every scene (for example: the detective in a brown trench coat and hat).
 - Never put text, letters, numbers or logos in an image. Use {kind} characters, not real people's faces.
 - Write for teens and adults, not young children.
@@ -590,6 +594,30 @@ PROFANITY_RE = re.compile(r"\b(?:co[ñn]o|carajo|mierda|pu[ñn]eta|joder|chingad
                           r"crap|wtf|fuck)", re.I)
 
 
+# The outfit must match the episode's setting (owner's rule). Keywords in the title and scenes decide;
+# the writer's own pick stays when nothing clearly points elsewhere.
+SETTING_WORDS = {
+    "space": r"planet|moon\b|solar system|\bsun\b|\bstars?\b|constellation|comet|asteroid|meteor|galax|astronaut|orbit|"
+             r"planeta|\bluna\b|sistema solar|\bsol\b|estrella|constelaci|cometa|asteroide|meteor|astronauta|[oó]rbita",
+    "winter": r"winter|\bsnow|\bice\b|polar|penguin|hibernat|solstice|arctic|antarctic|blizzard|"
+              r"invierno|nieve|hielo|polo norte|polo sur|ping[uü]in|hibern|solsticio|[aá]rtic|ant[aá]rtid",
+    "explorer": r"river|mountain|desert|rainforest|jungle|volcano|continent|ocean|island|\bmap\b|compass|coral|dinosaur|fossil|"
+                r"\br[ií]o\b|monta[nñ]a|desierto|selva|volc[aá]n|continente|oc[eé]ano|\bisla|mapa|br[uú]jula|coral|dinosaurio|f[oó]sil",
+    "detective": r"history|ancient|pyramid|pharaoh|egypt|\brom(e|an)|greece|greek|maya|aztec|inca|viking|explorer[s]? of|invent|"
+                 r"historia|antigu|pir[aá]mide|fara[oó]n|egipt|romano|grecia|griego|azteca|inca\b|vikingo|invent",
+}
+
+
+def outfit_for_setting(d):
+    text = " ".join([str(d.get("title", ""))] + [str(s.get("image", "")) + " " + str(s.get("narration", ""))
+                                               for s in d.get("segments", []) if isinstance(s, dict)]).lower()
+    hits = {k: len(re.findall(v, text)) for k, v in SETTING_WORDS.items()}
+    best = max(hits, key=hits.get)
+    if hits[best] >= 3 and hits[best] >= 2 * sorted(hits.values())[-2]:
+        return best
+    return d.get("outfit") if d.get("outfit") in WARDROBE else DEFAULT_OUTFIT
+
+
 def valid_single(d):
     """Check one video script and derive narration, scenes and timing weights from segments."""
     if not isinstance(d, dict):
@@ -650,6 +678,7 @@ def valid_single(d):
     d["outfit"] = str(d.get("outfit", "")).strip().lower()
     if d["outfit"] not in WARDROBE:
         d["outfit"] = DEFAULT_OUTFIT
+    d["outfit"] = outfit_for_setting(d)
     d["music"] = str(d.get("music", "")).strip() or "light cinematic documentary score, curious mood, soft piano and strings"
     d["weights"] = [len(s["narration"].split()) for s in clean]
     desc = re.sub(r"#\w+", "", str(d.get("description", ""))).strip()
