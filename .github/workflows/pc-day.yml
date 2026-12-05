@@ -73,4 +73,5 @@ jobs:
           BUF_YT_EN: ${{ secrets.BUFFER_YOUTUBE_ID }}
           BUF_YT_ES: ${{ secrets.BUFFER_YOUTUBE_ID_ES }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: bash tools/pc_day.sh
+        # run a copy: the script pulls new code during the day, and bash must not read a file that changes under it
+        run: cp tools/pc_day.sh "$RUNNER_TEMP/pc_day.sh" && bash "$RUNNER_TEMP/pc_day.sh"
