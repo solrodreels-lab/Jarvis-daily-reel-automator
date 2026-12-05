@@ -131,8 +131,28 @@ def phone_approved():
     return False
 
 
+COHOST_DESIGN = ("Using this picture as the exact art-style and proportion reference, draw his CO-HOST, a new character: "
+                 "a Dominican woman scientist in her early 30s with warm brown skin, long straight black hair past her "
+                 "shoulders, clear rectangular glasses, gold hoop earrings and layered thin gold necklaces, a confident warm "
+                 "smile. Same drawing style, same line weight, same head-to-body proportions and the same height scale as "
+                 "the man, so they look like they belong in the same show. She wears the same white lab coat with the "
+                 "atom-and-beaker pattern and black dripping-paint hem, a black top, black pants and black-and-white "
+                 "high-top sneakers. The man is NOT in the picture. " + POSE)
+
+
+def design_cohost():
+    """No co-host original from the owner: design her from the host picture so both share one style."""
+    host = ORIG / "host.png"
+    out = ORIG / "cohost.png"
+    ok = comfy_wan.place_host(host, "", "", out, seed=777, prompt=COHOST_DESIGN)
+    print(f"{'designed' if ok else 'FAILED to design'} {out}")
+    return ok
+
+
 def check():
     """Run by the PC each night: render once when the originals arrive, apply a phone approval."""
+    if (ORIG / "host.png").exists() and not any((ORIG / f"cohost{e}").exists() for e in (".png", ".jpg", ".jpeg")):
+        design_cohost()
     have_orig = any((ORIG / f"cohost{e}").exists() for e in (".png", ".jpg", ".jpeg"))
     if have_orig and not (REVIEW / "sheet_cartoon.jpg").exists():
         print("new character originals found - rendering the review set")
