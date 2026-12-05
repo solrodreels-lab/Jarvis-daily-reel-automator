@@ -20,6 +20,7 @@ REPO=$PWD
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 PY="$REPO/.venv/bin/python"
+export PYTHONUNBUFFERED=1   # live job log (Python holds output back when piped)
 QUEUE_DIR="/mnt/g/Jarvis Wan2.2/queue"
 export QUEUE_DIR
 MT=America/Denver
@@ -156,6 +157,7 @@ ensure_ollama() {
 if ensure_ollama; then
   curl -sf -X POST http://127.0.0.1:8188/free -H 'Content-Type: application/json' \
     -d '{"unload_models":true,"free_memory":true}' > /dev/null 2>&1 || true
+  "$PY" -c "import voicestudio; voicestudio.release()" > /dev/null 2>&1 || true   # whole card for the local AI
   log "Writing tonight's scripts with the local AI"
   while read -r lang style; do
     git pull --rebase -q 2>/dev/null || true

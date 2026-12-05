@@ -615,6 +615,8 @@ def valid_single(d):
         # the hosts' letters A/B are labels, not names: drop them when a line calls the other host
         # "A" or "B" ("B, I bet you..." -> "I bet you...", "Open it, B!" -> "Open it!")
         for s in clean:
+            # a "A:" / "B -" speaker label pasted into the spoken line is dropped, not a reason to reject
+            s["narration"] = re.sub(r"^\s*(?:host\s*|speaker\s*)?[AB]\s*[:\-–—]\s*", "", s["narration"], flags=re.I) or s["narration"]
             t = re.sub(r"^(\s*[¡¿]?)[AB]\s*,\s*", r"\1", s["narration"])
             t = re.sub(r"\s*,\s*[AB]\s*(?=[!?.,;:]|$)", "", t)
             if t != s["narration"] and t.strip():

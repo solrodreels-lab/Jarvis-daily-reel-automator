@@ -44,6 +44,8 @@ Below is REFERENCE material from Wikipedia and web sources, then the SCRIPT.
 A host stating a myth is fine ONLY if the story later shows it is wrong.
 Flag a claim if it is false, invented, exaggerated, or if it is a specific detail (number, date, study, institution,
 quote) that neither the REFERENCE nor well-established knowledge you are certain of supports.
+Do NOT flag a common, well-known fact (coquí frogs sing at night in El Yunque, polar bears live on Arctic sea ice)
+just because the REFERENCE doesn't mention it, and don't flag playful story wording that is clearly not a claim.
 Also check that the final answer of the debate is correct.
 Return ONLY JSON: {"errors": [{"claim": "the wrong or unsupported claim, short", "fix": "what is actually true or how to say it safely, short"}]}
 Return {"errors": []} only if everything is accurate."""
