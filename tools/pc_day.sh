@@ -15,7 +15,7 @@
 #  Each posted slot is written to pc_slots.txt first, so the GitHub-hosted backups and
 #  pc-post.yml skip it.
 set -u
-cd "$(dirname "$0")/.."
+cd "${JARVIS_REPO:-$(dirname "$0")/..}"   # pc-day.yml runs a copy from RUNNER_TEMP and sets JARVIS_REPO
 REPO=$PWD
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
