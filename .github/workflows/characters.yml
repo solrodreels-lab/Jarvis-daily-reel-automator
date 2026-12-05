@@ -1,0 +1,39 @@
+name: Characters (render new hosts on the PC)
+
+# Renders both hosts from the originals in G:\Jarvis Wan2.2\characters\originals (tools/make_characters.py)
+# and sends the picture sheets to the owner's phone with an Approve button. Manual only.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+      - name: Start ComfyUI if needed
+        run: |
+          if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
+            /mnt/c/Windows/System32/cmd.exe /c start "" 'G:\Jarvis Wan2.2\Comfy Desktop\Comfy Desktop.exe' > /dev/null 2>&1 &
+            for i in $(seq 1 48); do curl -sf http://127.0.0.1:8188/system_stats > /dev/null && break; sleep 5; done
+          fi
+          curl -sf http://127.0.0.1:8188/system_stats > /dev/null || { echo "::error::ComfyUI didn't start"; exit 1; }
+          curl -sf -X POST http://127.0.0.1:11434/api/generate -d '{"model":"gpt-oss:20b","keep_alive":0}' > /dev/null 2>&1 || true
+          curl -sf -X POST http://127.0.0.1:11434/api/generate -d '{"model":"gemma4:12b","keep_alive":0}' > /dev/null 2>&1 || true
+      - name: Render and send to the phone
+        env:
+          PYTHONUNBUFFERED: "1"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          .venv/bin/python - <<'EOF'
+          import sys; sys.path.insert(0, "tools")
+          import make_characters as m
+          m.host_from_photos()
+          m.render()
+          m.send_sheets()
+          EOF
