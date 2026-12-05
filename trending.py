@@ -1,4 +1,4 @@
-"""Monthly topic list for Jarvis - one debate question per video, approved by the owner.
+"""Monthly topic list for Jarvis - one grade-school quiz topic per video, approved by the owner.
 
 The channel premise: two Caribbean scientists argue about one weird science, nature, space or
 history question, and the evidence settles who's right. Every topic is a question the two hosts
@@ -46,13 +46,14 @@ DRAFT_FROM_DAY = 24                        # start next month's draft on this da
 GRACE_DAYS = 3                             # an unreviewed draft is used after this many days
 
 PREMISE = {
-    "en": ("Two Caribbean scientists - a hyped Puerto Rican guy and a witty Dominican woman - disagree about one curious "
-           "science, nature, space or history question and go on a made-up adventure to find the real answer."),
-    "es": ("Dos científicos caribeños - un boricua bien hyped y una dominicana bien ocurrente - no se ponen de acuerdo "
-           "sobre una pregunta curiosa de ciencia, naturaleza, espacio o historia y se van a una aventura inventada para "
-           "descubrir la respuesta real."),
+    "en": ("Two Caribbean scientists - a hyped Puerto Rican guy and a witty Dominican woman - quiz each other on basic "
+           "grade-school knowledge ('could you pass 5th grade?') while the viewer plays along."),
+    "es": ("Dos científicos caribeños - un boricua bien hyped y una dominicana bien ocurrente - se ponen a prueba con "
+           "preguntas de primaria ('¿pasarías 5.º grado?') mientras el público juega con ellos."),
 }
-NICHE = "weird science, nature and animals, space, the human body's everyday quirks (not health advice), and surprising history"
+NICHE = ("elementary-school subjects: science (planets, weather, plants, animals, the human skeleton, matter), geography "
+         "(continents, oceans, capitals, rivers, mountains), math (shapes, fractions, place value, measuring), language "
+         "(grammar, spelling, word meanings), history (ancient civilizations, explorers, inventions) and art and music basics")
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -115,28 +116,23 @@ Subjects: {niche}.
 
 {research}
 
-Write {count} DEBATE QUESTIONS, one per video. Each must be:
-- A question two smart friends could honestly disagree on before seeing the evidence
-  (e.g. "Could a penguin's feet freeze to the ice?", "Did Vikings really wear horned helmets?",
-  "Is a teaspoon of neutron star heavier than Mount Everest?").
-- Answerable with well-established facts - one host ends up clearly right.
-- Interesting to someone who knows nothing about science: everyday objects, animals, places, food, the sky,
-  famous moments in history. Never require prior knowledge to care.
-- 6-16 words. Vary how they open: mix "Could", "Is", "Does", "Which", "What if", "Who", "Would", "Can",
-  "Did", "Why"... no opening used for more than 1 in 8 questions.
+Write {count} QUIZ TOPICS, one per video. Each is a narrow school subject the hosts can ask 2-3 questions about,
+with the grade level in brackets, e.g. "Planets of the solar system [3rd-5th grade science]",
+"Fractions with pizza slices [4th grade math]", "Rivers of South America [5th grade geography]". Each must be:
+- Something every kid learns in elementary school, with clear textbook answers that never change.
+- Interesting to grown-ups who forgot it: everyday things, animals, the sky, maps, famous inventions.
+- 4-12 words before the brackets. Vary how they open: no first two words used for more than 1 in 8 topics.
 - Plain and honest: NO filler words like terrifying, bizarre, secret, weird, strange, surprising, hidden,
   mysterious, shocking, mind-blowing (or their Spanish versions).
-- About {month_name} where it fits naturally (seasons, holidays, anniversaries, space events, new discoveries),
-  but never copy another channel's trend or format.
+- About {month_name} where it fits naturally (winter, holidays, seasons), but most should be evergreen.
 
 NEVER: money or investing, health/diet/medical advice or anything about fixing a body problem, politics, law,
-real crimes or victims, real living people, conspiracy theories, or myths presented as true (a myth is fine only
-as the side that loses the debate).
+real crimes or victims, real living people, conspiracy theories, or anything still debated by experts.
 Do not repeat or closely rephrase any of these past topics: {existing}
 {lessons}
 
 Return ONLY valid JSON, no markdown:
-{{"questions": ["...", "..."]}}
+{{"questions": ["topic [grade subject]", "..."]}}
 """
 
 RESEARCH_SEARCH = """First use Google Search to see what people are curious about this month: science and space news,
@@ -210,8 +206,8 @@ def read(path=TRENDING):
 
 def write(path, month, status, items, generated=None):
     lines = [f"# month: {month}", f"# status: {status}", f"# generated: {generated or _today().isoformat()}",
-             f"# {len(items)} debate questions, one per video. Edit or delete lines freely.",
-             "# To approve: change 'status: draft' to 'status: approved'.", ""]
+             f"# {len(items)} quiz topics, one per video. Edit or delete lines freely.",
+             "# To approve: tap Approve on the phone message, or change 'status: draft' to 'status: approved'.", ""]
     path.write_text("\n".join(lines + items) + "\n", encoding="utf-8")
 
 
@@ -331,8 +327,35 @@ def _usable(head):
     return (_today() - gen).days >= GRACE_DAYS
 
 
+def remote_approval():
+    """Approve the draft from the phone: the review message's Approve button posts "approve en" (or es / all)
+    to the ntfy topic <NTFY_TOPIC>-approve. Checked on every run; never raises."""
+    topic = os.getenv("NTFY_TOPIC", "").strip()
+    nhead, nitems = read(NEXT)
+    if not topic or not nitems or nhead.get("status") == "approved":
+        return False
+    try:
+        r = requests.get(f"https://ntfy.sh/{topic}-approve/json", params={"poll": "1", "since": "all"}, timeout=15)
+        gen = nhead.get("generated", "")
+        for line in r.text.splitlines():
+            try:
+                m = json.loads(line)
+            except ValueError:
+                continue
+            words = str(m.get("message", "")).lower().split()
+            when = datetime.fromtimestamp(m.get("time", 0), timezone.utc).date().isoformat()
+            if "approve" in words and (LANG in words or "all" in words) and when >= gen:
+                write(NEXT, nhead.get("month", _month()), "approved", nitems, gen)
+                _log(f"{nhead.get('month')} list approved from the phone")
+                return True
+    except Exception as e:  # noqa: BLE001
+        _log(f"couldn't check phone approvals: {e}")
+    return False
+
+
 def ensure_fresh(evergreen, used, gemini_models, groq_models):
     """Keep this month's list active and next month's draft ready. Never raises."""
+    remote_approval()
     today, month, nxt = _today(), _month(), _next_month()
     head, items = read(TRENDING)
     nhead, nitems = read(NEXT)
@@ -376,8 +399,18 @@ def _make_draft(month, evergreen, used, current, gemini_models, groq_models):
 
 def pick(n, evergreen, used):
     """n unused topics: this month's approved list first, then the evergreen list."""
+    remote_approval()
+    if read(NEXT)[0].get("status") == "approved" and read(NEXT)[0].get("month") == _month():
+        nhead, nitems = read(NEXT)   # approved from the phone since the last run: start it now
+        write(TRENDING, _month(), "approved", nitems, nhead.get("generated"))
+        NEXT.unlink(missing_ok=True)
+        _log(f"{_month()} list is now active ({len(nitems)} topics)")
     head, items = read(TRENDING)
     active = items if _usable(head) else []
+    nhead, _ = read(NEXT)
+    if nhead.get("month") == _month() and not _usable(nhead):
+        active = []   # this month's new list is waiting for approval: the old list may be an old format
+
     fresh = [t for t in active if t not in used and safe(t)]
     ever = [t for t in evergreen if t not in used and safe(t)]
     chosen = []

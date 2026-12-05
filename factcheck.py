@@ -36,17 +36,17 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 
-CHECK_PROMPT = """You are a fact-checker for a cartoon channel. The SCRIPT is a made-up adventure story (time travel,
-shrinking, talking animals, impossible trips are all fine - that is fiction, never flag it). Only check the few REAL
-facts the story states as true about the real world: real places and where they are, real animals, real historical
-events and dates, real science, and the final answer to the question.
+CHECK_PROMPT = """You are a strict fact-checker for a grade-school QUIZ channel. In the SCRIPT two hosts ask each other
+basic school questions (science, geography, math, language, history, animals) and give the answers. Kids and adults
+will trust these answers, so check EVERY question and EVERY answer and explanation:
+- Is the answer said as correct really correct, and is the question worded so that answer is the only right one?
+- Is each short explanation true?
+- A wrong guess by a host is fine ONLY if the script then says it's wrong and gives the right answer.
+- Teasing, jokes, bets and the classroom setting are not claims - never flag them.
 Below is REFERENCE material from Wikipedia and web sources, then the SCRIPT.
-A host stating a myth is fine ONLY if the story later shows it is wrong.
-Flag a claim if it is false, invented, exaggerated, or if it is a specific detail (number, date, study, institution,
-quote) that neither the REFERENCE nor well-established knowledge you are certain of supports.
-Do NOT flag a common, well-known fact (coquí frogs sing at night in El Yunque, polar bears live on Arctic sea ice)
-just because the REFERENCE doesn't mention it, and don't flag playful story wording that is clearly not a claim.
-Also check that the final answer of the debate is correct.
+Flag a claim if it is false, misleading, outdated, a trick question with more than one right answer, or a specific
+number, date or quote that neither the REFERENCE nor well-established school knowledge supports. Do NOT flag a
+common textbook fact just because the REFERENCE doesn't mention it.
 Return ONLY JSON: {"errors": [{"claim": "the wrong or unsupported claim, short", "fix": "what is actually true or how to say it safely, short"}]}
 Return {"errors": []} only if everything is accurate."""
 

@@ -1,45 +1,46 @@
-# Preguntas de debate siempre vigentes - solo se usan si se acaba la lista aprobada del mes.
-¿Se le pueden congelar las patas a un pingüino en el hielo?
-¿De verdad los vikingos usaban cascos con cuernos?
-¿Pesa más una cucharadita de estrella de neutrones que el monte Everest?
-¿Se puede escuchar una explosión en el espacio?
-¿Los mayas predijeron eclipses sin telescopios?
-¿El coquí solo canta en Puerto Rico?
-¿Puede un ajolote regenerar su corazón?
-¿Qué es más viejo: los tiburones o los árboles?
-¿Podría una persona ganarle una carrera a un T. rex?
-¿La Gran Muralla China se ve desde el espacio?
-¿Los toros de verdad odian el color rojo?
-¿Una moneda lanzada desde un rascacielos podría herir a alguien?
-¿La mariposa monarca viaja más lejos que muchos aviones pequeños?
-¿Los camellos guardan agua en la joroba?
-¿Podría la Luna chocar contra la Tierra?
-¿Plutón es más grande que México?
-¿Cleopatra vivió más cerca de la llegada a la Luna que de las pirámides?
-¿Una cucaracha puede vivir sin cabeza?
-¿Un plátano es más radiactivo que un celular?
-¿Se podría cavar un túnel que atraviese la Tierra?
-¿Hace más calor en Venus o en Mercurio?
-¿Los dinosaurios y los mamuts llegaron a conocerse?
-¿Un colibrí puede volar hacia atrás?
-¿Qué es más caliente: un rayo o la superficie del Sol?
-¿Hay más estrellas en el universo que granos de arena en la Tierra?
-¿Teotihuacan se construyó sin ruedas ni animales de carga?
-¿El lago Titicaca es el lago navegable más alto del mundo?
-¿Los incas mandaban mensajes con nudos?
-¿Una hormiga sobrevive si cae desde un rascacielos?
-¿El tomate es fruta o verdura?
-¿Los koalas duermen más que los gatos?
-¿Un caracol puede dormir tres años?
-¿El corazón de un camarón está en su cabeza?
-¿Qué cae más rápido en el vacío: una pluma o una bola de boliche?
-¿Los osos polares tienen el pelo blanco?
-¿La bahía bioluminiscente de Vieques brilla todas las noches?
-¿Los huracanes giran al revés en el hemisferio sur?
-¿El desierto de Atacama es más seco que la Antártida?
-¿Las esferas de piedra de Costa Rica son naturales?
-¿Un lápiz escribiría en la Luna?
-¿El Pico Duarte es la montaña más alta del Caribe?
-¿Los murciélagos son ciegos?
-¿Los antiguos egipcios usaban pasta de dientes?
-¿Una abeja puede picar a otra abeja?
+# Temas de quiz de primaria siempre vigentes - se usan cuando la lista del mes se acaba o espera aprobación.
+Los estados de la materia en la cocina [3.º grado, ciencias]
+Los animales más altos, más rápidos y más grandes [2.º grado, ciencias]
+Países de Centroamérica y sus capitales [4.º grado, geografía]
+Palabras con b y v que todos escriben mal [4.º grado, ortografía]
+Herbívoros, carnívoros y omnívoros [3.º grado, ciencias]
+Ejes de simetría en letras y figuras [3.º grado, matemáticas]
+Cómo viajan las semillas: viento, agua y animales [3.º grado, ciencias]
+El lago Titicaca y los grandes lagos del mundo [5.º grado, geografía]
+Dentro del átomo: protones, neutrones y electrones [5.º grado, ciencias]
+Haber, a ver y echo o hecho [4.º grado, ortografía]
+Mesopotamia y la primera escritura [5.º grado, historia]
+Cuántas patas tienen insectos, arañas y cangrejos [2.º grado, ciencias]
+Números primos menores de 50 [5.º grado, matemáticas]
+La rotación de la Tierra: el día y la noche [3.º grado, ciencias]
+Ríos y capitales de Europa [5.º grado, geografía]
+Conductores y aislantes [4.º grado, ciencias]
+Los vikingos y sus viajes [5.º grado, historia]
+Los dientes: de leche, muelas y colmillos [2.º grado, ciencias]
+Media, mediana y moda [5.º grado, matemáticas]
+Arrecifes de coral del Caribe [4.º grado, ciencias]
+Comparaciones y metáforas [5.º grado, lenguaje]
+Mercurio, Venus, la Tierra y Marte: planetas rocosos [4.º grado, ciencias]
+Husos horarios: por qué la hora cambia en el mundo [5.º grado, geografía]
+La fricción y por qué las llantas tienen surcos [4.º grado, ciencias]
+Galileo y el primer telescopio [5.º grado, historia]
+Años bisiestos y los días de cada mes [3.º grado, matemáticas]
+Tiburones, ballenas y delfines: peces o mamíferos [3.º grado, ciencias]
+Biomas: tundra, pradera y bosque [4.º grado, ciencias]
+Rimas, sílabas y versos [3.º grado, lenguaje]
+Gigantes gaseosos: Júpiter, Saturno, Urano y Neptuno [5.º grado, ciencias]
+Fracciones equivalentes [4.º grado, matemáticas]
+El canal de Panamá [5.º grado, geografía]
+La erosión: cómo el agua y el viento cambian la tierra [4.º grado, ciencias]
+Simón Bolívar y la independencia de Sudamérica [5.º grado, historia]
+El camuflaje de los animales [2.º grado, ciencias]
+Números mixtos y fracciones impropias [4.º grado, matemáticas]
+El viaje de la comida: el sistema digestivo [5.º grado, ciencias]
+Huracanes y tornados [5.º grado, ciencias]
+Palabras que suenan igual: hola y ola, vaca y baca [4.º grado, ortografía]
+El Aconcagua y las montañas de América [5.º grado, geografía]
+El reciclaje: papel, plástico, vidrio y metal [2.º grado, ciencias]
+Números negativos y temperaturas bajo cero [5.º grado, matemáticas]
+Cometas, asteroides y meteoros [5.º grado, ciencias]
+La Pangea y los continentes que se mueven [5.º grado, ciencias]
+El calendario y los días de la semana [1.º grado, matemáticas]

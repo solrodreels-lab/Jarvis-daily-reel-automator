@@ -1,0 +1,46 @@
+name: Topic list review (phone)
+
+# Sends each new or changed topic draft to the owner's phone (ntfy) with an Approve button.
+# The button posts "approve en" / "approve es" to <NTFY_TOPIC>-approve; trending.py picks it up
+# on the next run (the 1 AM render, the script bank) and switches the list on.
+
+on:
+  push:
+    branches: [main]
+    paths: ["trending_next*.txt"]
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send the drafts to the phone
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || { echo "no NTFY_TOPIC secret"; exit 0; }
+          for f in trending_next.txt trending_next_es.txt; do
+            [ -f "$f" ] || continue
+            grep -q "^# status: draft" "$f" || continue
+            lang=en; [ "$f" = trending_next_es.txt ] && lang=es
+            month=$(sed -n 's/^# month: //p' "$f")
+            body=$(python3 - "$f" <<'EOF'
+          import sys
+          items = [l.strip() for l in open(sys.argv[1], encoding="utf-8") if l.strip() and not l.startswith("#")]
+          out, size = [], 0
+          for i, t in enumerate(items, 1):
+              line = f"{i}. {t}"
+              if size + len(line.encode()) > 3600:
+                  out.append(f"... +{len(items) - i + 1} more (tap to see all)")
+                  break
+              out.append(line); size += len(line.encode()) + 1
+          print("\n".join(out))
+          EOF
+            )
+            url="https://github.com/${GITHUB_REPOSITORY}/blob/main/$f"
+            curl -s -H "Title: ${lang^^} quiz topics for $month - approve?" -H "Tags: memo" \
+              -H "Click: $url" \
+              -H "Actions: http, Approve ${lang^^}, https://ntfy.sh/${NTFY_TOPIC}-approve, method=POST, body=approve $lang, clear=true; view, Edit on GitHub, $url" \
+              --data-binary "$body" "https://ntfy.sh/$NTFY_TOPIC" > /dev/null && echo "sent $f"
+          done

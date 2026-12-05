@@ -1,71 +1,78 @@
 # month: 2026-12
 # status: draft
 # generated: 2026-12-04
-# 65 debate questions, one per video. Edit or delete lines freely.
+# 72 debate questions, one per video. Edit or delete lines freely.
 # To approve: change 'status: draft' to 'status: approved'.
 
-Did ancient Romans actually celebrate Christmas before the Christian era began?
-Did George Washington really have false teeth carved out of hippopotamus ivory?
-Did turkeys originate in the Americas or did European traders introduce them?
-Did ancient Romans really brush their teeth using bottles of human urine?
-Did Isaac Newton discover gravity because an apple actually fell on his head?
-Did people ever celebrate the New Year on the first day of April?
-Did the ancient Maya predict the end of the world in December?
-Did Albert Einstein fail his mathematics classes as a young school student?
-Could a single lightning bolt toast one hundred thousand slices of bread?
-Could a commercial passenger airplane fly safely through a cloud of volcanic ash?
-Could Earth ever have two moons orbiting at the exact same time?
-Could an Olympic sprinter run across a pool filled entirely with custard?
-Could you bake a holiday turkey using only sound waves from speakers?
-Could a severe winter blizzard generate lightning and thunder like a summer storm?
-Can trees communicate with each other through fungal networks beneath the forest floor?
-Can a person get a sunburn while standing outside on a snowy day?
-Can an owl rotate its neck a full three hundred and sixty degrees?
-Can lightning strike an airplane without causing any damage to the passengers?
-Can reindeer change the color of their eyes between summer and winter?
-Can diamonds burn into carbon dioxide gas if exposed to an open flame?
-Can an alligator survive being frozen solid in pond ice all winter long?
-Is the winter solstice truly the coldest day of the entire year?
-Is a polar bear actually invisible to modern thermal infrared hunting cameras?
-Is dry ice colder than real water ice found in the Arctic?
-Is the summit of Mount Everest the closest place on Earth to space?
-Is real pure gold soft enough to mold with your bare teeth?
-Is a peanut botanically classified as a real nut or a bean?
-Is the Earth moving faster through space in December than in July?
-Is honey the only natural food product that never spoils over centuries?
-Does eating turkey for dinner actually make a person feel unusually sleepy?
-Does snow fall faster or slower than average drops of liquid rain?
-Does the human tongue have separate dedicated regions for different taste sensations?
-Does the North Pole have land underneath all of its thick ice?
-Does boiling ocean seawater remove enough salt to make it drinkable?
-Does an evergreen pine tree keep its needles completely forever until dying?
-Would an ordinary helium balloon pop before reaching the edge of space?
-Would dropping an iron anchor into Jupiter reach a solid rocky surface?
-Would a glass of water freeze instantly if exposed directly to space?
-Would a clock run faster at high altitude than at sea level?
-Would sound travel faster through solid ice or through liquid ocean water?
-Would a compass still point north if you stood at the South Pole?
-Would human eyes see green plants as red under a red sun?
-Would a pure copper coin turn green if left outside in snow?
-Which animal produces the loudest sound on Earth relative to its size?
-Which planet in our solar system has the shortest day from sunrise to sunset?
-Which hemisphere experiences winter when the Earth is closest to the Sun?
-Which mammal has the thickest fur coat of any creature on Earth?
-Which bird migrates farther than any other animal species on the globe?
-Which ocean basin contains the single deepest geological trench on our planet?
-Do mirrors flip your reflection horizontally or inside out along the depth?
-Do evergreen trees stop photosynthesis completely during freezing winter months?
-Do clouds have weight even though they float freely across the sky?
-Do sharks ever stop swimming while resting without suffocating in the water?
-Do our fingernails grow faster during cold winter months or hot summers?
-Do crickets stop chirping entirely when the air temperature drops too low?
-Do migrating birds fly in a V formation purely to conserve energy?
-Why does winter snow sound crunchy under your boots only in extreme cold?
-Why do onions make your eyes water when you slice through them?
-Why do ice cubes float instead of sinking to the bottom of drinks?
-Why does your breath create visible fog outside only during cold weather?
-Why do apples turn brown shortly after being sliced with a knife?
-Why does salt melt ice on frozen roads during freezing winter conditions?
-Why do autumn leaves turn bright red and yellow before falling off?
-Why do sea waves break before they reach a sandy ocean shoreline?
-Are all calico cats born female due to their genetic chromosome makeup?
+Planets of the solar system [3rd-5th grade science]
+Why we have winter: Earth's tilt and seasons [5th grade science]
+Snowflakes, ice and the three states of matter [3rd grade science]
+Continents and oceans of the world [3rd grade geography]
+Fractions with pizza slices [4th grade math]
+The water cycle: evaporation, clouds and rain [4th grade science]
+Animals that hibernate through the winter [3rd grade science]
+Parts of a plant and what each one does [3rd grade science]
+Capitals of countries in South America [5th grade geography]
+Nouns, verbs and adjectives [3rd grade grammar]
+The Moon's phases and why they change [4th grade science]
+Ancient Egypt: pyramids, pharaohs and the Nile [5th grade history]
+Shapes: how many sides, corners and faces [2nd-3rd grade math]
+Food chains in the ocean [4th grade science]
+The human skeleton's biggest and smallest bones [4th grade science]
+Longest rivers on each continent [5th grade geography]
+Telling time and counting days in a year [2nd grade math]
+Magnets: what they attract and why [3rd grade science]
+Synonyms, antonyms and homophones [4th grade language]
+The Wright brothers and the first airplane [4th grade history]
+Mammals, reptiles, amphibians, birds and fish [3rd grade science]
+Mountains: the tallest peaks on Earth [5th grade geography]
+Multiplication tricks for the 9 times table [3rd grade math]
+Light, shadows and rainbows [4th grade science]
+Christopher Columbus and the age of explorers [5th grade history]
+Volcanoes and earthquakes [4th grade science]
+Deserts of the world, hot and cold [4th grade geography]
+Measuring: inches, feet, meters and miles [3rd grade math]
+The sun is a star: facts about our closest star [4th grade science]
+Punctuation: periods, commas and question marks [2nd grade grammar]
+Insects versus spiders: legs and body parts [2nd grade science]
+Ancient Rome: gladiators, roads and emperors [5th grade history]
+The five senses and the organs behind them [1st-2nd grade science]
+Rainforests and the animals that live there [4th grade science]
+Even and odd numbers, place value and rounding [3rd grade math]
+Penguins, polar bears and life at the poles [3rd grade science]
+Gravity: why things fall [5th grade science]
+Famous inventions: light bulb, telephone and printing press [5th grade history]
+Simple machines: lever, pulley, wheel and ramp [4th grade science]
+Islands of the Caribbean on a map [5th grade geography]
+Weather tools: thermometer, barometer and rain gauge [4th grade science]
+Angles: right, acute and obtuse [4th grade math]
+Dinosaurs and fossils [2nd-3rd grade science]
+Plurals and irregular words like mice and geese [2nd grade grammar]
+The heart, lungs and blood [5th grade science]
+Ancient Greece and the first Olympic Games [5th grade history]
+Sound: vibrations, pitch and echoes [4th grade science]
+Compass directions and reading a map [3rd grade geography]
+Perimeter and area of rectangles [4th grade math]
+Electricity and simple circuits [4th grade science]
+Oceans: the biggest, deepest and saltiest facts [5th grade geography]
+Photosynthesis: how plants make food [5th grade science]
+Roman numerals [4th grade math]
+Birds that migrate for the winter [3rd grade science]
+The Great Wall and ancient China [5th grade history]
+Rocks: igneous, sedimentary and metamorphic [4th grade science]
+Prefixes and suffixes like un-, re- and -ful [3rd grade language]
+Clouds: cumulus, stratus and cirrus [3rd grade science]
+Lines of latitude, longitude and the equator [5th grade geography]
+Musical instruments and their families [3rd grade music]
+Primary and secondary colors [1st grade art]
+Ocean tides and the Moon [5th grade science]
+Division with remainders [4th grade math]
+Bats, owls and other nocturnal animals [2nd grade science]
+The Aztecs, Maya and Inca [5th grade history]
+Stars and constellations in the winter sky [4th grade science]
+Flags, countries and their continents [3rd grade geography]
+Metamorphosis: butterflies and frogs [2nd grade science]
+Contractions like don't, can't and won't [2nd grade grammar]
+Earth's layers: crust, mantle and core [5th grade science]
+Decimals on a number line [5th grade math]
+Winter solstice: the shortest day of the year [5th grade science]

@@ -47,8 +47,8 @@ VIDEO_ENGINE = os.getenv("VIDEO_ENGINE", "stills").strip().lower()
 # No spoken call to action: Shorts that end on the payoff keep viewers to the last second.
 # "Follow for more" lives in the description instead (CHANNEL_PITCH).
 CHANNEL_PITCH = {
-    "en": "Two Caribbean scientists, one wild question, one impossible adventure to find the answer. Follow for a new adventure every day.",
-    "es": "Dos científicos caribeños, una pregunta loca y una aventura imposible para encontrar la respuesta. Síguenos para una aventura nueva cada día.",
+    "en": "Two Caribbean scientists quiz each other on grade-school basics. Could you pass 5th grade? Follow for a new quiz every day.",
+    "es": "Dos científicos caribeños se ponen a prueba con preguntas de primaria. ¿Pasarías 5.º grado? Síguenos para un quiz nuevo cada día.",
 }
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
@@ -411,21 +411,19 @@ IMAGE_RULES = """- Use specific facts, names, numbers and dates, all well establ
 
 # Episode shapes rotate so no two videos in a row are built the same way (YouTube's
 # "generic or repetitive" rule looks for one template on every upload).
-# Format since 2026-12-04: made-up ADVENTURE STORIES starring the two hosts, with a few light real
-# facts (real places, animals, the true answer). YouTube allows AI used to bring invented characters
-# and stories to life; same characters every episode is fine as long as each story is new.
+# Format since 2026-12-04 (night): grade-school QUIZ episodes - "could you pass 5th grade?" -
+# the two hosts quiz each other on basic school knowledge; the viewer plays along.
 SHAPES = {
-    "trip": ("THE IMPOSSIBLE TRIP: the hosts disagree about the question and jump into an impossible trip to find out "
-             "(shrink down, fly into space, dive to the sea floor, go inside a volcano). One thing goes wrong on the way; "
-             "the last line is the answer they discover."),
-    "time": ("TIME MACHINE: a lab gadget throws them back to one real place and moment in history. They have to get "
-             "home, and the way home depends on the answer to the question."),
-    "bet": ("THE BET: one host bets the other on the answer with a silly stake, and they set off on a wild mission to "
-            "settle it. The last line reveals who won and the loser pays the stake."),
-    "rescue": ("THE RESCUE: an animal or a friend is in trouble somewhere real (a reef, a jungle, a frozen lake) and "
-               "solving the question is the only way to save them."),
-    "mystery": ("THE MYSTERY: something strange happens in the lab or in a real town, the hosts follow clues like "
-                "detectives, and the question's answer is the twist that solves it."),
+    "climb": ("THE CLIMB: A quizzes B with 3 questions on the topic that climb from 3rd grade to 4th grade to 5th "
+              "grade. B gets one wrong along the way; the last question is the hardest and decides if B 'passes 5th grade'."),
+    "trap": ("THE TRAP: one classic school question most grown-ups answer wrong. B answers fast and confidently - and "
+             "wrong. A explains the real answer simply, then fires one quick bonus question on the same topic."),
+    "swap": ("THE SWAP: B quizzes A for 2 questions, A gets cocky, then they swap and A has to answer the hardest one. "
+             "Keep score out loud (1-0, 1-1...)."),
+    "clock": ("BEAT THE CLOCK: 3 rapid questions with a 3-second countdown each ('three... two... one'). The answerer "
+              "races the clock; after each answer one short line explains why."),
+    "stakes": ("THE STAKES: they bet a silly chore (washing the lab beakers, wearing the dunce hat) on 3 questions about "
+               "the topic. The last line reveals who lost and has to pay up."),
 }
 
 
@@ -436,13 +434,14 @@ def pick_shape():
     return keys[(n + (0 if STYLE == "cartoon" else 2)) % len(keys)]
 
 
-SINGLE_PROMPT = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: short animated ADVENTURE STORIES.
-The channel: two Caribbean scientists (the two hosts) disagree about one curious question and go on a made-up
-adventure to find out. The story is fiction - impossible trips, gadgets and talking animals are all fine - but it
-contains a few small REAL facts (a real place, a real animal, the true answer) that must be correct.
+SINGLE_PROMPT = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: GRADE-SCHOOL QUIZ episodes.
+The channel: two Caribbean scientists (the two hosts) quiz each other on basic things everyone learned in elementary
+school - science, geography, math, language, history, animals - in the spirit of "could you pass 5th grade?".
+The viewer plays along and tries to answer before the hosts do. Every question and answer is a REAL, well-established
+school fact that must be 100% correct. Don't use any TV show's name.
 Return ONLY valid JSON, no markdown fences:
 {
-  "title": "the question or the adventure as a short hook, under 70 characters",
+  "title": "a short hook: the challenge or the hardest question, under 70 characters",
   "segments": [
     {
       "narration": "1-2 spoken sentences, 10-16 words, conversational, no emojis",
@@ -453,22 +452,27 @@ Return ONLY valid JSON, no markdown fences:
     }
   ],
   "outfit": "one wardrobe name",
-  "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments that fit the story",
-  "description": "2 sentences: the hook question, then where the adventure goes. Do not give away the answer.",
-  "tags": ["3 to 5 specific tags about THIS story, never generic words like science, facts, shorts, viral"],
-  "sources": ["1 to 3 exact ENGLISH Wikipedia article titles for the real facts used (the place, the animal, the answer)"]
+  "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments, game-show energy",
+  "description": "2 sentences: the challenge and the grade level. Do not give away the answers.",
+  "tags": ["3 to 5 specific tags about THIS quiz's subject, never generic words like quiz, trivia, facts, shorts, viral"],
+  "sources": ["1 to 3 exact ENGLISH Wikipedia article titles that confirm the answers"]
 }
 Rules:
 - Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
-- HOOK: segment 1 throws the viewer into the story within 2 seconds - the question, the bet or the danger. Never open
-  with a greeting, a date, "did you know", "scientists discovered" or a topic announcement.
-- STORY: a clear beginning, one problem or twist in the middle, and a satisfying end. Every segment moves the story.
-- REAL FACTS: use at most 3 small real facts (where a place is, what an animal does, the true answer). Only facts you
-  are sure of - never invent a study, a statistic, a year or a quote. Everything else is clearly make-believe.
-- ENDING: the last segment is the payoff - the answer and a punchy reaction - and the video ends there.
-  No goodbye, no recap, no "follow/like/subscribe", no "see you next time", no question to the comments.
-- TITLE: plain and specific, a question works best. No filler words like terrifying, bizarre, secret, weird,
-  strange, surprising, hidden, shocking, mind-blowing. No ALL CAPS, no emojis.
+- HOOK: segment 1 throws down the challenge within 2 seconds (the grade level, the stakes or the first question).
+  Never open with a greeting, "did you know" or a topic announcement. Never invent a statistic like "90% of adults fail".
+- QUESTIONS: 2 or 3 questions on the episode's topic (the episode shape says how many). Ask each question clearly and
+  completely, then give the viewer a beat to think (one reaction line or a countdown) BEFORE the answer is said.
+- ANSWERS: say the correct answer plainly, then one short line on WHY in kid-simple words. Only textbook facts you are
+  certain of - no trick wording, no answers that depend on a definition experts argue about, no recent changing
+  numbers (like how many moons a planet has), never an invented year, number or quote.
+- Questions get harder as the episode goes. Mix in fun: wrong guesses, teasing, a running score.
+- ENDING: the last segment is the payoff - the final answer and the verdict (passed, failed, who pays up) - and the
+  video ends there. No goodbye, no recap, no "follow/like/subscribe", no question to the comments.
+- TITLE: plain and specific (example style: "Can you name the only planet that spins on its side?"). No filler words
+  like terrifying, bizarre, secret, weird, strange, surprising, hidden, shocking, mind-blowing. No ALL CAPS, no emojis.
+- Visuals: a fun classroom or quiz-show set, a blank chalkboard, props and cutaway scenes that SHOW each answer
+  (the planet, the animal, the map region). Never any written words or numbers in the pictures.
 - Keep the pacing calm enough to follow: no flashing, no rapid-fire scene changes.
 """ + IMAGE_RULES
 
@@ -857,16 +861,15 @@ SCORE_PARTS = {"hook": 25, "tension": 20, "payoff": 15, "broad_appeal": 15, "pac
 PENALTIES = {"health_or_money_advice": 30, "shock_bait": 15, "generic_template": 15, "inaccurate": 25, "spoken_cta": 10}
 
 JUDGE_PROMPT = """You are a strict YouTube Shorts editor. You grade one script for a channel whose premise is:
-two Caribbean scientists disagree about one curious science, nature, space or history question and go on a made-up
-adventure (fiction is fine) to find the real answer.
+two Caribbean scientists quiz each other on grade-school basics ("could you pass 5th grade?") and the viewer plays along.
 Judge how likely the video is to keep a random Shorts viewer watching to the end and to be shared, compared with the
-best Shorts in this niche. Most scripts deserve 40-70; only exceptional ones earn 85+.
+best quiz Shorts. Most scripts deserve 40-70; only exceptional ones earn 85+.
 
 Score each part (integers, never above the maximum):
-- hook (0-25): would someone who knows nothing about science stop scrolling in the first 2 seconds?
-- tension (0-20): is there a real story - a problem, a twist, stakes - that makes you want to see the end?
-- payoff (0-15): is the ending a satisfying, surprising answer that ends the video cleanly?
-- broad_appeal (0-15): does it connect to things everyone knows (animals, food, the sky, famous history)?
+- hook (0-25): does the first line make a random viewer want to test themselves in the first 2 seconds?
+- tension (0-20): do the viewer have a real moment to guess before each answer, with rising difficulty or stakes?
+- payoff (0-15): are the answers satisfying ("oh, I knew that!" or "no way") with a clean verdict at the end?
+- broad_appeal (0-15): are the questions about things everyone learned in school, not niche trivia?
 - pacing (0-10): does every line add something, with no filler or repetition?
 - title (0-10): is the title specific, honest and click-worthy without clickbait words?
 - originality (0-5): does it feel different from these recent videos on the channel: {recent}

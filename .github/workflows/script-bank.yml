@@ -39,6 +39,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           POLLINATIONS_API_KEY: ${{ secrets.SHOCKED }}
         run: |
+          for lang in es en; do LANGUAGE=$lang python -c "import trending; trending.remote_approval()" || true; done
           for lang in es en; do
             for style in cartoon blocky; do
               LANGUAGE=$lang VIDEO_STYLE=$style python tools/bank_scripts.py || echo "::warning::bank $lang $style had an error"
