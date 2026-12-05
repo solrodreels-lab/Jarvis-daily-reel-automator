@@ -143,6 +143,11 @@ ensure_apps() {
 }
 ensure_apps
 
+# Characters: render the review set once when new originals arrive, apply a phone approval.
+if curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
+  timeout 2700 "$PY" tools/make_characters.py check < /dev/null || echo "::warning::character step stopped"
+fi
+
 # Local AI (Ollama on F:): write and fact-check all of tonight's scripts first, while the GPU
 # is free, then unload the models so ComfyUI/Wan gets the whole card.
 ensure_ollama() {

@@ -1,0 +1,157 @@
+"""Re-render the two hosts from the owner's ORIGINAL character pictures (PC, ComfyUI Qwen Image Edit).
+
+Originals (the owner's own designs):  G:\\Jarvis Wan2.2\\characters\\originals\\host.png and cohost.png
+Output for review:                    G:\\Jarvis Wan2.2\\characters\\review\\
+    host_<style>_<outfit>.png, cohost_<style>_<outfit>.png  (style = cartoon | blocky, 5 outfits)
+    style_<style>.png                                       (character-free scene plate per style)
+    sheet_<style>.jpg                                       (contact sheet sent to the phone)
+After approval the review files are copied to characters\\approved\\, which main.py uses first.
+
+    python tools/make_characters.py render      # make the review set (~15-20 min of GPU)
+    python tools/make_characters.py approve     # review -> approved
+    python tools/make_characters.py check       # nightly (pc_day.sh): render once if new originals, apply phone approval
+"""
+import os
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import comfy_wan  # noqa: E402
+from main import WARDROBE  # noqa: E402
+
+BASE = Path(os.getenv("CHAR_BASE", "/mnt/g/Jarvis Wan2.2/characters"))
+ORIG, REVIEW, APPROVED = BASE / "originals", BASE / "review", BASE / "approved"
+
+WHO = {
+    "host": "the man",
+    "cohost": "the woman",
+}
+LOOK = {
+    "cartoon": ("Redraw this exact character as a clean flat 2D cartoon: bold clean outlines, flat vibrant colors, "
+                "simple soft shading, like a modern animated TV show."),
+    "blocky": ("Turn this exact character into a fully 3D-rendered blocky toy video-game avatar: a glossy plastic toy "
+               "figure built from cubes and simple shapes, a square head with a simple printed face, block hands, "
+               "rendered in 3D with real depth, soft studio lighting and soft shadows (not a flat drawing)."),
+}
+KEEP = ("Keep the identity exactly the same as the reference: the same skin tone, the same hair style, length and color, "
+        "the same facial hair, the same glasses, earrings and necklaces, the same body type. ")
+POSE = ("Full body, standing, facing the camera, friendly confident expression, plain light gray studio background, "
+        "vertical 9:16, no text, no letters, no logos.")
+PLATE = {
+    "cartoon": "an empty bright cartoon science lab with a blank chalkboard, desks and glowing beakers",
+    "blocky": "an empty bright blocky 3D toy-game science lab with a blank chalkboard, cube desks and glowing beakers",
+}
+
+
+def render():
+    REVIEW.mkdir(parents=True, exist_ok=True)
+    made = []
+    for who in WHO:
+        src = next((p for p in (ORIG / f"{who}.png", ORIG / f"{who}.jpg", ORIG / f"{who}.jpeg") if p.exists()), None)
+        if not src:
+            print(f"missing original: {ORIG / (who + '.png')}")
+            continue
+        for style in LOOK:
+            for i, (outfit, clothes) in enumerate(WARDROBE.items()):
+                out = REVIEW / f"{who}_{style}_{outfit}.png"
+                prompt = f"{LOOK[style]} {KEEP}Dress the character in {clothes}. {POSE}"
+                ok = comfy_wan.place_host(src, "", "", out, seed=1234 + i, prompt=prompt)
+                print(f"{'ok ' if ok else 'FAILED'} {out.name}")
+                if ok:
+                    made.append(out)
+    for style in LOOK:  # character-free scene plate in the new look, drawn from the new host picture
+        ref = REVIEW / f"host_{style}_lab.png"
+        if ref.exists():
+            out = REVIEW / f"style_{style}.png"
+            ok = comfy_wan.style_frame(ref, PLATE[style], "", out, seed=99)
+            print(f"{'ok ' if ok else 'FAILED'} {out.name}")
+    comfy_wan.free()
+    sheets()
+    return made
+
+
+def sheets():
+    from PIL import Image
+    for style in LOOK:
+        files = [REVIEW / f"{w}_{style}_{o}.png" for w in WHO for o in WARDROBE]
+        files = [f for f in files if f.exists()] + [f for f in [REVIEW / f"style_{style}.png"] if f.exists()]
+        if not files:
+            continue
+        h = 480
+        ims = [Image.open(f).convert("RGB") for f in files]
+        ims = [im.resize((max(1, int(im.width * h / im.height)), h)) for im in ims]
+        cols = 6
+        rows = (len(ims) + cols - 1) // cols
+        w = max(im.width for im in ims)
+        sheet = Image.new("RGB", (w * cols, h * rows), (30, 30, 30))
+        for k, im in enumerate(ims):
+            sheet.paste(im, ((k % cols) * w, (k // cols) * h))
+        sheet.save(REVIEW / f"sheet_{style}.jpg", quality=85)
+        print(f"sheet {REVIEW / f'sheet_{style}.jpg'}")
+
+
+def send_sheets():
+    """Contact sheets to the owner's phone (ntfy attachment) with an Approve button."""
+    import requests
+    topic = os.getenv("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    for style in LOOK:
+        f = REVIEW / f"sheet_{style}.jpg"
+        if not f.exists():
+            continue
+        try:
+            requests.put(f"https://ntfy.sh/{topic}", data=f.read_bytes(), timeout=60, headers={
+                "Filename": f.name, "Priority": "2", "Tags": "art",
+                "Title": f"New {style} characters - approve?",
+                "Message": f"Both hosts in all 5 outfits plus the empty scene, {style} style. Approve = used from the next night.",
+                "Actions": f"http, Approve all characters, https://ntfy.sh/{topic}-approve, method=POST, body=approve characters, clear=true",
+            })
+            print(f"sent {f.name} to the phone")
+        except Exception as e:  # noqa: BLE001
+            print(f"couldn't send {f.name}: {e}")
+
+
+def phone_approved():
+    """True if 'approve characters' was posted to <NTFY_TOPIC>-approve after the review set was made."""
+    import json
+    import requests
+    topic, sheet = os.getenv("NTFY_TOPIC", "").strip(), REVIEW / "sheet_cartoon.jpg"
+    if not topic or not sheet.exists():
+        return False
+    try:
+        r = requests.get(f"https://ntfy.sh/{topic}-approve/json", params={"poll": "1", "since": "all"}, timeout=15)
+        for line in r.text.splitlines():
+            m = json.loads(line)
+            if "approve characters" in str(m.get("message", "")).lower() and m.get("time", 0) >= sheet.stat().st_mtime - 60:
+                return True
+    except Exception:  # noqa: BLE001
+        pass
+    return False
+
+
+def check():
+    """Run by the PC each night: render once when the originals arrive, apply a phone approval."""
+    have_orig = any((ORIG / f"cohost{e}").exists() for e in (".png", ".jpg", ".jpeg"))
+    if have_orig and not (REVIEW / "sheet_cartoon.jpg").exists():
+        print("new character originals found - rendering the review set")
+        render()
+        send_sheets()
+    elif phone_approved() and not (APPROVED / ".from_review").exists():
+        approve()
+        (APPROVED / ".from_review").write_text("approved from the phone\n")
+
+
+def approve():
+    APPROVED.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for f in REVIEW.glob("*.png"):
+        shutil.copy2(f, APPROVED / f.name)
+        n += 1
+    print(f"approved {n} pictures -> {APPROVED}")
+
+
+if __name__ == "__main__":
+    {"render": render, "approve": approve, "sheets": sheets, "send": send_sheets,
+     "check": check}[sys.argv[1] if len(sys.argv) > 1 else "check"]()

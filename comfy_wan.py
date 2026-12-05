@@ -398,7 +398,9 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
         elif use_ref and STYLE_KEYS and starts[i] is None:
             # scene-only shot: same art style as the host picture instead of free text-to-video
             # a character-free style plate works best; the host picture is the fallback
-            plate = Path("assets") / f"style_{style}.png"
+            plate = Path(os.getenv("CHAR_DIR", "/mnt/g/Jarvis Wan2.2/characters/approved")) / f"style_{style}.png"
+            if not plate.exists():
+                plate = Path("assets") / f"style_{style}.png"
             if style_frame(plate if plate.is_file() else Path(host_ref), scene_of(i).get("prompt", ""),
                            ANIM_STYLE.get(style, ""), key, seed + 100 + i):
                 starts[i] = key

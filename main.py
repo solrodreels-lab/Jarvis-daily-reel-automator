@@ -120,8 +120,8 @@ STYLES = {
                   "no text, no letters, no numbers, no logos, no brand names, no watermark"),
         "visuals": "blocky 3D game-avatar visuals (characters built from cubes, like a toy video game)",
         "kind": "blocky 3D game-avatar",
-        "host": ("a blocky game-avatar scientist with a square head, short swept brown hair, a light beard, "
-                 "a friendly smile, block hands and a thin gold chain"),
+        "host": ("a blocky 3D game-avatar scientist with a square head, short black hair in a faded side part, "
+                 "a neat full black beard, warm brown skin, a friendly smile, block hands and a thin gold chain"),
     },
 }
 
@@ -1372,12 +1372,23 @@ def host_text(data):
     return f"{STYLES[STYLE]['host']}, wearing {WARDROBE.get(outfit, WARDROBE[DEFAULT_OUTFIT])}"
 
 
+# New character pictures approved from the phone live on the PC (tools/make_characters.py); they win over assets/.
+CHAR_DIR = Path(os.getenv("CHAR_DIR", "/mnt/g/Jarvis Wan2.2/characters/approved"))
+
+
+def _asset(name):
+    for d in (CHAR_DIR, Path("assets")):
+        if (d / name).exists():
+            return d / name
+    return None
+
+
 def host_ref(data):
     """Reference picture of the host in this video's outfit (falls back to the signature outfit)."""
     outfit = data.get("outfit", DEFAULT_OUTFIT)
     for name in (f"host_{STYLE}_{outfit}.png", f"host_{STYLE}_{DEFAULT_OUTFIT}.png", f"host_{STYLE}.png"):
-        if (Path("assets") / name).exists():
-            return Path("assets") / name
+        if _asset(name):
+            return _asset(name)
     return None
 
 
@@ -1385,8 +1396,8 @@ def cohost_ref(data):
     """Reference picture of the co-host in this video's outfit, or None until she is designed."""
     outfit = data.get("outfit", DEFAULT_OUTFIT)
     for name in (f"cohost_{STYLE}_{outfit}.png", f"cohost_{STYLE}_{DEFAULT_OUTFIT}.png"):
-        if (Path("assets") / name).exists():
-            return Path("assets") / name
+        if _asset(name):
+            return _asset(name)
     return None
 
 
