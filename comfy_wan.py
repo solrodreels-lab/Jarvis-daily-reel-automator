@@ -287,6 +287,39 @@ def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int,
         return False
 
 
+def edit(images, prompt: str, out_path: Path, seed: int, steps: int = 4):
+    """Qwen Image Edit with up to 3 input pictures (picture 1, 2, 3 in the prompt). Never raises."""
+    try:
+        g = {
+            "3": {"class_type": "UNETLoader", "inputs": {"unet_name": QWEN_EDIT, "weight_dtype": "default"}},
+            "4": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["3", 0], "shift": 3.1}},
+            "5": {"class_type": "CFGNorm", "inputs": {"model": ["4", 0], "strength": 1}},
+            "6": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["5", 0], "lora_name": QWEN_LORA, "strength_model": 1}},
+            "7": {"class_type": "CLIPLoader", "inputs": {"clip_name": QWEN_TE, "type": "qwen_image", "device": "default"}},
+            "8": {"class_type": "VAELoader", "inputs": {"vae_name": QWEN_VAE}},
+        }
+        pos = {"clip": ["7", 0], "vae": ["8", 0], "prompt": prompt}
+        neg = {"clip": ["7", 0], "vae": ["8", 0], "prompt": ""}
+        for k, img in enumerate(images[:3], 1):
+            g[f"2{k}"] = {"class_type": "LoadImage", "inputs": {"image": _upload(Path(img))}}
+            g[f"3{k}"] = {"class_type": "FluxKontextImageScale", "inputs": {"image": [f"2{k}", 0]}}
+            pos[f"image{k}"] = neg[f"image{k}"] = [f"3{k}", 0]
+        g["9"] = {"class_type": "TextEncodeQwenImageEditPlus", "inputs": pos}
+        g["10"] = {"class_type": "TextEncodeQwenImageEditPlus", "inputs": neg}
+        g["11"] = {"class_type": "FluxKontextMultiReferenceLatentMethod", "inputs": {"conditioning": ["9", 0], "reference_latents_method": "index_timestep_zero"}}
+        g["12"] = {"class_type": "FluxKontextMultiReferenceLatentMethod", "inputs": {"conditioning": ["10", 0], "reference_latents_method": "index_timestep_zero"}}
+        g["13"] = {"class_type": "VAEEncode", "inputs": {"pixels": [f"3{len(images[:3])}", 0], "vae": ["8", 0]}}
+        g["14"] = {"class_type": "KSampler", "inputs": {"model": ["6", 0], "positive": ["11", 0], "negative": ["12", 0],
+                   "latent_image": ["13", 0], "seed": seed, "steps": steps, "cfg": 1, "sampler_name": "euler",
+                   "scheduler": "simple", "denoise": 1}}
+        g["15"] = {"class_type": "VAEDecode", "inputs": {"samples": ["14", 0], "vae": ["8", 0]}}
+        g["16"] = {"class_type": "SaveImage", "inputs": {"images": ["15", 0], "filename_prefix": "jarvis/char"}}
+        return _run(g, "16", out_path, 300)
+    except Exception as e:  # noqa: BLE001
+        print(f"  edit error ({e})")
+        return False
+
+
 # ---------- background music: ACE-Step 1.5 XL Turbo ----------
 
 ACE_UNET = "acestep_v1.5_xl_turbo_bf16.safetensors"

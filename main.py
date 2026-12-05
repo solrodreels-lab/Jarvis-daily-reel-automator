@@ -110,8 +110,8 @@ STYLES = {
                   "vertical 9:16, no text, no letters, no numbers, no watermark"),
         "visuals": "flat 2D cartoon visuals",
         "kind": "flat 2D cartoon",
-        "host": ("a friendly scientist with short black hair in a faded side part, a neat full black beard, "
-                 "warm brown skin, dark eyes, a stocky build and a thin gold chain"),
+        "host": ("a friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, "
+                 "light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain"),
     },
     "blocky": {
         "image": ("blocky 3D game-avatar characters built from simple cubes and cylinders, square heads with "
@@ -120,8 +120,8 @@ STYLES = {
                   "no text, no letters, no numbers, no logos, no brand names, no watermark"),
         "visuals": "blocky 3D game-avatar visuals (characters built from cubes, like a toy video game)",
         "kind": "blocky 3D game-avatar",
-        "host": ("a blocky 3D game-avatar scientist with a square head, short black hair in a faded side part, "
-                 "a neat full black beard, warm brown skin, a friendly smile, block hands and a thin gold chain"),
+        "host": ("a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, "
+                 "a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain"),
     },
 }
 

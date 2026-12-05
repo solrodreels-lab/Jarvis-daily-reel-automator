@@ -55,7 +55,9 @@ def render():
         for style in LOOK:
             for i, (outfit, clothes) in enumerate(WARDROBE.items()):
                 out = REVIEW / f"{who}_{style}_{outfit}.png"
-                prompt = f"{LOOK[style]} {KEEP}Dress the character in {clothes}. {POSE}"
+                tattoos = (" Keep his forearm tattoo sleeves: roll the sleeves up to the elbows wherever the outfit "
+                           "allows so the tattoos show." if who == "host" else "")
+                prompt = f"{LOOK[style]} {KEEP}Dress the character in {clothes}.{tattoos} {POSE}"
                 ok = comfy_wan.place_host(src, "", "", out, seed=1234 + i, prompt=prompt)
                 print(f"{'ok ' if ok else 'FAILED'} {out.name}")
                 if ok:
@@ -149,8 +151,39 @@ def design_cohost():
     return ok
 
 
+HOST_FROM_PHOTOS = ("Picture 1 and picture 2 are photos of a real man; picture 3 is a cartoon character drawing. Draw "
+                    "the man from the photos as a cartoon character in EXACTLY the art style of picture 3 (same outlines, "
+                    "colors, shading and proportions). Capture his likeness: his face shape, his short dark hair faded on "
+                    "the sides, his thick full dark beard, his light tan skin, his heavyset build, a thick silver chain "
+                    "necklace and his tattoo sleeves on both forearms, drawn clearly. Dress him in the outfit from picture 3 (the "
+                    "white lab coat with the atom-and-beaker pattern and black dripping-paint hem, sleeves rolled up to the "
+                    "elbows so his forearm tattoos show, black shirt, black pants, black-and-white high-top sneakers). " + POSE)
+
+
+def host_from_photos():
+    """The owner gave real photos for the host: turn them into the cartoon host original (old one kept)."""
+    photos = sorted(ORIG.glob("host_photo*.png"))
+    host = ORIG / "host.png"
+    if not photos or (ORIG / ".host_from_photos").exists() or not host.exists():
+        return False
+    old = ORIG / "host_old.png"
+    if not old.exists():
+        shutil.copy2(host, old)
+    out = ORIG / "host_new.png"
+    if comfy_wan.edit([photos[0], photos[1] if len(photos) > 1 else photos[0], old], HOST_FROM_PHOTOS, out, seed=4242):
+        shutil.copy2(out, host)
+        (ORIG / ".host_from_photos").write_text("host.png made from host_photo*.png\n")
+        for f in (REVIEW / "sheet_cartoon.jpg", REVIEW / "sheet_blocky.jpg"):
+            f.unlink(missing_ok=True)   # the review set must be rendered again from the new host
+        print("new host original made from the photos")
+        return True
+    print("FAILED to make the host from the photos")
+    return False
+
+
 def check():
     """Run by the PC each night: render once when the originals arrive, apply a phone approval."""
+    host_from_photos()
     if (ORIG / "host.png").exists() and not any((ORIG / f"cohost{e}").exists() for e in (".png", ".jpg", ".jpeg")):
         design_cohost()
     have_orig = any((ORIG / f"cohost{e}").exists() for e in (".png", ".jpg", ".jpeg"))
