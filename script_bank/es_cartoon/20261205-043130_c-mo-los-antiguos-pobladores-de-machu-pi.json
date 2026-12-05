@@ -1,0 +1,293 @@
+{
+ "topic": "cómo los antiguos pobladores de Machu Picchu canalizaban el agua sin romper las montañas",
+ "written": "20261205-043130",
+ "data": {
+  "title": "¿Cómo subía el agua a Machu Picchu sin tuberías?",
+  "segments": [
+   {
+    "narration": "Te apuesto mi chicha morada a que el agua de Machu Picchu no llegó por tuberías.",
+    "image": "Flat 2D cartoon: a friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, wearing an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, holds up a clay cup of purple chicha and points at a stone water channel beside mossy Inca terraces at sunrise; next to him a Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts stands with arms crossed, sm smirk.",
+    "motion": "Host lifts the purple cup and points at the stone channel while the co-host folds her arms and raises one eyebrow; slow push-in on the cup.",
+    "host": true,
+    "speaker": "A",
+    "search": "machu picchu stone channel"
+   },
+   {
+    "narration": "¿Y cómo sube, entonces? Esa piedra está a dos mil cuatrocientos metros.",
+    "image": "Flat 2D cartoon: the same Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts spreads both arms toward towering green Andean peaks behind the stone ruins, one boot tapping the carved rock.",
+    "motion": "Co-host sweeps both arms wide toward the huge green peaks, then taps her boot twice on the stone floor; gentle pan right along the ruins.",
+    "host": false,
+    "speaker": "B",
+    "search": "andean mountain ruins"
+   },
+   {
+    "narration": "Por eso. Los incas hicieron un canal de casi ochocientos metros, tallado en la roca viva.",
+    "image": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, kneels beside a narrow carved stone canal cut straight into the mountainside, water running through it.",
+    "motion": "Host kneels and traces the carved canal with one finger as water glows and flows along it; slow crane up revealing the channel snaking down the slope.",
+    "host": true,
+    "speaker": "A",
+    "search": "stone water canal"
+   },
+   {
+    "narration": "¿Oíste? Tallar la montaña suena a locura, pero sin romperla, ¿verdad?",
+    "image": "Flat 2D cartoon: the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts mimes hammering at a massive stone wall, then stops with open palms and a puzzled face, the intact mountain rising behind her.",
+    "motion": "Co-host shakes her head, mimes two hammer swings, then opens both palms in a question; smooth dolly out showing the whole stone wall.",
+    "host": false,
+    "speaker": "B",
+    "search": "inca stone wall"
+   },
+   {
+    "narration": "Exacto. El canal sigue las grietas naturales y baja en escalones para frenar el agua.",
+    "image": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, walks beside a zigzagging stone canal with small stepped drops, water hopping down each step.",
+    "motion": "Host walks along the canal with his hand following the zigzag steps as water hops down each drop; tracking shot moving with him along the stone.",
+    "host": true,
+    "speer": "A",
+    "speaker": "A",
+    "search": "stepped stone canal"
+   },
+   {
+    "narration": "Déjame decirte que eso es pura ingeniería, y el canal todavía lleva agua hoy.",
+    "image": "Flat 2D cartoon: the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts crouches beside a small stone fountain, cupping water in both hands and letting it spill, grinning.",
+    "motion": "Co-host cups water in her hands and lets it spill through her fingers, grinning at the camera; slow push-in on her hands and the falling droplets.",
+    "host": false,
+    "speaker": "B",
+    "search": "inca stone fountain"
+   },
+   {
+    "narration": "Ahora sí, vamos. Traje un dron para seguir el canal desde el aire.",
+    "image": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, pulls a small grey drone from his backpack as it lifts and hovers above the terraces.",
+    "motion": "Host lifts the small drone from his backpack and releases it; it rises and hovers with blurred propellers; camera cranes up following it into the sky.",
+    "host": true,
+    "speaker": "A",
+    "search": "small drone hovering"
+   },
+   {
+    "narration": "Tremendo. Pero cuidado con la niebla, que ahí arriba se pierde la señal.",
+    "image": "Flat 2D cartoon: the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts waves both hands at thick white fog rolling across the ridge, squinting, the tiny drone fading inside the mist.",
+    "motion": "Co-host waves both hands at the rolling fog and squints as the mist swallows the small drone; gentle pan left across the ridge.",
+    "host": false,
+    "speaker": "B",
+    "search": "mountain fog ridge"
+   },
+   {
+    "narration": "Diablo, se fue el dron. La niebla se lo tragó en la quebrada.",
+    "image": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, slaps his forehead as the drone disappears behind a foggy ridge into a deep green ravine.",
+    "motion": "Host slaps his forehead as the drone drops out of sight behind the ridge; slow push-in on his disappointed face and the empty fog.",
+    "host": true,
+    "speaker": "A",
+    "search": "fountain mist valley"
+   },
+   {
+    "narration": "Tremenda vaina. Entonces subimos a pie, siguiendo el agua escalón por escalón.",
+    "image": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, climbs steep stone stairs behind the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts, water streaming beside their boots.",
+    "motion": "Both climb the steep stone stairs single file, the co-host leading, water streaming past their boots; tracking shot following them upward.",
+    "host": true,
+    "speaker": "B",
+    "search": "stone stairs mountain trail"
+   },
+   {
+    "narration": "¿Ves? El agua baja limpia sin arrastrar lodo, porque la pendiente está calculada.",
+    "image": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, points at clear water sliding over mossy stones while brown mud stays settled on the bank.",
+    "motion": "Host points at the clear water sliding past mossy stones while mud stays put on the bank; slow dolly in on the clean stream.",
+    "host": true,
+    "speaker": "A",
+    "search": "clear stream mossy stones"
+   },
+   {
+    "narration": "Y por eso perdiste: el agua no necesitó tuberías, solo la piedra. Págame la chicha.",
+    "image": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, holds out an open palm while the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts hands him a clay cup of purple chicha, both laughing on the terraces.",
+    "motion": "Host holds out an open palm; the co-host digs in her pocket and hands over the purple drink, both laughing; crane up over the terraces.",
+    "host": true,
+    "speaker": "A",
+    "search": "clay cup purple drink"
+   }
+  ],
+  "outfit": "explorer",
+  "music": "Warm Andean folk adventure score, playful and curious, mid tempo, charango, quena flute and soft hand percussion.",
+  "description": "¿Cómo llevaron agua a Machu Picchu a más de dos mil metros sin una sola tubería? Una apuesta por una chicha morada lanza a los dos científicos a seguir un canal inca tallado en la montaña, con dron perdido en la niebla y una subida a pie escalón por escalón.\n\nDos científicos caribeños, una pregunta loca y una aventura imposible para encontrar la respuesta. Síguenos para una aventura nueva cada día.\n#shorts",
+  "tags": [
+   "Machu Picchu",
+   "canales incas",
+   "ingeniería hidráulica inca",
+   "agua en los Andes",
+   "apuesta"
+  ],
+  "sources": [
+   "Machu Picchu",
+   "Inca Empire",
+   "Terrace (earthworks)"
+  ],
+  "narration": "Te apuesto mi chicha morada a que el agua de Machu Picchu no llegó por tuberías. ¿Y cómo sube, entonces? Esa piedra está a dos mil cuatrocientos metros. Por eso. Los incas hicieron un canal de casi ochocientos metros, tallado en la roca viva. ¿Oíste? Tallar la montaña suena a locura, pero sin romperla, ¿verdad? Exacto. El canal sigue las grietas naturales y baja en escalones para frenar el agua. Déjame decirte que eso es pura ingeniería, y el canal todavía lleva agua hoy. Ahora sí, vamos. Traje un dron para seguir el canal desde el aire. Tremendo. Pero cuidado con la niebla, que ahí arriba se pierde la señal. Diablo, se fue el dron. La niebla se lo tragó en la quebrada. Tremenda vaina. Entonces subimos a pie, siguiendo el agua escalón por escalón. ¿Ves? El agua baja limpia sin arrastrar lodo, porque la pendiente está calculada. Y por eso perdiste: el agua no necesitó tuberías, solo la piedra. Págame la chicha.",
+  "scenes": [
+   {
+    "prompt": "Flat 2D cartoon: a friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, wearing an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, holds up a clay cup of purple chicha and points at a stone water channel beside mossy Inca terraces at sunrise; next to him a Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts stands with arms crossed, sm smirk.",
+    "search": "machu picchu stone channel",
+    "motion": "Host lifts the purple cup and points at the stone channel while the co-host folds her arms and raises one eyebrow; slow push-in on the cup.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the same Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts spreads both arms toward towering green Andean peaks behind the stone ruins, one boot tapping the carved rock.",
+    "search": "andean mountain ruins",
+    "motion": "Co-host sweeps both arms wide toward the huge green peaks, then taps her boot twice on the stone floor; gentle pan right along the ruins.",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, kneels beside a narrow carved stone canal cut straight into the mountainside, water running through it.",
+    "search": "stone water canal",
+    "motion": "Host kneels and traces the carved canal with one finger as water glows and flows along it; slow crane up revealing the channel snaking down the slope.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts mimes hammering at a massive stone wall, then stops with open palms and a puzzled face, the intact mountain rising behind her.",
+    "search": "inca stone wall",
+    "motion": "Co-host shakes her head, mimes two hammer swings, then opens both palms in a question; smooth dolly out showing the whole stone wall.",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, walks beside a zigzagging stone canal with small stepped drops, water hopping down each step.",
+    "search": "stepped stone canal",
+    "motion": "Host walks along the canal with his hand following the zigzag steps as water hops down each drop; tracking shot moving with him along the stone.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts crouches beside a small stone fountain, cupping water in both hands and letting it spill, grinning.",
+    "search": "inca stone fountain",
+    "motion": "Co-host cups water in her hands and lets it spill through her fingers, grinning at the camera; slow push-in on her hands and the falling droplets.",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, pulls a small grey drone from his backpack as it lifts and hovers above the terraces.",
+    "search": "small drone hovering",
+    "motion": "Host lifts the small drone from his backpack and releases it; it rises and hovers with blurred propellers; camera cranes up following it into the sky.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts waves both hands at thick white fog rolling across the ridge, squinting, the tiny drone fading inside the mist.",
+    "search": "mountain fog ridge",
+    "motion": "Co-host waves both hands at the rolling fog and squints as the mist swallows the small drone; gentle pan left across the ridge.",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, slaps his forehead as the drone disappears behind a foggy ridge into a deep green ravine.",
+    "search": "fountain mist valley",
+    "motion": "Host slaps his forehead as the drone drops out of sight behind the ridge; slow push-in on his disappointed face and the empty fog.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, climbs steep stone stairs behind the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts, water streaming beside their boots.",
+    "search": "stone stairs mountain trail",
+    "motion": "Both climb the steep stone stairs single file, the co-host leading, water streaming past their boots; tracking shot following them upward.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, points at clear water sliding over mossy stones while brown mud stays settled on the bank.",
+    "search": "clear stream mossy stones",
+    "motion": "Host points at the clear water sliding past mossy stones while mud stays put on the bank; slow dolly in on the clean stream.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "Flat 2D cartoon: the friendly scientist with short black hair in a faded side part, a neat full black beard, warm brown skin, dark eyes, a stocky build and a thin gold chain, in an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack, holds out an open palm while the Dominican woman co-host with long curly dark hair in a ponytail, gold hoop earrings, a yellow bandana, a teal tank top and khaki shorts hands him a clay cup of purple chicha, both laughing on the terraces.",
+    "search": "clay cup purple drink",
+    "motion": "Host holds out an open palm; the co-host digs in her pocket and hands over the purple drink, both laughing; crane up over the terraces.",
+    "host": true,
+    "speaker": "A"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Te apuesto mi chicha morada a que el agua de Machu Picchu no llegó por tuberías."
+   ],
+   [
+    "B",
+    "¿Y cómo sube, entonces? Esa piedra está a dos mil cuatrocientos metros."
+   ],
+   [
+    "A",
+    "Por eso. Los incas hicieron un canal de casi ochocientos metros, tallado en la roca viva."
+   ],
+   [
+    "B",
+    "¿Oíste? Tallar la montaña suena a locura, pero sin romperla, ¿verdad?"
+   ],
+   [
+    "A",
+    "Exacto. El canal sigue las grietas naturales y baja en escalones para frenar el agua."
+   ],
+   [
+    "B",
+    "Déjame decirte que eso es pura ingeniería, y el canal todavía lleva agua hoy."
+   ],
+   [
+    "A",
+    "Ahora sí, vamos. Traje un dron para seguir el canal desde el aire."
+   ],
+   [
+    "B",
+    "Tremendo. Pero cuidado con la niebla, que ahí arriba se pierde la señal."
+   ],
+   [
+    "A",
+    "Diablo, se fue el dron. La niebla se lo tragó en la quebrada."
+   ],
+   [
+    "B",
+    "Tremenda vaina. Entonces subimos a pie, siguiendo el agua escalón por escalón."
+   ],
+   [
+    "A",
+    "¿Ves? El agua baja limpia sin arrastrar lodo, porque la pendiente está calculada."
+   ],
+   [
+    "A",
+    "Y por eso perdiste: el agua no necesitó tuberías, solo la piedra. Págame la chicha."
+   ]
+  ],
+  "weights": [
+   16,
+   12,
+   16,
+   11,
+   15,
+   14,
+   13,
+   13,
+   13,
+   12,
+   13,
+   15
+  ],
+  "shape": "bet",
+  "fact_status": "verified",
+  "fact_checkers": [
+   "OpenRouter"
+  ],
+  "verified": true,
+  "fact_errors": [],
+  "virality": {
+   "score": 66,
+   "parts": {
+    "hook": 17,
+    "tension": 11,
+    "payoff": 8,
+    "broad_appeal": 13,
+    "pacing": 6,
+    "title": 7,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "El final no explica de dónde sale el agua ni por qué la pregunta dice 'subía': aclara que nace en manantiales más arriba y el canal solo la conduce por gravedad"
+  }
+ }
+}

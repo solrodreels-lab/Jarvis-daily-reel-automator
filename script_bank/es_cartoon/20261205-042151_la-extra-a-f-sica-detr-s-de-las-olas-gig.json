@@ -1,0 +1,329 @@
+{
+ "topic": "la extraña física detrás de las olas gigantes de Nazarí que hipnotizan a los físicos",
+ "written": "20261205-042151",
+ "data": {
+  "title": "¿Cómo llegan esas olas gigantes de Nazaré?",
+  "segments": [
+   {
+    "narration": "Mira esa ola del tamaño de un rascacielos, ¿cómo llega a Nazaré?",
+    "image": "A cartoon of a massive wave towering over a tiny figure of the host, with the Nazaré coastline in the background",
+    "motion": "A strides forward, points at the towering wave, camera slowly pushes in to emphasize height while the sea roars and gulls fly overhead",
+    "host": true,
+    "search": [
+     "wave",
+     "coastline"
+    ],
+    "speaker": "A"
+   },
+   {
+    "narration": "Yo digo que el cañón subacuático solo refleja energía, no hay magia.",
+    "image": "B standing on a beach, gesturing toward a stylized diagram of the Nazaré submarine canyon behind her",
+    "motion": "B waves her hand, a schematic of the submarine canyon fades in, camera pans right to follow the diagram’s curve",
+    "host": false,
+    "search": [
+     "canyon diagram",
+     "beach"
+    ],
+    "speaker": "B"
+   },
+   {
+    "narration": "Entonces apostamos: si descubro la causa, tú me compras una empanada gigante.",
+    "image": "A holding a huge cartoon empanada, a betting sign visible on a wooden board beside him",
+    "motion": "A tosses a cartoon empanada into the air, catches it, grin wide, dolly out to reveal a betting board behind",
+    "host": true,
+    "search": [
+     "empanada",
+     "betting board"
+    ],
+    "speaker": "A"
+   },
+   {
+    "narration": "Trato hecho, pero si pierdo, tendrás que nadar con tiburones de juguete.",
+    "image": "B holding a bright plastic shark toy, smirking on the sandy shore",
+    "motion": "B lifts a plastic shark, winks, camera tracks upward as the shark spins, then zooms out to show the beach",
+    "host": false,
+    "search": [
+     "toy shark",
+     "beach"
+    ],
+    "speaker": "B"
+   },
+   {
+    "narration": "Prepárate, mi mochila de explorador ya está cargada con el mapa del cañón.",
+    "image": "A wearing the explorer outfit, backpack on, unfurling a detailed map of the Nazaré Canyon",
+    "motion": "A slings the explorer jacket over shoulders, unfurls map, points to canyon, crane lifts up to show coastline below",
+    "host": true,
+    "search": [
+     "map",
+     "backpack"
+    ],
+    "speaker": "A"
+   },
+   {
+    "narration": "Yo activo mi dron submarino para escanear la profundidad del Cañón de Nazaré.",
+    "image": "B operating a small submarine drone, a screen shows a sonar view of the canyon",
+    "motion": "B presses a button on the drone, it dives, screen bubbles, tracking shot follows the drone into the deep blue",
+    "host": false,
+    "search": [
+     "drone",
+     "underwater canyon"
+    ],
+    "speaker": "B"
+   },
+   {
+    "narration": "Al llegar, vemos una ballena azul que nos guía hacia la zona de ruptura.",
+    "image": "A and B on a small boat, a friendly blue whale breaching nearby, pointing with its head",
+    "motion": "A and B board a small boat, whale surfaces, lifts its head, camera circles around the whale and the duo",
+    "host": true,
+    "search": [
+     "whale",
+     "boat"
+    ],
+    "speaker": "A"
+   },
+   {
+    "narration": "La ballena suelta una burbuja gigante que revela la corriente que concentra energía.",
+    "image": "The whale exhaling a massive transparent bubble, inside swirling luminous currents",
+    "motion": "Whale exhales a massive bubble, inside currents swirl, camera glides through the bubble to reveal glowing flow lines",
+    "host": false,
+    "search": [
+     "bubble",
+     "currents"
+    ],
+    "speaker": "B"
+   },
+   {
+    "narration": "Ahora entiendo: el cañón enfoca la energía del océano, creando olas de treinta metros.",
+    "image": "A pointing at a towering wave crest labeled “30 m”, with the canyon silhouette beneath",
+    "motion": "A points at a towering wave, numbers flash “30 m”, camera slowly pushes in on the crest, highlighting the canyon below",
+    "host": true,
+    "search": [
+     "wave crest",
+     "measurement"
+    ],
+    "speaker": "A"
+   },
+   {
+    "narration": "Así que pierdo la apuesta, pero al menos aprendimos por qué Nazaré vibra así.",
+    "image": "B looking disappointed, a massive wave crashing behind her on the shore",
+    "motion": "B sighs, shoulders slump, wave crashes behind, gentle pan left to capture the sea’s power and B’s reaction",
+    "host": false,
+    "search": [
+     "wave",
+     "shore"
+    ],
+    "speaker": "B"
+   },
+   {
+    "narration": "¡Ay, mano! Tendré que morder la empanada mientras los tiburones me observan!",
+    "image": "B holding a tiny empanada, cartoon sharks circling playfully around her feet",
+    "motion": "B bites the tiny empanada, eyes wide, cartoon sharks circle, camera does a subtle dolly in on B’s face",
+    "host": false,
+    "search": [
+     "empanada",
+     "shark"
+    ],
+    "speaker": "B"
+   },
+   {
+    "narration": "¡Pagas la empanada, mi pana, y te lanzas al mar con los tiburones de juguete!",
+    "image": "A laughing, gold chain glinting, tossing the empanada toward B as a splash forms behind them",
+    "motion": "A laughs, throws the empanada toward B, gold chain glints, camera pulls back to frame both, ending with a bright splash",
+    "host": true,
+    "search": [
+     "empanada",
+     "splash"
+    ],
+    "speaker": "A"
+   }
+  ],
+  "outfit": "explorer",
+  "music": "Upbeat tropical orchestral, adventurous mood, medium tempo, featuring steel drums, acoustic guitar, and light percussion.",
+  "description": "¿Por qué las olas de Nazaré alcanzan alturas de rascacielos? Vamos a apostar, explorar el cañón submarino y descubrir la verdad con una ballena guía.\n\nDos científicos caribeños, una pregunta loca y una aventura imposible para encontrar la respuesta. Síguenos para una aventura nueva cada día.\n#shorts",
+  "tags": [
+   "Nazaré",
+   "olas gigantes",
+   "cañón submarino",
+   "aventura científica"
+  ],
+  "sources": [
+   "Nazaré (Portugal)",
+   "Nazaré Canyon",
+   "Big wave surfing"
+  ],
+  "narration": "Mira esa ola del tamaño de un rascacielos, ¿cómo llega a Nazaré? Yo digo que el cañón subacuático solo refleja energía, no hay magia. Entonces apostamos: si descubro la causa, tú me compras una empanada gigante. Trato hecho, pero si pierdo, tendrás que nadar con tiburones de juguete. Prepárate, mi mochila de explorador ya está cargada con el mapa del cañón. Yo activo mi dron submarino para escanear la profundidad del Cañón de Nazaré. Al llegar, vemos una ballena azul que nos guía hacia la zona de ruptura. La ballena suelta una burbuja gigante que revela la corriente que concentra energía. Ahora entiendo: el cañón enfoca la energía del océano, creando olas de treinta metros. Así que pierdo la apuesta, pero al menos aprendimos por qué Nazaré vibra así. ¡Ay, mano! Tendré que morder la empanada mientras los tiburones me observan! ¡Pagas la empanada, mi pana, y te lanzas al mar con los tiburones de juguete!",
+  "scenes": [
+   {
+    "prompt": "A cartoon of a massive wave towering over a tiny figure of the host, with the Nazaré coastline in the background",
+    "search": "['wave', 'coastline']",
+    "motion": "A strides forward, points at the towering wave, camera slowly pushes in to emphasize height while the sea roars and gulls fly overhead",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B standing on a beach, gesturing toward a stylized diagram of the Nazaré submarine canyon behind her",
+    "search": "['canyon diagram', 'beach']",
+    "motion": "B waves her hand, a schematic of the submarine canyon fades in, camera pans right to follow the diagram’s curve",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A holding a huge cartoon empanada, a betting sign visible on a wooden board beside him",
+    "search": "['empanada', 'betting board']",
+    "motion": "A tosses a cartoon empanada into the air, catches it, grin wide, dolly out to reveal a betting board behind",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B holding a bright plastic shark toy, smirking on the sandy shore",
+    "search": "['toy shark', 'beach']",
+    "motion": "B lifts a plastic shark, winks, camera tracks upward as the shark spins, then zooms out to show the beach",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A wearing the explorer outfit, backpack on, unfurling a detailed map of the Nazaré Canyon",
+    "search": "['map', 'backpack']",
+    "motion": "A slings the explorer jacket over shoulders, unfurls map, points to canyon, crane lifts up to show coastline below",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B operating a small submarine drone, a screen shows a sonar view of the canyon",
+    "search": "['drone', 'underwater canyon']",
+    "motion": "B presses a button on the drone, it dives, screen bubbles, tracking shot follows the drone into the deep blue",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A and B on a small boat, a friendly blue whale breaching nearby, pointing with its head",
+    "search": "['whale', 'boat']",
+    "motion": "A and B board a small boat, whale surfaces, lifts its head, camera circles around the whale and the duo",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "The whale exhaling a massive transparent bubble, inside swirling luminous currents",
+    "search": "['bubble', 'currents']",
+    "motion": "Whale exhales a massive bubble, inside currents swirl, camera glides through the bubble to reveal glowing flow lines",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A pointing at a towering wave crest labeled “30 m”, with the canyon silhouette beneath",
+    "search": "['wave crest', 'measurement']",
+    "motion": "A points at a towering wave, numbers flash “30 m”, camera slowly pushes in on the crest, highlighting the canyon below",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B looking disappointed, a massive wave crashing behind her on the shore",
+    "search": "['wave', 'shore']",
+    "motion": "B sighs, shoulders slump, wave crashes behind, gentle pan left to capture the sea’s power and B’s reaction",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "B holding a tiny empanada, cartoon sharks circling playfully around her feet",
+    "search": "['empanada', 'shark']",
+    "motion": "B bites the tiny empanada, eyes wide, cartoon sharks circle, camera does a subtle dolly in on B’s face",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A laughing, gold chain glinting, tossing the empanada toward B as a splash forms behind them",
+    "search": "['empanada', 'splash']",
+    "motion": "A laughs, throws the empanada toward B, gold chain glints, camera pulls back to frame both, ending with a bright splash",
+    "host": true,
+    "speaker": "A"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Mira esa ola del tamaño de un rascacielos, ¿cómo llega a Nazaré?"
+   ],
+   [
+    "B",
+    "Yo digo que el cañón subacuático solo refleja energía, no hay magia."
+   ],
+   [
+    "A",
+    "Entonces apostamos: si descubro la causa, tú me compras una empanada gigante."
+   ],
+   [
+    "B",
+    "Trato hecho, pero si pierdo, tendrás que nadar con tiburones de juguete."
+   ],
+   [
+    "A",
+    "Prepárate, mi mochila de explorador ya está cargada con el mapa del cañón."
+   ],
+   [
+    "B",
+    "Yo activo mi dron submarino para escanear la profundidad del Cañón de Nazaré."
+   ],
+   [
+    "A",
+    "Al llegar, vemos una ballena azul que nos guía hacia la zona de ruptura."
+   ],
+   [
+    "B",
+    "La ballena suelta una burbuja gigante que revela la corriente que concentra energía."
+   ],
+   [
+    "A",
+    "Ahora entiendo: el cañón enfoca la energía del océano, creando olas de treinta metros."
+   ],
+   [
+    "B",
+    "Así que pierdo la apuesta, pero al menos aprendimos por qué Nazaré vibra así."
+   ],
+   [
+    "B",
+    "¡Ay, mano! Tendré que morder la empanada mientras los tiburones me observan!"
+   ],
+   [
+    "A",
+    "¡Pagas la empanada, mi pana, y te lanzas al mar con los tiburones de juguete!"
+   ]
+  ],
+  "weights": [
+   12,
+   12,
+   12,
+   12,
+   13,
+   13,
+   14,
+   13,
+   14,
+   14,
+   12,
+   15
+  ],
+  "shape": "bet",
+  "fact_status": "verified",
+  "fact_checkers": [
+   "OpenRouter"
+  ],
+  "verified": true,
+  "fact_errors": [],
+  "virality": {
+   "score": 51,
+   "parts": {
+    "hook": 19,
+    "tension": 10,
+    "payoff": 9,
+    "broad_appeal": 12,
+    "pacing": 6,
+    "title": 7,
+    "originality": 3
+   },
+   "flags": [
+    "generic_template"
+   ],
+   "tip": "The bet and whale-bubble reveal feel toothless; make the scientists' disagreement about a specific mechanism and force them to test it under pressure before the"
+  }
+ }
+}
