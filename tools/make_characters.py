@@ -37,7 +37,8 @@ LOOK = {
 KEEP = ("Keep the identity exactly the same as the reference: the same face, skin tone, hair style, length and color, "
         "facial hair, jewelry and body type. Add nothing the reference doesn't have. ")
 WHO_KEEP = {
-    "host": "He has NO glasses, short dark hair faded on the sides (never long hair), a thick full dark beard and a thick silver chain. ",
+    "host": ("He has NO glasses. JET-BLACK hair in exactly the same haircut in every picture: short on top, faded on "
+             "the sides (never long, never brown). A thick full jet-black beard and a thick silver chain. "),
     "cohost": "She has long straight black hair, clear glasses and gold hoop earrings. ",
 }
 POSE = ("Full body, standing, facing the camera, friendly confident expression, plain light gray studio background, "
@@ -159,7 +160,7 @@ def design_cohost():
 HOST_FROM_PHOTOS = ("Picture 1 and picture 2 are photos of a real man; picture 3 is a cartoon character drawing. Draw "
                     "the man from the photos as a cartoon character in EXACTLY the art style of picture 3 (same outlines, "
                     "colors, shading and proportions). Capture his likeness: his face shape, his short dark hair faded on "
-                    "the sides, his thick full dark beard, his light tan skin, his heavyset build, a thick silver chain "
+                    "the sides in jet-black, his thick full jet-black beard, his light tan skin, his heavyset build, a thick silver chain "
                     "necklace and his tattoo sleeves on both forearms, drawn clearly. Eyes open, looking at the camera with a friendly "
                     "confident smile; both hands empty, holding nothing. Dress him in the outfit from picture 3 (the "
                     "white lab coat with the atom-and-beaker pattern and black dripping-paint hem, sleeves rolled up to the "

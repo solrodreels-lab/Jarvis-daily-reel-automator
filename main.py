@@ -132,7 +132,7 @@ WARDROBE = {
             "hem, a black shirt with a small atom logo, black pants, a black belt and black-and-white high-top sneakers"),
     "detective": "a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots",
     "explorer": "an olive field jacket with many pockets, a black t-shirt, tan cargo pants, hiking boots and a brown backpack",
-    "space": "a white and orange astronaut suit with mission patches, holding the helmet under one arm",
+    "space": "a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm",
     "winter": "a puffy red parka with a fur-lined hood, a knit beanie, dark snow pants and snow boots",
 }
 DEFAULT_OUTFIT = "lab"
