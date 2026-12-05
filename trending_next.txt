@@ -1,5 +1,5 @@
 # month: 2026-12
-# status: draft
+# status: approved
 # generated: 2026-12-04
 # 72 debate questions, one per video. Edit or delete lines freely.
 # To approve: change 'status: draft' to 'status: approved'.
