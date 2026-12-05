@@ -155,7 +155,8 @@ HOST_FROM_PHOTOS = ("Picture 1 and picture 2 are photos of a real man; picture 3
                     "the man from the photos as a cartoon character in EXACTLY the art style of picture 3 (same outlines, "
                     "colors, shading and proportions). Capture his likeness: his face shape, his short dark hair faded on "
                     "the sides, his thick full dark beard, his light tan skin, his heavyset build, a thick silver chain "
-                    "necklace and his tattoo sleeves on both forearms, drawn clearly. Dress him in the outfit from picture 3 (the "
+                    "necklace and his tattoo sleeves on both forearms, drawn clearly. Eyes open, looking at the camera with a friendly "
+                    "confident smile; both hands empty, holding nothing. Dress him in the outfit from picture 3 (the "
                     "white lab coat with the atom-and-beaker pattern and black dripping-paint hem, sleeves rolled up to the "
                     "elbows so his forearm tattoos show, black shirt, black pants, black-and-white high-top sneakers). " + POSE)
 
@@ -170,7 +171,8 @@ def host_from_photos():
     if not old.exists():
         shutil.copy2(host, old)
     out = ORIG / "host_new.png"
-    if comfy_wan.edit([photos[0], photos[1] if len(photos) > 1 else photos[0], old], HOST_FROM_PHOTOS, out, seed=4242):
+    second = photos[2] if len(photos) > 2 else photos[-1]   # photo 2 is a selfie with closed eyes
+    if comfy_wan.edit([photos[0], second, old], HOST_FROM_PHOTOS, out, seed=4243):
         shutil.copy2(out, host)
         (ORIG / ".host_from_photos").write_text("host.png made from host_photo*.png\n")
         for f in (REVIEW / "sheet_cartoon.jpg", REVIEW / "sheet_blocky.jpg"):
