@@ -144,6 +144,7 @@ ensure_apps() {
 ensure_apps
 
 # Characters: render the review set once when new originals arrive, apply a phone approval.
+git pull --rebase -q 2>/dev/null || true   # newest code and settings from the evening
 if curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
   timeout 2700 "$PY" tools/make_characters.py check < /dev/null || echo "::warning::character step stopped"
 fi
