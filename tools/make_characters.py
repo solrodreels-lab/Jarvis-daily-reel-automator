@@ -34,8 +34,12 @@ LOOK = {
                "figure built from cubes and simple shapes, a square head with a simple printed face, block hands, "
                "rendered in 3D with real depth, soft studio lighting and soft shadows (not a flat drawing)."),
 }
-KEEP = ("Keep the identity exactly the same as the reference: the same skin tone, the same hair style, length and color, "
-        "the same facial hair, the same glasses, earrings and necklaces, the same body type. ")
+KEEP = ("Keep the identity exactly the same as the reference: the same face, skin tone, hair style, length and color, "
+        "facial hair, jewelry and body type. Add nothing the reference doesn't have. ")
+WHO_KEEP = {
+    "host": "He has NO glasses, short dark hair faded on the sides (never long hair), a thick full dark beard and a thick silver chain. ",
+    "cohost": "She has long straight black hair, clear glasses and gold hoop earrings. ",
+}
 POSE = ("Full body, standing, facing the camera, friendly confident expression, plain light gray studio background, "
         "vertical 9:16, no text, no letters, no logos.")
 PLATE = {
@@ -57,7 +61,8 @@ def render():
                 out = REVIEW / f"{who}_{style}_{outfit}.png"
                 tattoos = (" Keep his forearm tattoo sleeves: roll the sleeves up to the elbows wherever the outfit "
                            "allows so the tattoos show." if who == "host" else "")
-                prompt = f"{LOOK[style]} {KEEP}Dress the character in {clothes}.{tattoos} {POSE}"
+                prompt = (f"{LOOK[style]} {KEEP}{WHO_KEEP[who]}Dress the character in {clothes}.{tattoos} "
+                          f"Plain clothing: no logos, no flags, no agency patches, no brand marks. {POSE}")
                 ok = comfy_wan.place_host(src, "", "", out, seed=1234 + i, prompt=prompt)
                 print(f"{'ok ' if ok else 'FAILED'} {out.name}")
                 if ok:
