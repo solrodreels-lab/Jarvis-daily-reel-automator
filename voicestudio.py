@@ -8,7 +8,11 @@ voices sound the same in every video:
     VOICE_DIR/dr.wav + dr.txt   speaker "B" - Dominican co-host (woman)
 
 Engine defaults to CosyVoice 3 (Apache-2.0, commercial use OK). Never uses
-OmniVoice, whose weights are non-commercial. Every function here returns
+OmniVoice, whose weights are non-commercial.
+
+English (owner's call, 2026-12-05) uses built-in preset voices instead of the
+cloned clips: KittenTTS (Apache-2.0), a male voice for A and a female for B.
+Set PRESET_VOICES_EN="" to go back to cloning for English. Every function here returns
 False/None on failure instead of raising, so the caller can fall back to Piper.
 """
 import os
@@ -23,6 +27,12 @@ ENGINE = os.getenv("VOICESTUDIO_ENGINE", "cosyvoice").strip()
 VOICE_DIR = Path(os.getenv("VOICE_DIR", "/mnt/g/Jarvis Wan2.2/voice"))
 SPEAKERS = {"A": "pr", "B": "dr"}
 NON_COMMERCIAL = {"omnivoice", "omnivoice-subprocess", "omnivoice-gguf", "audiocpp"}
+# language -> (engine, {speaker: preset voice}); a language listed here needs no master clips
+_en = os.getenv("PRESET_VOICES_EN", "A:expr-voice-2-m,B:expr-voice-2-f").strip()
+PRESETS = {}
+if _en:
+    PRESETS["en"] = (os.getenv("PRESET_ENGINE_EN", "kittentts").strip(),
+                     dict(p.split(":", 1) for p in _en.split(",") if ":" in p))
 LINE_TIMEOUT = int(os.getenv("VOICESTUDIO_TIMEOUT", "240"))
 GAP = float(os.getenv("DUO_GAP", "0.18"))  # seconds of air between speakers
 
@@ -39,12 +49,14 @@ def ref(speaker):
     return wav, (txt.read_text(encoding="utf-8").strip() if txt.exists() else "")
 
 
-def available():
-    """VoiceStudio is up, the engine is commercial-OK and both master clips exist."""
-    if ENGINE in NON_COMMERCIAL:
-        print(f"  VoiceStudio: engine '{ENGINE}' is non-commercial - not using it")
+def available(language=None):
+    """VoiceStudio is up, the engine is commercial-OK and both voices exist."""
+    preset = PRESETS.get((language or "").lower())
+    engine = preset[0] if preset else ENGINE
+    if engine in NON_COMMERCIAL:
+        print(f"  VoiceStudio: engine '{engine}' is non-commercial - not using it")
         return False
-    if not (ref("A") and ref("B")):
+    if not preset and not (ref("A") and ref("B")):
         print(f"  VoiceStudio: master clips missing in {VOICE_DIR}")
         return False
     try:
@@ -56,21 +68,31 @@ def available():
 
 
 def speak(text, speaker, out_wav: Path, language="en", seed=7):
-    """Clone one line in the speaker's voice. Returns True on success."""
-    r = ref(speaker)
-    if not r:
-        return False
-    wav, transcript = r
+    """Say one line in the speaker's voice (preset voice or clone). Returns True on success."""
+    preset = PRESETS.get(language)
+    if preset:
+        engine, voices = preset
+        voice = voices.get(speaker)
+        if not voice:
+            return False
+    else:
+        r = ref(speaker)
+        if not r:
+            return False
+        wav, transcript = r
     for attempt in range(3):
         try:
-            with open(wav, "rb") as f:
-                resp = requests.post(
-                    f"{API}/generate",
-                    data={"text": text, "language": language, "ref_text": transcript, "engine": ENGINE,
-                          "seed": str(seed), "effect_preset": "raw", "wav_bits": "16", "speed": "1.0"},
-                    files={"ref_audio": (wav.name, f, "audio/wav")},
-                    timeout=LINE_TIMEOUT,
-                )
+            data = {"text": text, "language": language, "seed": str(seed), "effect_preset": "raw",
+                    "wav_bits": "16", "speed": "1.0"}
+            if preset:
+                data.update(engine=engine, preset_voice=voice)
+                resp = requests.post(f"{API}/generate", data=data, timeout=LINE_TIMEOUT)
+            else:
+                data.update(engine=ENGINE, ref_text=transcript)
+                with open(wav, "rb") as f:
+                    resp = requests.post(f"{API}/generate", data=data,
+                                         files={"ref_audio": (wav.name, f, "audio/wav")},
+                                         timeout=LINE_TIMEOUT)
             if resp.status_code in (429, 503) and attempt < 2:
                 time.sleep(int(resp.headers.get("Retry-After", "20")))
                 continue
@@ -127,6 +149,12 @@ def dialogue(lines, out_wav: Path, language="en"):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "pcm_s16le", str(out_wav)], check=True)
     return lengths
+
+
+def label(language="en"):
+    """Which voices a video used, for the summary."""
+    p = PRESETS.get(language)
+    return f"{p[0]} presets {'/'.join(p[1].values())}" if p else ENGINE
 
 
 def release():

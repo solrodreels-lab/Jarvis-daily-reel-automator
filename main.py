@@ -1456,8 +1456,8 @@ def cast_scenes(data):
 
 
 def duo_voiceover(data, out_wav):
-    """Both hosts' cloned voices. Returns per-line timing weights, or None to fall back to Piper."""
-    if not (DUO and data.get("lines") and voicestudio.available()):
+    """Both hosts' voices (English: preset voices, Spanish: cloned). Returns per-line timing weights, or None to fall back to Piper."""
+    if not (DUO and data.get("lines") and voicestudio.available(LANG)):
         return None
     comfy_wan.free()  # the voice engine and Wan share one 16 GB card
     lengths = voicestudio.dialogue(data["lines"], out_wav, language=LANG)
@@ -1641,7 +1641,7 @@ def main():
                 audio = WORK / "voice.wav"
                 duo_w = duo_voiceover(data, audio)
                 if duo_w:
-                    data["weights"], used_voice = duo_w, f"VoiceStudio duo ({voicestudio.ENGINE})"
+                    data["weights"], used_voice = duo_w, f"VoiceStudio duo ({voicestudio.label(LANG)})"
                 elif DUO and os.getenv("ALLOW_PIPER", "0") != "1":
                     # A stock robot voice is the "AI farm" sound; better a late video than that one.
                     raise SystemExit("the two hosts' voices could not be made - video held (ALLOW_PIPER=1 overrides)")
