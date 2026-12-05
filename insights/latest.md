@@ -2,12 +2,12 @@
 ## Lessons
 - Small sample (4-day-old channels, most videos under 150 views): hints, not rules.
 - Questions about ancient people reading the sky are our best topic so far. The Andean shamans and Pleiades question got 650 YouTube ES views in its first 10 hours (27.8% avg viewed), our best ever. Before that, the solstice question was the top video. Ask more "how did ancient people know X from the stars, sun or seasons" questions.
-- We still lose people in second 1. On TikTok the shamans video averaged 2.1 s watched (0% watched it all) and most viewers left at 0:01. On YouTube about 48% swipe away. Make the first spoken line the question itself, in 8 words or fewer, with the title on screen from frame 1. No greeting and no setup line.
+- We still lose people in second 1. On TikTok the shamans video averaged 2.1 s watched (0% watched it all) and most viewers left at 0:01. On YouTube about 48% swipe away. Make the first spoken line the question itself, in 8 words or fewer, with the title on screen from frame 1.
 - Keep titles short and plain. The English pupils title ran 77 characters with stacked words ("deeply love intimately") and got 11 views. The 52-character shamans title did best. Aim for under 60 characters, one clean question, and no words that could read as suggestive.
 - Feel-good brain questions work on Instagram: "happy music = chocolate for your brain" was the top IG reel (162), but it was weak on TikTok (64, 5 s avg). Keep a few everyday brain/body questions for IG.
 - The only comment is still "tu video da dolor de cabeza" (your video gives me a headache). Use fewer flashes and rapid cuts, hold shots longer, and keep the music well under the voices.
 - English YouTube isn't reaching the Shorts feed yet (half of its 46 views came from channel pages). Use the same short question titles that work in Spanish.
-- Trending ideas that fit: (1) "Could a pterosaur as big as a small plane really fly?" (the Mexico 'pterodactyl' clips are still trending; answer with fossil evidence and don't claim the clips are real); (2) "Why does Starship need about 28,000 km/h just to stay 275 km up?" (Starship reached orbit); (3) "Why catch a giant booster with tower arms instead of landing it on legs?" (Starship double-catch plan).
+- Trending ideas that fit: (1) "Could a pterosaur as big as a small plane really fly?" (Mexico 'pterodactyl' clips trend; use fossil evidence, don't call the clips real); (2) "Why does Starship need about 28,000 km/h just to stay 275 km up?" (Starship reached orbit); (3) "Why catch a giant booster with tower arms instead of landing it on legs?" (Starship double-catch plan).
 ## Numbers
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent |
 |---|---|---|---|---|---|
