@@ -238,11 +238,20 @@ def style_frame(ref: Path, scene_text: str, look: str, out_path: Path, seed: int
     return place_host(ref, scene_text, look, out_path, seed, prompt=prompt)
 
 
-def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int, prompt=None):
-    """Keyframe with the exact reference character placed into the scene. Never raises."""
+def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int, prompt=None, ref2: Path = None):
+    """Keyframe with the exact reference character placed into the scene. With ref2, both hosts are placed
+    from their own pictures (so the second one is never invented). Never raises."""
     try:
         if ref not in _host_uploads:
             _host_uploads[ref] = _upload(ref)
+        if ref2 is not None and ref2 not in _host_uploads:
+            _host_uploads[ref2] = _upload(ref2)
+        if ref2 is not None and not prompt:
+            prompt = (f"Picture 1 and picture 2 show the two hosts of the show. Keep BOTH exactly as they are: same faces, "
+                      f"hair, skin tone, glasses, jewelry, proportions and exactly the same outfits as in their pictures "
+                      f"(ignore any other clothing the scene mentions). Put both of them together in a new scene, the one "
+                      f"from picture 1 in front and talking: {scene_text.strip().rstrip('.')}. {look}. "
+                      f"Full vertical 9:16 frame, no text.")
         prompt = prompt or (f"Keep this exact character: same face, hair, glasses, jewelry, colors and proportions, and "
                   f"EXACTLY the same outfit as in the picture (ignore any other clothing the scene mentions). "
                   f"Place this character in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
@@ -267,6 +276,11 @@ def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int,
             "15": {"class_type": "VAEDecode", "inputs": {"samples": ["14", 0], "vae": ["8", 0]}},
             "16": {"class_type": "SaveImage", "inputs": {"images": ["15", 0], "filename_prefix": "jarvis/key"}},
         }
+        if ref2 is not None:
+            g["17"] = {"class_type": "LoadImage", "inputs": {"image": _host_uploads[ref2]}}
+            g["18"] = {"class_type": "FluxKontextImageScale", "inputs": {"image": ["17", 0]}}
+            g["9"]["inputs"]["image2"] = ["18", 0]
+            g["10"]["inputs"]["image2"] = ["18", 0]
         return _run(g, "16", out_path, 300)
     except Exception as e:
         print(f"  host keyframe error ({e})")
@@ -394,7 +408,9 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
         ref_i = Path(scene_of(i).get("host_ref") or host_ref or "")
         key = out_dir / f"key_{i:02d}.png"
         if use_ref and scene_of(i).get("host") and ref_i.is_file():
-            if place_host(ref_i, scene_of(i).get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i):
+            other = Path(scene_of(i).get("other_ref") or "")
+            if place_host(ref_i, scene_of(i).get("prompt", ""), ANIM_STYLE.get(style, ""), key, seed + 100 + i,
+                          ref2=other if other.is_file() else None):
                 starts[i] = key
         elif use_ref and STYLE_KEYS and starts[i] is None:
             # scene-only shot: same art style as the host picture instead of free text-to-video

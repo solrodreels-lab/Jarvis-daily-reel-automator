@@ -409,6 +409,7 @@ IMAGE_RULES = """- Use specific facts, names, numbers and dates, all well establ
   them across the video (slow push-in, tracking shot, gentle pan, crane up, dolly out). No whip pans, no flashing,
   no shaking camera - viewers said fast flashy shots give them a headache. Keep "motion" in English.
 - The last shot shows the big reaction to the answer. Nobody waves goodbye.
+- When "host" is false, the shot shows NO person who could be mistaken for either host (objects, places, animals).
 - Set "host" to true when the host is on screen in that shot (at least the first shot and about half of the shots), false otherwise.
 """.format(kind=STYLES[STYLE]["kind"], host=STYLES[STYLE]["host"],
            outfits="; ".join(f"{k} ({v})" for k, v in WARDROBE.items()))
@@ -1436,6 +1437,8 @@ def cast_scenes(data):
     if not DUO:
         return data["scenes"]
     b_ref = cohost_ref(data)
+    a_ref = host_ref(data)
+    both = re.compile(r"\b(both|two hosts|hosts|they|them|together|co-?host|she|her|woman|he|him|his|man|ambos|los dos|juntos)\b", re.I)
     out = []
     for sc in data["scenes"]:
         sc = dict(sc)
@@ -1445,6 +1448,9 @@ def cast_scenes(data):
                 sc["host_text"] = COHOST[STYLE]
             else:
                 sc["host"] = False
+        # the other host is in the shot too: give the picture-maker her/his own picture instead of letting it invent one
+        if sc.get("host") and a_ref and b_ref and both.search(str(sc.get("prompt", "")) + " " + str(sc.get("image", ""))):
+            sc["other_ref"] = str(a_ref if sc.get("speaker") == "B" else b_ref)
         out.append(sc)
     return out
 
