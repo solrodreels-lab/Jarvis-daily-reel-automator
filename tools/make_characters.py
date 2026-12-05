@@ -208,6 +208,8 @@ def approve():
     APPROVED.mkdir(parents=True, exist_ok=True)
     n = 0
     for f in REVIEW.glob("*.png"):
+        if f.name.startswith("style_"):
+            continue   # the scene plates still show the host; the empty plates in assets/ stay in use
         shutil.copy2(f, APPROVED / f.name)
         n += 1
     print(f"approved {n} pictures -> {APPROVED}")
