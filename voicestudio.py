@@ -28,7 +28,7 @@ VOICE_DIR = Path(os.getenv("VOICE_DIR", "/mnt/g/Jarvis Wan2.2/voice"))
 SPEAKERS = {"A": "pr", "B": "dr"}
 NON_COMMERCIAL = {"omnivoice", "omnivoice-subprocess", "omnivoice-gguf", "audiocpp"}
 # language -> (engine, {speaker: preset voice}); a language listed here needs no master clips
-_en = os.getenv("PRESET_VOICES_EN", "A:expr-voice-2-m,B:expr-voice-2-f").strip()
+_en = os.getenv("PRESET_VOICES_EN", "A:expr-voice-3-m,B:expr-voice-4-f").strip()
 PRESETS = {}
 if _en:
     PRESETS["en"] = (os.getenv("PRESET_ENGINE_EN", "kittentts").strip(),
