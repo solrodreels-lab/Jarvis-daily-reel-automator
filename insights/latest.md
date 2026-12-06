@@ -14,9 +14,9 @@
 |---|---|---|---|---|---|
 | YouTube ES SolRod en 60 | ~971 | 971 | 4 | Chamanes andinos y Pléyades (649, 27.8%) | Cuerpo brilla en la oscuridad (2) |
 | YouTube EN SolRodReels | ~58 | 58 | 2 | Hidden Ocean (16) | Winter Survival (0) |
-| Instagram @solrodreels12 (EN, signed in) | ~650 reels sum | insights 559 (30d) | 5 | Hidden Ocean (124) | Holiday Music (6) |
+| Instagram @solrodreels12 (EN) | ~650 reels sum | insights 559 (30d) | 5 | Hidden Ocean (124) | Holiday Music (6) |
 | Instagram @solroden60 (ES, public counts only) | ~765 reels sum | same | 4 | Música feliz = chocolate (162) | 2 reels at 2 |
-| TikTok @solrodreels (EN, signed in) | 1.1K | n/a | 1 | Frost Flowers (114, 6.3 s avg, 1.7% full) | Snowflakes (0) |
+| TikTok @solrodreels (EN) | 1.1K | n/a | 1 | Frost Flowers (114, 6.3 s avg, 1.7% full) | Snowflakes (0) |
 | TikTok @solrod.en.60 (public counts only) | ~1.15K | n/a | 0 | Ordenar tu escritorio (172) / Noche más larga (141) | Proteína (29) |
 
 YouTube stayed to watch: Manos 54.6%, pupils 53.8%, noche 51.7%.
