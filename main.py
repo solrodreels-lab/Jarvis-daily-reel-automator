@@ -759,9 +759,31 @@ def llm_candidates(system_prompt: str, user_prompt: str):
     schema = SCRIPT_SCHEMA if '"segments"' in str(messages) else None
     for text in local.chat(messages, temperature=0.85, schema=schema):
         try:
-            yield parse_json_response(text)
+            d = parse_json_response(text)
         except Exception as e:  # noqa: BLE001
             print(f"  Local reply not usable: {e}")
+            break
+        yield d
+        # The local writer often comes in short: if this script was too short or too long, ask it to fix
+        # just the length (keeps the content) before the online services are tried.
+        if schema and isinstance(d, dict) and isinstance(d.get("segments"), list):
+            for _ in range(2):
+                words = sum(len(str(x.get("narration", "")).split()) for x in d["segments"] if isinstance(x, dict))
+                if MIN_WORDS <= words <= MAX_WORDS:
+                    break
+                fix = (f"Your script has {words} spoken words. It must have {MIN_WORDS + 20}-{MAX_WORDS - 25} words in total "
+                       f"(about 13-15 words in each of the 12 narrations). Rewrite the narrations to that length - same "
+                       f"questions, same answers, same facts, same speakers - and return the full JSON again.")
+                more = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": fix}]
+                got = list(local.chat(more, temperature=0.6, schema=schema))
+                if not got:
+                    break
+                try:
+                    text, d = got[0], parse_json_response(got[0])
+                except Exception:  # noqa: BLE001
+                    break
+                print(f"  local writer fixed the length ({words} words before)")
+                yield d
 
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gem_key and not limits.out("gemini"):
