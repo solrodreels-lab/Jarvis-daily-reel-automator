@@ -8,11 +8,11 @@
 - People search for named, real things: TikTok EN search traffic came from "sleep paralysis", "James Webb" and "what is a frost flower". Put the exact searchable name in the title.
 - English is far behind on YouTube (58 views in 28 days vs 971 ES), but even on TikTok (~1.05K vs ~1.15K) and IG (~650 vs ~765). Lean EN toward space and nature phenomena.
 - Spanish audio: the owner says the voices sound non-native. Keep ES lines short and plain, no loanwords. The one ES comment said "headache": fewer flashes and fast cuts, music low.
-- Trending ideas that fit: (1) "Could a pterosaur as big as a small plane really fly?" (Ciudad Juárez "pterodactyl" clips are trending; use fossil evidence and don't call the clips real); (2) "Why does SpaceX catch Starship with giant arms instead of landing it on legs?"; (3) "Why does Starship need about 28,000 km/h just to stay 275 km up?"
+- Trending ideas that fit: (1) "Could a pterosaur as big as a small plane really fly?" (viral Juárez clips; use fossils, don't call the clips real); (2) "Why does SpaceX catch Starship with giant arms instead of landing it on legs?"; (3) "Why does Starship need about 28,000 km/h just to stay 275 km up?"
 ## Numbers
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent |
 |---|---|---|---|---|---|
-| YouTube ES SolRod en 60 | ~971 (all posts this week) | 971 | 4 | Chamanes andinos y Pléyades (649, 27.8%) | Cuerpo brilla en la oscuridad (2) |
+| YouTube ES SolRod en 60 | ~971 | 971 | 4 | Chamanes andinos y Pléyades (649, 27.8%) | Cuerpo brilla en la oscuridad (2) |
 | YouTube EN SolRodReels | ~58 | 58 | 2 | Hidden Ocean (16) | Winter Survival (0) |
 | Instagram @solrodreels12 (EN, signed in) | ~650 reels sum | insights 559 (30d) | 5 | Hidden Ocean (124) | Holiday Music (6) |
 | Instagram @solroden60 (ES, public counts only) | ~765 reels sum | same | 4 | Música feliz = chocolate (162) | 2 reels at 2 |
