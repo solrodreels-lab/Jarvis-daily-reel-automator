@@ -749,13 +749,23 @@ def gemini_models():
 
 
 def llm_candidates(system_prompt: str, user_prompt: str):
-    """Yield parsed JSON from each provider in order (Gemini, Groq, Pollinations)."""
+    """Yield parsed JSON from each provider in order. English: the PC's local AI first, the online services as
+    backups. Spanish: the online services first while their free limits allow (better Spanish), the PC's AI
+    (Gemma) as backup (owner's choice, 2026-12-06)."""
     messages = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
     ]
+    if LANG == "es" and os.getenv("ES_ONLINE_FIRST", "1") == "1":
+        yield from _online_candidates(messages)
+        yield from _local_candidates(messages)
+    else:
+        yield from _local_candidates(messages)
+        yield from _online_candidates(messages)
 
-    # Local AI on the PC first (free, no daily limit), then the online services as backups.
+
+def _local_candidates(messages):
+    # Local AI on the PC (free, no daily limit), then the online services as backups.
     schema = SCRIPT_SCHEMA if '"segments"' in str(messages) else None
     for text in local.chat(messages, temperature=0.85, schema=schema):
         try:
@@ -785,6 +795,10 @@ def llm_candidates(system_prompt: str, user_prompt: str):
                 print(f"  local writer fixed the length ({words} words before)")
                 yield d
 
+
+
+def _online_candidates(messages):
+    system_prompt, user_prompt = messages[0]["content"], messages[1]["content"]
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gem_key and not limits.out("gemini"):
         for model in gemini_models():
