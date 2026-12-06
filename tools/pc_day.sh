@@ -2,7 +2,7 @@
 # One PC "day" for Jarvis (run by .github/workflows/pc-day.yml on the zangetsu runner).
 #
 #  1. Waits until exactly 1:00 AM Mountain.
-#  2. Renders that day's 4 animated videos (2 per language: 4 PM cartoon, 8 PM blocky) in
+#  2. Renders that day's animated videos (1 per language at 8 PM, cartoon and blocky on alternate days) in
 #     posting order into G:\Jarvis Wan2.2\queue (about 65 min each), then a second try for
 #     any slot whose render failed. Each finished video sends a phone message (ntfy) with its
 #     title and virality score.
@@ -56,8 +56,9 @@ SLOTS=$(
   for lang in $langs; do
     # each channel posts in its audience's time zone: English = US Eastern, Spanish = Mexico City
     tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
-    for h in ${SLOT_HOURS:-13 20}; do
-      style=blocky; [ $h = 13 ] && style=cartoon   # 1 PM cartoon, 8 PM blocky
+    # Buffer's free plan allows 7 posts a week per channel: ONE video a day, 8 PM, styles alternating by day
+    for h in ${SLOT_HOURS:-20}; do
+      style=blocky; [ $(( 10#$(date -d "$DAY" +%j) % 2 )) = 0 ] && style=cartoon
       echo "$(at $tz $(printf %02d $h):00) $lang $style $h"
     done
   done | sort -n

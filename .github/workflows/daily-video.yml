@@ -6,8 +6,6 @@ on:
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
     # Each slot has a winter (MST, UTC-7) and summer (MDT, UTC-6) cron; the gate job lets
     # only the one that matches the current Denver offset proceed.
-    - cron: "10 21 * * *"   # 1 PM EST slot (+3 h)
-    - cron: "10 20 * * *"   # 1 PM EDT slot
     - cron: "10 4 * * *"    # 8 PM EST slot
     - cron: "10 3 * * *"    # 8 PM EDT slot
   workflow_dispatch:

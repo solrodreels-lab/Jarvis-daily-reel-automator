@@ -11,13 +11,10 @@ name: Post from PC (animated duo)
 
 on:
   schedule:
-    # English: 1 PM and 8 PM US Eastern (minute 7; EST + EDT crons)
-    - cron: "7 18 * * *"
-    - cron: "7 17 * * *"
+    # English: 8 PM US Eastern (minute 7; EST + EDT crons) - one post a day (Buffer: 7 a week)
     - cron: "7 1 * * *"
     - cron: "7 0 * * *"
     # Spanish: 1 PM and 8 PM Mexico City (UTC-6 all year; minute 37)
-    - cron: "37 19 * * *"
     - cron: "37 2 * * *"
   workflow_dispatch:   # "Run workflow" = post everything that's overdue right now
 

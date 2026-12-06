@@ -43,8 +43,8 @@ SLOTS=$(
     # each channel posts in its audience's time zone: English = US Eastern, Spanish = Mexico City
     tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
     d=$(TZ=$tz date +%F)
-    for h in ${SLOT_HOURS:-13 20}; do
-      style=blocky; [ $h = 13 ] && style=cartoon   # 1 PM cartoon, 8 PM blocky
+    for h in ${SLOT_HOURS:-20}; do   # 7 posts a week per channel (Buffer free plan): one a day at 8 PM
+      style=blocky; [ $(( 10#$(date -d "$d" +%j) % 2 )) = 0 ] && style=cartoon   # styles alternate by day
       echo "$(TZ=$tz date -d "$d $(printf %02d $h):00" +%s) $d $lang $style $h"
     done
   done | sort -n
