@@ -1020,6 +1020,36 @@ def channel_lessons(max_chars=1200):
     return body[:max_chars]
 
 
+FIX_ROUNDS = int(os.getenv("FIX_ROUNDS", "2"))
+
+
+def fix_facts(d, errors):
+    """Targeted repair: give the local writer its script and the fact-checker's corrections, and have it change
+    only the wrong lines (a full rewrite usually brings new mistakes). Returns a valid script or None."""
+    keep = {k: d.get(k) for k in ("title", "segments", "outfit", "music", "description", "tags", "sources")}
+    segs = []
+    for sc, (who, line) in zip(d.get("scenes", []), d.get("lines", [])):
+        segs.append({"speaker": who, "narration": line, "image": sc.get("prompt", ""), "motion": sc.get("motion", ""),
+                     "host": bool(sc.get("host")), "search": sc.get("search", "")})
+    if segs:
+        keep["segments"] = segs
+    fixes = "\n".join(f"- WRONG: {e.get('claim')}\n  TRUE: {e.get('fix')}" for e in errors)
+    msg = (f"A fact-checker found these mistakes in your quiz script:\n{fixes}\n\n"
+           "Fix ONLY the lines with mistakes so every question has one clearly correct answer that the script states "
+           "correctly. If a question can't be made clearly correct, replace it with a different easy school question on "
+           "the same topic. Keep everything else the same: 12 segments, same speakers, 150-165 words in total. Avoid exact "
+           "numbers that change over time (moon counts, records). Return the full JSON.\n\n"
+           + json.dumps(keep, ensure_ascii=False))
+    for text in local.chat([{"role": "system", "content": SINGLE_PROMPT}, {"role": "user", "content": msg}],
+                           temperature=0.4, schema=SCRIPT_SCHEMA):
+        try:
+            new = parse_json_response(text)
+        except Exception:  # noqa: BLE001
+            return None
+        return new if valid_single(new) else None
+    return None
+
+
 def write_and_score(topic):
     """Write up to SCRIPT_TRIES scripts for a topic and keep the best-scoring one."""
     """Every script is fact-checked first: a script with wrong facts never wins over an
@@ -1040,6 +1070,16 @@ def write_and_score(topic):
             continue
         res["shape"], res["_topic"] = shape, topic
         verified, errors = fact_check(res, topic)
+        for _ in range(FIX_ROUNDS if local.available() else 0):
+            if verified or not errors:
+                break
+            fixed = fix_facts(res, errors)
+            if not fixed:
+                break
+            fixed["shape"], fixed["_topic"] = shape, topic
+            res = fixed
+            verified, errors = fact_check(res, topic)
+            print(f"  fixed the flagged facts -> {'VERIFIED' if verified else str(len(errors)) + ' still flagged'}")
         res["_accurate"] = verified   # False also when too few checkers answered: never assumed accurate
         res["verified"] = verified
         res["fact_errors"] = errors
