@@ -35,14 +35,16 @@ def has(model):
     return available() and model in _state.get("models", set())
 
 
-def chat(messages, model=None, temperature=0.8, max_tokens=8000, json_mode=True):
+def chat(messages, model=None, temperature=0.8, max_tokens=8000, json_mode=True, schema=None):
     """Yield the reply text once (or nothing on failure)."""
     model = model or WRITER
     if not has(model):
         return
     body = {"model": model, "messages": messages, "stream": False, "keep_alive": "10m",
             "options": {"temperature": temperature, "num_predict": max_tokens, "num_ctx": NUM_CTX}}
-    if json_mode:
+    if schema:
+        body["format"] = schema       # structured output: Ollama enforces the JSON shape
+    elif json_mode:
         body["format"] = "json"
     if model.startswith("gpt-oss"):
         body["think"] = os.getenv("LOCAL_THINK", "low")   # gpt-oss always thinks; keep it short

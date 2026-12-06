@@ -44,6 +44,8 @@ will trust these answers, so check EVERY question and EVERY answer and explanati
 - A wrong guess by a host is fine ONLY if the script then says it's wrong and gives the right answer.
 - Teasing, jokes, bets and the classroom setting are not claims - never flag them.
 Below is REFERENCE material from Wikipedia and web sources, then the SCRIPT.
+A claim that MEANS the same as the fact is correct: never flag rewording, rounding ("about", "nearly"), or an
+equivalent convention (Uranus tilted "about 98 degrees" and "82 degrees the other way" are both correct).
 Flag a claim if it is false, misleading, outdated, a trick question with more than one right answer, or a specific
 number, date or quote that neither the REFERENCE nor well-established school knowledge supports. Do NOT flag a
 common textbook fact just because the REFERENCE doesn't mention it.

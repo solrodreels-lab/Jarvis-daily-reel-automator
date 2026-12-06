@@ -78,7 +78,7 @@ WIDTH, HEIGHT = 1080, 1920
 FPS = 30
 
 # Narration length accepted from the LLM (about 2.6 words per second -> ~65 s)
-MIN_WORDS, MAX_WORDS = 140, 180
+MIN_WORDS, MAX_WORDS = 130, 190   # the voice tempo (0.85-1.2) evens out the rest
 
 WORK = Path("work")
 OUT = Path("output")
@@ -470,7 +470,8 @@ Rules:
   completely, then give the viewer a beat to think (one reaction line or a countdown) BEFORE the answer is said.
 - ANSWERS: say the correct answer plainly, then one short line on WHY in kid-simple words. Only textbook facts you are
   certain of - no trick wording, no answers that depend on a definition experts argue about, no recent changing
-  numbers (like how many moons a planet has), never an invented year, number or quote.
+  numbers (like how many moons a planet has), never an invented year, number or quote. Avoid exact measurements
+  (degrees, distances, temperatures, decimals): say "tipped on its side" rather than "tilted 98 degrees".
 - Questions get harder as the episode goes. Mix in fun: wrong guesses, teasing, a running score.
 - ENDING: the last segment is the payoff - the final answer and the verdict (passed, failed, who pays up) - and the
   video ends there. No goodbye, no recap, no "follow/like/subscribe", no question to the comments.
@@ -619,12 +620,32 @@ def outfit_for_setting(d):
     return d.get("outfit") if d.get("outfit") in WARDROBE else DEFAULT_OUTFIT
 
 
+# Ollama structured output: the local writer must return exactly 12 segments with every field.
+SCRIPT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "title": {"type": "string"},
+        "segments": {"type": "array", "minItems": 12, "maxItems": 12, "items": {
+            "type": "object",
+            "properties": {"speaker": {"type": "string", "enum": ["A", "B"]}, "narration": {"type": "string"},
+                           "image": {"type": "string"}, "motion": {"type": "string"}, "host": {"type": "boolean"},
+                           "search": {"type": "string"}},
+            "required": ["speaker", "narration", "image", "motion", "host", "search"]}},
+        "outfit": {"type": "string"}, "music": {"type": "string"}, "description": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "sources": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["title", "segments", "outfit", "music", "description", "tags", "sources"],
+}
+
+
 def valid_single(d):
     """Check one video script and derive narration, scenes and timing weights from segments."""
     if not isinstance(d, dict):
         return False
     segs = d.get("segments")
     if not isinstance(segs, list) or not 10 <= len(segs) <= 14:
+        print(f"  script has {len(segs) if isinstance(segs, list) else 0} segments (needs 10-14) - rejected")
         return False
     clean = []
     for s in segs:
@@ -636,6 +657,7 @@ def valid_single(d):
                       narr, flags=re.I)
         img = str(s.get("image", "")).strip()
         if not narr or not img:
+            print("  a segment is missing its narration or image - rejected")
             return False
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
                       "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
@@ -667,10 +689,13 @@ def valid_single(d):
         return False
     words = sum(len(s["narration"].split()) for s in clean)
     if not MIN_WORDS <= words <= MAX_WORDS:
+        print(f"  script has {words} words (needs {MIN_WORDS}-{MAX_WORDS}) - rejected")
         return False
     if not str(d.get("title", "")).strip():
+        print("  script has no title - rejected")
         return False
     if trending._FILLER_RE.search(str(d["title"])):
+        print("  title uses a filler word - rejected")
         return False  # "terrifying/bizarre/secret..." titles all look alike
     d["narration"] = " ".join(s["narration"] for s in clean)
     d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"],
@@ -731,7 +756,8 @@ def llm_candidates(system_prompt: str, user_prompt: str):
     ]
 
     # Local AI on the PC first (free, no daily limit), then the online services as backups.
-    for text in local.chat(messages, temperature=0.85):
+    schema = SCRIPT_SCHEMA if '"segments"' in str(messages) else None
+    for text in local.chat(messages, temperature=0.85, schema=schema):
         try:
             yield parse_json_response(text)
         except Exception as e:  # noqa: BLE001
