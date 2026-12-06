@@ -1,7 +1,7 @@
 # Channel insights - 2026-12-05
 ## Lessons
-- Small sample (most videos under 150 views): hints, not rules.
-- Ancient-people-and-sky questions are still our best topic: the Andean shamans/Pleiades Short has 649 YouTube ES views (27.8% viewed). Its push has ended (+3 today): ask more "how did ancient people know X from the stars, sun or seasons" questions.
+- Small sample (most videos <150 views): hints, not rules.
+- Ancient-people-and-sky questions are still our best topic: the shamans/Pleiades Short has 649 YouTube ES views (27.8% viewed). Its push has ended (+3 today): ask more "how did ancient people know X from the stars, sun or seasons" questions.
 - Ancient art held people best: "Manos milenarias" (Patagonia hand paintings) got 48 YouTube views but ~0.5 h watch time (about half the video per view, with rewatches) and 122 on TikTok ES. More ancient art/history questions.
 - We still lose people in second 1. TikTok EN averages about 6 s watched and most leave at 0:01; on YouTube about 46-48% swipe away. First spoken line = the question, 8 words or fewer, title on screen from frame 1.
 - Short, plain titles. The pupils title (77 chars, "deeply love intimately") was below average everywhere (12 YT, 19 IG, 71 TikTok). Under 60 characters, one clean question, no romantic or suggestive words.
