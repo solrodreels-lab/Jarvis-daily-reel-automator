@@ -80,15 +80,21 @@ def _gh_headers():
             "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
 
 
-def _cleanup_old_releases(repo):
-    """Delete hosting releases older than KEEP_DAYS (keeps the free repo small)."""
+def _cleanup_old_releases(repo, keep_tag=None):
+    """Delete hosting releases older than KEEP_DAYS (keeps the free repo small).
+    Uses published_at: a release's created_at is the date of the repo's last COMMIT, so in a media repo
+    that never gets commits every brand-new release looks days old (that deleted each video before
+    Buffer could download it - Dec 5)."""
     try:
         r = requests.get(f"{GH_API}/repos/{repo}/releases", headers=_gh_headers(),
                          params={"per_page": 100}, timeout=30)
         r.raise_for_status()
         cutoff = datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)
         for rel in r.json():
-            created = datetime.fromisoformat(rel["created_at"].replace("Z", "+00:00"))
+            when = rel.get("published_at") or rel.get("created_at")
+            created = datetime.fromisoformat(when.replace("Z", "+00:00"))
+            if rel["tag_name"] == keep_tag:
+                continue
             if rel["tag_name"].startswith("reel-") and created < cutoff:
                 requests.delete(f"{GH_API}/repos/{repo}/releases/{rel['id']}", headers=_gh_headers(), timeout=30)
                 requests.delete(f"{GH_API}/repos/{repo}/git/refs/tags/{rel['tag_name']}",
@@ -121,7 +127,7 @@ def host_publicly(path):
 
     url = _retry(go, "public hosting")
     _log(f"hosted at {url}")
-    _cleanup_old_releases(repo)
+    _cleanup_old_releases(repo, keep_tag=tag)
     return url
 
 
