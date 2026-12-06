@@ -1073,7 +1073,11 @@ def write_and_score(topic):
         for _ in range(FIX_ROUNDS if local.available() else 0):
             if verified or not errors:
                 break
-            fixed = fix_facts(res, errors)
+            try:
+                fixed = fix_facts(res, errors)
+            except Exception as e:  # noqa: BLE001
+                print(f"  fact repair error ({e})")
+                fixed = None
             if not fixed:
                 break
             fixed["shape"], fixed["_topic"] = shape, topic
