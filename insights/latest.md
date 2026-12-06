@@ -1,23 +1,24 @@
 # Channel insights - 2026-12-05
 ## Lessons
-- Small sample (most videos under 150 views): hints, not rules.
-- Owner feedback on the Spanish shamans video: the audio sounds like two gringos who barely speak Spanish. Until the voices are fixed, write Spanish lines short and plain, avoid long words and English loanwords, and spell Caribbean expressions so they're easy to say. Hint: the EN pupils video held 7.8 s avg on TikTok vs 2.1 s for the ES shamans one.
-- Questions about ancient people reading the sky are our best topic so far. The Andean shamans and Pleiades question got 650 YouTube ES views in its first 10 hours (27.8% avg viewed), our best ever. Ask more "how did ancient people know X from the stars, sun or seasons" questions.
-- We still lose people in second 1. On TikTok the shamans video averaged 2.1 s watched (0% watched it all) and most viewers left at 0:01. On YouTube about 48% swipe away. Make the first spoken line the question itself, in 8 words or fewer, title on screen from frame 1.
-- Keep titles short and plain: the 77-character pupils title got 11 views, the 52-character shamans title did best. Aim for under 60 characters, one clean question, and no words that could read as suggestive.
-- Body/brain "why" questions work on Instagram: top ES reel was happy music = chocolate for the brain (162); top EN reels were Hidden Ocean (124) and why only humans blush (123).
-- The only comment is still "tu video da dolor de cabeza". Use fewer flashes and rapid cuts, hold shots longer, and keep the music well under the voices.
-- Trending ideas that fit: (1) "Could a pterosaur as big as a small plane really fly?" (use fossil evidence; don't call the viral clips real); (2) "Why does Starship need about 28,000 km/h just to stay 275 km up?" (Starship reached orbit).
+- Small sample (most videos under 150 views): hints, not rules. No Dec 5 video is live on any platform yet, so tonight's render is what counts.
+- Ancient-people-and-sky questions are still our best topic: the Andean shamans/Pleiades Short has 649 YouTube ES views (27.8% viewed). Its feed push has stopped (+3 views today), so we need a fresh one: ask more "how did ancient people know X from the stars, sun or seasons" questions.
+- Ancient art held people best: "Manos milenarias" (Patagonia hand paintings) got only 48 YouTube views but about 0.5 h watch time (roughly half the video per view, with rewatches) and 122 on TikTok ES. Ancient art and history questions work in both languages. Use them more.
+- We still lose people in second 1. TikTok EN averages about 6 s watched and most leave at 0:01; on YouTube about 46-48% swipe away. Make the first spoken line the question itself, 8 words or fewer, with the title on screen from frame 1.
+- Short, plain titles. The pupils title (77 chars, "deeply love intimately") got 12 YouTube EN views, 19 on IG and 71 on TikTok, below average everywhere. Stay under 60 characters with one clean question and no romantic or suggestive words.
+- People search for named, real things: TikTok EN search traffic came from "sleep paralysis", "James Webb" and "what is a frost flower". Put the exact thing people would type into the title (a telescope, a phenomenon, a place).
+- English is far behind on YouTube (58 views in 28 days vs 971 ES), but it's even with Spanish on TikTok (~1.05K vs ~1.15K) and IG (~650 vs ~765). Don't give up on EN topics. Lean on space and nature phenomena there.
+- Spanish audio: the owner says the voices sound non-native. Until that's fixed, keep ES lines short and plain, with no English loanwords. The only ES comment so far said the video gave a headache, so use fewer flashes and rapid cuts and keep the music low.
+- Trending ideas that fit: (1) "Could a pterosaur as big as a small plane really fly?" (Ciudad Juárez "pterodactyl" clips are trending; use fossil evidence and don't call the clips real); (2) "Why does SpaceX catch Starship with giant arms instead of landing it on legs?"; (3) "Why does Starship need about 28,000 km/h just to stay 275 km up?"
 ## Numbers
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent |
 |---|---|---|---|---|---|
-| YouTube ES SolRod en 60 | ~970 (sum of Shorts; Studio summary lags at 311) | same | 3 | Chamanes andinos y Pléyades (650 in 10 h, 27.8%) | Delfín rosado (0) |
-| YouTube EN SolRodReels | 46 | 46 | 2 | Hidden Ocean Deep Inside Earth (14) | Heavy Snow / Winter Survival (0) |
-| Instagram @solroden60 | ~725 (reels sum; insights lag at 140) | same | 3 | Música feliz = chocolate (162) | Roraima / proteína reels (2) |
-| Instagram @solrodreels12 (EN) | ~650 (reels sum; insights 559) | same | 5 | Hidden Ocean (124) | Holiday Music (6) |
-| TikTok @solrodreels (EN) | 1.1K | n/a | 1 | Frost Flowers (114, 6.3 s avg, 1.7% full) | Snowflakes (0) |
-| TikTok @solrod.en.60 | 1K | n/a | 0 | Noche más larga (141) | Música feliz (64, 5.1 s avg, 1.5% full) |
+| YouTube ES SolRod en 60 | ~971 (all posts this week) | 971 | 4 | Chamanes andinos y Pléyades (649, 27.8%) | Cuerpo brilla en la oscuridad (2) |
+| YouTube EN SolRodReels | ~58 | 58 | 2 | Hidden Ocean (16) | Winter Survival (0) |
+| Instagram @solrodreels12 (EN, signed in) | ~650 reels sum | insights 559 (30d) | 5 | Hidden Ocean (124) | Holiday Music (6) |
+| Instagram @solroden60 (ES, public counts only) | ~765 reels sum | same | 4 | Música feliz = chocolate (162) | 2 reels at 2 |
+| TikTok @solrodreels (EN, signed in) | 1.1K | n/a | 1 | Frost Flowers (114, 6.3 s avg, 1.7% full) | Snowflakes (0) |
+| TikTok @solrod.en.60 (public counts only) | ~1.15K | n/a | 0 | Ordenar tu escritorio (172) / Noche más larga (141) | Proteína (29) |
 
-YouTube stayed to watch (28d): ES 51.3%, EN 52.4%.
+YouTube stayed to watch: Manos 54.6%, pupils 53.8%, noche 51.7%.
 ## Score check
-There are only 2 scored posts so far, so it's too early to tell. The 78-scored shamans video (ES) beat the 82-scored pupils video (EN) by about 60x on YouTube. Language/channel matters far more than the score right now.
+There are still only 2 scored posts. The 78-scored shamans video (ES) beat the 82-scored pupils video (EN) about 50x on YouTube, but the two were roughly even on TikTok (68 vs 71). Language and platform matter more than the score so far.
