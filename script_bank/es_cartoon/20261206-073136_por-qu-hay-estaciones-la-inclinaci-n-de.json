@@ -1,0 +1,326 @@
+{
+ "topic": "Por qué hay estaciones: la inclinación de la Tierra [5.º grado, ciencias]",
+ "written": "20261206-073136",
+ "data": {
+  "title": "¿Puedes pasar 5.º grado si sabes por qué cambian las estaciones?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Puedes pasar 5.º grado si sabes por qué cambian las estaciones?",
+    "image": "A, the Puerto Rican scientist with short dark hair, beard, tattooed forearms and chain, stands behind a wooden podium in a flat 2D classroom, chalkboard behind him showing a big question mark.",
+    "motion": "A steps forward to the podium, points with a wooden pointer, the camera slowly pushes in as the chalkboard fades into focus, slight head tilt.",
+    "host": true,
+    "search": [
+     "classroom",
+     "podium"
+    ]
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Cuál es el ángulo de inclinación de la Tierra respecto al plano de su órbita?",
+    "image": "B, the Dominican female scientist, stands at the opposite podium, holding a bright card with a globe illustration, lab coat fluttering slightly.",
+    "motion": "B lifts the card, spins it gently, the camera tracks right to follow the card, then pans up to reveal a tilted Earth model on a table.",
+    "host": true,
+    "search": [
+     "globe",
+     "card"
+    ]
+   },
+   {
+    "speaker": "A",
+    "narration": "Respuesta: veintitrés coma cinco grados; la inclinación produce diferentes radiaciones solares.",
+    "image": "A points to a rotating tilted Earth model on a desk, sunlight beams hitting one hemisphere more brightly.",
+    "motion": "A rotates the Earth model, beams of light sweep across, camera dolly out to show both hemispheres, then gently crane up to the chalkboard.",
+    "host": true,
+    "search": [
+     "earth model",
+     "sunlight"
+    ]
+   },
+   {
+    "speaker": "B",
+    "narration": "¡1-0, fallaste! La Tierra está inclinada y eso genera estaciones distintas.",
+    "image": "B raises a floating scoreboard that lights up showing \"1-0\" while she claps, the classroom lights brighten.",
+    "motion": "Scoreboard slides in from the left, numbers glow, B claps, camera does a smooth push‑in on the scoreboard then pans to A.",
+    "host": true,
+    "search": [
+     "scoreboard",
+     "chalkboard"
+    ]
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Por qué el hemisferio norte tiene verano mientras el sur está en invierno?",
+    "image": "B gestures toward a large world map on an easel, the map highlights the northern and southern hemispheres with summer and winter icons.",
+    "motion": "B points to the map, icons appear with a pop effect, camera tracks her hand movement from north to south, then tilts slightly upward.",
+    "host": true,
+    "search": [
+     "world map",
+     "easel"
+    ]
+   },
+   {
+    "speaker": "A",
+    "narration": "Porque cuando el eje se inclina hacia el sol, ese hemisferio recibe más luz.",
+    "image": "A holds a sun lamp above the globe, shining brighter on the tilted northern side while the southern side stays dim.",
+    "motion": "A moves the lamp upward, light spreads, camera circles the globe slowly, then zooms in on the bright hemisphere.",
+    "host": true,
+    "search": [
+     "lamp",
+     "globe"
+    ]
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Ahora sí, mano! Ya ves que la ciencia es brutal.",
+    "image": "A leans back in his chair, arms crossed, a confident grin on his face, background shows a comic‑style “BRUTAL” burst.",
+    "motion": "A slides his chair back, crosses arms, camera does a gentle push‑in on his face, burst fades in, then pans to the scoreboard.",
+    "host": true,
+    "search": [
+     "chair",
+     "burst"
+    ]
+   },
+   {
+    "speaker": "B",
+    "narration": "¡2-0, estás en racha! La inclinación cambia la intensidad solar cada temporada.",
+    "image": "B updates the floating scoreboard to \"2-0\", a small trophy appears on the desk beside her.",
+    "motion": "Scoreboard flips to new numbers, trophy slides in from the right, camera tracks the trophy rise, then pans back to A.",
+    "host": true,
+    "search": [
+     "trophy",
+     "scoreboard"
+    ]
+   },
+   {
+    "speaker": "A",
+    "narration": "Ahora te toca a ti, ¿por qué el ecuador tiene clima casi constante todo el año?",
+    "image": "A points to a flat map on the easel where the equator line glows, surrounding regions show a uniform sun icon.",
+    "motion": "A taps the glowing equator, sun icons pulse, camera does a smooth tracking shot along the equator line, then lifts upward.",
+    "host": true,
+    "search": [
+     "map",
+     "equator"
+    ]
+   },
+   {
+    "speaker": "B",
+    "narration": "Piensa rápido, tienes tres segundos antes de que revele la respuesta correcta.",
+    "image": "B holds a large digital timer counting down from 3, the classroom lights dim slightly for suspense.",
+    "motion": "Timer numbers flash, count down, camera slowly zooms on the timer as the numbers change, then fades to B.",
+    "host": true,
+    "search": [
+     "timer",
+     "digital clock"
+    ]
+   },
+   {
+    "speaker": "B",
+    "narration": "Respuesta: el ecuador está casi perpendicular al eje, recibiendo luz directa todo el año.",
+    "image": "B points to a side view of Earth where the equator line is straight relative to incoming sun rays, highlighting direct illumination.",
+    "motion": "Earth rotates slowly, sun rays hit the equator head‑on, camera pans from the sun to the equator, then settles on B.",
+    "host": true,
+    "search": [
+     "earth side view",
+     "sun rays"
+    ]
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Pasas! 2-1, ahora pago la ronda, pero tú perdiste, ¡qué alivio!",
+    "image": "A throws his arms up in triumph, the scoreboard flips to \"2-1\", B looks surprised, confetti falls gently.",
+    "motion": "A leaps slightly, confetti rains down, camera does a celebratory crane up, then settles on the scoreboard glowing.",
+    "host": true,
+    "search": [
+     "confetti",
+     "scoreboard"
+    ]
+   }
+  ],
+  "outfit": "lab",
+  "music": "Upbeat electronic game‑show style, bright mood, around 120 BPM, synth leads, drum loop, electric bass.",
+  "description": "Pon a prueba tu conocimiento de la ciencia de 5.º grado sobre las estaciones. ¿Lograrás pasar sin equivocarte?\n\nDos científicos caribeños se ponen a prueba con preguntas de primaria. ¿Pasarías 5.º grado? Síguenos para un quiz nuevo cada día.\n#shorts",
+  "tags": [
+   "inclinación terrestre",
+   "estaciones del año",
+   "ciencia primaria",
+   "geografía básica",
+   "astronomía escolar"
+  ],
+  "sources": [
+   "Axial tilt",
+   "Season",
+   "Equator"
+  ],
+  "narration": "¿Puedes pasar 5.º grado si sabes por qué cambian las estaciones? ¿Cuál es el ángulo de inclinación de la Tierra respecto al plano de su órbita? Respuesta: veintitrés coma cinco grados; la inclinación produce diferentes radiaciones solares. ¡1-0, fallaste! La Tierra está inclinada y eso genera estaciones distintas. ¿Por qué el hemisferio norte tiene verano mientras el sur está en invierno? Porque cuando el eje se inclina hacia el sol, ese hemisferio recibe más luz. ¡Ahora sí, mano! Ya ves que la ciencia es brutal. ¡2-0, estás en racha! La inclinación cambia la intensidad solar cada temporada. Ahora te toca a ti, ¿por qué el ecuador tiene clima casi constante todo el año? Piensa rápido, tienes tres segundos antes de que revele la respuesta correcta. Respuesta: el ecuador está casi perpendicular al eje, recibiendo luz directa todo el año. ¡Pasas! 2-1, ahora pago la ronda, pero tú perdiste, ¡qué alivio!",
+  "scenes": [
+   {
+    "prompt": "A, the Puerto Rican scientist with short dark hair, beard, tattooed forearms and chain, stands behind a wooden podium in a flat 2D classroom, chalkboard behind him showing a big question mark.",
+    "search": "['classroom', 'podium']",
+    "motion": "A steps forward to the podium, points with a wooden pointer, the camera slowly pushes in as the chalkboard fades into focus, slight head tilt.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B, the Dominican female scientist, stands at the opposite podium, holding a bright card with a globe illustration, lab coat fluttering slightly.",
+    "search": "['globe', 'card']",
+    "motion": "B lifts the card, spins it gently, the camera tracks right to follow the card, then pans up to reveal a tilted Earth model on a table.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A points to a rotating tilted Earth model on a desk, sunlight beams hitting one hemisphere more brightly.",
+    "search": "['earth model', 'sunlight']",
+    "motion": "A rotates the Earth model, beams of light sweep across, camera dolly out to show both hemispheres, then gently crane up to the chalkboard.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B raises a floating scoreboard that lights up showing \"1-0\" while she claps, the classroom lights brighten.",
+    "search": "['scoreboard', 'chalkboard']",
+    "motion": "Scoreboard slides in from the left, numbers glow, B claps, camera does a smooth push‑in on the scoreboard then pans to A.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "B gestures toward a large world map on an easel, the map highlights the northern and southern hemispheres with summer and winter icons.",
+    "search": "['world map', 'easel']",
+    "motion": "B points to the map, icons appear with a pop effect, camera tracks her hand movement from north to south, then tilts slightly upward.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A holds a sun lamp above the globe, shining brighter on the tilted northern side while the southern side stays dim.",
+    "search": "['lamp', 'globe']",
+    "motion": "A moves the lamp upward, light spreads, camera circles the globe slowly, then zooms in on the bright hemisphere.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "A leans back in his chair, arms crossed, a confident grin on his face, background shows a comic‑style “BRUTAL” burst.",
+    "search": "['chair', 'burst']",
+    "motion": "A slides his chair back, crosses arms, camera does a gentle push‑in on his face, burst fades in, then pans to the scoreboard.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B updates the floating scoreboard to \"2-0\", a small trophy appears on the desk beside her.",
+    "search": "['trophy', 'scoreboard']",
+    "motion": "Scoreboard flips to new numbers, trophy slides in from the right, camera tracks the trophy rise, then pans back to A.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A points to a flat map on the easel where the equator line glows, surrounding regions show a uniform sun icon.",
+    "search": "['map', 'equator']",
+    "motion": "A taps the glowing equator, sun icons pulse, camera does a smooth tracking shot along the equator line, then lifts upward.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "B holds a large digital timer counting down from 3, the classroom lights dim slightly for suspense.",
+    "search": "['timer', 'digital clock']",
+    "motion": "Timer numbers flash, count down, camera slowly zooms on the timer as the numbers change, then fades to B.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "B points to a side view of Earth where the equator line is straight relative to incoming sun rays, highlighting direct illumination.",
+    "search": "['earth side view', 'sun rays']",
+    "motion": "Earth rotates slowly, sun rays hit the equator head‑on, camera pans from the sun to the equator, then settles on B.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A throws his arms up in triumph, the scoreboard flips to \"2-1\", B looks surprised, confetti falls gently.",
+    "search": "['confetti', 'scoreboard']",
+    "motion": "A leaps slightly, confetti rains down, camera does a celebratory crane up, then settles on the scoreboard glowing.",
+    "host": true,
+    "speaker": "A"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Puedes pasar 5.º grado si sabes por qué cambian las estaciones?"
+   ],
+   [
+    "B",
+    "¿Cuál es el ángulo de inclinación de la Tierra respecto al plano de su órbita?"
+   ],
+   [
+    "A",
+    "Respuesta: veintitrés coma cinco grados; la inclinación produce diferentes radiaciones solares."
+   ],
+   [
+    "B",
+    "¡1-0, fallaste! La Tierra está inclinada y eso genera estaciones distintas."
+   ],
+   [
+    "B",
+    "¿Por qué el hemisferio norte tiene verano mientras el sur está en invierno?"
+   ],
+   [
+    "A",
+    "Porque cuando el eje se inclina hacia el sol, ese hemisferio recibe más luz."
+   ],
+   [
+    "A",
+    "¡Ahora sí, mano! Ya ves que la ciencia es brutal."
+   ],
+   [
+    "B",
+    "¡2-0, estás en racha! La inclinación cambia la intensidad solar cada temporada."
+   ],
+   [
+    "A",
+    "Ahora te toca a ti, ¿por qué el ecuador tiene clima casi constante todo el año?"
+   ],
+   [
+    "B",
+    "Piensa rápido, tienes tres segundos antes de que revele la respuesta correcta."
+   ],
+   [
+    "B",
+    "Respuesta: el ecuador está casi perpendicular al eje, recibiendo luz directa todo el año."
+   ],
+   [
+    "A",
+    "¡Pasas! 2-1, ahora pago la ronda, pero tú perdiste, ¡qué alivio!"
+   ]
+  ],
+  "weights": [
+   11,
+   15,
+   11,
+   11,
+   13,
+   14,
+   10,
+   12,
+   16,
+   12,
+   14,
+   11
+  ],
+  "shape": "swap",
+  "fact_status": "unchecked",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "virality": {
+   "score": 64,
+   "parts": {
+    "hook": 18,
+    "tension": 8,
+    "payoff": 8,
+    "broad_appeal": 13,
+    "pacing": 6,
+    "title": 8,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "Add a clear pause after each question so viewers have time to answer before you reveal the solution."
+  }
+ }
+}
