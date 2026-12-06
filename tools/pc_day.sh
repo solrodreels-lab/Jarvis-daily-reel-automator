@@ -79,7 +79,7 @@ use_lang() {  # pick the account and keys for a language
 push_retry() { for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && return 0; sleep $((i * 5)); done; return 1; }
 save_topics() {  # the render may have made a new monthly topic list or draft - keep it on GitHub
   if [ -n "$(git status --porcelain trending*.txt script_bank 2>/dev/null)" ]; then
-    git add -A trending*.txt script_bank 2>/dev/null; git commit -qm "Topic list / script bank update (PC render)" && push_retry || echo "::warning::could not push the topic list"
+    git add -A -- "trending*.txt" script_bank 2>/dev/null; git commit -qm "Topic list / script bank update (PC render)" && push_retry || echo "::warning::could not push the topic list"
   fi
 }
 
