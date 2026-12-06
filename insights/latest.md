@@ -1,13 +1,13 @@
 # Channel insights - 2026-12-05
 ## Lessons
-- Small sample (most videos under 150 views): hints, not rules. No Dec 5 video is live on any platform yet, so tonight's render is what counts.
-- Ancient-people-and-sky questions are still our best topic: the Andean shamans/Pleiades Short has 649 YouTube ES views (27.8% viewed). Its feed push has stopped (+3 views today), so we need a fresh one: ask more "how did ancient people know X from the stars, sun or seasons" questions.
-- Ancient art held people best: "Manos milenarias" (Patagonia hand paintings) got only 48 YouTube views but about 0.5 h watch time (roughly half the video per view, with rewatches) and 122 on TikTok ES. Ancient art and history questions work in both languages. Use them more.
-- We still lose people in second 1. TikTok EN averages about 6 s watched and most leave at 0:01; on YouTube about 46-48% swipe away. Make the first spoken line the question itself, 8 words or fewer, with the title on screen from frame 1.
-- Short, plain titles. The pupils title (77 chars, "deeply love intimately") got 12 YouTube EN views, 19 on IG and 71 on TikTok, below average everywhere. Stay under 60 characters with one clean question and no romantic or suggestive words.
-- People search for named, real things: TikTok EN search traffic came from "sleep paralysis", "James Webb" and "what is a frost flower". Put the exact thing people would type into the title (a telescope, a phenomenon, a place).
-- English is far behind on YouTube (58 views in 28 days vs 971 ES), but it's even with Spanish on TikTok (~1.05K vs ~1.15K) and IG (~650 vs ~765). Don't give up on EN topics. Lean on space and nature phenomena there.
-- Spanish audio: the owner says the voices sound non-native. Until that's fixed, keep ES lines short and plain, with no English loanwords. The only ES comment so far said the video gave a headache, so use fewer flashes and rapid cuts and keep the music low.
+- Small sample (most videos under 150 views): hints, not rules.
+- Ancient-people-and-sky questions are still our best topic: the Andean shamans/Pleiades Short has 649 YouTube ES views (27.8% viewed). Its push has ended (+3 today): ask more "how did ancient people know X from the stars, sun or seasons" questions.
+- Ancient art held people best: "Manos milenarias" (Patagonia hand paintings) got 48 YouTube views but ~0.5 h watch time (about half the video per view, with rewatches) and 122 on TikTok ES. More ancient art/history questions.
+- We still lose people in second 1. TikTok EN averages about 6 s watched and most leave at 0:01; on YouTube about 46-48% swipe away. First spoken line = the question, 8 words or fewer, title on screen from frame 1.
+- Short, plain titles. The pupils title (77 chars, "deeply love intimately") was below average everywhere (12 YT, 19 IG, 71 TikTok). Under 60 characters, one clean question, no romantic or suggestive words.
+- People search for named, real things: TikTok EN search traffic came from "sleep paralysis", "James Webb" and "what is a frost flower". Put the exact searchable name in the title.
+- English is far behind on YouTube (58 views in 28 days vs 971 ES), but even on TikTok (~1.05K vs ~1.15K) and IG (~650 vs ~765). Lean EN toward space and nature phenomena.
+- Spanish audio: the owner says the voices sound non-native. Keep ES lines short and plain, no loanwords. The one ES comment said "headache": fewer flashes and fast cuts, music low.
 - Trending ideas that fit: (1) "Could a pterosaur as big as a small plane really fly?" (Ciudad Juárez "pterodactyl" clips are trending; use fossil evidence and don't call the clips real); (2) "Why does SpaceX catch Starship with giant arms instead of landing it on legs?"; (3) "Why does Starship need about 28,000 km/h just to stay 275 km up?"
 ## Numbers
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent |
