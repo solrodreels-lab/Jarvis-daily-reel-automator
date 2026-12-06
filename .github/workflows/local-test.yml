@@ -1,0 +1,40 @@
+name: Local AI script test (PC, no render)
+
+# Manual only: writes and fact-checks sample scripts with the PC's local AI (Ollama), so writer
+# changes can be checked before the 1 AM run. Nothing is rendered, posted or committed.
+on:
+  workflow_dispatch:
+    inputs:
+      scripts:
+        description: "Scripts per language"
+        default: "1"
+
+jobs:
+  test:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+      - name: Start Ollama if needed
+        run: |
+          curl -sf http://127.0.0.1:11434/api/tags > /dev/null || \
+            /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -Command \
+            "\$env:OLLAMA_MODELS='F:\AI models\Ollama\models'; Start-Process -WindowStyle Hidden -FilePath 'F:\AI models\Ollama\ollama.exe' -ArgumentList 'serve'" < /dev/null
+          for i in $(seq 1 24); do curl -sf http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 5; done
+          curl -sf -X POST http://127.0.0.1:8188/free -H 'Content-Type: application/json' -d '{"unload_models":true,"free_memory":true}' > /dev/null 2>&1 || true
+      - name: Sample scripts
+        env:
+          PYTHONUNBUFFERED: "1"
+          DUO: "1"
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GOOGLE_FACTCHECK_KEY: ${{ secrets.GOOGLE_FACTCHECK_KEY }}
+        run: |
+          for lang in en es; do
+            LANGUAGE=$lang VIDEO_STYLE=cartoon .venv/bin/python tools/preview_scripts.py ${{ inputs.scripts || 1 }}
+          done
+          .venv/bin/python local.py unload
