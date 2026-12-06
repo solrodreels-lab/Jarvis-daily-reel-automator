@@ -9,8 +9,11 @@ import os
 import requests
 
 URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
-WRITER = os.getenv("LOCAL_WRITER", "gpt-oss:20b")
-CHECKER = os.getenv("LOCAL_CHECKER", "gemma4:12b")
+# English: gpt-oss writes, Gemma checks. Spanish: Gemma writes (gpt-oss's Spanish is weak), gpt-oss checks.
+# The checker is always the OTHER model, so a script is never graded by the model that wrote it.
+_ES = os.getenv("LANGUAGE", "en").lower().startswith("es")
+WRITER = os.getenv("LOCAL_WRITER_ES" if _ES else "LOCAL_WRITER", "gemma4:12b" if _ES else "gpt-oss:20b")
+CHECKER = os.getenv("LOCAL_CHECKER_ES" if _ES else "LOCAL_CHECKER", "gpt-oss:20b" if _ES else "gemma4:12b")
 NUM_CTX = int(os.getenv("LOCAL_NUM_CTX", "16384"))
 _state = {}
 
@@ -24,7 +27,7 @@ def available():
             r = requests.get(f"{URL}/api/tags", timeout=4)
             names = {m.get("name", "") for m in r.json().get("models", [])}
             _state["models"] = names
-            _state["ok"] = r.status_code == 200 and WRITER in names
+            _state["ok"] = r.status_code == 200 and WRITER in names and CHECKER in names
             print(f"  [local] Ollama {'ready' if _state['ok'] else 'running but missing ' + WRITER}: {', '.join(sorted(names)) or 'no models'}")
         except Exception:  # noqa: BLE001
             _state["ok"] = False

@@ -931,10 +931,15 @@ def fallback_single(topic, part_label=""):
 # A second AI pass grades each script against the channel's niche, 0-100. It is an
 # estimate to compare videos with each other, not a promise of views: virality_log.csv
 # keeps every score so it can be checked against real views later and recalibrated.
-MIN_SCORE = int(os.getenv("MIN_VIRALITY", "60"))   # below this the script is rewritten
+# Owner's bars (2026-12-06): a video needs 70+ to be posted, 65+ to be kept as a reserve; under 40 is thrown away
+# before it's even fact-checked.
+POST_MIN = int(os.getenv("POST_MIN_VIRALITY", "70"))
+RESERVE_MIN = int(os.getenv("RESERVE_MIN_VIRALITY", "65"))
+DISCARD_BELOW = int(os.getenv("DISCARD_BELOW_VIRALITY", "40"))
+MIN_SCORE = RESERVE_MIN if RESERVE else POST_MIN   # below this the script is rewritten
 SCRIPT_TRIES = int(os.getenv("SCRIPT_TRIES", "2"))  # most scripts written per video
 SWAP_BELOW = int(os.getenv("SWAP_TOPIC_BELOW", "45"))  # verified but this weak -> try the next topic
-TOPIC_TRIES = int(os.getenv("TOPIC_TRIES", "2"))       # most topics tried per video
+TOPIC_TRIES = int(os.getenv("TOPIC_TRIES", "3"))       # most topics tried per video
 SCORE_PARTS = {"hook": 25, "tension": 20, "payoff": 15, "broad_appeal": 15, "pacing": 10, "title": 10, "originality": 5}
 PENALTIES = {"health_or_money_advice": 30, "shock_bait": 15, "generic_template": 15, "inaccurate": 25, "spoken_cta": 10}
 
@@ -1069,7 +1074,15 @@ def write_and_score(topic):
         if not res:
             continue
         res["shape"], res["_topic"] = shape, topic
+        res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
+        early = res["virality"]["score"]
+        if early is not None and early < DISCARD_BELOW:
+            print(f"  script {attempt}: virality {early}/100 - under {DISCARD_BELOW}, thrown away  {res['title']}")
+            if res["virality"].get("tip"):
+                notes = f"\nAn editor said the last draft's weakest spot was: {res['virality']['tip']} Fix that."
+            continue
         verified, errors = fact_check(res, topic)
+        repaired, first_score = False, res["virality"]
         for _ in range(FIX_ROUNDS if local.available() else 0):
             if verified or not errors:
                 break
@@ -1081,13 +1094,13 @@ def write_and_score(topic):
             if not fixed:
                 break
             fixed["shape"], fixed["_topic"] = shape, topic
-            res = fixed
+            res, repaired = fixed, True
             verified, errors = fact_check(res, topic)
             print(f"  fixed the flagged facts -> {'VERIFIED' if verified else str(len(errors)) + ' still flagged'}")
         res["_accurate"] = verified   # False also when too few checkers answered: never assumed accurate
         res["verified"] = verified
         res["fact_errors"] = errors
-        res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
+        res["virality"] = (score_script(res) if repaired else first_score) or {"score": None, "parts": {}, "flags": [], "tip": ""}
         if errors:
             v = res["virality"]
             if v["score"] is not None and "inaccurate" not in v["flags"]:  # don't take the points off twice
@@ -1138,11 +1151,11 @@ def generate_daily_scripts():
         res, tried = None, [t]
         for n in range(TOPIC_TRIES):
             cand = write_and_score(tried[-1])
-            ok = bool(cand and cand.get("verified"))
             sc = ((cand or {}).get("virality") or {}).get("score") or 0
+            ok = bool(cand and cand.get("verified")) and sc >= MIN_SCORE   # 70+ to post, 65+ for a reserve
             if ok and (res is None or sc > ((res.get("virality") or {}).get("score") or 0)):
                 res, t = cand, tried[-1]
-            if res and ((res.get("virality") or {}).get("score") or 0) >= SWAP_BELOW:
+            if res:
                 break
             if n == TOPIC_TRIES - 1:
                 break
@@ -1157,7 +1170,7 @@ def generate_daily_scripts():
                 alt = []
             if not alt:
                 break
-            print(f"  {'no verified script' if not ok else f'weak score {sc}/100'} for '{tried[-1]}' - trying: {alt[0]}")
+            print(f"  no verified script at {MIN_SCORE}+ for '{tried[-1]}' (best {sc}/100) - trying: {alt[0]}")
             tried.append(alt[0])
         if res is None:
             print("  NO VERIFIED SCRIPT - nothing will be rendered for this slot (the reserve covers it)")

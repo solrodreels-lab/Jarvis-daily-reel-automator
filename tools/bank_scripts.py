@@ -18,7 +18,7 @@ import local  # noqa: E402
 import main  # noqa: E402
 import trending  # noqa: E402
 
-MIN_BANK_SCORE = int(os.getenv("MIN_BANK_SCORE", "45"))  # weaker scripts aren't worth a night of GPU
+MIN_BANK_SCORE = int(os.getenv("MIN_BANK_SCORE", "70"))  # banked scripts get posted: owner's bar is 70+
 TARGET = int(os.getenv("BANK_TARGET", "4"))   # 2 days of this language/style at 2 videos a day
 MAX_NEW = int(os.getenv("BANK_MAX_NEW", "3"))  # cap per run, to spread the AI load over the day
 
