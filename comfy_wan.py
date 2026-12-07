@@ -233,7 +233,8 @@ def style_frame(ref: Path, scene_text: str, look: str, out_path: Path, seed: int
     prompt = (f"Use this picture only as the art-style reference: copy only how it is drawn and ignore what it shows "
               f"(its room, objects, sky and background). Draw a completely new picture in exactly the same "
               f"art style: the same outlines, colors, shading, rendering and level of detail. The new picture shows: "
-              f"{scene_text.strip().rstrip('.')}. The character from the reference is NOT in the new picture. "
+              f"{scene_text.strip().rstrip('.')}. The character from the reference is NOT in the new picture, "
+              f"and no other people or characters are in it either. "
               f"Full vertical 9:16 frame, no text, letters or logos.")
     return place_host(ref, scene_text, look, out_path, seed, prompt=prompt)
 
@@ -251,10 +252,12 @@ def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int,
                       f"hair, skin tone, glasses, jewelry, proportions and exactly the same outfits as in their pictures "
                       f"(ignore any other clothing the scene mentions). Put both of them together in a new scene, the one "
                       f"from picture 1 in front and talking: {scene_text.strip().rstrip('.')}. {look}. "
-                      f"Full vertical 9:16 frame, no text.")
+                      f"They are two different people and both must be clearly visible: never two copies of the same "
+                      f"person, and no other people in the picture. Full vertical 9:16 frame, no text.")
         prompt = prompt or (f"Keep this exact character: same face, hair, glasses, jewelry, colors and proportions, and "
                   f"EXACTLY the same outfit as in the picture (ignore any other clothing the scene mentions). "
                   f"Place this character in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
+                  f"This character is the only person in the picture: no other people. "
                   f"Full vertical 9:16 frame, dynamic pose, no text.")
         g = {
             "1": {"class_type": "LoadImage", "inputs": {"image": _host_uploads[ref]}},

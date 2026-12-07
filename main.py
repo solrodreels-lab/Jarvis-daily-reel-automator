@@ -572,6 +572,8 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
 - Casual swearing (coño, diablo, carajo...) is OK now and then for flavor, never aimed at anyone, never an insult,
   and never in the title or the first two lines. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
+- In "image" and "motion", never write "A" or "B": call them "the bearded host" and "the co-host". Only these two
+  people ever appear on screen: no extra students, crowds or other characters.
 """,
     "en": """
 DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never one narrator.
@@ -581,6 +583,8 @@ DUO FORMAT: This video is a fast, funny back-and-forth between two hosts, never 
   Their personalities come through in tone - A is hyped and playful, B is witty and teasing.
 - Mild swearing is OK now and then, never aimed at anyone, never in the title or the first two lines. No insults. Keep the facts accurate and specific; the humor rides on top of them.
 - Segment 1 opens with A's hook. The last segment is A's payoff line.
+- In "image" and "motion", never write "A" or "B": call them "the bearded host" and "the co-host". Only these two
+  people ever appear on screen: no extra students, crowds or other characters.
 """,
 }
 ACCURACY_RULE = """
@@ -1612,27 +1616,70 @@ def cohost_ref(data):
     return None
 
 
+# The writer often labels people in shot descriptions as "A", "B", "Host A", "two scientists"... The picture
+# models don't know who that is, and when the other host's picture isn't passed they invent someone (usually a
+# second copy of the man). So labels are rewritten to plain descriptions and any hint of the other host brings
+# her/his reference picture along.
+_VERBS = (r"holds?|holding|points?|pointing|looks?|looking|smiles?|smiling|nods?|nodding|leans?|leaning|lifts?|"
+          r"turns?|slides?|watches|watching|listens?|listening|gestures?|gesturing|stands?|standing|counts?|counting|"
+          r"flips?|flipping|high-fives?|grins?|grinning|raises?|raising|laughs?|laughing|shrugs?|reacts?|is|was|"
+          r"and|with|faces|facing|studies|studying|taps?|tapping|writes?|writing|reads?|reading|shows?|showing|"
+          r"jumps?|walks?|sits?|sitting|waves?|waving|claps?|clapping|frowns?|gasps?|whispers?|says|asks|answers")
+_LABEL = {w: re.compile(rf"\b{w}['’]s\b|\b{w}\b(?=\s+(?:{_VERBS})\b)") for w in "AB"}
+_LABEL_AFTER = {w: re.compile(rf"\b(and|to|at|toward|towards|beside|with|from|behind|near|while|as|than) {w}\b")
+                for w in "AB"}
+_HOST_A = "the bearded man host"
+_HOST_B = "the woman co-host with glasses"
+_A_WORDS = re.compile(r"\b(the bearded man host|recurring scientist|he|him|his|man|guy|bearded)\b", re.I)
+_B_WORDS = re.compile(r"\b(the woman co-host|co-?host|she|her|woman|girl|lady|ella|compa[nñ]era)\b", re.I)
+_BOTH_WORDS = re.compile(r"\b(both|two|hosts|they|them|their|together|pair|duo|each other|one another|"
+                         r"scientists|friends|ambos|los dos|juntos)\b", re.I)
+
+
+def _name_hosts(text):
+    """'A and B at the counter, B points' -> plain descriptions the picture models understand."""
+    text = str(text or "")
+    text = re.sub(r"\b(?:the\s+)?(?:host|speaker)\s*A\b", _HOST_A, text, flags=re.I)
+    text = re.sub(r"\b(?:the\s+)?(?:host|speaker)\s*B\b", _HOST_B, text, flags=re.I)
+    for w, name in (("A", _HOST_A), ("B", _HOST_B)):
+        text = _LABEL[w].sub(lambda m: name + (m.group(0)[-2:] if m.group(0).endswith(("'s", "’s")) else ""), text)
+        text = _LABEL_AFTER[w].sub(lambda m: f"{m.group(1)} {name}", text)
+    text = re.sub(r"\bthe recurring scientist\b", _HOST_A, text, flags=re.I)
+    return text
+
+
 def cast_scenes(data):
     """DUO: put whoever is talking on screen. Lines by B show the co-host when her
-    picture exists, otherwise a scene-only shot (never the wrong character)."""
+    picture exists, otherwise a scene-only shot (never the wrong character).
+    When the shot also shows the other host, her/his own picture goes along so nobody is invented."""
     if not DUO:
         return data["scenes"]
     b_ref = cohost_ref(data)
     a_ref = host_ref(data)
-    both = re.compile(r"\b(both|two hosts|hosts|they|them|together|co-?host|she|her|woman|he|him|his|man|ambos|los dos|juntos)\b", re.I)
     out = []
+    pairs = 0
     for sc in data["scenes"]:
         sc = dict(sc)
+        for k in ("prompt", "motion"):
+            if sc.get(k):
+                sc[k] = _name_hosts(sc[k])
         if sc.get("speaker") == "B" and sc.get("host"):
             if b_ref:
                 sc["host_ref"] = str(b_ref)
                 sc["host_text"] = COHOST[STYLE]
             else:
                 sc["host"] = False
-        # the other host is in the shot too: give the picture-maker her/his own picture instead of letting it invent one
-        if sc.get("host") and a_ref and b_ref and both.search(str(sc.get("prompt", "")) + " " + str(sc.get("image", ""))):
+        text = str(sc.get("prompt", "")) + " " + str(sc.get("motion", ""))
+        other_named = _A_WORDS.search(text) if sc.get("speaker") == "B" else _B_WORDS.search(text)
+        if sc.get("host") and a_ref and b_ref and (other_named or _BOTH_WORDS.search(text)):
             sc["other_ref"] = str(a_ref if sc.get("speaker") == "B" else b_ref)
+            if sc.get("speaker") == "B":
+                sc["host_text"] = f"{COHOST[STYLE]}, next to the host, {host_text(data)}"
+            else:
+                sc["host_text"] = f"{host_text(data)}, next to his co-host, {COHOST[STYLE]}"
+            pairs += 1
         out.append(sc)
+    print(f"  cast: {pairs} two-host shots get both reference pictures")
     return out
 
 
