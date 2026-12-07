@@ -353,8 +353,21 @@ def remote_approval():
     return False
 
 
+# Since 2026-12-06 the list is WEEKLY: every Sunday night a research task rewrites trending*.txt (top 50 niche
+# topics of the week) and insights/playbook.md, and the list starts on its own. Monthly drafting is off.
+WEEKLY = os.getenv("TOPICS_WEEKLY", "1") == "1"
+
+
+def write_week(path, week, items):
+    lines = [f"# week: {week}", f"# month: {_month()}", "# status: approved", f"# generated: {_today().isoformat()}",
+             f"# {len(items)} topics for the week, researched from what's trending in the niche. Edit freely.", ""]
+    path.write_text("\n".join(lines + items) + "\n", encoding="utf-8")
+
+
 def ensure_fresh(evergreen, used, gemini_models, groq_models):
     """Keep this month's list active and next month's draft ready. Never raises."""
+    if WEEKLY:
+        return   # the Sunday-night research keeps the list fresh
     remote_approval()
     today, month, nxt = _today(), _month(), _next_month()
     head, items = read(TRENDING)

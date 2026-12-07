@@ -47,8 +47,8 @@ VIDEO_ENGINE = os.getenv("VIDEO_ENGINE", "stills").strip().lower()
 # No spoken call to action: Shorts that end on the payoff keep viewers to the last second.
 # "Follow for more" lives in the description instead (CHANNEL_PITCH).
 CHANNEL_PITCH = {
-    "en": "Two Caribbean scientists quiz each other on grade-school basics. Could you pass 5th grade? Follow for a new quiz every day.",
-    "es": "Dos científicos caribeños se ponen a prueba con preguntas de primaria. ¿Pasarías 5.º grado? Síguenos para un quiz nuevo cada día.",
+    "en": "Two Caribbean scientists, one curious question. Can you answer before they do? Follow for a new one every day.",
+    "es": "Dos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.",
 }
 # DRY_RUN=1 renders the video but never uploads or cross-posts it (for tests).
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"
@@ -416,19 +416,20 @@ IMAGE_RULES = """- Use specific facts, names, numbers and dates, all well establ
 
 # Episode shapes rotate so no two videos in a row are built the same way (YouTube's
 # "generic or repetitive" rule looks for one template on every upload).
-# Format since 2026-12-04 (night): grade-school QUIZ episodes - "could you pass 5th grade?" -
+# Format since 2026-12-06: QUESTION-HOOK episodes copied from what top trending pages do (insights/playbook.md,
+# rewritten every Sunday night): timed reveals, versus, what-would-happen-if, myth busters, bets. Before that:
 # the two hosts quiz each other on basic school knowledge; the viewer plays along.
 SHAPES = {
-    "climb": ("THE CLIMB: A quizzes B with 3 questions on the topic that climb from 3rd grade to 4th grade to 5th "
-              "grade. B gets one wrong along the way; the last question is the hardest and decides if B 'passes 5th grade'."),
-    "trap": ("THE TRAP: one classic school question most grown-ups answer wrong. B answers fast and confidently - and "
-             "wrong. A explains the real answer simply, then fires one quick bonus question on the same topic."),
-    "swap": ("THE SWAP: B quizzes A for 2 questions, A gets cocky, then they swap and A has to answer the hardest one. "
-             "Keep score out loud (1-0, 1-1...)."),
-    "clock": ("BEAT THE CLOCK: 3 rapid questions with a 3-second countdown each ('three... two... one'). The answerer "
-              "races the clock; after each answer one short line explains why."),
-    "stakes": ("THE STAKES: they bet a silly chore (washing the lab beakers, wearing the dunce hat) on 3 questions about "
-               "the topic. The last line reveals who lost and has to pay up."),
+    "reveal": ("TIMED REVEAL: A asks B (and the viewer) 2-3 questions on the topic. After each question, a short "
+               "countdown or teasing beat lets the viewer guess before the answer. The last answer is the biggest surprise."),
+    "versus": ("VERSUS: the hosts compare two things head to head (X vs Y, past vs present, tiny vs giant). Each picks a "
+               "side, they check 2-3 rounds, and the final round flips the expected winner."),
+    "whatif": ("WHAT WOULD HAPPEN IF: B asks a wild 'what would happen if...' question about the topic; A walks through "
+               "it in 3 vivid steps while B reacts and guesses; the last step is the surprising real answer."),
+    "myth": ("MYTH BUSTER: B confidently states a common belief about the topic; A calmly busts it with the real answer "
+             "and one quick bonus question. Friendly, never arrogant."),
+    "stakes": ("THE STAKES: they bet a silly chore on 3 questions about the topic. Keep score out loud; the last line "
+               "reveals who lost and has to pay up."),
 }
 
 
@@ -439,11 +440,11 @@ def pick_shape():
     return keys[(n + (0 if STYLE == "cartoon" else 2)) % len(keys)]
 
 
-SINGLE_PROMPT = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: GRADE-SCHOOL QUIZ episodes.
-The channel: two Caribbean scientists (the two hosts) quiz each other on basic things everyone learned in elementary
-school - science, geography, math, language, history, animals - in the spirit of "could you pass 5th grade?".
-The viewer plays along and tries to answer before the hosts do. Every question and answer is a REAL, well-established
-school fact that must be 100% correct. Don't use any TV show's name.
+SINGLE_PROMPT = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: QUESTION-HOOK episodes.
+The channel: two Caribbean scientists (the two hosts) tackle one curious question per video - quizzes, versus battles,
+"what would happen if" scenarios and myth busters about space, geography, animals, science and how the world works.
+The viewer plays along and tries to answer before the hosts do. Every answer is a REAL, well-established fact.
+Don't use any TV show's name. Follow the CHANNEL PLAYBOOK below (what top trending pages are doing this week).
 Return ONLY valid JSON, no markdown fences:
 {
   "title": "a short hook: the challenge or the hardest question, under 70 characters",
@@ -957,7 +958,7 @@ SCORE_PARTS = {"hook": 25, "tension": 20, "payoff": 15, "broad_appeal": 15, "pac
 PENALTIES = {"health_or_money_advice": 30, "shock_bait": 15, "generic_template": 15, "inaccurate": 25, "spoken_cta": 10}
 
 JUDGE_PROMPT = """You are a strict YouTube Shorts editor. You grade one script for a channel whose premise is:
-two Caribbean scientists quiz each other on grade-school basics ("could you pass 5th grade?") and the viewer plays along.
+two Caribbean scientists tackle one curious question per video (quiz, versus, what-if, myth buster) and the viewer plays along.
 Judge how likely the video is to keep a random Shorts viewer watching to the end and to be shared, compared with the
 best quiz Shorts. Most scripts deserve 40-70; only exceptional ones earn 85+.
 
@@ -1033,6 +1034,16 @@ def fact_check(data, topic):
     return res["verified"], res["errors"]
 
 
+def weekly_playbook(max_chars=2200):
+    """insights/playbook.md: script patterns from this week's top trending pages (rewritten every Sunday night)."""
+    f = Path("insights/playbook.md")
+    if not f.exists():
+        return ""
+    text = f.read_text(encoding="utf-8")
+    parts = re.findall(r"^## (Copy this.*?|Drop this.*?|This week.*?)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return "\n".join(f"{h}:\n{b.strip()}" for h, b in parts)[:max_chars]
+
+
 def channel_lessons(max_chars=1200):
     """The '## Lessons' part of insights/latest.md (written daily from the real analytics)."""
     f = Path("insights/latest.md")
@@ -1086,8 +1097,11 @@ def write_and_score(topic):
     lessons = channel_lessons()
     if lessons:
         print("  using lessons from the channel's real analytics")
+    playbook = weekly_playbook()
     for attempt in range(1, SCRIPT_TRIES + 1):
         user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
+        if playbook:
+            user += "\nCHANNEL PLAYBOOK (copy what works, avoid what doesn't):\n" + playbook
         if lessons:
             user += ("\nWhat the channel's real analytics show so far (use as guidance, never mention it, "
                      "never break the rules above for it):\n" + lessons)

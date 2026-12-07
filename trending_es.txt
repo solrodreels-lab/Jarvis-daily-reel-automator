@@ -1,78 +1,56 @@
+# week: 2026-W50
 # month: 2026-12
 # status: approved
-# generated: 2026-12-04
-# 72 quiz topics, one per video. Edit or delete lines freely.
-# To approve: tap Approve on the phone message, or change 'status: draft' to 'status: approved'.
+# generated: 2026-12-07
+# 50 topics for the week, researched from what's trending in the niche. Edit freely.
 
-Los planetas del sistema solar [3.º a 5.º grado, ciencias]
-Por qué hay estaciones: la inclinación de la Tierra [5.º grado, ciencias]
-Los estados del agua: sólido, líquido y gas [3.º grado, ciencias]
-Continentes y océanos del mundo [3.º grado, geografía]
-Fracciones con rebanadas de pizza [4.º grado, matemáticas]
-El ciclo del agua: evaporación, nubes y lluvia [4.º grado, ciencias]
-Capitales de América del Sur [5.º grado, geografía]
-Partes de una planta y para qué sirve cada una [3.º grado, ciencias]
-Sustantivos, verbos y adjetivos [3.º grado, gramática]
-Las fases de la Luna [4.º grado, ciencias]
-Los aztecas y la gran Tenochtitlan [5.º grado, historia]
-Figuras geométricas: lados, vértices y caras [2.º a 3.º grado, matemáticas]
-Cadenas alimenticias en el océano [4.º grado, ciencias]
-Huesos del esqueleto humano: el más largo y el más pequeño [4.º grado, ciencias]
-El río Amazonas y los ríos más largos [5.º grado, geografía]
-Acentos: palabras agudas, graves y esdrújulas [5.º grado, ortografía]
-Imanes: qué atraen y por qué [3.º grado, ciencias]
-Sinónimos, antónimos y homófonos [4.º grado, lenguaje]
-Cristóbal Colón y los viajes de exploración [5.º grado, historia]
-Mamíferos, reptiles, anfibios, aves y peces [3.º grado, ciencias]
-Montañas: los Andes y los picos más altos [5.º grado, geografía]
-Trucos para la tabla del 9 [3.º grado, matemáticas]
-La luz, las sombras y el arcoíris [4.º grado, ciencias]
-Islas del Caribe en el mapa [5.º grado, geografía]
-Volcanes y terremotos de América Latina [4.º grado, ciencias]
-Desiertos del mundo: el Sahara y el Atacama [4.º grado, geografía]
-Medidas: metros, kilómetros, litros y kilos [3.º grado, matemáticas]
-El Sol es una estrella [4.º grado, ciencias]
-Signos de puntuación: punto, coma y signos de interrogación [2.º grado, gramática]
-Insectos contra arañas: patas y partes del cuerpo [2.º grado, ciencias]
-El antiguo Egipto: pirámides y faraones [5.º grado, historia]
-Los cinco sentidos y sus órganos [1.º a 2.º grado, ciencias]
-La selva amazónica y sus animales [4.º grado, ciencias]
-Números pares e impares, valor posicional y redondeo [3.º grado, matemáticas]
-Los mayas: calendario, números y ciudades [5.º grado, historia]
-La gravedad: por qué caen las cosas [5.º grado, ciencias]
-Grandes inventos: la imprenta, el teléfono y la bombilla [5.º grado, historia]
-Máquinas simples: palanca, polea, rueda y rampa [4.º grado, ciencias]
-Instrumentos del clima: termómetro y barómetro [4.º grado, ciencias]
-Ángulos: recto, agudo y obtuso [4.º grado, matemáticas]
-Dinosaurios y fósiles [2.º a 3.º grado, ciencias]
-Plurales y palabras terminadas en z como lápiz y lápices [2.º grado, ortografía]
-El corazón, los pulmones y la sangre [5.º grado, ciencias]
-Los incas y Machu Picchu [5.º grado, historia]
-El sonido: vibraciones, tono y eco [4.º grado, ciencias]
-Puntos cardinales y cómo leer un mapa [3.º grado, geografía]
-Perímetro y área de un rectángulo [4.º grado, matemáticas]
-La electricidad y los circuitos simples [4.º grado, ciencias]
-Los océanos: el más grande y el más profundo [5.º grado, geografía]
-La fotosíntesis: cómo comen las plantas [5.º grado, ciencias]
-Números romanos [4.º grado, matemáticas]
-Aves que migran en invierno [3.º grado, ciencias]
-La Gran Muralla y la antigua China [5.º grado, historia]
-Tipos de rocas: ígneas, sedimentarias y metamórficas [4.º grado, ciencias]
-Prefijos y sufijos como des-, re- y -oso [3.º grado, lenguaje]
-Tipos de nubes [3.º grado, ciencias]
-El ecuador, los trópicos y los hemisferios [5.º grado, geografía]
-Familias de instrumentos musicales [3.º grado, música]
-Colores primarios y secundarios [1.º grado, arte]
-Las mareas y la Luna [5.º grado, ciencias]
-División con residuo [4.º grado, matemáticas]
-Animales nocturnos: murciélagos, búhos y el coquí [2.º grado, ciencias]
-Pingüinos, osos polares y la vida en los polos [3.º grado, ciencias]
-Constelaciones del cielo de invierno [4.º grado, ciencias]
-Banderas y países de América Latina [3.º grado, geografía]
-Metamorfosis: mariposas y ranas [2.º grado, ciencias]
-Mayúsculas: cuándo se usan [2.º grado, ortografía]
-Las capas de la Tierra: corteza, manto y núcleo [5.º grado, ciencias]
-Decimales en la recta numérica [5.º grado, matemáticas]
-El solsticio de invierno: el día más corto del año [5.º grado, ciencias]
-Animales que hibernan [3.º grado, ciencias]
-Los taínos, primeros habitantes del Caribe [5.º grado, historia]
+Qué pasaría si cayeras en Júpiter
+En qué planeta pesarías más
+Qué pasaría si la Luna desapareciera
+Por qué la lluvia de estrellas Gemínidas ilumina diciembre
+El día más corto del año: por qué ocurre el solsticio de invierno
+Qué país tiene más husos horarios
+Rusia contra Canadá: cuál es más grande
+Cuál es el océano más profundo y cuánto mide
+Por qué en el Mar Muerto flotas sin esfuerzo
+Qué pasaría si la Tierra dejara de girar
+El Sol contra la estrella más grande conocida
+Por qué la nieve es blanca y el hielo transparente
+Qué animal duerme más horas al día
+Guepardo contra halcón peregrino: quién es más rápido
+Es cierto que los peces dorados olvidan todo en segundos
+El tomate es fruta o verdura
+Por qué los pingüinos viven solo en el sur del planeta
+Qué país tiene más islas del mundo
+Por qué la Antártida es un desierto
+Everest contra Mauna Kea: cuál montaña es más alta
+Qué pasaría si estornudaras en el espacio
+Por qué el cielo es azul y los atardeceres naranjas
+Cuántas Tierras caben dentro del Sol
+Los camellos guardan agua en la joroba
+El único continente sin hormigas
+Por qué el Año Nuevo llega a distintas horas en el mundo
+Cómo se celebra la Navidad en Japón, México y Australia
+Por qué los ojos del reno cambian de color en invierno
+Puede caer un rayo dos veces en el mismo lugar
+Por qué siempre vemos la misma cara de la Luna
+Qué ave puede volar hacia atrás
+Tiburón contra delfín: cuál es mamífero
+Qué pasaría si desaparecieran las abejas
+La Gran Muralla china no se ve desde el espacio
+Qué país no tiene ningún río
+Por qué Saturno tiene anillos
+Los superpoderes del pulpo: tres corazones y sangre azul
+El océano Pacífico y el origen de su nombre
+Qué tan caliente es el centro de la Tierra
+Qué planeta tiene el día más largo
+El truco de los gatos para caer siempre de pie
+El desierto más grande del mundo: Sahara o Antártida
+Qué pasaría si cavaras un hoyo hasta el otro lado de la Tierra
+Debajo del pelo blanco: la piel negra del oso polar
+Copos de nieve: cómo se forman sus seis puntas
+El país más pequeño del mundo contra un parque
+Hojas rojas y amarillas: qué pasa en otoño
+Qué animal hace la migración más larga
+Mito o verdad: los murciélagos son ciegos
+La Estrella Polar, la única que parece quieta
