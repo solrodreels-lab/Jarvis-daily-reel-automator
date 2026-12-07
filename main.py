@@ -326,15 +326,48 @@ def take_from_queue():
     return None
 
 
+KEEP_POSTED_HOURS = float(os.getenv("KEEP_POSTED_HOURS", "24"))
+
+
+def _posted_dir():
+    # outside the per-language folders, so nothing re-posts or counts these files
+    return Path(QUEUE_DIR) / "_posted" / f"{LANG}_{STYLE}"
+
+
+def _prune_posted():
+    """Delete kept copies of posted videos older than KEEP_POSTED_HOURS."""
+    root = Path(QUEUE_DIR) / "_posted"
+    if not root.exists():
+        return
+    cutoff = time.time() - KEEP_POSTED_HOURS * 3600
+    for f in root.glob("*/*"):
+        try:
+            if f.is_file() and f.stat().st_mtime < cutoff:
+                f.unlink()
+        except OSError:
+            pass
+
+
 def finish_queued(data, posted):
-    """Posted (YouTube took it, or Buffer accepted it for any platform) -> delete it from
-    the PC: Buffer keeps its own copy, so the file isn't needed. Nothing went out ->
-    put it back in the queue for the next slot."""
+    """Posted (YouTube took it, or Buffer accepted it for any platform) -> move it to
+    <queue>/_posted/<lang>_<style>/ and keep it KEEP_POSTED_HOURS (24 h), so a post Buffer
+    accepted but later failed can be re-posted by hand at the morning check.
+    Nothing went out -> put it back in the queue for the next slot."""
     mp4, meta = Path(data["_video"]), Path(data["_meta"])
     if posted:
-        for f in (mp4, meta):
-            f.unlink(missing_ok=True)
-        print(f"  posted - deleted {mp4.name} from the PC")
+        keep = _posted_dir()
+        try:
+            keep.mkdir(parents=True, exist_ok=True)
+            for f in (mp4, meta):
+                if f.exists():
+                    f.rename(keep / f.name)
+                    os.utime(keep / f.name)   # the 24 h starts now, not at render time
+            print(f"  posted - kept {mp4.name} in {keep} for {KEEP_POSTED_HOURS:g} h in case a platform didn't take it")
+        except OSError as e:
+            for f in (mp4, meta):
+                f.unlink(missing_ok=True)
+            print(f"  posted - could not keep a copy ({e}), deleted {mp4.name} from the PC")
+        _prune_posted()
         return
     dest = queue_dir()
     dest.mkdir(parents=True, exist_ok=True)
