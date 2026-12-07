@@ -20,9 +20,13 @@ from PIL import Image, ImageDraw, ImageFont
 W = 1080
 FONT = Path(__file__).resolve().parent / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
 LABELS = {
-    "en": {"Q": "QUESTION", "A": "ANSWER", "X": "NOPE!", "S": "SCORE"},
-    "es": {"Q": "PREGUNTA", "A": "RESPUESTA", "X": "¡NO!", "S": "MARCADOR"},
+    "en": {"Q": "QUESTION", "A": "ANSWER", "X": "NOPE!", "S": "SCORE", "H": "CHALLENGE"},
+    "es": {"Q": "PREGUNTA", "A": "RESPUESTA", "X": "¡NO!", "S": "MARCADOR", "H": "RETO"},
 }
+# Hook card: the episode's question (its title) is on screen from the very first frame, because most
+# viewers decide to swipe in second 1 (ES YouTube lost 78% there). It stays until the first quiz card
+# appears, at least HOOK_MIN and at most HOOK_MAX seconds.
+HOOK_MIN, HOOK_MAX = 2.5, 6.0
 COLORS = {"Q": (255, 196, 0), "A": (46, 204, 113), "X": (231, 76, 60), "S": (64, 224, 240)}
 TOP = 230          # below every app's top bar
 CARD_W = 900
@@ -124,8 +128,9 @@ def _count(n):
     return img
 
 
-def plan(cards, starts, lengths, language="en", total=None):
-    """Turn per-segment cards into timed overlays: [(Image, x, y, start, end)]."""
+def plan(cards, starts, lengths, language="en", total=None, hook=None):
+    """Turn per-segment cards into timed overlays: [(Image, x, y, start, end)].
+    With hook (the title), a card shows it from frame 1 unless a quiz card already starts there."""
     lab = LABELS.get(language, LABELS["en"])
     segs = [(parse(c), s, s + d) for c, s, d in zip(cards, starts, lengths)]
     total = total or (starts[-1] + lengths[-1] if starts else 0)
@@ -159,6 +164,15 @@ def plan(cards, starts, lengths, language="en", total=None):
         elif kind == "S":
             img = _chip(text, lab["S"])
             out.append((img, W - img.width - 40, TOP + 10, s, max(e, s + 2.5)))
+    hook = re.sub(r"\s+", " ", str(hook or "")).strip()[:90]
+    if hook and not any(o[3] < 0.3 for o in out):
+        first = min((o[3] for o in out), default=total or HOOK_MAX)
+        end = min(max(first, HOOK_MIN), HOOK_MAX)
+        img = _panel("Q", hook, lab["H"])
+        # cards that would start under the hook wait until it is gone
+        out = [(o[0], o[1], o[2], max(o[3], end), o[4]) if o[3] < end and o[1:3] == ((W - o[0].width) // 2, TOP) else o
+               for o in out]
+        out.insert(0, (img, (W - img.width) // 2, TOP, 0.0, end))
     return [o for o in out if o[4] - o[3] > 0.2]
 
 
@@ -173,10 +187,12 @@ def overlay_filter(overlays, workdir: Path, first_input=1):
         args += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(p)]
         n = first_input + k
         fade = min(0.22, d / 3)
-        chain.append(f"[{n}:v]format=rgba,fade=t=in:st=0:d={fade:.2f}:alpha=1,"
+        fade_in = "" if s < 0.05 else f"fade=t=in:st=0:d={fade:.2f}:alpha=1,"   # frame 1: fully visible at once
+        chain.append(f"[{n}:v]format=rgba,{fade_in}"
                      f"fade=t=out:st={d - fade:.3f}:d={fade:.2f}:alpha=1,setpts=PTS-STARTPTS+{s:.3f}/TB[c{k}]")
         # slides down 40 px into place while fading in
-        chain.append(f"[{prev}][c{k}]overlay=x={x}:y='{y}-40*max(0\\,1-(t-{s:.3f})/0.25)':"
+        slide = "" if s < 0.05 else f"-40*max(0\\,1-(t-{s:.3f})/0.25)"
+        chain.append(f"[{prev}][c{k}]overlay=x={x}:y='{y}{slide}':"
                      f"eof_action=pass:enable='between(t,{s:.3f},{e:.3f})'[o{k}]")
         prev = f"o{k}"
     chain.append(f"[{prev}]null[vgfx]")

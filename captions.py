@@ -20,8 +20,17 @@ SIZE = int(os.getenv("CAPTION_SIZE", "78"))
 MARGIN_V = int(os.getenv("CAPTION_MARGIN_V", "560"))   # px from the bottom: clear of every app's UI
 MAX_WORDS = int(os.getenv("CAPTION_WORDS", "3"))
 # ASS colours are &HBBGGRR
-HILITE = {"A": "&H0033CCFF&", "B": "&H00F0E040&"}       # A gold, B aqua
+HILITE = {"A": "&H002896FF&", "B": "&H00F0E040&"}       # A orange, B aqua
 WHITE = "&H00FFFFFF&"
+# Key words (the answers) stay bright yellow and bigger the whole time their group is on screen,
+# so the word that matters pops even with the sound off. KEYWORD_POP=0 turns it off.
+KEY = "&H0000FFFF&"                                       # yellow
+KEY_SCALE = int(os.getenv("KEYWORD_SCALE", "125"))
+KEYWORD_POP = os.getenv("KEYWORD_POP", "1") == "1"
+STOP = set("""a an the of in on at to for and or but is are was were be it its this that these those with by from
+as how what which who why when where your you our my his her their than then so do does did not no yes
+el la los las un una unos unas de del en y o pero es son fue era ser al lo le les que cual cuál quien quién
+por para con sin su sus mi tu muy más mas como cómo qué donde dónde cuando cuándo se ya""".split())
 
 
 def _t(sec):
@@ -103,18 +112,42 @@ def header():
     )
 
 
+def keywords(cards):
+    """Per script line, the key words to pop: the answer words ("A: Uranus") on the line that reveals the
+    answer. Only there, so a common word like "city" isn't lit up all through the video."""
+    out = []
+    for c in cards or []:
+        m = re.match(r"\s*A\s*[:\-]\s*(.+)", str(c or ""), re.I)
+        out.append({t for t in tokens(m.group(1)) if (len(t) >= 3 or t.isdigit()) and t not in STOP} if m else set())
+    return out
+
+
+def _key_flags(lines, keys):
+    """One True/False per script word (same order as script_words)."""
+    flags = []
+    for i, (_, text) in enumerate(lines):
+        ks = keys[i] if i < len(keys) else set()
+        flags += [bool(ks) and any(t in ks for t in tokens(w)) for w in str(text).split()]
+    return flags
+
+
 def _esc(w):
     return w.replace("{", "").replace("}", "").replace("\\", "").upper()
 
 
-def build(lines, heard, total, out_ass: Path):
-    """Write the animated captions. Returns True if Whisper timings were used."""
+def build(lines, heard, total, out_ass: Path, keys=None):
+    """Write the animated captions. Returns True if Whisper timings were used.
+    keys: per-line word sets (from keywords()) shown big and yellow."""
+    flags = _key_flags(lines, keys or []) if KEYWORD_POP else []
     timed = align(lines, heard or [], total)
     if not timed:
         return False
     ev = [header()]
     gs = groups(timed)
+    pos = 0
     for gi, g in enumerate(gs):
+        gk = [pos + m < len(flags) and flags[pos + m] for m in range(len(g))]
+        pos += len(g)
         g_end = g[-1][3]
         nxt = gs[gi + 1][0][2] if gi + 1 < len(gs) else total
         hold = min(max(nxt, g_end), g_end + 0.35)           # stay up until the next group (short pauses only)
@@ -125,10 +158,15 @@ def build(lines, heard, total, out_ass: Path):
                 end = start + 0.08
             parts = []
             for m, (_, w2, *_r) in enumerate(g):
+                key = gk[m]
+                base = KEY_SCALE if key else 100
+                col = KEY if key else (HILITE.get(spk, HILITE["A"]) if m == k else WHITE)
                 if m == k:
-                    parts.append(r"{\c" + HILITE.get(spk, HILITE["A"]) +
-                                 r"\fscx100\fscy100\t(0,90,\fscx116\fscy116)\t(90,180,\fscx108\fscy108)}" +
-                                 _esc(w2) + r"{\c" + WHITE + r"\fscx100\fscy100}")
+                    up, mid = round(base * 1.16), round(base * 1.08)
+                    parts.append(r"{\c" + col + rf"\fscx{base}\fscy{base}\t(0,90,\fscx{up}\fscy{up})"
+                                 rf"\t(90,180,\fscx{mid}\fscy{mid})}}" + _esc(w2) + r"{\c" + WHITE + r"\fscx100\fscy100}")
+                elif key:
+                    parts.append(r"{\c" + KEY + rf"\fscx{base}\fscy{base}}}" + _esc(w2) + r"{\c" + WHITE + r"\fscx100\fscy100}")
                 else:
                     parts.append(_esc(w2))
             pop = r"{\fad(60,0)}" if k == 0 else ""

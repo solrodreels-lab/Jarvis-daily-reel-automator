@@ -1754,20 +1754,24 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
     # Captions: word-by-word, timed by Whisper to the real voice (captions.py); the old even spread otherwise.
     ass_path = WORK / "captions.ass"
     data = data or {}
-    if not (data.get("lines") and data.get("_words") and captions.build(data["lines"], data["_words"], dur, ass_path)):
+    keys = captions.keywords([sc.get("card", "") for sc in data.get("scenes", [])])
+    if not (data.get("lines") and data.get("_words") and captions.build(data["lines"], data["_words"], dur, ass_path, keys)):
         build_captions_ass(narration, dur, ass_path)
     ass_escaped = ass_path.resolve().as_posix().replace(":", "\\:")
     fonts = (Path(__file__).resolve().parent / "assets" / "fonts").as_posix().replace(":", "\\:")
 
     # Quiz graphics (quiz_cards.py): question cards, 3-2-1, answer reveal, wrong-guess stamps, score.
     overlays = []
-    if os.getenv("QUIZ_CARDS", "1") == "1" and any(sc.get("card") for sc in data.get("scenes", [])) and weights:
+    # The title goes up as a card from the very first frame (HOOK_CARD=0 turns it off).
+    hook = (title or data.get("title") or "") if os.getenv("HOOK_CARD", "1") == "1" else ""
+    if os.getenv("QUIZ_CARDS", "1") == "1" and (hook or any(sc.get("card") for sc in data.get("scenes", []))) and weights:
         starts, t = [], 0.0
         for w in weights:
             starts.append(t)
             t += w
         try:
-            overlays = quiz_cards.plan([sc.get("card", "") for sc in data["scenes"]], starts, list(weights), LANG, total)
+            overlays = quiz_cards.plan([sc.get("card", "") for sc in data.get("scenes", [])], starts, list(weights), LANG, total,
+                                       hook=hook)
         except Exception as e:  # noqa: BLE001 - graphics are a bonus, never a reason to lose the video
             print(f"  quiz cards skipped ({e})")
     gfx_in, chain = quiz_cards.overlay_filter(overlays, WORK / "cards") if overlays else ([], ["[vin]null[vgfx]"])

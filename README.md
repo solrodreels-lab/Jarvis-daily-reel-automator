@@ -81,3 +81,7 @@ Install once inside Ubuntu on the PC: `bash tools/setup_extras.sh` (own venv at 
   most-viewed niche Shorts go to `insights/trend_hooks.md` and into the writers' playbook. Study only: audio is
   deleted after transcription, nothing is reposted, writers copy the pattern, never the words.
 - Paid tools (Higgsfield/Kling/Seedance) are deliberately NOT wired in: last resort only, by the owner's call.
+
+## Hook card and key-word captions (2026-12-07)
+- The episode's title is on screen as a "CHALLENGE" / "RETO" card from the very first frame (no fade-in), until the first quiz card (2.5-6 s). `HOOK_CARD=0` turns it off.
+- On the line that reveals an answer ("A:" card), the answer words are shown bigger and in yellow in the captions. Host A's spoken-word colour moved from gold to orange so the yellow stands out. `KEYWORD_POP=0` off, `KEYWORD_SCALE` (default 125).
