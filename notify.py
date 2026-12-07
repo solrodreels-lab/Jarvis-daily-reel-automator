@@ -73,7 +73,7 @@ def video_ready(lang, style, slot, data):
     score = v.get("score")
     head = f"{slot or lang.upper()} {style} ready - {score if score is not None else '?'}/100"
     fs = data.get("fact_status") or ("verified" if data.get("verified") else "flagged")
-    label = {"verified": "facts checked", "unchecked": "facts not checked (checkers were out)",
+    label = {"verified": "facts checked", "skipped": "fact-check off (2-week test)", "unchecked": "facts not checked (checkers were out)",
              "flagged": "FACTS FLAGGED"}.get(fs, fs)
     body = data.get("title", "") + f"  [{label}]"
     if v.get("tip"):

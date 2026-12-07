@@ -945,11 +945,10 @@ def fallback_single(topic, part_label=""):
 # A second AI pass grades each script against the channel's niche, 0-100. It is an
 # estimate to compare videos with each other, not a promise of views: virality_log.csv
 # keeps every score so it can be checked against real views later and recalibrated.
-# Owner's bars (2026-12-06): a video needs 70+ to be posted, 65+ to be kept as a reserve; under 40 is thrown away
-# before it's even fact-checked.
-POST_MIN = int(os.getenv("POST_MIN_VIRALITY", "70"))
-RESERVE_MIN = int(os.getenv("RESERVE_MIN_VIRALITY", "65"))
-DISCARD_BELOW = int(os.getenv("DISCARD_BELOW_VIRALITY", "40"))
+# Owner's bars (2026-12-06 evening): 80+ is made for a posting slot, 70-79 only as a reserve, under 70 thrown away.
+POST_MIN = int(os.getenv("POST_MIN_VIRALITY", "80"))
+RESERVE_MIN = int(os.getenv("RESERVE_MIN_VIRALITY", "70"))
+DISCARD_BELOW = int(os.getenv("DISCARD_BELOW_VIRALITY", "70"))
 MIN_SCORE = RESERVE_MIN if RESERVE else POST_MIN   # below this the script is rewritten
 SCRIPT_TRIES = int(os.getenv("SCRIPT_TRIES", "2"))  # most scripts written per video
 SWAP_BELOW = int(os.getenv("SWAP_TOPIC_BELOW", "45"))  # verified but this weak -> try the next topic
@@ -1017,8 +1016,16 @@ def score_script(data):
     return None
 
 
+# Owner's call 2026-12-06: no fact-checking for two weeks (it was rejecting most scripts); it switches itself
+# back on after FACTCHECK_OFF_UNTIL.
+FACTCHECK_OFF_UNTIL = os.getenv("FACTCHECK_OFF_UNTIL", "2026-12-20")
+
+
 def fact_check(data, topic):
     """Multi-layer check (factcheck.py). Returns (verified, errors)."""
+    if FACTCHECK_OFF_UNTIL and time.strftime("%Y-%m-%d") <= FACTCHECK_OFF_UNTIL:
+        data["fact_status"], data["fact_checkers"] = "skipped", []
+        return True, []
     gk = os.environ.get("GROQ_API_KEY", "").strip()
     res = factcheck.check(data, topic, LANG, gemini_models(), groq_models(gk) if gk else DEFAULT_GROQ_MODELS)
     data["fact_status"] = res.get("status", "verified" if res["verified"] else "flagged")
