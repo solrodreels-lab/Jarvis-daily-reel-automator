@@ -66,6 +66,32 @@ SLOTS=$(
 echo "Today's slots (Mountain time):"
 while read -r e lang style h; do echo "  $(TZ=$MT date -d @$e +%H:%M)  $lang $style"; done <<< "$SLOTS"
 
+# Weekend batch (owner's call 2026-12-07: the PC is free on weekends, busy on weekdays).
+# RENDER_PLAN = "<weekday>:<days ahead> ..." (date +%w: 0 = Sunday, 6 = Saturday).
+#   Saturday renders Sat-Tue (8 videos), Sunday renders the rest up to Friday (Wed-Fri, 6 videos,
+#   plus anything Saturday missed). Other nights only post. RENDER_PLAN="" = render every night as before.
+RENDER_PLAN="${RENDER_PLAN-6:3 0:5}"
+WD=$(date -d "$DAY" +%w)
+AHEAD=-1
+# switch-over: nightly renders continue until the first weekend batch (nothing is queued for this week yet)
+if [ -z "$RENDER_PLAN" ] || [[ "$DAY" < "${BATCH_FROM:-2026-12-12}" ]]; then AHEAD=0
+else for p in $RENDER_PLAN; do [ "${p%%:*}" = "$WD" ] && AHEAD=${p#*:}; done; fi
+[ "$AHEAD" -lt 0 ] && [ "${FORCE:-0}" = "1" ] && AHEAD=0   # a manual forced run still renders that day
+BATCH=0; [ "$AHEAD" -gt 0 ] && BATCH=1
+# slots to render: "<epoch> <date> <lang> <style> <hour>" for DAY .. DAY+AHEAD, posting order
+RSLOTS=$(
+  [ "$AHEAD" -ge 0 ] && for i in $(seq 0 "$AHEAD"); do
+    d=$(date -d "$DAY + $i day" +%F)
+    style=blocky; [ $(( 10#$(date -d "$d" +%j) % 2 )) = 0 ] && style=cartoon
+    for lang in $langs; do
+      tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
+      for h in ${SLOT_HOURS:-20}; do echo "$(TZ=$tz date -d "$d $(printf %02d $h):00" +%s) $d $lang $style $h"; done
+    done
+  done | sort -n
+)
+if [ "$AHEAD" -lt 0 ]; then echo "No render tonight (weekend batch: RENDER_PLAN=$RENDER_PLAN) - posting only"
+else echo "Videos to render tonight:"; while read -r e d lang style h; do echo "  $d $lang $style"; done <<< "$RSLOTS"; fi
+
 use_lang() {  # pick the account and keys for a language
   export LANGUAGE=$1
   if [ "$1" = es ]; then
@@ -105,6 +131,15 @@ poster() {
 poster > "$REPO/poster.log" 2>&1 &
 POSTER=$!
 ( tail -n +1 -f "$REPO/poster.log" --pid=$POSTER | sed 's/^/  [post] /' ) &
+
+if [ "$AHEAD" -lt 0 ]; then
+  # Weekday: the weekend batch already made today's video. Nothing to render, so the posts never wait for one.
+  date > "$QUEUE_DIR/.render_done_$DAY"
+  log "Posting only today; videos come from the weekend batch (reserve if one is missing)"
+  wait $POSTER
+  log "Jarvis day $DAY complete"
+  exit 0
+fi
 
 # ---------------------------------------------------------------- render
 close_apps() {
@@ -166,13 +201,14 @@ if ensure_ollama; then
     -d '{"unload_models":true,"free_memory":true}' > /dev/null 2>&1 || true
   "$PY" -c "import voicestudio; voicestudio.release()" > /dev/null 2>&1 || true   # whole card for the local AI
   log "Writing tonight's scripts with the local AI"
-  while read -r lang style; do
+  while read -r n lang style; do
     git pull --rebase -q 2>/dev/null || true
+    target=${LOCAL_BANK_TARGET:-2}; [ "$n" -gt "$target" ] && target=$n
     ( use_lang $lang
-      VIDEO_STYLE=$style DUO=1 BANK_TARGET=${LOCAL_BANK_TARGET:-2} BANK_MAX_NEW=4 \
-        timeout 1500 "$PY" tools/bank_scripts.py < /dev/null ) || echo "::warning::script writing for $lang $style stopped"
+      VIDEO_STYLE=$style DUO=1 BANK_TARGET=$target BANK_MAX_NEW=$(( target + 2 )) \
+        timeout $(( 1500 * (target + 1) / 3 )) "$PY" tools/bank_scripts.py < /dev/null ) || echo "::warning::script writing for $lang $style stopped"
     save_topics
-  done < <(echo "$SLOTS" | while read -r e l st h; do grep -q "^$DAY $h $l " pc_slots.txt 2>/dev/null || echo "$l $st"; done | sort -u)
+  done < <(echo "$RSLOTS" | while read -r e d l st h; do grep -q "^$d $h $l " pc_slots.txt 2>/dev/null || echo "$l $st"; done | sort | uniq -c)
   "$PY" local.py unload
 fi
 
@@ -183,21 +219,21 @@ if true; then
     curl -sf http://127.0.0.1:3900/engines/tts > /dev/null || echo "::warning::VoiceStudio isn't running - videos will be held until it is (no Piper fallback)"
     log "Rendering starts"
     declare -A covered
-    while read -r -u 3 e lang style h; do
+    while read -r -u 3 e d lang style h; do
       q="${lang}_${style}"
-      grep -q "^$DAY $h $lang " pc_slots.txt 2>/dev/null && { log "$lang $h:00 is already posted"; continue; }
+      grep -q "^$d $h $lang " pc_slots.txt 2>/dev/null && { log "$d $lang $h:00 is already posted"; continue; }
       have=$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)
       if [ "${covered[$q]:-0}" -lt "$have" ]; then
-        covered[$q]=$(( ${covered[$q]:-0} + 1 )); log "$lang $h:00 $style: a ready video is already queued"; continue
+        covered[$q]=$(( ${covered[$q]:-0} + 1 )); log "$d $lang $h:00 $style: a ready video is already queued"; continue
       fi
       git pull --rebase -q 2>/dev/null || true   # newest used topics from the poster
-      log "Rendering $lang $h:00 ($style)"
+      log "Rendering $d $lang $h:00 ($style)"
       ( use_lang $lang
-        SLOT_LABEL="$lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+        SLOT_LABEL="$(date -d "$d" +%a) $lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
           timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::render for $lang $h:00 failed or was stopped"
       save_topics
       covered[$q]=$(( ${covered[$q]:-0} + 1 ))
-    done 3<<< "$SLOTS"
+    done 3<<< "$RSLOTS"
     # Second try for any slot that still has no video (a failed render), while there's time.
     RETRY_UNTIL=$(at $MT 07:50)   # last start for second tries / reserve (~65 min each)
     HARD_STOP=$(at $MT 08:58)     # everything is done before the 9:00 AM summary
@@ -207,17 +243,23 @@ if true; then
       # (the PC is wanted back for gaming)
       DAYTIME=1; RETRY_UNTIL=$(( $(now) + 3*3600 )); HARD_STOP=$(( RETRY_UNTIL + 3600 ))
     fi
+    if [ "$BATCH" = 1 ] && [ "$DAYTIME" = 0 ]; then
+      # weekend batch: the PC isn't used, so second tries and spare videos may run into the afternoon
+      RETRY_UNTIL=$(at $MT 15:00); HARD_STOP=$(at $MT 17:00)
+    fi
     left() { local s=$(( HARD_STOP - $(now) )); [ $s -gt 60 ] && echo $s || echo 60; }
-    while read -r -u 3 e lang style h; do
+    declare -A need
+    while read -r -u 3 e d lang style h; do
       q="${lang}_${style}"
-      grep -q "^$DAY $h $lang " pc_slots.txt 2>/dev/null && continue
-      [ "$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)" -gt 0 ] && continue
-      [ "$(now)" -ge "$RETRY_UNTIL" ] && { log "no time left for a second try on $lang $h:00"; continue; }
-      log "Second try: rendering $lang $h:00 ($style)"
+      grep -q "^$d $h $lang " pc_slots.txt 2>/dev/null && continue
+      need[$q]=$(( ${need[$q]:-0} + 1 ))
+      [ "$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)" -ge "${need[$q]}" ] && continue
+      [ "$(now)" -ge "$RETRY_UNTIL" ] && { log "no time left for a second try on $d $lang $h:00"; continue; }
+      log "Second try: rendering $d $lang $h:00 ($style)"
       ( use_lang $lang
-        SLOT_LABEL="$lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+        SLOT_LABEL="$(date -d "$d" +%a) $lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
           timeout $(left) "$PY" main.py < /dev/null ) || echo "::warning::second render for $lang $h:00 failed too"
-    done 3<<< "$SLOTS"
+    done 3<<< "$RSLOTS"
     # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,
     # so no slot is ever empty. RESERVE_TARGET per language and style.
     [ "$DAYTIME" = 1 ] || for pass in 1 2 3; do
@@ -251,7 +293,8 @@ touch "$RENDER_DONE"
 date > "$QUEUE_DIR/.render_done_$DAY"
 close_apps
 "$PY" local.py unload || true
-"$PY" -c "import notify; notify.send('PC is free for gaming', 'Rendering is done and ComfyUI/VoiceStudio are closed. Next render: 1 AM.', tags='video_game')" || true
+NEXT="1 AM tomorrow"; [ "$WD" = 0 ] && NEXT="1 AM Saturday (weekend batch)"
+"$PY" -c "import notify, sys; notify.send('PC is free for gaming', 'Rendering is done and ComfyUI/VoiceStudio are closed. Next render: ' + sys.argv[1] + '.', tags='video_game')" "$NEXT" || true
 
 log "Waiting for the rest of today's posts"
 wait $POSTER
