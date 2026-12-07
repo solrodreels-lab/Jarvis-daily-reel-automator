@@ -4,21 +4,25 @@ week: 2026-W50 (Dec 7-13, 2026)
 researched: 2026-12-06
 
 ## Copy this (working now)
-- QUESTION HOOKS win. Open on the question itself, asked straight at the viewer ("What would happen if you fell into Jupiter?", "Which country has the most time zones?"). Question hooks are the top-viewed hook type in viral facts/trivia Shorts; bold-claim hooks are a distant second.
-- TIMED REVEAL: ask, give a 2-3 second beat ("think fast... three, two, one") so the viewer guesses, THEN answer. The pause is what keeps people watching to the end and drives comments.
-- COMPARISONS: X vs Y, past vs present, small vs giant, "every planet ranked". Side-by-side contrasts are among the strongest trivia formats.
-- WHAT WOULD HAPPEN IF: counterfactual science/space scenarios ("What dying... on every planet" style, kept family-safe) are the hottest animated-explainer format right now.
-- MYTH BUSTER, calm tone: name a common belief, then correct it kindly ("Most people think... actually..."). Viewers punish arrogance; calm and friendly wins.
-- HUMOR + ANIMATION: a wrong guess, a running joke, a reaction from the other host. Funny two-character animation is a top engagement driver.
-- WAIT-FOR-IT ending: save the most surprising answer for the last line. End on the payoff so the loop back to the hook feels natural.
-- Geography & maps, space, animals, how-the-world-works and "nobody talks about this" angles on familiar things are the biggest topic clusters.
+- ONE-SECOND HOOK: the question itself is the first line, no lead-in ("What would happen if you stood on Saturn?"). vidIQ's 2026 hook study says the swipe decision happens in about 1 second, not 3; curiosity-question and X-vs-Y hooks sit among the top-viewed Shorts hooks.
+- VIOLATED EXPECTATION: pick questions where the obvious guess is wrong (pronghorn beats the cheetah over distance, Venus is hotter than Mercury). Science-Shorts guides rank counterintuitive angles well above purely informational ones.
+- VERSUS BATTLES with a clear scoreboard: two contenders, 2-3 rounds, one winner. Comparison hooks ("X vs Y") are among the biggest-viewed Shorts formats in 2026.
+- TIMED REVEAL + PLAY ALONG: ask, let the hosts guess wrong, count down 3-2-1, then the answer. The wrong guess from one host is the comedy beat and drives comments ("I knew it!").
+- PAYOFF AT THE END, NOT EARLY: hold the answer until the last 10 seconds and end on the line that loops back to the hook. Giving the payoff away early is the No. 1 retention killer in hook guides.
+- SHOW HUMAN CREATIVE INPUT: named recurring hosts, banter, a running joke, a series tag ("Myth or Fact", "Bet") on screen. YouTube's inauthentic-content enforcement targets templated, no-creative-input channels at channel level (last ~30 uploads), so personality and variety are protection, not decoration.
+- SERIES FORMATS: recurring labels ("Myth or fact:", "Bet:", "X vs Y:") build return viewers; science guides say series boost subscriptions.
+- LENGTH 45-65 s, but make the first 16 s carry the whole question: average Shorts view duration fell to about 16 s in 2026 (Metricool, 800k videos), so the question, the stakes and the first guess must all land before then.
+- 1-3 relevant hashtags max: hashtag posts got ~10% fewer views but ~9% more engagement (Metricool).
 
 ## Drop this (not working)
-- Slow openers: greetings, "today we're going to talk about", "did you know" as the first words, topic announcements.
-- Lecture tone and long explanations: one short WHY line per answer is enough.
-- Generic templates that look the same every upload, unedited AI narration over stock footage (YouTube is demonetizing that).
-- Clickbait filler words and invented statistics.
-- More than 3 questions in one Short: viewers lose the thread.
+- Openers that warm up: greetings, "today we'll learn", "did you know" as the first words.
+- Pure fact lists with no question, no guess and no twist: informational-only science Shorts trail counterintuitive ones.
+- Same-looking uploads in a row (same backdrop, same structure, same phrasing): repetitive, templated output is exactly what the inauthentic-content policy demonetizes.
+- "They don't want you to know" / secret-style hooks: they still get views elsewhere, but they break the family-safe, no-filler rule and draw "clickbait" comments when the payoff is a normal fact.
+- Cutting the WHY to hit 30 s: one clear explanation line beats a rushed ending; viewers correct sloppy science in comments.
 
 ## This week's angles
-- Geminid meteor shower peaks mid-December; winter solstice Dec 21 (shortest day); holiday traditions around the world; New Year countdown customs; snow, ice and cold-weather science.
+- Geminids peak the night of Dec 13 into Dec 14, up to ~120 meteors/hour, moon sets early so skies are dark: post the Geminid topic Dec 11-13.
+- Closest full moon of 2026 (Cold Moon supermoon) on Dec 23; Ursids peak Dec 21-22.
+- Solstice Dec 21: shortest day for US viewers, but LONGEST day for South America. In Spanish, frame it as summer (Christmas in summer in Argentina/Chile, Patagonia penguins).
+- Holiday science and customs: Santa's speed, reindeer in the cold, 12 grapes at midnight, which country gets New Year first; monarch butterflies wintering in Mexico; Christmas Island red crab migration.
