@@ -1,0 +1,291 @@
+{
+ "topic": "Lluvia de estrellas Gemínidas: cuándo verla esta semana",
+ "written": "20261207-075529",
+ "data": {
+  "title": "¿Qué deja las Gemínidas: un cometa o un asteroide?",
+  "segments": [
+   {
+    "narration": "Tres preguntas sobre las Gemínidas, y la última casi nadie la acierta, ni de suerte.",
+    "image": "Quiz-show studio with a glowing starry backdrop; a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holds up three block fingers beside a blank chalkboard.",
+    "motion": "He raises three block fingers one at a time toward the lens, then lowers them slowly as the camera pushes in.",
+    "host": true,
+    "speaker": "A",
+    "search": "night sky, chalkboard"
+   },
+   {
+    "narration": "Suéltalas ya, que esta semana es cuando revientan en el cielo.",
+    "image": "The same quiz set; a blocky 3D game-avatar woman with a square head, dark curly hair in a bun, warm brown skin, a friendly grin and block hands, wearing the same plain white and orange astronaut suit, leans on the desk pointing at a spinning night-sky model with tiny glowing meteors.",
+    "motion": "She taps the spinning sky model and it throws tiny glowing streaks across the desk while the camera pans gently right.",
+    "host": true,
+    "speaker": "B",
+    "search": "meteor shower, telescope"
+   },
+   {
+    "narration": "Pregunta uno: ¿en qué constelación está el radiante de esta lluvia de estrellas?",
+    "image": "The blocky scientist in the white and orange astronaut suit stands at a blank chalkboard, drawing a curved arc of dotted glowing stars with a piece of chalk.",
+    "motion": "He draws a curved dotted arc of stars on the blank chalkboard, then steps aside as the camera slowly dollies in.",
+    "host": true,
+    "speaker": "A",
+    "search": "constellation, star map"
+   },
+   {
+    "narration": "Voy a decir Escorpio, que suena más dramático y me gusta arriesgar.",
+    "image": "The blocky co-host in the white and orange astronaut suit holds a small toy scorpion on the quiz desk, shrugging with a playful smirk, the chalkboard still blank behind her.",
+    "motion": "She picks up the toy scorpion, turns it in her block hand and shrugs with a smirk while the camera eases in.",
+    "host": true,
+    "speaker": "B",
+    "search": "scorpion, desk"
+   },
+   {
+    "narration": "Géminis, mano. Los meteoros salen cerca de Cástor y Pólux, los gemelos del cielo.",
+    "image": "The blocky scientist in the white and orange astronaut suit lifts two glowing star orbs above the quiz desk, the chalkboard behind showing a simple outline of two twin star shapes.",
+    "motion": "He lifts two glowing star orbs that float apart above the desk, and the camera cranes up to keep both in frame.",
+    "host": true,
+    "speaker": "A",
+    "search": "twin stars, night sky"
+   },
+   {
+    "narration": "Pregunta dos: ¿a qué hora de la noche conviene salir a buscarlas?",
+    "image": "A cutaway model of the night sky on the quiz desk: a small glowing sun and a small glowing moon orbit a dark glass dome dotted with stars, with faint meteor streaks crossing it.",
+    "motion": "The sun and moon drift along their orbit while the starry dome slowly rotates and the camera pushes in gently.",
+    "host": false,
+    "speaker": "B",
+    "search": "star dome, moon"
+   },
+   {
+    "narration": "Salgo tempranito, justo cuando termino la cena, con el café en la mano.",
+    "image": "The blocky scientist in the white and orange astronaut suit sits back in a chair with a dinner plate and a coffee mug, looking at a round wall clock with a bare face and no numbers.",
+    "motion": "He leans back with his plate and mug, glances at the bare clock and shrugs, and the camera dollies out slowly.",
+    "host": true,
+    "speaker": "A",
+    "search": "coffee mug, dinner plate"
+   },
+   {
+    "narration": "De madrugada, keloke. Después de medianoche Géminis sube alto y se ven más.",
+    "image": "The blocky co-host in the white and orange astronaut suit stands under a domed ceiling where a glowing outline of twin stars shines high overhead, pointing straight up.",
+    "motion": "She points up at the glowing twin stars overhead as the camera tilts slowly upward past her shoulder.",
+    "host": true,
+    "speaker": "B",
+    "search": "night sky, stars"
+   },
+   {
+    "narration": "Última y la más dura: ¿qué deja esas rocas, un cometa o un asteroide?",
+    "image": "The blocky scientist in the white and orange astronaut suit holds a grey blocky rock in one block hand and a glowing icy comet with a tail in the other, both raised at chest height.",
+    "motion": "He holds up the rock in one hand and the glowing comet in the other, and the camera slowly pushes in on both props.",
+    "host": true,
+    "speaker": "A",
+    "search": "rock, comet"
+   },
+   {
+    "narration": "Todo el mundo dice cometa, y yo también lo diría, diablo.",
+    "image": "The blocky co-host in the white and orange astronaut suit taps a chalk drawing of a round comet with a long tail on the chalkboard, shrugging at the same time.",
+    "motion": "She taps the chalk comet with its long tail and shrugs, while the camera pans gently left along the board.",
+    "host": true,
+    "speaker": "B",
+    "search": "comet, chalkboard"
+   },
+   {
+    "narration": "Un asteroide, brutal: Faetón. Casi todas las demás lluvias vienen de cometas.",
+    "image": "A chunky blocky asteroid prop floats above the quiz desk, shedding a thin drifting trail of glowing dust, a blank chalkboard behind it.",
+    "motion": "The asteroid turns slowly and its dust trail drifts behind it while the camera orbits gently around it.",
+    "host": false,
+    "speaker": "A",
+    "search": "asteroid, space rock"
+   },
+   {
+    "narration": "Perdiste la apuesta, pero ganas el cielo: esta semana, de madrugada, busca a los gemelos.",
+    "image": "Both blocky hosts in white and orange astronaut suits stand on the quiz set; the co-host throws her block hands up laughing while the scientist points at two glowing twin stars above the desk.",
+    "motion": "Both hosts react big, the co-host throwing her block hands up and the scientist pointing at the glowing twins, as the camera slowly pulls back.",
+    "host": true,
+    "speaker": "A",
+    "search": "meteor shower, night sky"
+   }
+  ],
+  "outfit": "space",
+  "music": "playful marimba and warm synth bass, game-show energy, mid tempo, light shaker and soft claps",
+  "description": "Tres preguntas rápidas sobre las Gemínidas y una sorpresa final que casi nadie espera. Nivel de secundaria: si aciertas las tres, te gradúas de cazador de meteoros.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "Gemínidas",
+   "lluvia de meteoros",
+   "Faetón",
+   "constelación de Géminis",
+   "astronomía"
+  ],
+  "sources": [
+   "Geminids",
+   "3200 Phaethon",
+   "Gemini (constellation)"
+  ],
+  "narration": "Tres preguntas sobre las Gemínidas, y la última casi nadie la acierta, ni de suerte. Suéltalas ya, que esta semana es cuando revientan en el cielo. Pregunta uno: ¿en qué constelación está el radiante de esta lluvia de estrellas? Voy a decir Escorpio, que suena más dramático y me gusta arriesgar. Géminis, mano. Los meteoros salen cerca de Cástor y Pólux, los gemelos del cielo. Pregunta dos: ¿a qué hora de la noche conviene salir a buscarlas? Salgo tempranito, justo cuando termino la cena, con el café en la mano. De madrugada, keloke. Después de medianoche Géminis sube alto y se ven más. Última y la más dura: ¿qué deja esas rocas, un cometa o un asteroide? Todo el mundo dice cometa, y yo también lo diría, diablo. Un asteroide, brutal: Faetón. Casi todas las demás lluvias vienen de cometas. Perdiste la apuesta, pero ganas el cielo: esta semana, de madrugada, busca a los gemelos.",
+  "scenes": [
+   {
+    "prompt": "Quiz-show studio with a glowing starry backdrop; a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holds up three block fingers beside a blank chalkboard.",
+    "search": "night sky, chalkboard",
+    "motion": "He raises three block fingers one at a time toward the lens, then lowers them slowly as the camera pushes in.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "The same quiz set; a blocky 3D game-avatar woman with a square head, dark curly hair in a bun, warm brown skin, a friendly grin and block hands, wearing the same plain white and orange astronaut suit, leans on the desk pointing at a spinning night-sky model with tiny glowing meteors.",
+    "search": "meteor shower, telescope",
+    "motion": "She taps the spinning sky model and it throws tiny glowing streaks across the desk while the camera pans gently right.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "The blocky scientist in the white and orange astronaut suit stands at a blank chalkboard, drawing a curved arc of dotted glowing stars with a piece of chalk.",
+    "search": "constellation, star map",
+    "motion": "He draws a curved dotted arc of stars on the blank chalkboard, then steps aside as the camera slowly dollies in.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "The blocky co-host in the white and orange astronaut suit holds a small toy scorpion on the quiz desk, shrugging with a playful smirk, the chalkboard still blank behind her.",
+    "search": "scorpion, desk",
+    "motion": "She picks up the toy scorpion, turns it in her block hand and shrugs with a smirk while the camera eases in.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "The blocky scientist in the white and orange astronaut suit lifts two glowing star orbs above the quiz desk, the chalkboard behind showing a simple outline of two twin star shapes.",
+    "search": "twin stars, night sky",
+    "motion": "He lifts two glowing star orbs that float apart above the desk, and the camera cranes up to keep both in frame.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "A cutaway model of the night sky on the quiz desk: a small glowing sun and a small glowing moon orbit a dark glass dome dotted with stars, with faint meteor streaks crossing it.",
+    "search": "star dome, moon",
+    "motion": "The sun and moon drift along their orbit while the starry dome slowly rotates and the camera pushes in gently.",
+    "host": false,
+    "speaker": "B"
+   },
+   {
+    "prompt": "The blocky scientist in the white and orange astronaut suit sits back in a chair with a dinner plate and a coffee mug, looking at a round wall clock with a bare face and no numbers.",
+    "search": "coffee mug, dinner plate",
+    "motion": "He leans back with his plate and mug, glances at the bare clock and shrugs, and the camera dollies out slowly.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "The blocky co-host in the white and orange astronaut suit stands under a domed ceiling where a glowing outline of twin stars shines high overhead, pointing straight up.",
+    "search": "night sky, stars",
+    "motion": "She points up at the glowing twin stars overhead as the camera tilts slowly upward past her shoulder.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "The blocky scientist in the white and orange astronaut suit holds a grey blocky rock in one block hand and a glowing icy comet with a tail in the other, both raised at chest height.",
+    "search": "rock, comet",
+    "motion": "He holds up the rock in one hand and the glowing comet in the other, and the camera slowly pushes in on both props.",
+    "host": true,
+    "speaker": "A"
+   },
+   {
+    "prompt": "The blocky co-host in the white and orange astronaut suit taps a chalk drawing of a round comet with a long tail on the chalkboard, shrugging at the same time.",
+    "search": "comet, chalkboard",
+    "motion": "She taps the chalk comet with its long tail and shrugs, while the camera pans gently left along the board.",
+    "host": true,
+    "speaker": "B"
+   },
+   {
+    "prompt": "A chunky blocky asteroid prop floats above the quiz desk, shedding a thin drifting trail of glowing dust, a blank chalkboard behind it.",
+    "search": "asteroid, space rock",
+    "motion": "The asteroid turns slowly and its dust trail drifts behind it while the camera orbits gently around it.",
+    "host": false,
+    "speaker": "A"
+   },
+   {
+    "prompt": "Both blocky hosts in white and orange astronaut suits stand on the quiz set; the co-host throws her block hands up laughing while the scientist points at two glowing twin stars above the desk.",
+    "search": "meteor shower, night sky",
+    "motion": "Both hosts react big, the co-host throwing her block hands up and the scientist pointing at the glowing twins, as the camera slowly pulls back.",
+    "host": true,
+    "speaker": "A"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Tres preguntas sobre las Gemínidas, y la última casi nadie la acierta, ni de suerte."
+   ],
+   [
+    "B",
+    "Suéltalas ya, que esta semana es cuando revientan en el cielo."
+   ],
+   [
+    "A",
+    "Pregunta uno: ¿en qué constelación está el radiante de esta lluvia de estrellas?"
+   ],
+   [
+    "B",
+    "Voy a decir Escorpio, que suena más dramático y me gusta arriesgar."
+   ],
+   [
+    "A",
+    "Géminis, mano. Los meteoros salen cerca de Cástor y Pólux, los gemelos del cielo."
+   ],
+   [
+    "B",
+    "Pregunta dos: ¿a qué hora de la noche conviene salir a buscarlas?"
+   ],
+   [
+    "A",
+    "Salgo tempranito, justo cuando termino la cena, con el café en la mano."
+   ],
+   [
+    "B",
+    "De madrugada, keloke. Después de medianoche Géminis sube alto y se ven más."
+   ],
+   [
+    "A",
+    "Última y la más dura: ¿qué deja esas rocas, un cometa o un asteroide?"
+   ],
+   [
+    "B",
+    "Todo el mundo dice cometa, y yo también lo diría, diablo."
+   ],
+   [
+    "A",
+    "Un asteroide, brutal: Faetón. Casi todas las demás lluvias vienen de cometas."
+   ],
+   [
+    "A",
+    "Perdiste la apuesta, pero ganas el cielo: esta semana, de madrugada, busca a los gemelos."
+   ]
+  ],
+  "weights": [
+   15,
+   11,
+   13,
+   12,
+   14,
+   12,
+   13,
+   13,
+   14,
+   11,
+   12,
+   15
+  ],
+  "shape": "reveal",
+  "virality": {
+   "score": 81,
+   "parts": {
+    "hook": 18,
+    "tension": 16,
+    "payoff": 12,
+    "broad_appeal": 13,
+    "pacing": 9,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Hook is a bit bland; start with a punchy challenge like “¿Puedes adivinar de dónde vienen las Gemínidas?” to grab attention instantly."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
