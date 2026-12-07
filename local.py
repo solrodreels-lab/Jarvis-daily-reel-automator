@@ -15,7 +15,17 @@ _ES = os.getenv("LANGUAGE", "en").lower().startswith("es")
 WRITER = os.getenv("LOCAL_WRITER_ES" if _ES else "LOCAL_WRITER", "gemma4:12b" if _ES else "gpt-oss:20b")
 CHECKER = os.getenv("LOCAL_CHECKER_ES" if _ES else "LOCAL_CHECKER", "gpt-oss:20b" if _ES else "gemma4:12b")
 NUM_CTX = int(os.getenv("LOCAL_NUM_CTX", "16384"))
+# Writer A/B test (2026-12-06): script drafts take turns between these writers (only the ones installed), and the
+# best-scoring draft wins. Mistral Small 3.2 24B is the challenger for both languages.
+WRITERS = [m.strip() for m in os.getenv("LOCAL_WRITERS_ES" if _ES else "LOCAL_WRITERS",
+                                        f"{WRITER},mistral-small3.2:24b").split(",") if m.strip()]
+ACTIVE = {"writer": None}   # set by main.write_and_score for each draft
 _state = {}
+
+
+def writers():
+    """The A/B writers that are installed (the default writer always first)."""
+    return [m for m in WRITERS if has(m)] or [WRITER]
 
 
 def available():
@@ -40,7 +50,7 @@ def has(model):
 
 def chat(messages, model=None, temperature=0.8, max_tokens=8000, json_mode=True, schema=None):
     """Yield the reply text once (or nothing on failure)."""
-    model = model or WRITER
+    model = model or ACTIVE["writer"] or WRITER
     if not has(model):
         return
     body = {"model": model, "messages": messages, "stream": False, "keep_alive": "10m",

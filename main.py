@@ -1011,7 +1011,11 @@ def score_script(data):
     script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
     user = f"TITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
     prompt = JUDGE_PROMPT.format(recent="; ".join(recent_titles()) or "none yet")
-    res = call_llm(prompt, user, _valid_score, attempts=1)
+    active, local.ACTIVE["writer"] = local.ACTIVE["writer"], None   # one fixed judge, so the A/B is fair
+    try:
+        res = call_llm(prompt, user, _valid_score, attempts=1)
+    finally:
+        local.ACTIVE["writer"] = active
     if res:
         return {k: res[k] for k in ("score", "parts", "flags", "tip")}
     return None
@@ -1099,6 +1103,9 @@ def write_and_score(topic):
         print("  using lessons from the channel's real analytics")
     playbook = weekly_playbook()
     for attempt in range(1, SCRIPT_TRIES + 1):
+        if local.available():   # A/B: drafts take turns between the installed local writers
+            ws = local.writers()
+            local.ACTIVE["writer"] = ws[(attempt - 1) % len(ws)]
         user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
         if playbook:
             user += "\nCHANNEL PLAYBOOK (copy what works, avoid what doesn't):\n" + playbook
@@ -1142,7 +1149,8 @@ def write_and_score(topic):
                 v["score"] = max(0, v["score"] - PENALTIES["inaccurate"])
             v["flags"] = sorted(set(v["flags"]) | {"inaccurate"})
         sc = res["virality"]["score"]
-        print(f"  script {attempt}: virality {sc if sc is not None else '?'}/100  "
+        res["writer"] = local.ACTIVE["writer"] or "online"
+        print(f"  script {attempt} [{res['writer']}]: virality {sc if sc is not None else '?'}/100  "
               f"facts {'VERIFIED' if verified else (str(len(errors)) + ' flagged' if errors else 'not verified')}  {res['title']}")
         for e in res["fact_errors"]:
             print(f"    wrong: {e.get('claim')} -> {e.get('fix')}")
