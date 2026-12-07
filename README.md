@@ -60,3 +60,24 @@ With `VIDEO_ENGINE=wan`, each scene's still image is animated into a short clip 
 - A background poster posts every slot at its exact time from a separate copy of the repo. Once a video is posted (YouTube took it or Buffer accepted it) it is deleted from the PC; a video that went out nowhere stays in the queue for the next slot. Only animated videos are posted: if a slot's video isn't finished, the poster waits and posts it late. A slot is never skipped: if a render failed, that slot gets the quick still-image version.
 - Every post (PC or backup) is written to `pc_slots.txt` first, so a slot never posts twice. `pc-post.yml` and the GitHub-hosted Daily Reel runs remain backups for days the PC job doesn't run.
 - On the PC, `G:\Jarvis Wan2.2\autostart\Jarvis Night Mode.bat` gets everything ready for the night.
+
+## Free upgrades (2026-12-07)
+All local and free; each one switches itself off (old behaviour) when its tools aren't installed.
+Install once inside Ubuntu on the PC: `bash tools/setup_extras.sh` (own venv at `~/jarvis-extras`).
+- **Chatterbox voices** (`chatterbox_voice.py`, MIT): Spanish lines cloned from `voice/pr.wav` and `dr.wav`,
+  with the Latin-American Spanish finetune when present. `CHATTERBOX_LANGS` (default `es`; English keeps the
+  KittenTTS presets). VoiceStudio stays as the fallback; one engine per video.
+- **Audio check** (`voice_engine.py` + `speechcheck.py`, Whisper): every line is transcribed; a line that doesn't
+  match the script (`LINE_MATCH_MIN` 0.6) is said again once and the better take kept. Still-unclear lines are
+  listed in the morning summary.
+- **Word-timed captions** (`captions.py`): the script's words, timed by Whisper on the final voice track; the word
+  being said pops in the speaker's colour (A gold, B aqua). Font: Archivo Black (OFL, `assets/fonts`).
+- **Quiz graphics** (`quiz_cards.py`): the writer tags lines with `card` ("Q: ...", "A: ...", "X: ...", "S: ...");
+  question cards, a 3-2-1 before each answer, green answer reveal, red wrong-guess stamp, score chip.
+  `QUIZ_CARDS=0` turns them off.
+- **Final quality check** (`fftools.py`): size, length (60-70 s), audio present, loudness, silent gaps. A broken
+  file fails the render (second try / reserve covers the slot); small issues go in the summary.
+- **Weekly trend study** (`tools/trend_study.py`, yt-dlp + Whisper): Sunday night, the opening lines of the week's
+  most-viewed niche Shorts go to `insights/trend_hooks.md` and into the writers' playbook. Study only: audio is
+  deleted after transcription, nothing is reposted, writers copy the pattern, never the words.
+- Paid tools (Higgsfield/Kling/Seedance) are deliberately NOT wired in: last resort only, by the owner's call.

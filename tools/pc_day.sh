@@ -150,6 +150,17 @@ if curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
   timeout 2700 "$PY" tools/make_characters.py check < /dev/null || echo "::warning::character step stopped"
 fi
 
+# Sunday night (Monday's videos): study the opening lines of the week's most-viewed niche Shorts
+# (tools/trend_study.py: yt-dlp + Whisper, study only, nothing reposted) before tonight's scripts are written.
+if [ "$(date -d "$DAY" +%u)" = 1 ] && [ -x "${EXTRAS_PY:-$HOME/jarvis-extras/bin/python}" ]; then
+  log "Weekly trend study (top niche Shorts' opening lines)"
+  curl -sf -X POST http://127.0.0.1:8188/free -H 'Content-Type: application/json' \
+    -d '{"unload_models":true,"free_memory":true}' > /dev/null 2>&1 || true
+  if timeout 1500 "$PY" tools/trend_study.py < /dev/null && [ -n "$(git status --porcelain insights/trend_hooks.md)" ]; then
+    git add insights/trend_hooks.md && git commit -qm "Weekly trend study $DAY" && push_retry || echo "::warning::could not push the trend study"
+  fi
+fi
+
 # Local AI (Ollama on F:): write and fact-check all of tonight's scripts first, while the GPU
 # is free, then unload the models so ComfyUI/Wan gets the whole card.
 ensure_ollama() {

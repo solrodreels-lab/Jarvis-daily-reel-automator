@@ -78,6 +78,10 @@ def video_ready(lang, style, slot, data):
     body = data.get("title", "") + f"  [{label}]"
     if v.get("tip"):
         body += f"\nWeakest spot: {v['tip']}"
+    if data.get("_voice"):
+        body += f"\nVoices: {data['_voice']}"
+    if data.get("_notes"):
+        body += "\nNotes: " + "; ".join(data["_notes"])
     send(head, body, tags=score_tag(score))
 
 
