@@ -639,13 +639,15 @@ if LANG in LANG_RULES:
 STORY_HEAD = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: TRUE-STORY episodes of the series
 "{SERIES}". Each episode tells ONE real, well-documented story of a person who beat a casino, a game show, a lottery or
 a company's system with a clever trick, a loophole or pure skill - and what happened next. The two hosts tell it like
-friends sharing a crazy story: host A tells it, co-host B asks exactly what the viewer is thinking ("wait, on purpose?",
-"so how did nobody notice?") and reacts.
+friends sharing a crazy story: host A tells most of it, co-host B asks exactly what the viewer is thinking ("wait, on
+purpose?", "so how did nobody notice?"), reacts, and tells parts of it too. B speaks in at least 5 of the 12 segments;
+A speaks in the rest. Every segment has "speaker".
 Return ONLY valid JSON, no markdown fences:
 {
   "title": "the hook as one plain sentence, under 60 characters",
   "segments": [
     {
+      "speaker": "A or B",
       "narration": "1-2 spoken sentences, 10-16 words, conversational, no emojis",
       "image": "one concrete cartoon scene that shows exactly what this narration says",
       "motion": "the ANIMATION for this shot, in English, about 25 words: what the characters DO with clear, smooth action, plus one calm camera move",
