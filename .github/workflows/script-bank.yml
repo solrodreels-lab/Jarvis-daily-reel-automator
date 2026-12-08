@@ -43,6 +43,8 @@ jobs:
           for lang in es en; do
             for style in cartoon blocky; do
               LANGUAGE=$lang VIDEO_STYLE=$style python tools/bank_scripts.py || echo "::warning::bank $lang $style had an error"
+              # story episodes (half the days): a smaller bank, to spare the free AI quotas
+              LANGUAGE=$lang VIDEO_STYLE=$style EPISODE_FORMAT=story BANK_TARGET=2 python tools/bank_scripts.py || echo "::warning::bank $lang $style story had an error"
             done
           done
       - name: Save the bank

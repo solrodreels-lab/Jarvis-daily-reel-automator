@@ -2,7 +2,7 @@
 
 Writes N scripts (with their virality scores) for the first topics of the topic draft
 (or this month's list) to preview/<lang>_<style>_<n>.json and prints a summary.
-Usage: LANGUAGE=en DUO=1 VIDEO_STYLE=cartoon python tools/preview_scripts.py 2
+Usage: LANGUAGE=en DUO=1 VIDEO_STYLE=cartoon [EPISODE_FORMAT=story] python tools/preview_scripts.py 2
 """
 import json
 import os
@@ -18,6 +18,8 @@ _, items = trending.read(trending.NEXT)
 if not items:
     _, items = trending.read(trending.TRENDING)
 topics = [t for t in items if trending.safe(t)] or main.load_topics()
+if main.FORMAT == "story":   # EPISODE_FORMAT=story previews the true-story episodes from stories*.txt
+    topics = main.load_story_topics()
 offset = 0 if main.STYLE == "cartoon" else n
 out = Path("preview")
 out.mkdir(exist_ok=True)
@@ -36,4 +38,4 @@ for i, topic in enumerate(topics[offset:offset + n], 1):
     for who, line in d["lines"]:
         print(f"  {who}: {line}")
     print("DESCRIPTION:\n" + d["description"])
-    (out / f"{main.LANG}_{main.STYLE}_{i}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"{main.LANG}_{main.STYLE}_{main.FORMAT}_{i}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -3,7 +3,7 @@
 For one language and style (LANGUAGE, VIDEO_STYLE env), writes, scores and fact-checks scripts
 until script_bank/<lang>_<style>/ holds BANK_TARGET of them, or the AI services run out.
 The 1 AM render takes from the bank first (main.take_from_bank), so a night with every free
-quota gone still has scripts. Usage: LANGUAGE=es VIDEO_STYLE=blocky DUO=1 python tools/bank_scripts.py
+quota gone still has scripts. Usage: LANGUAGE=es VIDEO_STYLE=blocky DUO=1 [EPISODE_FORMAT=story] python tools/bank_scripts.py
 """
 import json
 import os
@@ -32,10 +32,15 @@ while have < TARGET and made < MAX_NEW:
         print("every AI service is out of quota for now - the next run will continue")
         break
     try:
+        if main.FORMAT == "story":
+            raise RuntimeError("story episodes use stories.txt")
         trending.ensure_fresh(main.load_topics(), main.load_history(), main.gemini_models(), main.DEFAULT_GROQ_MODELS)
     except Exception as e:  # noqa: BLE001
         print(f"topic refresh skipped: {e}")
-    topics = trending.pick(1, main.load_topics(), main.load_history())
+    if main.FORMAT == "story":
+        topics = main.pick_story_topics(1)
+    else:
+        topics = trending.pick(1, main.load_topics(), main.load_history())
     if not topics:
         print("no unused topic left")
         break

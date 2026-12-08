@@ -140,6 +140,14 @@ STYLE = os.getenv("VIDEO_STYLE", "cartoon").strip().lower()
 if STYLE not in STYLES:
     STYLE = "cartoon"
 IMAGE_STYLE = STYLES[STYLE]["image"]
+
+# Owner's call 2026-12-08: half the videos are TRUE-STORY episodes of a numbered series (people who beat a casino,
+# a game show, a lottery or a company's system), modeled on a viral casino-cheat explainer Short; the other half stay
+# question-hook quizzes. tools/pc_day.sh picks the format per day (EPISODE_FORMAT). Reserve videos stay quizzes.
+FORMAT = os.getenv("EPISODE_FORMAT", "quiz").strip().lower()
+if FORMAT not in ("quiz", "story") or os.getenv("RESERVE", "0") == "1":
+    FORMAT = "quiz"
+SERIES = {"en": "Beat the System", "es": "Ganándole al sistema"}
 AI_STATE = {"fail": 0}
 
 VOICES_BY_LANG = {
@@ -230,8 +238,9 @@ def load_history():
 BANK_DIR = Path("script_bank")
 
 
-def bank_dir(lang=None, style=None):
-    return BANK_DIR / f"{lang or LANG}_{style or STYLE}"
+def bank_dir(lang=None, style=None, fmt=None):
+    fmt = fmt or FORMAT
+    return BANK_DIR / (f"{lang or LANG}_{style or STYLE}" + ("_story" if fmt == "story" else ""))
 
 
 def bank_topics():
@@ -257,7 +266,8 @@ def take_from_bank():
             f.unlink(missing_ok=True)
             continue
         f.unlink(missing_ok=True)
-        if item.get("topic") in posted or not (item.get("data") or {}).get("verified"):
+        if item.get("topic") in posted or not (item.get("data") or {}).get("verified") \
+                or (item.get("data") or {}).get("format", "quiz") != FORMAT:
             continue
         print(f"  using a banked script (written {item.get('written', '?')}): {item['data'].get('title')}")
         return item["topic"], item["data"]
@@ -383,7 +393,29 @@ def record_topics(topics):
             f.write(t + "\n")
 
 
+def load_story_topics():
+    """stories.txt / stories_es.txt: one real, well-documented "beat the system" story per line, used in order."""
+    f = Path(f"stories{SUFFIX}.txt")
+    if not f.exists():
+        return []
+    return [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+
+
+def pick_story_topics(n=1, skip=()):
+    used = load_history() | set(skip)
+    return [t for t in load_story_topics() if t not in used][:n]
+
+
 def pick_topics(n=4):
+    global FORMAT
+    if FORMAT == "story":
+        picked = pick_story_topics(n)
+        if len(picked) == n:
+            return picked
+        FORMAT = "quiz"
+        print(f"  the story list (stories{SUFFIX}.txt) is used up - this slot is a quiz instead")
+        notify.send(f"{LANG.upper()}: story list used up",
+                    f"Add new true stories to stories{SUFFIX}.txt. Story slots are quizzes until then.", tags="warning")
     lines = load_topics()
     used = load_history()
     if RESERVE:
@@ -603,6 +635,79 @@ Keep every "image", "motion", "music" and "search" field in ENGLISH.
 if LANG in LANG_RULES:
     SINGLE_PROMPT += LANG_RULES[LANG]
     STORY_4PART_PROMPT += LANG_RULES[LANG]
+
+STORY_HEAD = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: TRUE-STORY episodes of the series
+"{SERIES}". Each episode tells ONE real, well-documented story of a person who beat a casino, a game show, a lottery or
+a company's system with a clever trick, a loophole or pure skill - and what happened next. The two hosts tell it like
+friends sharing a crazy story: host A tells it, co-host B asks exactly what the viewer is thinking ("wait, on purpose?",
+"so how did nobody notice?") and reacts.
+Return ONLY valid JSON, no markdown fences:
+{
+  "title": "the hook as one plain sentence, under 60 characters",
+  "segments": [
+    {
+      "narration": "1-2 spoken sentences, 10-16 words, conversational, no emojis",
+      "image": "one concrete cartoon scene that shows exactly what this narration says",
+      "motion": "the ANIMATION for this shot, in English, about 25 words: what the characters DO with clear, smooth action, plus one calm camera move",
+      "host": false,
+      "search": "1 to 2 simple concrete nouns for a stock footage fallback"
+    }
+  ],
+  "outfit": "one wardrobe name",
+  "music": "background score in English, about 15 words: genre, mood, tempo and 2-3 instruments, sly heist-movie energy",
+  "description": "2 sentences: the setup and the question it raises. Do not give away how it ends.",
+  "tags": ["3 to 5 specific tags about THIS story (the person, the game, the place), never generic words like story, facts, shorts, viral"],
+  "sources": ["1 to 3 exact ENGLISH Wikipedia article titles about this story"]
+}
+Rules:
+- Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
+- HOOK: segment 1 is the strangest true fact of the story in one line - a paradox that makes no sense yet (example
+  style: "He lost ten dollars at roulette hundreds of times... on purpose."). No greeting, no "did you know", no
+  "today we...", no topic announcement.
+- STORY ARC: segments 2-4 the setup (who, where, and the one rule of the game in simple words); 5-8 the trick,
+  step by step so anyone gets it (B asks the obvious question, A answers); 9-11 the twist (how it paid off, or how
+  they got caught); 12 the payoff: how it ended (caught, banned, rich, the rule changed) in one punchy line. The
+  video ends there.
+- Explain it like to a friend: one idea per line, simple words. Use only well-documented details (the game, the
+  place, the decade, the bet size if it's well known). Never invent a quote, a dollar amount, a year or a name.
+- It's a story about a clever trick, NOT a how-to: never tell the viewer to gamble, bet or try it, no betting tips,
+  no casino, app or brand promotion. If what they did was illegal, say plainly that they were caught or what it cost.
+- ENDING: no goodbye, no recap, no "follow/like/subscribe", no question to the comments.
+- TITLE: the hook as one plain sentence (example style: "He Lost $10 at Roulette Hundreds of Times on Purpose").
+  No filler words like terrifying, bizarre, secret, weird, strange, surprising, hidden, shocking, mind-blowing. No ALL
+  CAPS, no emojis. Do NOT add the series name or an episode number - they are added automatically.
+- VISUALS (explainer-cartoon look): show the STORY, not a studio. Most shots show the story's scenes: the casino
+  floor, the table seen from above, chips, cards, the wheel, the slot machine, the game-show board, the people
+  involved. Use a close-up of the key object at the moment the trick happens and a top-down view of the table when
+  explaining a rule. Set "host" to true ONLY for segment 1, the last segment and 1-2 reaction shots in between.
+- The story's real people appear as ORIGINAL cartoon characters, never a real person's likeness: give each one a
+  short fixed look (for example "a clean-shaven gambler with short brown hair in a teal suit and red tie") and repeat
+  exactly those words in every shot they are in. Never give them a beard, glasses or gold hoop earrings, so nobody
+  mistakes them for the hosts. In host shots, only the hosts are on screen.
+- Outfit: "detective" for these stories, unless the story clearly happens somewhere another outfit fits better.
+- Never any written words, numbers, logos or brand names in the pictures. Calm pacing: no flashing, no rapid cuts.
+"""
+
+STORY_PROMPT = (STORY_HEAD.replace("{VISUALS}", STYLES[STYLE]["visuals"]).replace("{SERIES}", SERIES.get(LANG, SERIES["en"]))
+                + re.sub(r'- Set "host" to true when the host is on screen.*?\n', '- "host" follows the episode rule above.\n',
+                         IMAGE_RULES.replace("big reaction to the answer", "big reaction to how it ended"))
+                + ACCURACY_RULE)
+if DUO:
+    STORY_PROMPT += re.sub(r"Only these two\s+people ever appear on screen: no extra students, crowds or other characters\.",
+                           "The story's people appear only in story shots, never next to the hosts.",
+                           DUO_RULES.get(LANG, DUO_RULES["en"]))
+    if LANG == "es":
+        STORY_PROMPT += """
+LANGUAGE: Write "title", every "narration" line, "description" and "tags" in Spanish with correct accents.
+Keep every "image", "motion", "music" and "search" field in ENGLISH.
+"""
+elif LANG in LANG_RULES:
+    STORY_PROMPT += LANG_RULES[LANG]
+
+
+def writer_prompt():
+    return STORY_PROMPT if FORMAT == "story" else SINGLE_PROMPT
+
 
 PART_GOALS = [
     "Part 1: hook and the strange discovery or setup. End with a cliffhanger line: Part 2 is on my page.",
@@ -1016,6 +1121,29 @@ Return ONLY JSON:
   "flags": [], "tip": "one short sentence: the single weakest spot and how to fix it"}}"""
 
 
+STORY_JUDGE_PROMPT = """You are a strict YouTube Shorts editor. You grade one script for a channel whose premise is:
+two Caribbean scientists tell one true "beat the system" story per video (a person who beat a casino, a game show, a
+lottery or a company with a clever trick). Judge how likely the video is to keep a random Shorts viewer watching to the
+end and to be shared, compared with the best storytelling explainer Shorts. Most scripts deserve 40-70; only
+exceptional ones earn 85+.
+
+Score each part (integers, never above the maximum):
+- hook (0-25): is line 1 a true paradox that makes a random viewer NEED to know how, within 2 seconds?
+- tension (0-20): does every line raise a question the next one answers, with a twist before the end?
+- payoff (0-15): does the ending land cleanly (caught, banned, rich, the rule changed)?
+- broad_appeal (0-15): can someone who never played the game follow it with no background?
+- pacing (0-10): does every line move the story, with no filler or repetition?
+- title (0-10): is the title specific, honest and click-worthy without clickbait words?
+- originality (0-5): does it feel different from these recent videos on the channel: {recent}
+
+List any of these flags that apply (else an empty list): health_or_money_advice (includes any gambling tip or
+encouragement to bet), shock_bait, generic_template, inaccurate, spoken_cta.
+
+Return ONLY JSON:
+{{"hook": 0, "tension": 0, "payoff": 0, "broad_appeal": 0, "pacing": 0, "title": 0, "originality": 0,
+  "flags": [], "tip": "one short sentence: the single weakest spot and how to fix it"}}"""
+
+
 def recent_titles(k=15):
     titles = []
     try:
@@ -1047,7 +1175,7 @@ def score_script(data):
     """{"score": 0-100, "parts": {...}, "flags": [...], "tip": "..."} or None if no AI answered."""
     script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
     user = f"TITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
-    prompt = JUDGE_PROMPT.format(recent="; ".join(recent_titles()) or "none yet")
+    prompt = (STORY_JUDGE_PROMPT if FORMAT == "story" else JUDGE_PROMPT).format(recent="; ".join(recent_titles()) or "none yet")
     active, local.ACTIVE["writer"] = local.ACTIVE["writer"], None   # one fixed judge, so the A/B is fair
     try:
         res = call_llm(prompt, user, _valid_score, attempts=1)
@@ -1112,13 +1240,19 @@ def fix_facts(d, errors):
     if segs:
         keep["segments"] = segs
     fixes = "\n".join(f"- WRONG: {e.get('claim')}\n  TRUE: {e.get('fix')}" for e in errors)
-    msg = (f"A fact-checker found these mistakes in your quiz script:\n{fixes}\n\n"
+    if FORMAT == "story":
+        msg = (f"A fact-checker found these mistakes in your story script:\n{fixes}\n\n"
+               "Fix ONLY the lines with mistakes so every detail matches the documented story. If a detail can't be "
+               "confirmed, say it in general words or drop it. Keep everything else the same: 12 segments, same speakers, "
+               "150-165 words in total. Return the full JSON.\n\n" + json.dumps(keep, ensure_ascii=False))
+    else:
+      msg = (f"A fact-checker found these mistakes in your quiz script:\n{fixes}\n\n"
            "Fix ONLY the lines with mistakes so every question has one clearly correct answer that the script states "
            "correctly. If a question can't be made clearly correct, replace it with a different easy school question on "
            "the same topic. Keep everything else the same: 12 segments, same speakers, 150-165 words in total. Avoid exact "
            "numbers that change over time (moon counts, records). Return the full JSON.\n\n"
            + json.dumps(keep, ensure_ascii=False))
-    for text in local.chat([{"role": "system", "content": SINGLE_PROMPT}, {"role": "user", "content": msg}],
+    for text in local.chat([{"role": "system", "content": writer_prompt()}, {"role": "user", "content": msg}],
                            temperature=0.4, schema=SCRIPT_SCHEMA):
         try:
             new = parse_json_response(text)
@@ -1132,7 +1266,7 @@ def write_and_score(topic):
     """Write up to SCRIPT_TRIES scripts for a topic and keep the best-scoring one."""
     """Every script is fact-checked first: a script with wrong facts never wins over an
     accurate one, whatever its score (YouTube won't pay for AI that misleads people)."""
-    shape = pick_shape()
+    shape = pick_shape() if FORMAT == "quiz" else "story"
     best, notes = None, ""
     rank = lambda d: (d["_accurate"], d["virality"]["score"] or 0)
     lessons = channel_lessons()
@@ -1143,16 +1277,19 @@ def write_and_score(topic):
         if local.available():   # A/B: drafts take turns between the installed local writers
             ws = local.writers()
             local.ACTIVE["writer"] = ws[(attempt - 1) % len(ws)]
-        user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
-        if playbook:
+        if FORMAT == "story":
+            user = f"The true story: {topic}" + notes
+        else:
+            user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
+        if playbook and FORMAT == "quiz":   # the weekly playbook is built from quiz-niche trends
             user += "\nCHANNEL PLAYBOOK (copy what works, avoid what doesn't):\n" + playbook
         if lessons:
             user += ("\nWhat the channel's real analytics show so far (use as guidance, never mention it, "
                      "never break the rules above for it):\n" + lessons)
-        res = call_llm(SINGLE_PROMPT, user, valid_single)
+        res = call_llm(writer_prompt(), user, valid_single)
         if not res:
             continue
-        res["shape"], res["_topic"] = shape, topic
+        res["shape"], res["_topic"], res["format"] = shape, topic, FORMAT
         res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
         early = res["virality"]["score"]
         if early is not None and early < DISCARD_BELOW:
@@ -1172,7 +1309,7 @@ def write_and_score(topic):
                 fixed = None
             if not fixed:
                 break
-            fixed["shape"], fixed["_topic"] = shape, topic
+            fixed["shape"], fixed["_topic"], fixed["format"] = shape, topic, FORMAT
             res, repaired = fixed, True
             verified, errors = fact_check(res, topic)
             print(f"  fixed the flagged facts -> {'VERIFIED' if verified else str(len(errors)) + ' still flagged'}")
@@ -1206,7 +1343,32 @@ def write_and_score(topic):
     return best
 
 
+def _story_episode_number():
+    """Next episode number of the story series: story topics already used + story videos waiting in the queue + 1."""
+    stories = set(load_story_topics())
+    used = set(HISTORY.read_text(encoding="utf-8").splitlines()) if HISTORY.exists() else set()
+    n = len(stories & used)
+    if QUEUE_DIR and Path(QUEUE_DIR).exists():
+        for f in Path(QUEUE_DIR).glob(f"{LANG}_*/*.json"):
+            try:
+                item = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if (item.get("data") or {}).get("format") == "story" and item.get("topic") not in used:
+                n += 1
+    return n + 1
+
+
 def generate_daily_scripts():
+    items = _generate_daily_scripts()
+    for _, data in items:
+        if data.get("format") == "story" and "#" not in str(data.get("title", "")):
+            base = re.sub(r"\s*[|:\-–—]\s*$", "", str(data["title"]).strip())
+            data["title"] = f"{base} | {SERIES.get(LANG, SERIES['en'])} #{_story_episode_number()}"
+    return items
+
+
+def _generate_daily_scripts():
     if MODE != "story" and VIDEOS_PER_RUN == 1:
         banked = take_from_bank()
         if banked:
@@ -1244,6 +1406,8 @@ def generate_daily_scripts():
                 skip = load_history() | set(topics) | set(tried)
                 if RESERVE:
                     alt = [x for x in load_topics() if x not in skip and trending.safe(x)][:1]
+                elif FORMAT == "story":
+                    alt = pick_story_topics(1, skip)
                 else:
                     alt = trending.pick(1, load_topics(), skip)
             except Exception:
@@ -1543,10 +1707,23 @@ def fmt_ass_time(sec: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def build_captions_ass(narration: str, total_dur: float, out_ass: Path):
-    words = narration.split()
-    chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)] or [""]
-    total_chars = sum(max(len(c), 1) for c in chunks)
+def build_captions_ass(narration: str, total_dur: float, out_ass: Path, lines=None, weights=None, big=False):
+    """Burned-in captions. With the per-line voice timings (weights), each caption stays inside its own line's time,
+    so they don't drift. big=True is the story look (copied from the explainer Short the owner picked): bold white
+    words, 3 at a time, thick black outline, in the lower middle of the frame."""
+    if lines and weights and len(lines) == len(weights) and sum(weights) > 0:
+        k = total_dur / float(sum(weights))
+        spans, t = [], 0.0
+        for text, w in zip(lines, weights):
+            spans.append((t, w * k, str(text)))
+            t += w * k
+    else:
+        spans = [(0.0, total_dur, narration)]
+    per = 3 if big else 4
+    style = ("Style: Default,DejaVu Sans,92,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,"
+             "-1,0,0,0,100,100,0,0,1,7,3,2,60,60,620,1\n\n") if big else (
+             "Style: Default,DejaVu Sans,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,"
+             "-1,0,0,0,100,100,0,0,1,5,2,2,80,80,260,1\n\n")
     header = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"
@@ -1556,21 +1733,22 @@ def build_captions_ass(narration: str, total_dur: float, out_ass: Path):
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        "Style: Default,DejaVu Sans,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H80000000,"
-        "-1,0,0,0,100,100,0,0,1,5,2,2,80,80,260,1\n\n"
+        + style +
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
-    lines = [header]
-    t = 0.0
-    for c in chunks:
-        dur = total_dur * (max(len(c), 1) / total_chars)
-        start = fmt_ass_time(t)
-        end = fmt_ass_time(min(t + dur, total_dur))
-        safe_text = c.replace("{", "").replace("}", "").replace("\n", " ")
-        lines.append(f"Dialogue: 0,{start},{end},Default,,0,0,0,,{safe_text}\n")
-        t += dur
-    out_ass.write_text("".join(lines), encoding="utf-8")
+    out = [header]
+    for start, span, text in spans:
+        words = text.split()
+        chunks = [" ".join(words[i:i + per]) for i in range(0, len(words), per)] or [""]
+        total_chars = sum(max(len(c), 1) for c in chunks)
+        t = start
+        for c in chunks:
+            dur = span * (max(len(c), 1) / total_chars)
+            safe_text = c.replace("{", "").replace("}", "").replace("\n", " ")
+            out.append(f"Dialogue: 0,{fmt_ass_time(t)},{fmt_ass_time(min(t + dur, total_dur))},Default,,0,0,0,,{safe_text}\n")
+            t += dur
+    out_ass.write_text("".join(out), encoding="utf-8")
 
 
 def scene_durations(n, total, weights):
@@ -1703,7 +1881,7 @@ def duo_voiceover(data, out_wav):
     return [x * k for x in lengths]
 
 
-def render_video(media, audio, narration, out_mp4, title, weights=None, music=None):
+def render_video(media, audio, narration, out_mp4, title, weights=None, music=None, lines=None, big_captions=False):
     dur = audio_duration(audio)
     total = dur + 0.6
     durs = scene_durations(len(media), total, weights)
@@ -1760,7 +1938,7 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
     sh(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(silent)])
 
     ass_path = WORK / "captions.ass"
-    build_captions_ass(narration, dur, ass_path)
+    build_captions_ass(narration, dur, ass_path, lines=lines, weights=weights, big=big_captions)
     ass_escaped = ass_path.resolve().as_posix().replace(":", "\\:")
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -1891,7 +2069,9 @@ def main():
 
                 print("[3/4] render")
                 video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
-                render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music)
+                render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music,
+                             lines=[ln for _, ln in data.get("lines") or []] or None,
+                             big_captions=data.get("format") == "story")
             except (Exception, SystemExit) as e:
                 print(f"Render failed: {e}")
                 failures.append(f"video {idx}: render failed")

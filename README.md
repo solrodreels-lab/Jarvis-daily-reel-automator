@@ -23,6 +23,19 @@ Spanish secrets: `YT_REFRESH_TOKEN_ES`, `BUFFER_KEY_ES`, `BUFFER_INSTAGRAM_ID_ES
 - `REEL_MODE=topics` (default): `VIDEOS_PER_RUN` standalone videos per run (default 1; the schedule runs twice a day).
 - `REEL_MODE=story`: one topic split into 4 parts.
 
+## Episode formats (since 2026-12-08)
+Half the days are **true-story episodes** of a numbered series ("Beat the System #N" / "Ganándole al sistema #N"):
+one real, well-documented story of someone who beat a casino, a game show, a lottery or a company's system, told by
+the two hosts (A tells it, B asks what the viewer is thinking). Modeled on a viral casino-cheat explainer Short:
+a paradox hook in line 1, setup, the trick step by step, the twist, how it ended. Visuals show the story (the table
+from above, close-ups of the key object, the story's people as original cartoon characters); the hosts appear only in
+the first and last shots plus 1-2 reactions. Captions are bigger: 3 bold words at a time in the lower middle.
+The other days stay question-hook quizzes. `tools/pc_day.sh` picks the format by date (`fmt_for`), so a 4-day cycle
+is cartoon quiz, blocky quiz, cartoon story, blocky story. Stories come from `stories.txt` / `stories_es.txt`, in
+order; when a list runs out, story days fall back to quizzes and a phone alert asks for more. Story scripts are
+banked in `script_bank/<lang>_<style>_story/`. Run one by hand with `EPISODE_FORMAT=story`. Reserve videos are
+always quizzes. Stories never give gambling tips or encourage betting.
+
 ## Secrets (Settings > Secrets and variables > Actions)
 `GEMINI_API_KEY`, `GROQ_API_KEY`, `SHOCKED` (Pollinations key), `PIXABAY_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`,
 `BUFFER_KEY` (Buffer API key), `BUFFER_INSTAGRAM_ID`, `BUFFER_TIKTOK_ID` (get the IDs with Actions > List Buffer channels),

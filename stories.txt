@@ -1,0 +1,24 @@
+# "Beat the System" true stories (story episodes, used in order, one per line). Real and well documented only.
+# Each line seeds one episode. Add more any time; when the list runs out, story slots become quizzes.
+Joseph Jagger, the engineer who found a biased roulette wheel in Monte Carlo in 1873
+Michael Larson, the man who memorized the Press Your Luck game board and won big on TV in 1984
+Edward O. Thorp, the math professor who proved blackjack could be beaten by counting cards
+Jerry and Marge Selbee, the retired couple who found a math loophole in a state lottery game
+The Eudaemons, physics students who hid a computer in a shoe to predict roulette in the 1970s
+Phil Ivey and edge sorting: millions won at baccarat, then lost in court
+David Phillips, the engineer who bought pudding cups to earn over a million airline miles
+The MIT Blackjack Team, students who counted cards as a team in Las Vegas casinos
+Mohan Srivastava, the geologist who figured out how to read unscratched lottery tickets
+Charles Wells, the man who broke the bank at Monte Carlo in 1891
+Ronald Dale Harris, the gaming regulator who hid secret code inside slot machines
+Don Johnson, the gambler who negotiated the blackjack rules and won millions in Atlantic City in 2011
+Leonard v. PepsiCo, the student who tried to claim a fighter jet with Pepsi Points
+The McDonald's Monopoly game fraud, where an insider stole the winning game pieces
+Charles Ingram, the Who Wants to Be a Millionaire contestant helped by coughs in the audience
+Tommy Glenn Carmichael, the cheat who built gadgets to trick slot machines
+The 2004 Ritz London roulette win with a hidden laser scanner, and why police let them keep the money
+Bill Benter, who built a computer model to beat horse racing bets in Hong Kong
+Eddie Tipton, the lottery IT worker who rigged the random number generator
+The 1980 Pennsylvania Lottery fix, where weighted balls decided the winning numbers
+Keith Taft, the inventor who built hidden computers to count cards at blackjack
+Ashley Revell, the man who sold everything he owned and bet it all on one roulette spin

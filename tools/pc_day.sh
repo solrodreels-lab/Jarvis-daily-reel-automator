@@ -44,6 +44,9 @@ date > "$MARK"
 log "Preparing Jarvis day $DAY"
 
 at() { TZ=$1 date -d "$DAY $2" +%s; }   # epoch of a local time on DAY
+# Episode format per day (owner's call 2026-12-08: half true-story episodes, half quizzes). With the style alternating
+# by day, a 4-day cycle gives cartoon quiz, blocky quiz, cartoon story, blocky story.
+fmt_for() { [ $(( 10#$(date -d "$1" +%j) / 2 % 2 )) = 1 ] && echo story || echo quiz; }
 RENDER_START=$(at $MT 01:00)
 RENDER_DONE="${RUNNER_TEMP:-/tmp}/jarvis-render.done"
 rm -f "$RENDER_DONE"
@@ -201,14 +204,14 @@ if ensure_ollama; then
     -d '{"unload_models":true,"free_memory":true}' > /dev/null 2>&1 || true
   "$PY" -c "import voicestudio; voicestudio.release()" > /dev/null 2>&1 || true   # whole card for the local AI
   log "Writing tonight's scripts with the local AI"
-  while read -r n lang style; do
+  while read -r n lang style fmt; do
     git pull --rebase -q 2>/dev/null || true
     target=${LOCAL_BANK_TARGET:-2}; [ "$n" -gt "$target" ] && target=$n
     ( use_lang $lang
-      VIDEO_STYLE=$style DUO=1 BANK_TARGET=$target BANK_MAX_NEW=$(( target + 2 )) \
-        timeout $(( 1500 * (target + 1) / 3 )) "$PY" tools/bank_scripts.py < /dev/null ) || echo "::warning::script writing for $lang $style stopped"
+      VIDEO_STYLE=$style EPISODE_FORMAT=$fmt DUO=1 BANK_TARGET=$target BANK_MAX_NEW=$(( target + 2 )) \
+        timeout $(( 1500 * (target + 1) / 3 )) "$PY" tools/bank_scripts.py < /dev/null ) || echo "::warning::script writing for $lang $style $fmt stopped"
     save_topics
-  done < <(echo "$RSLOTS" | while read -r e d l st h; do grep -q "^$d $h $l " pc_slots.txt 2>/dev/null || echo "$l $st"; done | sort | uniq -c)
+  done < <(echo "$RSLOTS" | while read -r e d l st h; do grep -q "^$d $h $l " pc_slots.txt 2>/dev/null || echo "$l $st $(fmt_for $d)"; done | sort | uniq -c)
   "$PY" local.py unload
 fi
 
@@ -227,9 +230,9 @@ if true; then
         covered[$q]=$(( ${covered[$q]:-0} + 1 )); log "$d $lang $h:00 $style: a ready video is already queued"; continue
       fi
       git pull --rebase -q 2>/dev/null || true   # newest used topics from the poster
-      log "Rendering $d $lang $h:00 ($style)"
+      log "Rendering $d $lang $h:00 ($style, $(fmt_for $d))"
       ( use_lang $lang
-        SLOT_LABEL="$(date -d "$d" +%a) $lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+        SLOT_LABEL="$(date -d "$d" +%a) $lang $h:00" VIDEO_STYLE=$style EPISODE_FORMAT=$(fmt_for $d) RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
           timeout $VIDEO_TIMEOUT "$PY" main.py < /dev/null ) || echo "::warning::render for $lang $h:00 failed or was stopped"
       save_topics
       covered[$q]=$(( ${covered[$q]:-0} + 1 ))
@@ -257,7 +260,7 @@ if true; then
       [ "$(now)" -ge "$RETRY_UNTIL" ] && { log "no time left for a second try on $d $lang $h:00"; continue; }
       log "Second try: rendering $d $lang $h:00 ($style)"
       ( use_lang $lang
-        SLOT_LABEL="$(date -d "$d" +%a) $lang $h:00" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
+        SLOT_LABEL="$(date -d "$d" +%a) $lang $h:00" VIDEO_STYLE=$style EPISODE_FORMAT=$(fmt_for $d) RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
           timeout $(left) "$PY" main.py < /dev/null ) || echo "::warning::second render for $lang $h:00 failed too"
     done 3<<< "$RSLOTS"
     # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,

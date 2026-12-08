@@ -5,7 +5,7 @@ name: Script preview (no render, no posting)
 # Nothing is rendered, uploaded or committed: results are in the log and the artifact.
 on:
   push:
-    branches: [viral-safe-rework]   # runs on each push to the rework branch, before it is merged
+    branches: [viral-safe-rework, story-format]   # runs on each push to a work branch, before it is merged
   workflow_dispatch:
     inputs:
       scripts:
@@ -53,6 +53,7 @@ jobs:
         run: |
           VIDEO_STYLE=cartoon python tools/preview_scripts.py ${{ inputs.scripts || 2 }}
           VIDEO_STYLE=blocky python tools/preview_scripts.py ${{ inputs.scripts || 2 }}
+          VIDEO_STYLE=cartoon EPISODE_FORMAT=story python tools/preview_scripts.py ${{ inputs.scripts || 2 }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
