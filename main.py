@@ -1188,9 +1188,9 @@ def score_script(data):
     return None
 
 
-# Owner's call 2026-12-06: no fact-checking for two weeks (it was rejecting most scripts); it switches itself
-# back on after FACTCHECK_OFF_UNTIL.
-FACTCHECK_OFF_UNTIL = os.getenv("FACTCHECK_OFF_UNTIL", "2026-12-20")
+# Owner's call 2026-12-06: no fact-checking (it was rejecting most scripts). Extended 2026-12-07: off for the
+# rest of December to see how the videos do for a whole month; it switches itself back on after FACTCHECK_OFF_UNTIL.
+FACTCHECK_OFF_UNTIL = os.getenv("FACTCHECK_OFF_UNTIL", "2026-12-31")
 
 
 def fact_check(data, topic):
