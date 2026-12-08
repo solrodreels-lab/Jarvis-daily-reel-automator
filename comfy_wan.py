@@ -371,7 +371,8 @@ def shot_prompt(scene, style, host):
     motion = (scene.get("motion") or "").strip().rstrip(".")
     picture = (scene.get("prompt") or "").strip().rstrip(".")
     # Only shots that feature the host describe him; otherwise Wan invents look-alikes.
-    who = f"The host is {host}" if host and scene.get("host") else ""
+    who = (f"The host is {host}. Only the people described here are in the shot, no extra people"
+           if host and scene.get("host") else "")
     parts = [look, who, motion, picture,
              "lively continuous motion, vertical frame"]
     return ". ".join(p for p in parts if p)
