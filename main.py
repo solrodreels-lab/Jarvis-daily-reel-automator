@@ -1630,8 +1630,12 @@ _LABEL_AFTER = {w: re.compile(rf"\b(and|to|at|toward|towards|beside|with|from|be
                 for w in "AB"}
 _HOST_A = "the bearded man host"
 _HOST_B = "the woman co-host with glasses"
-_A_WORDS = re.compile(r"\b(the bearded man host|recurring scientist|he|him|his|man|guy|bearded)\b", re.I)
-_B_WORDS = re.compile(r"\b(the woman co-host|co-?host|she|her|woman|girl|lady|ella|compa[nñ]era)\b", re.I)
+_A_WORDS = re.compile(r"\b(the bearded man host|recurring scientist|he|him|his|man|guy|bearded|beard|puerto rican)\b", re.I)
+_B_WORDS = re.compile(r"\b(the woman co-host|co-?host|she|her|woman|girl|lady|ella|compa[nñ]era|dominican)\b", re.I)
+# Words that can only mean one of OUR hosts (not any person in a history scene): a shot the writer marked
+# "no host" but that describes one of them is cast with her/his reference picture instead of a made-up look-alike.
+_A_ID = re.compile(r"\b(the bearded man host|recurring scientist|puerto rican|bearded|thick (?:full )?(?:dark )?beard)\b", re.I)
+_B_ID = re.compile(r"\b(the woman co-host|co-?host|dominican|woman scientist)\b", re.I)
 _BOTH_WORDS = re.compile(r"\b(both|two|hosts|they|them|their|together|pair|duo|each other|one another|"
                          r"scientists|friends|ambos|los dos|juntos)\b", re.I)
 
@@ -1657,29 +1661,37 @@ def cast_scenes(data):
     b_ref = cohost_ref(data)
     a_ref = host_ref(data)
     out = []
-    pairs = 0
+    pairs = fixed = 0
     for sc in data["scenes"]:
         sc = dict(sc)
         for k in ("prompt", "motion"):
             if sc.get(k):
                 sc[k] = _name_hosts(sc[k])
-        if sc.get("speaker") == "B" and sc.get("host"):
+        text = str(sc.get("prompt", "")) + " " + str(sc.get("motion", ""))
+        who = sc.get("speaker")
+        if not sc.get("host"):
+            a_id, b_id = _A_ID.search(text), _B_ID.search(text)
+            if a_id or b_id:
+                sc["host"] = True
+                fixed += 1
+                if bool(a_id) != bool(b_id):
+                    who = "B" if b_id else "A"
+        if who == "B" and sc.get("host"):
             if b_ref:
                 sc["host_ref"] = str(b_ref)
                 sc["host_text"] = COHOST[STYLE]
             else:
                 sc["host"] = False
-        text = str(sc.get("prompt", "")) + " " + str(sc.get("motion", ""))
-        other_named = _A_WORDS.search(text) if sc.get("speaker") == "B" else _B_WORDS.search(text)
+        other_named = _A_WORDS.search(text) if who == "B" else _B_WORDS.search(text)
         if sc.get("host") and a_ref and b_ref and (other_named or _BOTH_WORDS.search(text)):
-            sc["other_ref"] = str(a_ref if sc.get("speaker") == "B" else b_ref)
-            if sc.get("speaker") == "B":
+            sc["other_ref"] = str(a_ref if who == "B" else b_ref)
+            if who == "B":
                 sc["host_text"] = f"{COHOST[STYLE]}, next to the host, {host_text(data)}"
             else:
                 sc["host_text"] = f"{host_text(data)}, next to his co-host, {COHOST[STYLE]}"
             pairs += 1
         out.append(sc)
-    print(f"  cast: {pairs} two-host shots get both reference pictures")
+    print(f"  cast: {pairs} two-host shots get both reference pictures; {fixed} 'no host' shots that described a host now use the real picture")
     return out
 
 
