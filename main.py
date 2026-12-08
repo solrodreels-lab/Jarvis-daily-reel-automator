@@ -1159,6 +1159,11 @@ def recent_titles(k=15):
     return titles[-k:]
 
 
+# Owner's call 2026-12-08: the grader was too harsh (no English script reached 80 on Dec 8), so every
+# grade is eased by 20%. The bars stay 80 to post / 70 reserve, which now means a raw grade of 67 / 58.
+SCORE_EASE = float(os.getenv("SCORE_EASE", "1.2"))
+
+
 def _valid_score(d):
     if not isinstance(d, dict):
         return False
@@ -1168,7 +1173,8 @@ def _valid_score(d):
         return False
     flags = [str(f).strip() for f in (d.get("flags") or []) if str(f).strip() in PENALTIES]
     d["parts"], d["flags"] = parts, flags
-    d["score"] = max(0, min(100, sum(parts.values()) - sum(PENALTIES[f] for f in flags)))
+    d["raw"] = max(0, min(100, sum(parts.values()) - sum(PENALTIES[f] for f in flags)))
+    d["score"] = min(100, int(round(d["raw"] * SCORE_EASE)))
     d["tip"] = str(d.get("tip", "")).strip()[:160]
     return True
 
@@ -1184,7 +1190,7 @@ def score_script(data):
     finally:
         local.ACTIVE["writer"] = active
     if res:
-        return {k: res[k] for k in ("score", "parts", "flags", "tip")}
+        return {k: res[k] for k in ("score", "raw", "parts", "flags", "tip")}
     return None
 
 
