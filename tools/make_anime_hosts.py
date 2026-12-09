@@ -49,6 +49,12 @@ CLEAN = ("Keep this exact character exactly as it is in the picture: the same fa
          "Full body, standing, facing the camera, relaxed arms, vertical 9:16, no text, no letters.")
 NO_GUN = " Both hands are empty and relaxed: remove the pistol completely, no weapon anywhere."
 PLATE = "an empty bright modern science classroom with a blank chalkboard, desks, shelves and glowing beakers"
+# The v2 plate (2026-12-09) still had the host standing in it, and scene-only shots copy the plate: a second Qwen pass
+# removes every person. PLATE_VERSION lets the PC redo only the plate, not the 10 host pictures.
+PLATE_VERSION = "2"
+EMPTY = ("Remove every person and character from this picture completely, and fill the space with the room behind them. "
+         "Keep everything else exactly the same: the room, the furniture, the lighting, the colors and the stylized "
+         "3D anime render style. Nobody is in the picture. Vertical 9:16, no text, no letters.")
 
 
 def render():
@@ -69,9 +75,36 @@ def render():
     if ref.exists():
         ok = comfy_wan.style_frame(ref, PLATE, "", REVIEW / "style_anime.png", seed=99)
         print(f"{'ok ' if ok else 'FAILED'} style_anime.png")
+        if ok:
+            empty_plate()
     comfy_wan.free()
     sheet()
     return made
+
+
+def empty_plate():
+    """Second pass on the scene plate: take every person out of it (scene-only shots must have no host in them)."""
+    plate = REVIEW / "style_anime.png"
+    if not plate.exists():
+        return False
+    tmp = REVIEW / "style_anime_empty.png"
+    ok = comfy_wan.place_host(plate, "", "", tmp, seed=7, prompt=EMPTY)
+    if ok and tmp.exists():
+        tmp.replace(plate)
+        (REVIEW / ".plate_version").write_text(PLATE_VERSION)
+    print(f"{'ok ' if ok else 'FAILED'} empty scene plate")
+    return ok
+
+
+def fix_plate():
+    """Approved set with an old plate: redo only the plate and copy it into approved/."""
+    if (REVIEW / ".plate_version").exists() and (REVIEW / ".plate_version").read_text().strip() == PLATE_VERSION:
+        return
+    if empty_plate():
+        comfy_wan.free()
+        shutil.copy2(REVIEW / "style_anime.png", APPROVED / "style_anime.png")
+        sheet()
+        print("approved scene plate replaced")
 
 
 def sheet():
@@ -138,6 +171,7 @@ def approve():
 def check():
     mark = APPROVED / ".anime_approved"
     if mark.exists() and f"v{VERSION}" in mark.read_text():
+        fix_plate()
         return
     made = REVIEW / ".version"
     if not (SHEET.exists() and made.exists() and made.read_text().strip() == VERSION):
@@ -153,5 +187,5 @@ def check():
 
 
 if __name__ == "__main__":
-    {"render": render, "approve": approve, "sheet": sheet, "send": send, "check": check}[
+    {"render": render, "approve": approve, "sheet": sheet, "send": send, "check": check, "plate": fix_plate}[
         sys.argv[1] if len(sys.argv) > 1 else "check"]()
