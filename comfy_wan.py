@@ -241,6 +241,21 @@ def style_frame(ref: Path, scene_text: str, look: str, out_path: Path, seed: int
     return place_host(ref, scene_text, look, out_path, seed, prompt=prompt)
 
 
+# Owner's rule (2026-12-09): the co-host is a woman and never gets a beard; the host never gets glasses. Image models
+# swap features between two reference pictures (v1 anime set gave her a beard), so every host keyframe says it.
+def _identity(ref, who):
+    name = Path(str(ref)).name.lower()
+    if name.startswith("cohost"):
+        return (f"The woman in {who} has a smooth face: NO beard, NO mustache, no stubble, no facial hair at all; "
+                f"she keeps her glasses, gold hoop earrings and long straight black hair. ") if who != "This character" else (
+               "She is a woman with a smooth face: NO beard, NO mustache, no stubble, no facial hair at all; she keeps "
+               "her glasses, gold hoop earrings and long straight black hair. ")
+    if name.startswith("host"):
+        return (f"The man in {who} keeps his thick full black beard and wears NO glasses. ") if who != "This character" else (
+               "He keeps his thick full black beard and wears NO glasses. ")
+    return ""
+
+
 def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int, prompt=None, ref2: Path = None):
     """Keyframe with the exact reference character placed into the scene. With ref2, both hosts are placed
     from their own pictures (so the second one is never invented). Never raises."""
@@ -252,12 +267,15 @@ def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int,
         if ref2 is not None and not prompt:
             prompt = (f"Picture 1 and picture 2 show the two hosts of the show. Keep BOTH exactly as they are: same faces, "
                       f"hair, skin tone, glasses, jewelry, proportions and exactly the same outfits as in their pictures "
-                      f"(ignore any other clothing the scene mentions). Put both of them together in a new scene, the one "
+                      f"(ignore any other clothing the scene mentions). {_identity(ref, 'picture 1')}"
+                      f"{_identity(ref2, 'picture 2')}Never swap features between them. "
+                      f"Put both of them together in a new scene, the one "
                       f"from picture 1 in front and talking: {scene_text.strip().rstrip('.')}. {look}. "
                       f"They are two different people and both must be clearly visible: never two copies of the same "
                       f"person, and no other people in the picture. Full vertical 9:16 frame, no text.")
         prompt = prompt or (f"Keep this exact character: same face, hair, glasses, jewelry, colors and proportions, and "
                   f"EXACTLY the same outfit as in the picture (ignore any other clothing the scene mentions). "
+                  f"{_identity(ref, 'This character')}"
                   f"Place this character in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
                   f"This character is the only person in the picture: no other people. "
                   f"Full vertical 9:16 frame, dynamic pose, no text.")

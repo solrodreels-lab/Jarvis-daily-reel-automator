@@ -24,7 +24,7 @@ import comfy_wan  # noqa: E402
 BASE = Path(os.getenv("CHAR_BASE", "/mnt/g/Jarvis Wan2.2/characters"))
 SRC, REVIEW, APPROVED = BASE / "new_anime", BASE / "review_anime", BASE / "approved"
 SHEET = REVIEW / "sheet_anime.jpg"
-AUTO_APPROVE = os.getenv("ANIME_AUTO_APPROVE", "1") == "1"   # 0 = wait for the phone's Approve button
+AUTO_APPROVE = os.getenv("ANIME_AUTO_APPROVE", "0") == "1"   # owner 2026-12-09: new host pictures wait for his phone Approve button
 
 # One outfit per video, matched to the setting (main.outfit_for_setting keeps its keys): his look + her look.
 PAIRS = {
