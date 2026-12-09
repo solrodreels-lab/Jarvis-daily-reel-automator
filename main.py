@@ -27,6 +27,11 @@ import local
 import oai
 import notify
 import voicestudio
+import voice_engine
+import speechcheck
+import captions
+import quiz_cards
+import fftools
 
 # "topics" (default) = VIDEOS_PER_RUN standalone videos on different topics
 # "story" = 1 topic split into Parts 1-4
@@ -541,7 +546,8 @@ Return ONLY valid JSON, no markdown fences:
       "image": "one concrete cartoon scene that shows exactly what this narration says",
       "motion": "the ANIMATION for this shot, in English, about 25 words: what the characters DO with clear, smooth action, plus one calm camera move",
       "host": true,
-      "search": "1 to 2 simple concrete nouns for a stock footage fallback"
+      "search": "1 to 2 simple concrete nouns for a stock footage fallback",
+      "card": "on-screen quiz graphic for this line, or empty: 'Q: <the question, max 8 words>', 'X: <wrong guess, 1-3 words>', 'A: <the answer, 1-4 words>' or 'S: <score like 2-1>'"
     }
   ],
   "outfit": "one wardrobe name",
@@ -568,6 +574,10 @@ Rules:
 - Visuals: a fun classroom or quiz-show set, a blank chalkboard, props and cutaway scenes that SHOW each answer
   (the planet, the animal, the map region). Never any written words or numbers in the pictures.
 - Keep the pacing calm enough to follow: no flashing, no rapid-fire scene changes.
+- CARDS (on-screen quiz graphics, in the video's language): the line that asks each question gets "Q: ..." (the
+  question shortened to 8 words or fewer), the line that says the answer gets "A: ..." (1-4 words), a host's wrong
+  guess may get "X: ..." and the verdict line may get "S: ..." with the score. Every other line: "card": "".
+  Never put the answer in a "Q" card, and leave at least one line (the thinking beat) between a Q and its A.
 """ + IMAGE_RULES
 
 STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with {VISUALS}.
@@ -805,8 +815,8 @@ SCRIPT_SCHEMA = {
             "type": "object",
             "properties": {"speaker": {"type": "string", "enum": ["A", "B"]}, "narration": {"type": "string"},
                            "image": {"type": "string"}, "motion": {"type": "string"}, "host": {"type": "boolean"},
-                           "search": {"type": "string"}},
-            "required": ["speaker", "narration", "image", "motion", "host", "search"]}},
+                           "search": {"type": "string"}, "card": {"type": "string"}},
+            "required": ["speaker", "narration", "image", "motion", "host", "search", "card"]}},
         "outfit": {"type": "string"}, "music": {"type": "string"}, "description": {"type": "string"},
         "tags": {"type": "array", "items": {"type": "string"}},
         "sources": {"type": "array", "items": {"type": "string"}},
@@ -835,6 +845,15 @@ def _short_opener(seg):
     return True
 
 
+def _clean_card(card):
+    """Keep only well-formed quiz cards ("Q: ...", "A: ...", "X: ...", "S: ..."); anything else is dropped."""
+    c = re.sub(r"\s+", " ", str(card or "")).strip()
+    m = re.match(r"(Q|A|X|S)\s*[:\-]\s*(.{1,90})$", c, re.I)
+    if not m or PROFANITY_RE.search(c) or INSULT_RE.search(c):
+        return ""
+    return f"{m.group(1).upper()}: {m.group(2).strip()}"
+
+
 def valid_single(d):
     """Check one video script and derive narration, scenes and timing weights from segments."""
     if not isinstance(d, dict):
@@ -857,7 +876,8 @@ def valid_single(d):
             return False
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
                       "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
-                      "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A"})
+                      "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A",
+                      "card": _clean_card(s.get("card", ""))})
     if OPENER_ON and not _short_opener(clean[0]):
         print(f"  first line isn't a question of {OPENER_MAX_WORDS} words or fewer - rejected")
         return False
@@ -898,7 +918,7 @@ def valid_single(d):
         return False  # "terrifying/bizarre/secret..." titles all look alike
     d["narration"] = " ".join(s["narration"] for s in clean)
     d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"],
-                    "speaker": s["speaker"]} for s in clean]
+                    "speaker": s["speaker"], "card": s["card"]} for s in clean]
     d["lines"] = [(s["speaker"], s["narration"]) for s in clean]
     d["outfit"] = str(d.get("outfit", "")).strip().lower()
     if d["outfit"] not in WARDROBE:
@@ -1272,7 +1292,16 @@ def weekly_playbook(max_chars=2200):
         return ""
     text = f.read_text(encoding="utf-8")
     parts = re.findall(r"^## (Copy this.*?|Drop this.*?|This week.*?)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-    return "\n".join(f"{h}:\n{b.strip()}" for h, b in parts)[:max_chars]
+    out = "\n".join(f"{h}:\n{b.strip()}" for h, b in parts)[:max_chars]
+    # tools/trend_study.py: the opening lines of this week's most-viewed niche Shorts (pattern only, never the words)
+    hooks = Path("insights/trend_hooks.md")
+    if hooks.exists():
+        m = re.search(rf"^## Hooks that worked this week \({LANG.upper()}\)\s*\n(.*?)(?=^## |\Z)",
+                      hooks.read_text(encoding="utf-8"), re.M | re.S)
+        if m and m.group(1).strip() and "no openings" not in m.group(1):
+            out += ("\nOpening lines of this week's most-viewed Shorts in our niche (copy HOW fast and clearly the "
+                    "question lands, never their words):\n" + m.group(1).strip()[:900])
+    return out
 
 
 def channel_lessons(max_chars=1200):
@@ -1298,7 +1327,7 @@ def fix_facts(d, errors):
     segs = []
     for sc, (who, line) in zip(d.get("scenes", []), d.get("lines", [])):
         segs.append({"speaker": who, "narration": line, "image": sc.get("prompt", ""), "motion": sc.get("motion", ""),
-                     "host": bool(sc.get("host")), "search": sc.get("search", "")})
+                     "host": bool(sc.get("host")), "search": sc.get("search", ""), "card": sc.get("card", "")})
     if segs:
         keep["segments"] = segs
     fixes = "\n".join(f"- WRONG: {e.get('claim')}\n  TRUE: {e.get('fix')}" for e in errors)
@@ -1311,7 +1340,8 @@ def fix_facts(d, errors):
       msg = (f"A fact-checker found these mistakes in your quiz script:\n{fixes}\n\n"
            "Fix ONLY the lines with mistakes so every question has one clearly correct answer that the script states "
            "correctly. If a question can't be made clearly correct, replace it with a different easy school question on "
-           "the same topic. Keep everything else the same: 12 segments, same speakers, 150-165 words in total. Avoid exact "
+           "the same topic (and update that line's Q/A card to match). Keep everything else the same: 12 segments, same "
+           "speakers, 150-165 words in total. Avoid exact "
            "numbers that change over time (moon counts, records). Return the full JSON.\n\n"
            + json.dumps(keep, ensure_ascii=False))
     for text in local.chat([{"role": "system", "content": writer_prompt()}, {"role": "user", "content": msg}],
@@ -1936,26 +1966,36 @@ def cast_scenes(data):
 
 
 def duo_voiceover(data, out_wav):
-    """Both hosts' voices (English: preset voices, Spanish: cloned). Returns per-line timing weights, or None to fall back to Piper."""
-    if not (DUO and data.get("lines") and voicestudio.available(LANG)):
+    """Both hosts' voices (voice_engine: Chatterbox for Spanish, VoiceStudio otherwise; every line checked
+    by Whisper). Returns per-line timing weights, or None when no engine could make them."""
+    if not (DUO and data.get("lines")):
         return None
     comfy_wan.free()  # the voice engine and Wan share one 16 GB card
-    lengths = voicestudio.dialogue(data["lines"], out_wav, language=LANG)
+    if not voice_engine.engines(LANG):
+        return None
+    lengths = voice_engine.dialogue(data["lines"], out_wav, language=LANG)
     if not lengths:
-        print("  VoiceStudio failed - trying once more")
+        print("  voices failed - trying once more")
         time.sleep(20)
-        lengths = voicestudio.dialogue(data["lines"], out_wav, language=LANG)
+        lengths = voice_engine.dialogue(data["lines"], out_wav, language=LANG, seed=31)
     voicestudio.release()
     if not lengths:
-        print("  VoiceStudio failed twice")
+        print("  voices failed twice")
         return None
+    if voice_engine.LAST["weak"]:
+        data.setdefault("_notes", []).append(f"unclear voice lines {voice_engine.LAST['weak']}")
     before = audio_duration(out_wav)
     _fit_length(out_wav)
     k = audio_duration(out_wav) / before if before else 1.0
+    # word timings for the captions, from the FINAL voice track (after the tempo change)
+    words = speechcheck.transcribe([out_wav], LANG).get(str(out_wav), [])
+    if words:
+        data["_words"] = words
     return [x * k for x in lengths]
 
 
-def render_video(media, audio, narration, out_mp4, title, weights=None, music=None, lines=None, big_captions=False):
+def render_video(media, audio, narration, out_mp4, title, weights=None, music=None, lines=None, big_captions=False,
+                 data=None):
     dur = audio_duration(audio)
     total = dur + 0.6
     durs = scene_durations(len(media), total, weights)
@@ -2011,9 +2051,39 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
     silent = WORK / "silent.mp4"
     sh(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(silent)])
 
+    # Captions: word-by-word, timed by Whisper to the real voice (captions.py); the old even spread otherwise.
     ass_path = WORK / "captions.ass"
-    build_captions_ass(narration, dur, ass_path, lines=lines, weights=weights, big=big_captions)
+    data = data or {}
+    keys = captions.keywords([sc.get("card", "") for sc in data.get("scenes", [])])
+    # stories keep their big 3-word captions; quizzes use the Whisper-timed word captions when available
+    if big_captions or not (data.get("lines") and data.get("_words")
+                            and captions.build(data["lines"], data["_words"], dur, ass_path, keys)):
+        build_captions_ass(narration, dur, ass_path, lines=lines, weights=weights, big=big_captions)
     ass_escaped = ass_path.resolve().as_posix().replace(":", "\\:")
+    fonts = (Path(__file__).resolve().parent / "assets" / "fonts").as_posix().replace(":", "\\:")
+
+    # Quiz graphics (quiz_cards.py): question cards, 3-2-1, answer reveal, wrong-guess stamps, score.
+    overlays = []
+    # The title goes up as a card from the very first frame (HOOK_CARD=0 turns it off).
+    hook = (title or data.get("title") or "") if os.getenv("HOOK_CARD", "1") == "1" else ""
+    if os.getenv("QUIZ_CARDS", "1") == "1" and (hook or any(sc.get("card") for sc in data.get("scenes", []))) and weights:
+        starts, t = [], 0.0
+        for w in weights:
+            starts.append(t)
+            t += w
+        try:
+            overlays = quiz_cards.plan([sc.get("card", "") for sc in data.get("scenes", [])], starts, list(weights), LANG, total,
+                                       hook=hook)
+        except Exception as e:  # noqa: BLE001 - graphics are a bonus, never a reason to lose the video
+            print(f"  quiz cards skipped ({e})")
+    gfx_in, chain = quiz_cards.overlay_filter(overlays, WORK / "cards") if overlays else ([], ["[vin]null[vgfx]"])
+    graphics = WORK / "graphics.mp4"
+    sh(["ffmpeg", "-y", "-i", str(silent), *gfx_in, "-filter_complex",
+        ";".join(["[0:v]null[vin]", *chain, f"[vgfx]ass='{ass_escaped}':fontsdir='{fonts}'[vout]"]),
+        "-map", "[vout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", str(FPS),
+        "-pix_fmt", "yuv420p", str(graphics)])
+    if overlays:
+        print(f"  quiz graphics: {len(overlays)} on-screen card(s)")
 
     OUT.mkdir(parents=True, exist_ok=True)
     if music and Path(music).exists():
@@ -2031,14 +2101,18 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
     else:
         audio_args = ["-af", f"loudnorm=I={LOUDNESS}:TP=-2:LRA=11"]
     sh([
-        "ffmpeg", "-y", "-i", str(silent), "-i", str(audio), *audio_args[:4 if music and Path(music).exists() else 0],
-        "-vf", f"ass='{ass_escaped}'",
-        *audio_args[4 if music and Path(music).exists() else 0:],
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-        "-c:a", "aac", "-b:a", "192k",
+        "ffmpeg", "-y", "-i", str(graphics), "-i", str(audio), *audio_args,
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-shortest", "-movflags", "+faststart",
         "-metadata", f"title={title}", str(out_mp4),
     ])
+    # Final check (fftools.py): a broken file never reaches the queue
+    hard, soft, facts = fftools.qc(out_mp4, float(LOUDNESS))
+    print(f"  quality check: {facts}" + (f" | notes: {'; '.join(soft)}" if soft else ""))
+    if soft:
+        data.setdefault("_notes", []).extend(soft)
+    if hard:
+        raise RuntimeError("quality check failed: " + "; ".join(hard))
     print(f"  rendered {out_mp4.name} ({out_mp4.stat().st_size/1_000_000:.1f} MB)")
 
 
@@ -2121,13 +2195,14 @@ def main():
                 audio = WORK / "voice.wav"
                 duo_w = duo_voiceover(data, audio)
                 if duo_w:
-                    data["weights"], used_voice = duo_w, f"VoiceStudio duo ({voicestudio.label(LANG)})"
+                    data["weights"], used_voice = duo_w, f"duo ({voice_engine.LAST['engine']})"
                 elif DUO and os.getenv("ALLOW_PIPER", "0") != "1":
                     # A stock robot voice is the "AI farm" sound; better a late video than that one.
                     raise SystemExit("the two hosts' voices could not be made - video held (ALLOW_PIPER=1 overrides)")
                 else:
                     used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
                 print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
+                data["_voice"] = used_voice
 
                 print("[2/4] scenes")
                 music = None
@@ -2145,7 +2220,7 @@ def main():
                 video = OUT / f"reel_{time.strftime('%Y%m%d')}_{idx:02d}.mp4"
                 render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music,
                              lines=[ln for _, ln in data.get("lines") or []] or None,
-                             big_captions=data.get("format") == "story")
+                             big_captions=data.get("format") == "story", data=data)
             except (Exception, SystemExit) as e:
                 print(f"Render failed: {e}")
                 failures.append(f"video {idx}: render failed")
