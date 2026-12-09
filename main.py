@@ -66,6 +66,7 @@ DUO = os.getenv("DUO", "0") == "1"
 # assets/cohost_<style>_<outfit>.png; until then her lines get scene-only shots.
 COHOST = {
     "cartoon": os.getenv("COHOST_CARTOON", "a friendly Dominican woman scientist with long straight black hair, warm brown skin, clear glasses, gold hoop earrings and layered gold necklaces"),
+    "anime": os.getenv("COHOST_ANIME", "a stylized 3D anime Dominican woman with long straight black hair, warm brown skin, clear round glasses, gold hoop earrings, layered gold necklaces and a curvy build"),
     "blocky": os.getenv("COHOST_BLOCKY", "a blocky game-avatar woman scientist with a square head, long straight black hair, warm brown skin, clear glasses and gold hoop earrings"),
 }
 # Background music level under the voice (before ducking).
@@ -113,6 +114,17 @@ STYLES = {
         "host": ("a friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, "
                  "light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain"),
     },
+    # Owner's call 2026-12-08: the owner's 3D anime host sheets replace BOTH old looks once approved
+    # (tools/make_anime_hosts.py; pc_day.sh / catch_up.sh pick "anime" when characters/approved has them).
+    "anime": {
+        "image": ("stylized 3D anime characters like a modern anime video game, cel-shaded 3D render with clean "
+                  "outlines, detailed 3D environments, soft cinematic lighting, vibrant colors, "
+                  "vertical 9:16, no text, no letters, no numbers, no logos, no watermark"),
+        "visuals": "stylized 3D anime visuals (cel-shaded 3D characters, like a modern anime game)",
+        "kind": "stylized 3D anime",
+        "host": ("a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, "
+                 "light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain"),
+    },
     "blocky": {
         "image": ("blocky 3D game-avatar characters built from simple cubes and cylinders, square heads with "
                   "simple printed faces, glossy plastic toy materials, chunky low-poly environments, bright "
@@ -139,6 +151,16 @@ DEFAULT_OUTFIT = "lab"
 STYLE = os.getenv("VIDEO_STYLE", "cartoon").strip().lower()
 if STYLE not in STYLES:
     STYLE = "cartoon"
+if STYLE == "anime":
+    # same outfit keys (outfit_for_setting still matches them to the setting), the owner's anime outfits:
+    # his look; hers is in her own reference picture (tools/make_anime_hosts.py PAIRS)
+    WARDROBE = {
+        "lab": "a black sleeveless hoodie, black cargo joggers and white high-top sneakers",
+        "detective": "a black three-piece suit with a black shirt and tie",
+        "explorer": "a black tactical vest with glowing cyan trim, black cargo pants and black boots",
+        "space": "dark gray sci-fi armor with glowing cyan and purple lights",
+        "winter": "a black techwear hooded jacket with glowing cyan lines and black cargo pants",
+    }
 IMAGE_STYLE = STYLES[STYLE]["image"]
 
 # Owner's call 2026-12-08: half the videos are TRUE-STORY episodes of a numbered series (people who beat a casino,

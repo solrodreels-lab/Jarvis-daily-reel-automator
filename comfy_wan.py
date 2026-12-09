@@ -32,6 +32,8 @@ WAN_MODE = os.getenv("WAN_MODE", "t2v").strip().lower()
 ANIM_STYLE = {
     "cartoon": ("Fluid 2D cartoon animation, smooth expressive Disney-style character animation, "
                 "bright saturated colors, clean bold outlines"),
+    "anime": ("Fluid stylized 3D anime animation, cel-shaded 3D characters with smooth expressive motion, "
+              "cinematic lighting, vibrant colors"),
     "blocky": ("Fluid 3D blocky toy video game animation, characters built from cubes and simple shapes, "
                "smooth lively character motion, bright saturated colors"),
 }

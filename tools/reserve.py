@@ -109,7 +109,7 @@ def sync(q):
 
 
 def _pick_local(q, lang, style):
-    for st in (style, "blocky" if style == "cartoon" else "cartoon"):
+    for st in [style] + [x for x in ("anime", "cartoon", "blocky") if x != style]:
         items = sorted(local_dir(q, lang, st).glob("*.mp4"))
         if items:
             return st, items[0]
@@ -132,14 +132,14 @@ def use(q, lang, style):
         for n, a in _assets(rel).items():
             if n.startswith(name + "."):
                 _delete(a)
-    print(f"reserve: using {name} for {lang} {style} ({count(q, lang, 'cartoon') + count(q, lang, 'blocky')} left)")
+    print(f"reserve: using {name} for {lang} {style} ({sum(count(q, lang, x) for x in ('anime', 'cartoon', 'blocky'))} left)")
     return 0
 
 
 def take(q, lang, style):
     rel = _release()
     online = _assets(rel)
-    for st in (style, "blocky" if style == "cartoon" else "cartoon"):
+    for st in [style] + [x for x in ("anime", "cartoon", "blocky") if x != style]:
         names = sorted(n[:-4] for n in online if n.startswith(f"{lang}_{st}_") and n.endswith(".mp4")
                        and f"{n[:-4]}.json" in online)
         if not names:

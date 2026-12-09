@@ -1,0 +1,36 @@
+name: Anime hosts (make the reference pictures on the PC)
+
+# Runs tools/make_anime_hosts.py on the PC: cleans the owner's 3D anime host sheets into reference pictures and
+# switches every new video to the anime look. Manual; also runs by itself in pc_day.sh at 1 AM.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/anime-hosts.yml"]
+
+jobs:
+  make:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+      - name: Start ComfyUI if needed
+        run: |
+          if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
+            /mnt/c/Windows/System32/cmd.exe /c start "" 'G:\Jarvis Wan2.2\Comfy Desktop\Comfy Desktop.exe' > /dev/null 2>&1 &
+            for i in $(seq 1 48); do curl -sf http://127.0.0.1:8188/system_stats > /dev/null && break; sleep 5; done
+          fi
+          curl -sf http://127.0.0.1:8188/system_stats > /dev/null || { echo "::error::ComfyUI didn't start"; exit 1; }
+      - name: Make the pictures and switch to the anime look
+        env:
+          PYTHONUNBUFFERED: "1"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: .venv/bin/python tools/make_anime_hosts.py check
+      - name: Close ComfyUI (PC back to normal)
+        if: always()
+        run: /mnt/c/Windows/System32/taskkill.exe /IM "Comfy Desktop.exe" /T /F > /dev/null 2>&1 || true
