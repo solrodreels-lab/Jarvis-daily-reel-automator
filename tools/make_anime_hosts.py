@@ -24,6 +24,7 @@ import comfy_wan  # noqa: E402
 BASE = Path(os.getenv("CHAR_BASE", "/mnt/g/Jarvis Wan2.2/characters"))
 SRC, REVIEW, APPROVED = BASE / "new_anime", BASE / "review_anime", BASE / "approved"
 SHEET = REVIEW / "sheet_anime.jpg"
+AUTO_APPROVE = os.getenv("ANIME_AUTO_APPROVE", "1") == "1"   # 0 = wait for the phone's Approve button
 
 # One outfit per video, matched to the setting (main.outfit_for_setting keeps its keys): his look + her look.
 PAIRS = {
@@ -87,9 +88,10 @@ def send():
     try:
         requests.put(f"https://ntfy.sh/{topic}", data=SHEET.read_bytes(), timeout=60, headers={
             "Filename": SHEET.name, "Priority": "3", "Tags": "art",
-            "Title": "New 3D anime hosts - approve?",
-            "Message": "Both hosts in 5 outfit pairs (pistols removed) plus the empty scene. Approve = every new video "
-                       "uses them from the next render.",
+            "Title": "New 3D anime hosts" + (" are live" if AUTO_APPROVE else " - approve?"),
+            "Message": "Both hosts in 5 outfit pairs (pistols removed) plus the empty scene. " + (
+                "Every new video uses them now. Reply here if one looks wrong." if AUTO_APPROVE else
+                "Approve = every new video uses them from the next render."),
             "Actions": f"http, Approve anime hosts, https://ntfy.sh/{topic}-approve, method=POST, body=approve anime, clear=true",
         })
         print("sent the anime sheet to the phone")
@@ -128,8 +130,10 @@ def check():
         return
     if not SHEET.exists():
         if any(SRC.glob("him_*.png")):
-            print("new anime host sheets found - making the review set")
+            print("new anime host sheets found - making the reference set")
             render()
+            if AUTO_APPROVE:
+                approve()   # owner 2026-12-08: "get them all working right away" - the sheet is sent as a heads-up
             send()
     elif phone_approved():
         approve()
