@@ -182,7 +182,7 @@ QUIZ_SERIES = {"en": os.getenv("QUIZ_SERIES_EN", "Science Duel"), "es": os.geten
 QUIZ_SERIES_FROM = {"en": 18, "es": 15}
 # Length by platform: TikTok only pays for videos over 60 s, but YouTube and Instagram viewers stay best near 50-55 s.
 # Quiz scripts carry a self-contained BONUS question (segments 10-11); the YouTube/Instagram cut leaves it out.
-LENGTH_SPLIT = os.getenv("LENGTH_SPLIT", "1") == "1"
+LENGTH_SPLIT = os.getenv("LENGTH_SPLIT", "0") == "1"   # off: owner keeps one length everywhere (2026-12-08)
 BONUS_SEGS = (9, 10)   # 0-based: segments 10 and 11; segment 12 stays the payoff
 AI_STATE = {"fail": 0}
 
