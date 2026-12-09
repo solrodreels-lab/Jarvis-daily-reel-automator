@@ -73,3 +73,38 @@ With `VIDEO_ENGINE=wan`, each scene's still image is animated into a short clip 
 - A background poster posts every slot at its exact time from a separate copy of the repo. Once a video is posted (YouTube took it or Buffer accepted it) it is deleted from the PC; a video that went out nowhere stays in the queue for the next slot. Only animated videos are posted: if a slot's video isn't finished, the poster waits and posts it late. A slot is never skipped: if a render failed, that slot gets the quick still-image version.
 - Every post (PC or backup) is written to `pc_slots.txt` first, so a slot never posts twice. `pc-post.yml` and the GitHub-hosted Daily Reel runs remain backups for days the PC job doesn't run.
 - On the PC, `G:\Jarvis Wan2.2\autostart\Jarvis Night Mode.bat` gets everything ready for the night.
+
+## Free upgrades (2026-12-07)
+All local and free; each one switches itself off (old behaviour) when its tools aren't installed.
+Install once inside Ubuntu on the PC: `bash tools/setup_extras.sh` (own venv at `~/jarvis-extras`).
+- **Chatterbox voices** (`chatterbox_voice.py`, MIT): Spanish lines cloned from `voice/pr.wav` and `dr.wav`,
+  with the Latin-American Spanish finetune when present. `CHATTERBOX_LANGS` (default `es`; English keeps the
+  KittenTTS presets). VoiceStudio stays as the fallback; one engine per video.
+- **Audio check** (`voice_engine.py` + `speechcheck.py`, Whisper): every line is transcribed; a line that doesn't
+  match the script (`LINE_MATCH_MIN` 0.6) is said again once and the better take kept. Still-unclear lines are
+  listed in the morning summary.
+- **Word-timed captions** (`captions.py`): the script's words, timed by Whisper on the final voice track; the word
+  being said pops in the speaker's colour (A gold, B aqua). Font: Archivo Black (OFL, `assets/fonts`).
+- **Quiz graphics** (`quiz_cards.py`): the writer tags lines with `card` ("Q: ...", "A: ...", "X: ...", "S: ...");
+  question cards, a 3-2-1 before each answer, green answer reveal, red wrong-guess stamp, score chip.
+  `QUIZ_CARDS=0` turns them off.
+- **Final quality check** (`fftools.py`): size, length (60-70 s), audio present, loudness, silent gaps. A broken
+  file fails the render (second try / reserve covers the slot); small issues go in the summary.
+- **Weekly trend study** (`tools/trend_study.py`, yt-dlp + Whisper): Sunday night, the opening lines of the week's
+  most-viewed niche Shorts go to `insights/trend_hooks.md` and into the writers' playbook. Study only: audio is
+  deleted after transcription, nothing is reposted, writers copy the pattern, never the words.
+- Paid tools (Higgsfield/Kling/Seedance) are deliberately NOT wired in: last resort only, by the owner's call.
+
+## Hook card and key-word captions (2026-12-07)
+- The episode's title is on screen as a "CHALLENGE" / "RETO" card from the very first frame (no fade-in), until the first quiz card (2.5-6 s). `HOOK_CARD=0` turns it off.
+- On the line that reveals an answer ("A:" card), the answer words are shown bigger and in yellow in the captions. Host A's spoken-word colour moved from gold to orange so the yellow stands out. `KEYWORD_POP=0` off, `KEYWORD_SCALE` (default 125).
+
+## Length by platform and the quiz series (2026-12-08)
+- Quiz scripts carry a self-contained **bonus question** in segments 10-11. After the render, `make_short_cut`
+  removes it: YouTube and Instagram get the ~50-55 s cut, TikTok keeps the full ~62-66 s video (TikTok only pays
+  over 60 s). The cut is stored next to the queued video as `<stem>.short`. No clean bonus block, or a cut outside
+  48-58 s, means the full video goes everywhere. `LENGTH_SPLIT=0` turns it off. Stories and reserves are one length.
+- Quizzes are a numbered series: titles end in " | Science Duel #N" / " | Duelo de Ciencia #N" (`QUIZ_SERIES_*`,
+  counted from `QUIZ_SERIES_FROM`). Reserve videos stay unnumbered. The running score is on screen ("S:" card
+  after each scored answer). Pinning a comment can't be automated (no API for it), so that stays manual.
+- Spanish quizzes open on the question alone, 8 words or fewer (`OPENER_LANGS`, `OPENER_MAX_WORDS`).
