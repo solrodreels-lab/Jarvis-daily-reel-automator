@@ -1,0 +1,317 @@
+{
+ "topic": "Qué pasaría si vivieras un año en Marte",
+ "written": "20261209-081052",
+ "data": {
+  "title": "¿Podrías sobrevivir un año en el planeta Marte?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Podrías sobrevivir un año entero en Marte?",
+    "image": "Inside a sleek glass spaceship bridge overlooking a red dusty planet, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, stands beside his co-host, a stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights.",
+    "motion": "The bearded host leans forward toward the viewer with an intense challenge while the camera performs a slow push-in toward both scientists on the command deck.",
+    "host": true,
+    "search": "astronaut mars",
+    "card": "Q: ¿Sobrevivirías un año en Marte?"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Ni loca! Primer dilema de supervivencia: para no congelarte en ese desierto helado, ¿dónde duermes?",
+    "image": "On the sci-fi observation deck, the stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, gestures with two hands toward a glowing holographic map of the red Martian terrain.",
+    "motion": "The co-host steps to the center, crossing her arms with a skeptical smirk, as the camera executes a gentle pan following her confident hand gestures.",
+    "host": true,
+    "search": "mars landscape",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "La mayoría de la gente montaría una carpa tecnológica presurizada sobre la superficie marciana.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, points toward an illuminated dome tent standing on the red rocky plains.",
+    "motion": "The bearded host activates a miniature floating hologram dome between his palms as the camera tracks smoothly around him in a tight semicircular arc.",
+    "host": true,
+    "search": "mars habitat",
+    "card": "X: Carpa en superficie"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Seguro que sí, para contemplar el cielo rojo y ver las estrellas de noche!",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, looks upward with wide excited eyes against a starry night sky visible through the observation glass.",
+    "motion": "The co-host points upward enthusiastically as bright ambient nebula light glimmers across her sci-fi suit while the camera cranes up slowly.",
+    "host": true,
+    "search": "night sky",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Error brutal! La radiación cósmica te freiría; tienes que esconderte en tubos de lava subterráneos.",
+    "image": "A dramatic cutaway cross-section of deep volcanic underground caverns under Martian soil, lit by glowing cyan lanterns, completely shielded from violet solar radiation waves flashing across the surface above.",
+    "motion": "Cosmic radiation rays strike the surface crust harmlessly while the camera dollies down through the rocky layers into the serene glowing lava tunnel below.",
+    "host": false,
+    "search": "lava cave",
+    "card": "A: Tubos de lava"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Ay mi madre, como un topo! Segundo dilema: sales a caminar y viene una tormenta colosal.",
+    "image": "Back on the bridge, the stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, winces dramatically while pointing out the viewport at a massive swirling dust cloud.",
+    "motion": "The co-host covers her visor in mock alarm before stepping back as the camera dollies back calmly to reveal the towering red dust storm.",
+    "host": true,
+    "search": "dust storm",
+    "card": "S: 0-1"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Ese viento salvaje te arranca el traje y te levanta por los aires?",
+    "image": "A cinematic visualization of an empty robotic rover on Mars surrounded by whirling red sand and howling orange dust vortices under an ominous dark sky.",
+    "motion": "Dense orange dust spirals violently across the rugged terrain while the camera tracks laterally past weathered boulders and spinning atmospheric vortices.",
+    "host": false,
+    "search": "sandstorm desert",
+    "card": "Q: ¿El viento te arrastra?"
+   },
+   {
+    "speaker": "A",
+    "narration": "Mano, cualquiera juraría que sales volando directo a la estratosfera por la fuerza.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, gestures with fluttering fingers to mimic flying away.",
+    "motion": "The bearded host mimics being swept away comically before shaking his head, while the camera slowly pushes in on his expressive face.",
+    "host": true,
+    "search": "wind gust",
+    "card": "X: Sales volando"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Keloke, esa vaina cubre el planeta completo con nubes rojas gigantescas!",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, spreads her arms wide to indicate the massive planetary scale.",
+    "motion": "The co-host spreads both arms wide in disbelief while glowing HUD displays blink rapidly around her, captured with a slow tracking tilt.",
+    "host": true,
+    "search": "mars planet",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "El aire marciano es tan ralo que ese vendaval feroz solo empuja como una brisa suave.",
+    "image": "A close-up of a tiny metallic scientific feather anemometer spinning gently in the thin Martian breeze while giant orange dust particles drift softly around it like smoke.",
+    "motion": "The small gauge spins smoothly without shaking while dust clouds drift placidly behind it, accompanied by a slow cinematic push-in.",
+    "host": false,
+    "search": "wind gauge",
+    "card": "A: Brisa suave"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Tremendo truco! Pero el dilema final: ¿cuándo celebras exactamente tu primer cumpleaños allá arriba?",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, holds up an ornate digital calendar displaying holographic orbit circles.",
+    "motion": "The co-host steps forward tapping the floating holographic calendar with her fingertip as the camera pans smoothly across the colorful orbiting celestial paths.",
+    "host": true,
+    "search": "calendar hologram",
+    "card": "S: 0-2"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Quedas eliminado! Un año marciano dura casi dos años terrestres: envejeces esperando soplar las velitas.",
+    "image": "On the bridge deck, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, laughs victoriously while his co-host drops her head in defeat beside a floating red orbital chart.",
+    "motion": "The bearded host crosses his arms proudly with a victorious grin while the co-host sighs comically, captured with a slow dramatic pull-out.",
+    "host": true,
+    "search": "celebration astronaut",
+    "card": "A: Dos años terrestres"
+   }
+  ],
+  "outfit": "space",
+  "music": "futuristic electro synth game-show track, fast driving tempo, digital arpeggios, crisp hi-hats, bouncy bassline",
+  "description": "¿Serías capaz de sobrevivir a los extremos del planeta rojo? Pon a prueba tus instintos científicos en este desafío marciano.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "Marte",
+   "astronomía",
+   "ciencia espacial",
+   "planeta rojo"
+  ],
+  "sources": [
+   "Mars",
+   "Atmosphere of Mars",
+   "Climate of Mars"
+  ],
+  "bonus": null,
+  "narration": "¿Podrías sobrevivir un año entero en Marte? ¡Ni loca! Primer dilema de supervivencia: para no congelarte en ese desierto helado, ¿dónde duermes? La mayoría de la gente montaría una carpa tecnológica presurizada sobre la superficie marciana. ¡Seguro que sí, para contemplar el cielo rojo y ver las estrellas de noche! ¡Error brutal! La radiación cósmica te freiría; tienes que esconderte en tubos de lava subterráneos. ¡Ay mi madre, como un topo! Segundo dilema: sales a caminar y viene una tormenta colosal. ¿Ese viento salvaje te arranca el traje y te levanta por los aires? Mano, cualquiera juraría que sales volando directo a la estratosfera por la fuerza. ¡Keloke, esa vaina cubre el planeta completo con nubes rojas gigantescas! El aire marciano es tan ralo que ese vendaval feroz solo empuja como una brisa suave. ¡Tremendo truco! Pero el dilema final: ¿cuándo celebras exactamente tu primer cumpleaños allá arriba? ¡Quedas eliminado! Un año marciano dura casi dos años terrestres: envejeces esperando soplar las velitas.",
+  "scenes": [
+   {
+    "prompt": "Inside a sleek glass spaceship bridge overlooking a red dusty planet, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, stands beside his co-host, a stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights.",
+    "search": "astronaut mars",
+    "motion": "The bearded host leans forward toward the viewer with an intense challenge while the camera performs a slow push-in toward both scientists on the command deck.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Sobrevivirías un año en Marte?"
+   },
+   {
+    "prompt": "On the sci-fi observation deck, the stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, gestures with two hands toward a glowing holographic map of the red Martian terrain.",
+    "search": "mars landscape",
+    "motion": "The co-host steps to the center, crossing her arms with a skeptical smirk, as the camera executes a gentle pan following her confident hand gestures.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, points toward an illuminated dome tent standing on the red rocky plains.",
+    "search": "mars habitat",
+    "motion": "The bearded host activates a miniature floating hologram dome between his palms as the camera tracks smoothly around him in a tight semicircular arc.",
+    "host": true,
+    "speaker": "A",
+    "card": "X: Carpa en superficie"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, looks upward with wide excited eyes against a starry night sky visible through the observation glass.",
+    "search": "night sky",
+    "motion": "The co-host points upward enthusiastically as bright ambient nebula light glimmers across her sci-fi suit while the camera cranes up slowly.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A dramatic cutaway cross-section of deep volcanic underground caverns under Martian soil, lit by glowing cyan lanterns, completely shielded from violet solar radiation waves flashing across the surface above.",
+    "search": "lava cave",
+    "motion": "Cosmic radiation rays strike the surface crust harmlessly while the camera dollies down through the rocky layers into the serene glowing lava tunnel below.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Tubos de lava"
+   },
+   {
+    "prompt": "Back on the bridge, the stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, winces dramatically while pointing out the viewport at a massive swirling dust cloud.",
+    "search": "dust storm",
+    "motion": "The co-host covers her visor in mock alarm before stepping back as the camera dollies back calmly to reveal the towering red dust storm.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 0-1"
+   },
+   {
+    "prompt": "A cinematic visualization of an empty robotic rover on Mars surrounded by whirling red sand and howling orange dust vortices under an ominous dark sky.",
+    "search": "sandstorm desert",
+    "motion": "Dense orange dust spirals violently across the rugged terrain while the camera tracks laterally past weathered boulders and spinning atmospheric vortices.",
+    "host": false,
+    "speaker": "B",
+    "card": "Q: ¿El viento te arrastra?"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, gestures with fluttering fingers to mimic flying away.",
+    "search": "wind gust",
+    "motion": "The bearded host mimics being swept away comically before shaking his head, while the camera slowly pushes in on his expressive face.",
+    "host": true,
+    "speaker": "A",
+    "card": "X: Sales volando"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, spreads her arms wide to indicate the massive planetary scale.",
+    "search": "mars planet",
+    "motion": "The co-host spreads both arms wide in disbelief while glowing HUD displays blink rapidly around her, captured with a slow tracking tilt.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A close-up of a tiny metallic scientific feather anemometer spinning gently in the thin Martian breeze while giant orange dust particles drift softly around it like smoke.",
+    "search": "wind gauge",
+    "motion": "The small gauge spins smoothly without shaking while dust clouds drift placidly behind it, accompanied by a slow cinematic push-in.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Brisa suave"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair in a high ponytail, warm brown skin and an athletic build, wearing dark gray sci-fi armor with glowing cyan and purple lights, holds up an ornate digital calendar displaying holographic orbit circles.",
+    "search": "calendar hologram",
+    "motion": "The co-host steps forward tapping the floating holographic calendar with her fingertip as the camera pans smoothly across the colorful orbiting celestial paths.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 0-2"
+   },
+   {
+    "prompt": "On the bridge deck, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, laughs victoriously while his co-host drops her head in defeat beside a floating red orbital chart.",
+    "search": "celebration astronaut",
+    "motion": "The bearded host crosses his arms proudly with a victorious grin while the co-host sighs comically, captured with a slow dramatic pull-out.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Dos años terrestres"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Podrías sobrevivir un año entero en Marte?"
+   ],
+   [
+    "B",
+    "¡Ni loca! Primer dilema de supervivencia: para no congelarte en ese desierto helado, ¿dónde duermes?"
+   ],
+   [
+    "A",
+    "La mayoría de la gente montaría una carpa tecnológica presurizada sobre la superficie marciana."
+   ],
+   [
+    "B",
+    "¡Seguro que sí, para contemplar el cielo rojo y ver las estrellas de noche!"
+   ],
+   [
+    "A",
+    "¡Error brutal! La radiación cósmica te freiría; tienes que esconderte en tubos de lava subterráneos."
+   ],
+   [
+    "B",
+    "¡Ay mi madre, como un topo! Segundo dilema: sales a caminar y viene una tormenta colosal."
+   ],
+   [
+    "B",
+    "¿Ese viento salvaje te arranca el traje y te levanta por los aires?"
+   ],
+   [
+    "A",
+    "Mano, cualquiera juraría que sales volando directo a la estratosfera por la fuerza."
+   ],
+   [
+    "B",
+    "¡Keloke, esa vaina cubre el planeta completo con nubes rojas gigantescas!"
+   ],
+   [
+    "A",
+    "El aire marciano es tan ralo que ese vendaval feroz solo empuja como una brisa suave."
+   ],
+   [
+    "B",
+    "¡Tremendo truco! Pero el dilema final: ¿cuándo celebras exactamente tu primer cumpleaños allá arriba?"
+   ],
+   [
+    "A",
+    "¡Quedas eliminado! Un año marciano dura casi dos años terrestres: envejeces esperando soplar las velitas."
+   ]
+  ],
+  "weights": [
+   7,
+   15,
+   14,
+   14,
+   15,
+   16,
+   13,
+   13,
+   11,
+   16,
+   14,
+   15
+  ],
+  "shape": "whatif",
+  "format": "quiz",
+  "virality": {
+   "score": 91,
+   "raw": 76,
+   "parts": {
+    "hook": 18,
+    "tension": 14,
+    "payoff": 12,
+    "broad_appeal": 13,
+    "pacing": 8,
+    "title": 8,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "Give the viewer a clear countdown or binary choice before revealing the answer so they can actively commit to a guess."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
