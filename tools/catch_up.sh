@@ -44,7 +44,9 @@ SLOTS=$(
     tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
     d=$(TZ=$tz date +%F)
     for h in ${SLOT_HOURS:-20}; do   # 7 posts a week per channel (Buffer free plan): one a day at 8 PM
-      style=blocky; [ $(( 10#$(date -d "$d" +%j) % 2 )) = 0 ] && style=cartoon   # styles alternate by day
+      # the owner's 3D anime hosts once approved (2026-12-08), before that cartoon and blocky alternate by day
+      if [ -e "${CHAR_DIR:-/mnt/g/Jarvis Wan2.2/characters/approved}/.anime_approved" ]; then style=anime
+      else style=blocky; [ $(( 10#$(date -d "$d" +%j) % 2 )) = 0 ] && style=cartoon; fi
       echo "$(TZ=$tz date -d "$d $(printf %02d $h):00" +%s) $d $lang $style $h"
     done
   done | sort -n
@@ -63,13 +65,17 @@ while read -r -u 3 e d lang style h; do
   git pull --rebase -q < /dev/null || true
   grep -q "^$mark " pc_slots.txt 2>/dev/null && continue          # already posted
   if [ "$(now)" -lt "$e" ]; then open=$((open + 1)); continue; fi  # not due yet
+  # a finished video in any look is posted (oldest first), so videos made before a look change still go out
+  oldest=$(ls -1 "$QUEUE_DIR/${lang}"_anime/*.mp4 "$QUEUE_DIR/${lang}"_cartoon/*.mp4 "$QUEUE_DIR/${lang}"_blocky/*.mp4 2>/dev/null \
+           | awk -F/ '{print $NF "\t" $0}' | sort | head -1 | cut -f2)
+  if [ -n "$oldest" ]; then style=$(basename "$(dirname "$oldest")"); style=${style#${lang}_}; fi
   q="$QUEUE_DIR/${lang}_${style}"
   if ! ls "$q"/*.mp4 >/dev/null 2>&1; then
     if render_running; then log "$mark: video still rendering - will post it as soon as it's ready"; open=$((open + 1)); continue; fi
     # No video for this slot: use a fact-checked reserve video instead (never a slideshow).
     "$PY" tools/reserve.py sync "$QUEUE_DIR" >/dev/null 2>&1 || true
     if "$PY" tools/reserve.py use "$QUEUE_DIR" "$lang" "$style"; then
-      left=$(( $("$PY" tools/reserve.py count "$QUEUE_DIR" "$lang" cartoon) + $("$PY" tools/reserve.py count "$QUEUE_DIR" "$lang" blocky) ))
+      left=$(( $("$PY" tools/reserve.py count "$QUEUE_DIR" "$lang" cartoon) + $("$PY" tools/reserve.py count "$QUEUE_DIR" "$lang" blocky) + $("$PY" tools/reserve.py count "$QUEUE_DIR" "$lang" anime) ))
       log "$mark: using a reserve video ($left $lang reserve videos left)"
       [ -n "${NTFY_TOPIC:-}" ] && curl -s -H "Title: $lang $h:00 used a reserve video" -H "Tags: package" \
         -d "Tonight's video for $mark wasn't ready, so a fact-checked reserve video went out. $left $lang left; tonight's render refills them." \

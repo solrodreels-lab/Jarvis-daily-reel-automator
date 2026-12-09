@@ -46,6 +46,15 @@ log "Preparing Jarvis day $DAY"
 at() { TZ=$1 date -d "$DAY $2" +%s; }   # epoch of a local time on DAY
 # Episode format per day (owner's call 2026-12-08: half true-story episodes, half quizzes). With the style alternating
 # by day, a 4-day cycle gives cartoon quiz, blocky quiz, cartoon story, blocky story.
+# Look per day: the owner's 3D anime hosts for every video once they're approved (2026-12-08), before that
+# cartoon and blocky alternate by day.
+CHAR_APPROVED="${CHAR_DIR:-/mnt/g/Jarvis Wan2.2/characters/approved}"
+style_for() {
+  if [ -e "$CHAR_APPROVED/.anime_approved" ]; then echo anime
+  elif [ $(( 10#$(date -d "$1" +%j) % 2 )) = 0 ]; then echo cartoon; else echo blocky; fi
+}
+# videos already queued for a language, in any look (finished videos are kept when the look changes)
+qcount() { ls "$QUEUE_DIR/$1"_anime/*.mp4 "$QUEUE_DIR/$1"_cartoon/*.mp4 "$QUEUE_DIR/$1"_blocky/*.mp4 2>/dev/null | wc -l; }
 fmt_for() { [ $(( 10#$(date -d "$1" +%j) / 2 % 2 )) = 1 ] && echo story || echo quiz; }
 RENDER_START=$(at $MT 01:00)
 RENDER_DONE="${RUNNER_TEMP:-/tmp}/jarvis-render.done"
@@ -61,7 +70,7 @@ SLOTS=$(
     tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
     # Buffer's free plan allows 7 posts a week per channel: ONE video a day, 8 PM, styles alternating by day
     for h in ${SLOT_HOURS:-20}; do
-      style=blocky; [ $(( 10#$(date -d "$DAY" +%j) % 2 )) = 0 ] && style=cartoon
+      style=$(style_for "$DAY")
       echo "$(at $tz $(printf %02d $h):00) $lang $style $h"
     done
   done | sort -n
@@ -85,7 +94,7 @@ BATCH=0; [ "$AHEAD" -gt 0 ] && BATCH=1
 RSLOTS=$(
   [ "$AHEAD" -ge 0 ] && for i in $(seq 0 "$AHEAD"); do
     d=$(date -d "$DAY + $i day" +%F)
-    style=blocky; [ $(( 10#$(date -d "$d" +%j) % 2 )) = 0 ] && style=cartoon
+    style=$(style_for "$d")
     for lang in $langs; do
       tz=America/New_York; [ "$lang" = es ] && tz=America/Mexico_City
       for h in ${SLOT_HOURS:-20}; do echo "$(TZ=$tz date -d "$d $(printf %02d $h):00" +%s) $d $lang $style $h"; done
@@ -186,6 +195,7 @@ ensure_apps
 git pull --rebase -q 2>/dev/null || true   # newest code and settings from the evening
 if curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
   timeout 2700 "$PY" tools/make_characters.py check < /dev/null || echo "::warning::character step stopped"
+  timeout 2700 "$PY" tools/make_anime_hosts.py check < /dev/null || echo "::warning::anime host step stopped"
 fi
 
 # Local AI (Ollama on F:): write and fact-check all of tonight's scripts first, while the GPU
@@ -223,9 +233,9 @@ if true; then
     log "Rendering starts"
     declare -A covered
     while read -r -u 3 e d lang style h; do
-      q="${lang}_${style}"
+      q="$lang"
       grep -q "^$d $h $lang " pc_slots.txt 2>/dev/null && { log "$d $lang $h:00 is already posted"; continue; }
-      have=$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)
+      have=$(qcount $lang)
       if [ "${covered[$q]:-0}" -lt "$have" ]; then
         covered[$q]=$(( ${covered[$q]:-0} + 1 )); log "$d $lang $h:00 $style: a ready video is already queued"; continue
       fi
@@ -253,10 +263,10 @@ if true; then
     left() { local s=$(( HARD_STOP - $(now) )); [ $s -gt 60 ] && echo $s || echo 60; }
     declare -A need
     while read -r -u 3 e d lang style h; do
-      q="${lang}_${style}"
+      q="$lang"
       grep -q "^$d $h $lang " pc_slots.txt 2>/dev/null && continue
       need[$q]=$(( ${need[$q]:-0} + 1 ))
-      [ "$(ls "$QUEUE_DIR/$q"/*.mp4 2>/dev/null | wc -l)" -ge "${need[$q]}" ] && continue
+      [ "$(qcount $lang)" -ge "${need[$q]}" ] && continue
       [ "$(now)" -ge "$RETRY_UNTIL" ] && { log "no time left for a second try on $d $lang $h:00"; continue; }
       log "Second try: rendering $d $lang $h:00 ($style)"
       ( use_lang $lang
@@ -266,7 +276,8 @@ if true; then
     # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,
     # so no slot is ever empty. RESERVE_TARGET per language and style.
     [ "$DAYTIME" = 1 ] || for pass in 1 2 3; do
-      for lang in $langs; do for style in cartoon blocky; do
+      looks="cartoon blocky"; [ -e "$CHAR_APPROVED/.anime_approved" ] && looks=anime
+      for lang in $langs; do for style in $looks; do
         [ "$(now)" -ge "$RETRY_UNTIL" ] && continue
         have=$("$PY" tools/reserve.py count "$QUEUE_DIR" $lang $style)
         [ "$have" -ge "${RESERVE_TARGET:-3}" ] && continue
