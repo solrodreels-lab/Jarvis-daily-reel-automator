@@ -34,8 +34,17 @@ PAIRS = {
     "space": ("armor", "mercenary"),      # space, sci-fi
     "winter": ("techwear", "redjacket"),  # cold places, cities, tech
 }
-CLEAN = ("Keep this exact character exactly as it is: the same face, hair and haircut, beard, glasses, jewelry, "
-         "tattoos, skin tone, body shape, outfit and the same stylized 3D anime render style. Remove the round display "
+# v1 (2026-12-08) listed "beard, glasses" for both and Qwen gave him glasses and her a beard: each host gets her/his
+# own identity line, and VERSION makes the PC remake and re-approve the set.
+VERSION = "2"
+WHO_KEEP = {
+    "host": "He has NO glasses (never add glasses), a jet-black short fade haircut and a thick full black beard. ",
+    "cohost": ("She is a woman with a smooth face: NO beard, NO mustache, no facial hair at all. She keeps her clear "
+               "glasses, gold hoop earrings and long straight black hair. "),
+}
+CLEAN = ("Keep this exact character exactly as it is in the picture: the same face, hair, jewelry, tattoos, skin tone, "
+         "body shape, outfit and the same stylized 3D anime render style. Add nothing that isn't in the picture. "
+         "Remove the round display "
          "platform under the feet, any label or text, and the background: a plain light gray studio background. "
          "Full body, standing, facing the camera, relaxed arms, vertical 9:16, no text, no letters.")
 NO_GUN = " Both hands are empty and relaxed: remove the pistol completely, no weapon anywhere."
@@ -52,7 +61,8 @@ def render():
                 print(f"missing {src}")
                 continue
             out = REVIEW / f"{who}_anime_{outfit}.png"
-            ok = comfy_wan.place_host(src, "", "", out, seed=2026 + i, prompt=CLEAN + (NO_GUN if "suit" in look else ""))
+            prompt = WHO_KEEP[who] + CLEAN + (NO_GUN if "suit" in look else "")
+            ok = comfy_wan.place_host(src, "", "", out, seed=2026 + i, prompt=prompt)
             print(f"{'ok ' if ok else 'FAILED'} {out.name}  (from {src.name})")
             made += [out] if ok else []
     ref = REVIEW / "host_anime_lab.png"
@@ -121,17 +131,20 @@ def approve():
     for f in REVIEW.glob("*.png"):
         shutil.copy2(f, APPROVED / f.name)
         n += 1
-    (APPROVED / ".anime_approved").write_text("approved\n")
+    (APPROVED / ".anime_approved").write_text(f"approved v{VERSION}\n")
     print(f"approved {n} anime pictures -> {APPROVED}")
 
 
 def check():
-    if (APPROVED / ".anime_approved").exists():
+    mark = APPROVED / ".anime_approved"
+    if mark.exists() and f"v{VERSION}" in mark.read_text():
         return
-    if not SHEET.exists():
+    made = REVIEW / ".version"
+    if not (SHEET.exists() and made.exists() and made.read_text().strip() == VERSION):
         if any(SRC.glob("him_*.png")):
             print("new anime host sheets found - making the reference set")
             render()
+            made.write_text(VERSION)
             if AUTO_APPROVE:
                 approve()   # owner 2026-12-08: "get them all working right away" - the sheet is sent as a heads-up
             send()
