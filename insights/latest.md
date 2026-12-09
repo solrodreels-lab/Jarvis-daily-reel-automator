@@ -1,23 +1,23 @@
-# Channel insights - 2026-12-08
+# Channel insights - 2026-12-08 20:56 MST
 ## Lessons
 - Small sample (most videos under 150 views, the newest only hours old): hints, not rules.
-- Brain questions in Spanish start strong: "¿Por qué el cerebro recuerda las cosas malas con más fuerza?" got 92 IG views and 41 YouTube views at 38% viewed in its first ~4 h, ES's best start yet. More "why does your brain do X" in ES (science only, no advice).
-- The first second is the problem on TikTok: tree-bark faces averaged 1.7 s watched (0% finished); submarines lost most viewers at 0:02. Open on the question spoken over both scientists already arguing. No title card, no fact as line 1.
-- Spanish YouTube swipes are still the big leak: 22% stayed to watch vs 53% on EN. Shamans has 654 views but only 8% stayed. First spoken line = the question, 8 words or fewer.
-- Contrast questions still lead EN: "Why does ocean pressure crush submarines but not fish?" is EN YouTube's top Short (23 views, 33% viewed) and #2 of the recent TikToks (63). Keep "why A but not B?" framing.
-- Famous real places keep pulling ES Instagram: Nazaré waves is up to 147 views (2nd best ES reel). Name the place in the title.
-- Keep it near 50-55 s and titles under 60 characters; the 61-70 s ES videos and the 77-character pupils title lag.
-- Trending ideas that fit: (1) "How does a lava lamp make its blobs rise and sink?" (lava lamps trending on Nature); (2) "Why does Starship need thousands of heat-shield tiles to come back from orbit?" (Starship orbit trend); (3) "Could a pterosaur as big as a small plane really fly?" (Juárez clips trend; use fossils, don't call the clips real).
+- The new quiz episodes start fastest: "¿Qué planeta del sistema solar gira de lado?" hit 121 IG views in ~1.5 h, and "Can you name the word that changes meaning?" got 65 IG + 17 YouTube views in ~2 h (EN YouTube's top Short right now). Keep the title a direct challenge to the viewer ("Can you...?") with one clear answer at the end.
+- Famous real places keep growing: Nazaré waves got 130 YouTube views in 48 h (now 141, ES YouTube #3) and is ES Instagram #2 (147). Name the place in the title and show the giant scale early.
+- Spanish YouTube still loses people at the start: 24% stayed to watch vs 49.5% on EN. First spoken line = the question, 8 words or fewer, both scientists already on screen.
+- EN YouTube averages 46.7% viewed. Worst was "Why Heavy Winter Snow Makes The World So Quiet" (0:09 avg, 17%). Slow, moody openers lose people; start with the disagreement.
+- Blocky vs cartoon: tree bark (blocky) held 33.8% on EN YouTube, same as submarines (cartoon, 32.7%). No style effect yet, so pick style by topic.
+- Keep it near 50-55 s and titles under 60 characters.
+- Trending ideas that fit: (1) "How does a lava lamp make its blobs rise and sink?" (lava lamps trending on Nature); (2) "How do you catch a falling Starship booster with a tower?" (Starship orbit/catch trend); (3) "Could a pterosaur as big as a small plane really fly?" (Juárez clips trend; use fossils, don't call the clips real).
 ## Numbers
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent |
 |---|---|---|---|---|---|
-| YouTube EN SolRodReels | 90 | 90 | 2 | Submarines vs fish (23, 32.7%) | Winter snow quiet (1, 17%) |
-| YouTube ES SolRod en 60 | ~1.0K | 1,004 | 4 | Chamanes y Pléyades (654, 27.8%) | Delfín rosado (5, 3.7%) |
-| Instagram @solrodreels12 (EN, signed in) | 646 | 646 | 5 | Hidden Ocean (124) | Submarines (3) |
-| Instagram @solroden60 (ES, public counts) | ~957 reels sum | same | 6 | Música feliz (162) / Nazaré (147) | 2 reels at 2 |
-| TikTok @solrodreels (EN, signed in) | 1.1K | n/a | 1 | Winter snow quiet (100) | Tree-bark faces (34, 1.7 s avg) |
-| TikTok @solrod.en.60 (ES, public counts) | ~1.28K | n/a | 0 | Ordenar tu escritorio (172) | Proteína (29) |
+| YouTube EN SolRodReels | 86 | 112 | 2 | Submarines vs fish (32, 32.7%) | Winter snow quiet (1, 17%) |
+| YouTube ES SolRod en 60 | ~1.1K | ~1.1K | 4 | Chamanes y Pléyades (650, 27.8%); Nazaré rising (141) | Planeta de lado (0, 1.5 h old) |
+| Instagram @solrodreels12 (EN, signed in) | 648 | 648 | 5 | Hidden Ocean (124); homographs 65 in 2 h | Submarines (3) |
+| Instagram @solroden60 (ES, public counts) | ~1.1K reels sum | same | 6 | Música feliz (162), Nazaré (147); Planeta de lado 121 in 1.5 h | 2 reels at 2 |
+| TikTok @solrodreels (EN, signed in) | 1.2K | n/a | 1 | Tree-bark faces (60, up from 34) | Homographs (13, hours old) |
+| TikTok @solrod.en.60 (ES) | not read | - | 0 | video list failed to load this run | - |
 
-YouTube 28d stayed to watch: EN 52.9%, ES 22.1%. Studio data runs to Dec 6 plus realtime cards for the newest Shorts.
+YouTube 28d stayed to watch: EN 49.5%, ES 24.0%. Studio data runs to Dec 7 plus realtime cards.
 ## Score check
-No clear link yet. The 84 (submarines) is EN's YouTube best, but the 51 (Nazaré) and 63 (cerebro) beat higher-scored ES videos on Instagram, and the 82 pupils video still trails the 78 shamans one by far. Topic and language matter more than the score so far.
+Still weak. The 84 (planet quiz) and 72 (homographs) are starting fast, but the 51 Nazaré is ES's best grower and the 82 pupils video sits at 13 views. Topic, place names and the quiz format matter more than the score so far.
