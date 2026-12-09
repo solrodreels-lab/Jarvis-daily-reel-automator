@@ -6,7 +6,7 @@
 - Spanish YouTube still loses people at the start: 24.5% stayed to watch vs 50.4% on English. Make the first spoken line the question, 8 words or fewer, with both scientists already on screen.
 - Sky and calendar questions win in Spanish: Pléyades (650 YT) and "noche más larga de diciembre" (271 YT, 141 TikTok). The solstice is Dec 21, so a sky or season question this week is timely.
 - Everyday "your own brain/body" questions travel in Spanish (desk and anxiety 172 TikTok, bad memories 109 IG). Ask about the viewer, not "the human brain".
-- English does best with deep ocean and named real places (submarines 32 YT, Hidden Ocean 124 IG). Slow, scenic openers lose people. Start with the disagreement.
+- English does best with deep ocean and named real places (submarines 32 YT, Hidden Ocean 124 IG). Open on the disagreement, not scenery.
 - Trending ideas that fit: (1) "Can a tower really catch a falling Starship?" (Starship orbit and catch trend); (2) "Could a pterosaur as big as a small plane really fly?" (Juárez "pterodactyl" clips; use fossils and don't call the clips real); (3) "Why do the blobs in a lava lamp rise and sink forever?" (Needoh lava lamp craze).
 ## Numbers
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent |
@@ -18,6 +18,6 @@
 | TikTok @solrodreels (EN, signed in) | 1.2K | n/a | 1 | Tree bark faces (60); homographs (59) | n/a |
 | TikTok @solrod.en.60 (ES, public counts) | ~1.40K (sum of posts) | n/a | 0 | Escritorio y ansiedad (172); Planeta (101) | Proteína sin gravedad (29) |
 
-YouTube 28d stayed to watch: EN 50.4%, ES 24.5%. No comments on EN TikTok.
+YouTube 28d stayed to watch: EN 50.4%, ES 24.5%.
 ## Score check
 Mixed. The 84 planet quiz is a top performer on IG and TikTok but has 0 on YouTube, and the 51 Nazaré is still one of ES's best YouTube videos. Format (quiz, named places, sky and season) predicts results better than the score so far.
