@@ -554,7 +554,7 @@ Rules:
 - Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
 - HOOK: segment 1 throws down the challenge within 2 seconds (the grade level, the stakes or the first question).
   Never open with a greeting, "did you know" or a topic announcement. Never invent a statistic like "90% of adults fail".
-- QUESTIONS: 2 or 3 questions on the episode's topic (the episode shape says how many). Ask each question clearly and
+{OPENER_RULE}- QUESTIONS: 2 or 3 questions on the episode's topic (the episode shape says how many). Ask each question clearly and
   completely, then give the viewer a beat to think (one reaction line or a countdown) BEFORE the answer is said.
 - ANSWERS: say the correct answer plainly, then one short line on WHY in kid-simple words. Only textbook facts you are
   certain of - no trick wording, no answers that depend on a definition experts argue about, no recent changing
@@ -598,6 +598,15 @@ Rules:
 - Give exactly 4 parts. Each part has exactly 12 segments, and its narration totals 140-160 words.
 """ + IMAGE_RULES
 
+# Spanish YouTube loses most viewers in second 1 (22% stayed vs 53% in English, Dec 2026 insights): in those
+# languages the first spoken line IS the episode's question, short enough to land in about two seconds.
+OPENER_LANGS = {x.strip() for x in os.getenv("OPENER_LANGS", "es").split(",") if x.strip()}
+OPENER_MAX_WORDS = int(os.getenv("OPENER_MAX_WORDS", "8"))
+OPENER_ON = FORMAT != "story" and LANG in OPENER_LANGS and OPENER_MAX_WORDS > 0
+SINGLE_PROMPT = SINGLE_PROMPT.replace("{OPENER_RULE}", (
+    f"- OPENING LINE: segment 1's narration is ONLY the episode's main question, {OPENER_MAX_WORDS} words or fewer, ending\n"
+    "  with a question mark. No intro beat, no name, no setup before it: the very first words ARE the question.\n"
+) if OPENER_ON else "")
 SINGLE_PROMPT = SINGLE_PROMPT.replace("{VISUALS}", STYLES[STYLE]["visuals"])
 STORY_4PART_PROMPT = STORY_4PART_PROMPT.replace("{VISUALS}", STYLES[STYLE]["visuals"])
 
@@ -806,6 +815,26 @@ SCRIPT_SCHEMA = {
 }
 
 
+def _words(text):
+    return re.findall(r"[^\W_]+(?:['’][^\W_]+)?", text)
+
+
+def _short_opener(seg):
+    """Spanish quizzes open on the question alone. A short question followed by a little extra
+    ("¿X? ¡A ver!") keeps just the question; a long or missing question is rejected."""
+    narr = seg["narration"]
+    m = re.match(r"\s*[¡¿]?[^?]*\?", narr)
+    if not m or len(_words(m.group(0))) > OPENER_MAX_WORDS:
+        return False
+    q = m.group(0).strip()
+    if q.count("¿") > q.count("?"):
+        return False
+    if not q.startswith("¿") and LANG == "es":
+        q = "¿" + q.lstrip("¡")
+    seg["narration"] = q
+    return True
+
+
 def valid_single(d):
     """Check one video script and derive narration, scenes and timing weights from segments."""
     if not isinstance(d, dict):
@@ -829,6 +858,9 @@ def valid_single(d):
         clean.append({"narration": narr, "image": img, "search": str(s.get("search", "")).strip(),
                       "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
                       "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A"})
+    if OPENER_ON and not _short_opener(clean[0]):
+        print(f"  first line isn't a question of {OPENER_MAX_WORDS} words or fewer - rejected")
+        return False
     if DUO:
         # both hosts must really talk (a script with every line on one host had slipped through)
         if min(sum(s["speaker"] == w for s in clean) for w in "AB") < 4:
