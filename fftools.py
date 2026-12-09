@@ -48,8 +48,9 @@ def silences(path, noise_db=-45, min_len=1.2):
     return list(zip(starts, ends))
 
 
-def qc(path, target_lufs=-26.0):
+def qc(path, target_lufs=-26.0, min_sec=None, max_sec=None):
     """(hard_problems, soft_problems, facts) for a finished video."""
+    lo, hi = (MIN_SEC if min_sec is None else min_sec), (MAX_SEC if max_sec is None else max_sec)
     info = probe(path)
     streams = info.get("streams", [])
     v = next((s for s in streams if s.get("codec_type") == "video"), None)
@@ -68,8 +69,8 @@ def qc(path, target_lufs=-26.0):
         fps = float(num) / float(den or 1) if float(den or 1) else 0
         if abs(fps - 30) > 0.5:
             soft.append(f"{fps:.1f} fps (expected 30)")
-    if not MIN_SEC <= dur <= MAX_SEC:
-        hard.append(f"length {dur:.1f}s (needs {MIN_SEC:.0f}-{MAX_SEC:.0f}s)")
+    if not lo <= dur <= hi:
+        hard.append(f"length {dur:.1f}s (needs {lo:.0f}-{hi:.0f}s)")
     if not a:
         hard.append("no audio stream")
     else:

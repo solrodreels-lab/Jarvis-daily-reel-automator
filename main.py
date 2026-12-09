@@ -8,6 +8,7 @@ import os
 import random
 import re
 import shutil
+import tempfile
 import subprocess
 import sys
 import time
@@ -175,6 +176,14 @@ FORMAT = os.getenv("EPISODE_FORMAT", "quiz").strip().lower()
 if FORMAT not in ("quiz", "story") or os.getenv("RESERVE", "0") == "1":
     FORMAT = "quiz"
 SERIES = {"en": "Beat the System", "es": "Ganándole al sistema"}
+# Quizzes are a numbered series too, so viewers have a reason to follow (Command Center recommendation, 2026-12-08).
+QUIZ_SERIES = {"en": os.getenv("QUIZ_SERIES_EN", "Science Duel"), "es": os.getenv("QUIZ_SERIES_ES", "Duelo de Ciencia")}
+# Episode 1 is the first quiz recorded after this many lines of used_topics*.txt (the length when the series began).
+QUIZ_SERIES_FROM = {"en": 18, "es": 15}
+# Length by platform: TikTok only pays for videos over 60 s, but YouTube and Instagram viewers stay best near 50-55 s.
+# Quiz scripts carry a self-contained BONUS question (segments 10-11); the YouTube/Instagram cut leaves it out.
+LENGTH_SPLIT = os.getenv("LENGTH_SPLIT", "1") == "1"
+BONUS_SEGS = (9, 10)   # 0-based: segments 10 and 11; segment 12 stays the payoff
 AI_STATE = {"fail": 0}
 
 VOICES_BY_LANG = {
@@ -322,11 +331,13 @@ def queued_topics():
     return out
 
 
-def add_to_queue(video, topic, data):
+def add_to_queue(video, topic, data, short=None):
     q = queue_dir()
     q.mkdir(parents=True, exist_ok=True)
     stem = f"{time.strftime('%Y%m%d_%H%M%S')}_{random.randint(100, 999)}"
     shutil.copyfile(video, q / f"{stem}.mp4")
+    if short:  # kept as .short (not .mp4) so nothing that counts queued videos counts it twice
+        shutil.copyfile(short, q / f"{stem}.short")
     (q / f"{stem}.json").write_text(json.dumps({"topic": topic, "data": data}, ensure_ascii=False), encoding="utf-8")
     print(f"  queued -> {q / (stem + '.mp4')}  ({len(list(q.glob('*.mp4')))} waiting for {LANG}/{STYLE})")
 
@@ -358,6 +369,13 @@ def take_from_queue():
             continue
         item["data"]["_video"] = str(mp4)
         item["data"]["_meta"] = str(meta)
+        short = q / (meta.stem + ".short")
+        if short.exists():
+            try:
+                short = short.rename(claim / short.name)
+                item["data"]["_video_short"] = str(short)
+            except OSError:
+                pass
         print(f"Posting pre-rendered video from the queue: {mp4.name}")
         return item["topic"], item["data"]
     return None
@@ -391,24 +409,25 @@ def finish_queued(data, posted):
     accepted but later failed can be re-posted by hand at the morning check.
     Nothing went out -> put it back in the queue for the next slot."""
     mp4, meta = Path(data["_video"]), Path(data["_meta"])
+    files = [mp4, meta] + ([Path(data["_video_short"])] if data.get("_video_short") else [])
     if posted:
         keep = _posted_dir()
         try:
             keep.mkdir(parents=True, exist_ok=True)
-            for f in (mp4, meta):
+            for f in files:
                 if f.exists():
                     f.rename(keep / f.name)
                     os.utime(keep / f.name)   # the 24 h starts now, not at render time
             print(f"  posted - kept {mp4.name} in {keep} for {KEEP_POSTED_HOURS:g} h in case a platform didn't take it")
         except OSError as e:
-            for f in (mp4, meta):
+            for f in files:
                 f.unlink(missing_ok=True)
             print(f"  posted - could not keep a copy ({e}), deleted {mp4.name} from the PC")
         _prune_posted()
         return
     dest = queue_dir()
     dest.mkdir(parents=True, exist_ok=True)
-    for f in (mp4, meta):
+    for f in files:
         if f.exists():
             f.rename(dest / f.name)
     print(f"  not posted anywhere - {mp4.name} kept in the queue for the next slot")
@@ -576,9 +595,10 @@ Rules:
 - Keep the pacing calm enough to follow: no flashing, no rapid-fire scene changes.
 - CARDS (on-screen quiz graphics, in the video's language): the line that asks each question gets "Q: ..." (the
   question shortened to 8 words or fewer), the line that says the answer gets "A: ..." (1-4 words), a host's wrong
-  guess may get "X: ..." and the verdict line may get "S: ..." with the score. Every other line: "card": "".
+  guess may get "X: ..." and the line right after each scored answer gets "S: ..." with the running score (like "1-0"),
+  so the score is always on screen. Every other line: "card": "".
   Never put the answer in a "Q" card, and leave at least one line (the thinking beat) between a Q and its A.
-""" + IMAGE_RULES
+{BONUS_RULE}""" + IMAGE_RULES
 
 STORY_4PART_PROMPT = """You write a gripping 4-part YouTube Shorts mini-series on ONE topic, told with {VISUALS}.
 Each part must continue the story seamlessly with ZERO repetition of earlier parts.
@@ -617,6 +637,13 @@ SINGLE_PROMPT = SINGLE_PROMPT.replace("{OPENER_RULE}", (
     f"- OPENING LINE: segment 1's narration is ONLY the episode's main question, {OPENER_MAX_WORDS} words or fewer, ending\n"
     "  with a question mark. No intro beat, no name, no setup before it: the very first words ARE the question.\n"
 ) if OPENER_ON else "")
+BONUS_ON = LENGTH_SPLIT and FORMAT != "story" and not RESERVE
+SINGLE_PROMPT = SINGLE_PROMPT.replace("{BONUS_RULE}", (
+    "- BONUS QUESTION (segments 10 and 11): segment 10 asks one quick, self-contained bonus question with a short\n"
+    "  countdown in the same line (card \"Q: ...\"); segment 11 gives its answer and the why (card \"A: ...\"). It is NOT\n"
+    "  part of the score, and no other line mentions it, so the video still makes sense with those two lines cut out.\n"
+    "  The main questions and the score are all settled in segments 1-9; segment 12 is the payoff.\n"
+) if BONUS_ON else "")
 SINGLE_PROMPT = SINGLE_PROMPT.replace("{VISUALS}", STYLES[STYLE]["visuals"])
 STORY_4PART_PROMPT = STORY_4PART_PROMPT.replace("{VISUALS}", STYLES[STYLE]["visuals"])
 
@@ -916,6 +943,15 @@ def valid_single(d):
     if trending._FILLER_RE.search(str(d["title"])):
         print("  title uses a filler word - rejected")
         return False  # "terrifying/bizarre/secret..." titles all look alike
+    d["bonus"] = None
+    if BONUS_ON and len(clean) == 12:
+        b0, b1 = BONUS_SEGS
+        cards = [s.get("card", "") for s in clean]
+        if cards[b0].startswith("Q:") and cards[b1].startswith("A:") and \
+                not any(c.startswith("S:") for c in cards[b0:b1 + 1]):
+            d["bonus"] = [b0, b1]
+        else:
+            print("  no clean bonus question in segments 10-11 - this video posts at one length everywhere")
     d["narration"] = " ".join(s["narration"] for s in clean)
     d["scenes"] = [{"prompt": s["image"], "search": s["search"], "motion": s["motion"], "host": s["host"],
                     "speaker": s["speaker"], "card": s["card"]} for s in clean]
@@ -1451,12 +1487,36 @@ def _story_episode_number():
     return n + 1
 
 
+def _quiz_episode_number():
+    """Next quiz-series episode: quiz topics used since the series began + quiz videos waiting in the queue + 1."""
+    stories = set(load_story_topics())
+    lines = HISTORY.read_text(encoding="utf-8").splitlines() if HISTORY.exists() else []
+    since = [t for t in lines[QUIZ_SERIES_FROM.get(LANG, 0):] if t.strip() and t not in stories]
+    used = set(lines)
+    n = len(dict.fromkeys(since))
+    if QUEUE_DIR and Path(QUEUE_DIR).exists():
+        for f in Path(QUEUE_DIR).glob(f"{LANG}_*/*.json"):
+            try:
+                item = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            d = item.get("data") or {}
+            if d.get("format") != "story" and "#" in str(d.get("title", "")) and item.get("topic") not in used:
+                n += 1
+    return n + 1
+
+
 def generate_daily_scripts():
     items = _generate_daily_scripts()
     for _, data in items:
-        if data.get("format") == "story" and "#" not in str(data.get("title", "")):
-            base = re.sub(r"\s*[|:\-–—]\s*$", "", str(data["title"]).strip())
+        if "#" in str(data.get("title", "")):
+            continue
+        base = re.sub(r"\s*[|:\-–—]\s*$", "", str(data["title"]).strip())
+        if data.get("format") == "story":
             data["title"] = f"{base} | {SERIES.get(LANG, SERIES['en'])} #{_story_episode_number()}"
+        elif not RESERVE and QUIZ_SERIES.get(LANG):
+            # reserve videos post on any day, so they stay unnumbered
+            data["title"] = f"{base} | {QUIZ_SERIES[LANG]} #{_quiz_episode_number()}"
     return items
 
 
@@ -2073,7 +2133,7 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
             t += w
         try:
             overlays = quiz_cards.plan([sc.get("card", "") for sc in data.get("scenes", [])], starts, list(weights), LANG, total,
-                                       hook=hook)
+                                       hook=hook, bonus=data.get("bonus") if LENGTH_SPLIT else None)
         except Exception as e:  # noqa: BLE001 - graphics are a bonus, never a reason to lose the video
             print(f"  quiz cards skipped ({e})")
     gfx_in, chain = quiz_cards.overlay_filter(overlays, WORK / "cards") if overlays else ([], ["[vin]null[vgfx]"])
@@ -2114,6 +2174,43 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
     if hard:
         raise RuntimeError("quality check failed: " + "; ".join(hard))
     print(f"  rendered {out_mp4.name} ({out_mp4.stat().st_size/1_000_000:.1f} MB)")
+
+
+SHORT_MIN, SHORT_MAX = float(os.getenv("SHORT_MIN_SEC", "48")), float(os.getenv("SHORT_MAX_SEC", "58"))
+
+
+def make_short_cut(video, data, out_mp4):
+    """YouTube/Instagram version: the full video minus the bonus question (data["bonus"] = [first, last] segment).
+    Cut points come from the per-line voice lengths in data["weights"]. Returns out_mp4, or None (then every
+    platform gets the full video)."""
+    b = data.get("bonus")
+    w = data.get("weights") or []
+    if not (LENGTH_SPLIT and b and len(w) == len(data.get("scenes", [])) and sum(w) > 0):
+        return None
+    try:
+        dur = audio_duration(video)
+        k = dur / float(sum(w))  # the final file is as long as the voice track; weights are per-line voice lengths
+        a, z = sum(w[:b[0]]) * k, sum(w[:b[1] + 1]) * k
+        if not 5 < a < z < dur - 3:
+            return None
+        f = 0.12  # tiny audio fades so the cut doesn't click
+        graph = (f"[0:v]trim=0:{a:.3f},setpts=PTS-STARTPTS[v0];[0:v]trim=start={z:.3f},setpts=PTS-STARTPTS[v1];"
+                 f"[0:a]atrim=0:{a:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={max(a - f, 0):.3f}:d={f}[a0];"
+                 f"[0:a]atrim=start={z:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={f}[a1];"
+                 "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]")
+        sh(["ffmpeg", "-y", "-i", str(video), "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out_mp4)])
+        hard, _, facts = fftools.qc(out_mp4, float(LOUDNESS), SHORT_MIN, SHORT_MAX)
+        if hard:
+            print(f"  short cut not used ({'; '.join(hard)})")
+            Path(out_mp4).unlink(missing_ok=True)
+            return None
+        print(f"  short cut for YouTube/Instagram: {facts.get('seconds')}s (TikTok keeps the full {dur:.0f}s)")
+        return out_mp4
+    except Exception as e:  # noqa: BLE001 - the full video still posts everywhere
+        print(f"  short cut skipped ({e})")
+        return None
 
 
 def upload_to_youtube(video, meta):
@@ -2221,6 +2318,9 @@ def main():
                 render_video(media, audio, data["narration"], video, data["title"], data.get("weights"), music=music,
                              lines=[ln for _, ln in data.get("lines") or []] or None,
                              big_captions=data.get("format") == "story", data=data)
+                short = make_short_cut(video, data, video.with_name(video.stem + "_short.mp4"))
+                if short:
+                    data["_video_short"] = str(short)
             except (Exception, SystemExit) as e:
                 print(f"Render failed: {e}")
                 failures.append(f"video {idx}: render failed")
@@ -2228,7 +2328,8 @@ def main():
 
         if RENDER_ONLY and QUEUE_DIR:
             print("[4/4] render-ahead - saving to the queue")
-            add_to_queue(video, topic, {k: v for k, v in data.items() if not k.startswith("_")})
+            add_to_queue(video, topic, {k: v for k, v in data.items() if not k.startswith("_")},
+                         short=data.get("_video_short"))
             if RESERVE:
                 notify.send(f"{LANG.upper()} {STYLE}: reserve video ready - "
                             f"{(data.get('virality') or {}).get('score', '?')}/100", data.get("title", ""), tags="package")
@@ -2247,12 +2348,18 @@ def main():
             print("  Fallback script - NOT uploaded (set ALLOW_FALLBACK_UPLOAD=1 to override)")
             failures.append(f"video {idx}: LLM failed, fallback content not uploaded")
             continue
+        # Length by platform: YouTube and Instagram get the short cut (no bonus question) when there is one.
+        short_mp4 = None
+        if data.get("_video_short") and Path(data["_video_short"]).exists():
+            short_mp4 = Path(tempfile.mkdtemp()) / (Path(video).stem + "_short.mp4")
+            shutil.copyfile(data["_video_short"], short_mp4)
+            print(f"  YouTube/Instagram get the {audio_duration(short_mp4):.0f}s cut, TikTok the full {audio_duration(video):.0f}s")
         yt_via_buffer = bool(os.environ.get("BUFFER_YOUTUBE_ID", "").strip())
         if yt_via_buffer:
             print("  YouTube goes through Buffer (BUFFER_YOUTUBE_ID is set)")
         else:
             try:
-                vid = upload_to_youtube(video, data)
+                vid = upload_to_youtube(short_mp4 or video, data)
                 print(f"done -> https://youtu.be/{vid}")
                 posted_topics.append(topic)
                 data["_link"] = f"https://youtu.be/{vid}"
@@ -2266,7 +2373,8 @@ def main():
         # as yellow warnings on the Actions run instead.
         print("[+] cross-post through Buffer")
         desc = re.sub(r"#shorts\b", "", data.get("description", ""), flags=re.I).strip()
-        results = crosspost(str(video), data["title"], desc, hashtags=data.get("tags", []))
+        results = crosspost(str(video), data["title"], desc, hashtags=data.get("tags", []),
+                            short_path=str(short_mp4) if short_mp4 else None)
         if any(s in ("submitted", "published") for s in results.values()) and topic not in posted_topics:
             posted_topics.append(topic)
         if yt_via_buffer and results.get("youtube") not in ("submitted", "published"):

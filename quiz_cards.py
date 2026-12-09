@@ -20,8 +20,8 @@ from PIL import Image, ImageDraw, ImageFont
 W = 1080
 FONT = Path(__file__).resolve().parent / "assets" / "fonts" / "ArchivoBlack-Regular.ttf"
 LABELS = {
-    "en": {"Q": "QUESTION", "A": "ANSWER", "X": "NOPE!", "S": "SCORE", "H": "CHALLENGE"},
-    "es": {"Q": "PREGUNTA", "A": "RESPUESTA", "X": "¡NO!", "S": "MARCADOR", "H": "RETO"},
+    "en": {"Q": "QUESTION", "A": "ANSWER", "X": "NOPE!", "S": "SCORE", "H": "CHALLENGE", "B": "BONUS"},
+    "es": {"Q": "PREGUNTA", "A": "RESPUESTA", "X": "¡NO!", "S": "MARCADOR", "H": "RETO", "B": "BONO"},
 }
 # Hook card: the episode's question (its title) is on screen from the very first frame, because most
 # viewers decide to swipe in second 1 (ES YouTube lost 78% there). It stays until the first quiz card
@@ -128,22 +128,32 @@ def _count(n):
     return img
 
 
-def plan(cards, starts, lengths, language="en", total=None, hook=None):
+def plan(cards, starts, lengths, language="en", total=None, hook=None, bonus=None):
     """Turn per-segment cards into timed overlays: [(Image, x, y, start, end)].
-    With hook (the title), a card shows it from frame 1 unless a quiz card already starts there."""
+    With hook (the title), a card shows it from frame 1 unless a quiz card already starts there.
+    bonus = [first, last] segment of the bonus question that the YouTube/Instagram cut leaves out: its cards
+    are labelled BONUS, aren't counted in "1/3", and never stay on screen past its last segment."""
     lab = LABELS.get(language, LABELS["en"])
     segs = [(parse(c), s, s + d) for c, s, d in zip(cards, starts, lengths)]
     total = total or (starts[-1] + lengths[-1] if starts else 0)
-    n_q = sum(1 for p, *_ in segs if p and p[0] == "Q")
+    in_bonus = (lambda i: bonus[0] <= i <= bonus[1]) if bonus else (lambda i: False)
+    bonus_end = segs[bonus[1]][2] if bonus and bonus[1] < len(segs) else None
+    n_q = sum(1 for i, (p, *_) in enumerate(segs) if p and p[0] == "Q" and not in_bonus(i))
     out, q_no = [], 0
     for i, (p, s, e) in enumerate(segs):
         if not p:
             continue
         kind, text = p
+        if in_bonus(i):
+            if kind in "QA":
+                img = _panel(kind, text, lab["A"] if kind == "A" else lab["B"])
+                out.append((img, (W - img.width) // 2, TOP, s, e if kind == "Q" else bonus_end))
+            continue
         if kind == "Q":
             q_no += 1
             # stays up until this question's answer (or the next question), at most MAX_Q_SECONDS
-            nxt = next((s2 for p2, s2, _ in segs[i + 1:] if p2 and p2[0] in "AQ"), total)
+            nxt = next((s2 for j, (p2, s2, _) in enumerate(segs[i + 1:], i + 1) if p2 and p2[0] in "AQ"
+                        or in_bonus(j)), total)
             end = min(nxt, s + MAX_Q_SECONDS)
             img = _panel("Q", text, lab["Q"], f"{q_no}/{n_q}" if n_q > 1 else "")
             out.append((img, (W - img.width) // 2, TOP, s, end))
@@ -157,13 +167,19 @@ def plan(cards, starts, lengths, language="en", total=None, hook=None):
                     out.append((c, (W - c.width) // 2, TOP + img.height + 30, c0 + k * step, c0 + (k + 1) * step))
         elif kind == "A":
             img = _panel("A", text, lab["A"])
-            out.append((img, (W - img.width) // 2, TOP, s, max(e, s + 2.5)))
+            end = max(e, s + 2.5)
+            if bonus and i < bonus[0]:
+                end = min(end, segs[bonus[0]][1])  # never runs into the bonus (it would be cut mid-card)
+            out.append((img, (W - img.width) // 2, TOP, s, end))
         elif kind == "X":
             img = _stamp(lab["X"] + " " + text if len(text) <= 14 else lab["X"])
             out.append((img, (W - img.width) // 2, TOP + 330, s, min(e, s + 2.2)))
         elif kind == "S":
             img = _chip(text, lab["S"])
-            out.append((img, W - img.width - 40, TOP + 10, s, max(e, s + 2.5)))
+            end = max(e, s + 2.5)
+            if bonus and i < bonus[0]:
+                end = min(end, segs[bonus[0]][1])
+            out.append((img, W - img.width - 40, TOP + 10, s, end))
     hook = re.sub(r"\s+", " ", str(hook or "")).strip()[:90]
     if hook and not any(o[3] < 0.3 for o in out):
         first = min((o[3] for o in out), default=total or HOOK_MAX)

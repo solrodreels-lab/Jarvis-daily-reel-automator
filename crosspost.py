@@ -104,10 +104,10 @@ def _cleanup_old_releases(repo, keep_tag=None):
         _log(f"cleanup skipped: {e}")
 
 
-def host_publicly(path):
+def host_publicly(path, suffix=""):
     """Upload the video to a release in the public MEDIA_REPO and return its public URL."""
     repo = os.environ["MEDIA_REPO"].strip()
-    tag = "reel-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    tag = "reel-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + suffix
 
     def go():
         r = requests.post(f"{GH_API}/repos/{repo}/releases", headers=_gh_headers(), timeout=30,
@@ -171,7 +171,7 @@ def _post(channel_id, text, video_url, metadata):
     return res["post"]["id"]
 
 
-def crosspost(video_path, title, description="", hashtags=None, ai_generated=True):
+def crosspost(video_path, title, description="", hashtags=None, ai_generated=True, short_path=None):
     """Post one video to Instagram + TikTok (+ YouTube when BUFFER_YOUTUBE_ID is set). Returns {platform: 'submitted' | 'failed: ...'}. Never raises."""
     results = {}
     try:
@@ -185,6 +185,13 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
 
         tags = " ".join("#" + str(h).lstrip("#").replace(" ", "") for h in (hashtags or [])[:5])
         url = host_publicly(video_path)
+        # Length by platform: Instagram (and YouTube through Buffer) get the short cut, TikTok the full video.
+        short_url = url
+        if short_path and (ig or yt):
+            try:
+                short_url = host_publicly(short_path, suffix="-short")
+            except Exception as e:  # noqa: BLE001 - fall back to the full video everywhere
+                _log(f"short cut not hosted ({e}) - Instagram gets the full video")
 
         jobs = []
         if ig:
@@ -203,7 +210,8 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
 
         for name, cid, text, meta in jobs:
             try:
-                pid = _retry(lambda c=cid, t=text, m=meta: _post(c, t, url, m), f"post to {name}")
+                u = url if name == "tiktok" else short_url
+                pid = _retry(lambda c=cid, t=text, m=meta, u=u: _post(c, t, u, m), f"post to {name}")
                 results[name] = "submitted"
                 _log(f"{name}: sent to Buffer (post {pid})")
             except Exception as e:  # noqa: BLE001
