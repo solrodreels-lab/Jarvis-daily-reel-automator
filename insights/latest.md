@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-10 15:14 MST
+# Channel insights - 2026-12-10 15:25 MST
 ## Lessons
 - Small numbers (most Shorts <150 views): hints only.
 - Drop casino/gambling stories for good. Monte Carlo (score 100) has 6 YouTube views (12% viewed) and 0 TikTok views after ~21 h. No "Beat the System #2".
@@ -9,11 +9,11 @@
 - Spanish loses people at the start (24.6% stayed to watch vs 48.2% EN, 28 days), and a Spanish TikTok comment says the video "da dolor de cabeza" (gives a headache). Open with the question as the first spoken line, both scientists already on screen, and calm the cuts and on-screen motion.
 - Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (Mexico 'pterodactyl' clips; use fossils, clips aren't real); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship catch, 72M); (3) "Why do lava lamp blobs rise and sink?" (lava lamp craze; convection).
 ## Numbers
-15:14 run. Instagram asked for a sign-in, so its numbers are from the 11:29 read.
+15:25 run: same as 15:14. Instagram needs sign-in (11:29 numbers); YouTube ES kept from 15:14.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
-| YouTube EN SolRodReels | 139 | 172 | 2 | Homographs (50, 27%); Submarines (32, 47%) | Monte Carlo (6, 12%) | built-in browser, Advanced mode |
-| YouTube ES SolRod en 60 | 1,194 | 1,205 | 4 | Pléyades (650, 28%); Noche larga (272); Nazaré (143) | Planeta de lado (0) | built-in browser, switched channel, Advanced mode |
+| YouTube EN SolRodReels | 139 | 172 | 2 | Homographs (50, 27%); Submarines (32, 47%) | Monte Carlo (6, 12%) | built-in browser, Insights 7d/28d |
+| YouTube ES SolRod en 60 | 1,194 | 1,205 | 4 | Pléyades (650, 28%); Noche larga (272); Nazaré (143) | Planeta de lado (0) | not re-read (15:14 reading) |
 | Instagram @solrodreels12 (EN) | 604 | 774 (30d) | 6 | Hidden Ocean (124); Homographs (116) | Monte Carlo (4) | not read this run (sign-in page) |
 | Instagram @solroden60 (ES) | 1,059 | 1,143 (30d) | 7 | Música feliz (162); Nazaré (147); Planeta de lado (133) | 28 días (12) | not read this run (sign-in page) |
 | TikTok @solrodreels (EN) | 853 | n/a | 1 | Frost flowers (117); Snow quiet (100); Webb (81) | Monte Carlo (0) | built-in browser |
