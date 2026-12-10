@@ -1,8 +1,8 @@
 # Channel insights - 2026-12-10 16:23 MST
 ## Lessons
-- Small numbers (most Shorts <150 views): hints only.
+- Tiny numbers (most Shorts <150 views): hints only.
 - Drop casino/gambling stories for good. Monte Carlo (score 100) has 6 YouTube views (12% viewed) and 0 TikTok views after ~21 h. No "Beat the System #2".
-- Named natural phenomena win on English TikTok: Frost flowers 117, Winter snow quiet 100, James Webb rogue planet 81. Put the phenomenon's plain name in the title's first words.
+- Named natural phenomena win on English TikTok: Frost flowers 117, Winter snow quiet 100, James Webb rogue planet 81. Put the phenomenon's plain name first in the title.
 - Short "Can you...? / ¿Puedes...?" puzzle titles keep working: homographs is EN's top Short on YouTube (50) and TikTok's best recent post (68); "28 días" got 29 YT views and 54 on TikTok. Keep it adult-level, no grade labels or #grade4/#primerogrado.
 - A Short can flop on one platform and work on another: "¿Qué planeta gira de lado?" has 0 YouTube views but 103 TikTok. Don't drop a topic over YouTube alone.
 - Keep titles to 8-10 words with one clear question. The 13-word titles (Monte Carlo, pupils) are EN's weakest.
