@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-10 15:25 MST
+# Channel insights - 2026-12-10 16:23 MST
 ## Lessons
 - Small numbers (most Shorts <150 views): hints only.
 - Drop casino/gambling stories for good. Monte Carlo (score 100) has 6 YouTube views (12% viewed) and 0 TikTok views after ~21 h. No "Beat the System #2".
@@ -7,9 +7,9 @@
 - A Short can flop on one platform and work on another: "¿Qué planeta gira de lado?" has 0 YouTube views but 103 TikTok. Don't drop a topic over YouTube alone.
 - Keep titles to 8-10 words with one clear question. The 13-word titles (Monte Carlo, pupils) are EN's weakest.
 - Spanish loses people at the start (24.6% stayed to watch vs 48.2% EN, 28 days), and a Spanish TikTok comment says the video "da dolor de cabeza" (gives a headache). Open with the question as the first spoken line, both scientists already on screen, and calm the cuts and on-screen motion.
-- Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (Mexico 'pterodactyl' clips; use fossils, clips aren't real); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship catch, 72M); (3) "Why do lava lamp blobs rise and sink?" (lava lamp craze; convection).
+- Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (use fossils; viral clips aren't real); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship catch, 72M); (3) "Why do lava lamp blobs rise and sink?" (lava lamp craze; convection).
 ## Numbers
-15:25 run: same as 15:14. Instagram needs sign-in (11:29 numbers); YouTube ES kept from 15:14.
+16:23 run: YouTube EN and both TikToks re-read, unchanged. Instagram needs sign-in (11:29 numbers); YouTube ES from 15:14.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 139 | 172 | 2 | Homographs (50, 27%); Submarines (32, 47%) | Monte Carlo (6, 12%) | built-in browser, Insights 7d/28d |
