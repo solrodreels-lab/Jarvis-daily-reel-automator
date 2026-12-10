@@ -1,0 +1,302 @@
+{
+ "topic": "Joseph Jagger, el ingeniero que encontró una ruleta desbalanceada en Montecarlo en 1873",
+ "written": "20261210-194931",
+ "data": {
+  "title": "Un hombre venció a la ruleta sin apostar al principio",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "Un hombre contrató seis empleados en secreto para anotar números de ruleta sin apostar un centavo.",
+    "image": "In an ornate Victorian casino hall, the bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black three-piece suit with a black shirt and tie, stands beside the co-host, a stylized 3D anime Dominican woman wearing a black three-piece suit with a black shirt and tie.",
+    "motion": "The bearded host steps forward calmly while gesturing with his open palm toward the casino floor, as the camera slowly pushes in on both hosts.",
+    "host": true,
+    "search": "casino roulette"
+   },
+   {
+    "speaker": "A",
+    "narration": "En 1873, el ingeniero británico Joseph Jagger llegó al casino de Montecarlo con un plan matemático.",
+    "image": "Inside a lavish nineteenth-century casino with golden chandeliers, a clean-shaven engineer with neatly parted brown hair in a charcoal tweed suit with a pocket watch walks across the carpeted gaming room.",
+    "motion": "The engineer walks confidently past marble columns toward the gaming tables, while the camera tracks sideways alongside him in a smooth gliding movement.",
+    "host": false,
+    "search": "Victorian casino"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Anotar números todo el día? Tremendo trabajo aburrido, ¿y para qué servía esa vaina?",
+    "image": "A close view of a polished wooden desk where several clerks in formal vests quietly write tallies into thick leather notebooks while watching roulette wheels.",
+    "motion": "Pencils scribble rhythmic tally marks across paper pages while the camera tilts down smoothly from the clerks' focused faces to their busy notebooks.",
+    "host": false,
+    "search": "writing notebook"
+   },
+   {
+    "speaker": "A",
+    "narration": "Jagger sospechaba que las ruedas mecánicas no eran perfectas y tenían algún defecto físico.",
+    "image": "A top-down detailed view of a vintage mahogany roulette wheel spinning smoothly beneath brass spindle hardware without any printed markings.",
+    "motion": "The wooden wheel rotates steadily on its brass axis while the camera slowly zooms out from the central spindle to show the entire circular rim.",
+    "host": false,
+    "search": "roulette wheel"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Un defecto? Espera, ¿creía que la rueda estaba inclinada por puro desgaste?",
+    "image": "The co-host, a stylized 3D anime Dominican woman wearing a black three-piece suit with a black shirt and tie, crosses her arms with a curious expression next to the bearded host in their detective suits.",
+    "motion": "The co-host raises an eyebrow inquisitively and tilts her head slightly, while the camera performs a subtle dolly in toward her expressive face.",
+    "host": true,
+    "search": "thinking woman"
+   },
+   {
+    "speaker": "A",
+    "narration": "Exacto, mano. Descubrió que una mesa repetía nueve números con demasiada frecuencia estadística.",
+    "image": "A small white ivory ball bouncing between polished brass frets on a vintage roulette track, settling consistently into adjacent wooden compartments.",
+    "motion": "The ivory ball bounces smoothly over three brass dividers before resting softly in a slot, as the camera circles gently around the spinning bowl.",
+    "host": false,
+    "search": "roulette ball"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Diantre! Entonces fue directo a esa mesa a meterle dinero duro.",
+    "image": "A top-down view of green felt betting layout where stacks of colorful antique casino chips are placed intentionally across specific betting spots.",
+    "motion": "Neat stacks of ceramic casino chips slide smoothly across the green cloth into position as the camera slowly cranes upward above the felt table.",
+    "host": false,
+    "search": "casino chips"
+   },
+   {
+    "speaker": "A",
+    "narration": "Así es. Jagger apostó fuerte y ganó una verdadera fortuna en cuatro días.",
+    "image": "The clean-shaven engineer with neatly parted brown hair in a charcoal tweed suit with a pocket watch collects massive piles of gold chips across the gaming table.",
+    "motion": "The engineer pulls huge piles of gaming chips toward his side of the table with composed satisfaction while the camera gently pans across the counter.",
+    "host": false,
+    "search": "winning chips"
+   },
+   {
+    "speaker": "B",
+    "narration": "Pero el casino no se iba a quedar mirando semejante pérdida, ¿oíste?",
+    "image": "Two stern casino managers in black tailcoats stand behind the roulette wheel whispering suspiciously to each other under dimmed gas lamps.",
+    "motion": "The casino managers exchange tense glances and nod in agreement while the camera slowly dollies backward into the moody shadows of the hall.",
+    "host": false,
+    "search": "casino security"
+   },
+   {
+    "speaker": "A",
+    "narration": "Cambiaron las ruletas de sitio de noche, y Jagger empezó a perder.",
+    "image": "Casino staff carrying heavy wooden roulette wheel bowls across the darkened gaming room during night hours to swap their locations.",
+    "motion": "Workers carefully carry a heavy wooden roulette basin through the dim room while the camera tracks laterally following their stealthy movement.",
+    "host": false,
+    "search": "night casino"
+   },
+   {
+    "speaker": "B",
+    "narration": "Keloke, ¿y cómo descubrió el truco sucio de los gerentes?",
+    "image": "The clean-shaven engineer with neatly parted brown hair in a charcoal tweed suit with a pocket watch leans forward to inspect a roulette bowl closely.",
+    "motion": "The engineer leans in with narrowed eyes to examine the wooden rim carefully as the camera slowly pushes in on his focused expression.",
+    "host": false,
+    "search": "detective magnifying"
+   },
+   {
+    "speaker": "A",
+    "narration": "Vio un rasguño en su rueda, apostó de nuevo y se fue millonario.",
+    "image": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black three-piece suit with a black shirt and tie, smiles broadly next to the co-host inside the opulent hall.",
+    "motion": "The bearded host gives a confident nod with an appreciative smirk while the co-host smiles beside him, as the camera slowly pulls back.",
+    "host": true,
+    "search": "celebration casino"
+   }
+  ],
+  "outfit": "detective",
+  "music": "Mid-tempo retro heist acoustic jazz with upright bass, brushed snare drums, and sly vibraphone chords.",
+  "description": "En 1873, un ingeniero inglés analizó las ruletas de Montecarlo para encontrar una imperfección mecánica invisible. ¿Cómo logró burlar al casino más famoso del mundo antes de que descubrieran su truco?\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "Joseph Jagger",
+   "Casino de Montecarlo",
+   "Ruleta sesgada"
+  ],
+  "sources": [
+   "Joseph Jagger"
+  ],
+  "bonus": null,
+  "narration": "Un hombre contrató seis empleados en secreto para anotar números de ruleta sin apostar un centavo. En 1873, el ingeniero británico Joseph Jagger llegó al casino de Montecarlo con un plan matemático. ¿Anotar números todo el día? Tremendo trabajo aburrido, ¿y para qué servía esa vaina? Jagger sospechaba que las ruedas mecánicas no eran perfectas y tenían algún defecto físico. ¿Un defecto? Espera, ¿creía que la rueda estaba inclinada por puro desgaste? Exacto, mano. Descubrió que una mesa repetía nueve números con demasiada frecuencia estadística. ¡Diantre! Entonces fue directo a esa mesa a meterle dinero duro. Así es. Jagger apostó fuerte y ganó una verdadera fortuna en cuatro días. Pero el casino no se iba a quedar mirando semejante pérdida, ¿oíste? Cambiaron las ruletas de sitio de noche, y Jagger empezó a perder. Keloke, ¿y cómo descubrió el truco sucio de los gerentes? Vio un rasguño en su rueda, apostó de nuevo y se fue millonario.",
+  "scenes": [
+   {
+    "prompt": "In an ornate Victorian casino hall, the bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black three-piece suit with a black shirt and tie, stands beside the co-host, a stylized 3D anime Dominican woman wearing a black three-piece suit with a black shirt and tie.",
+    "search": "casino roulette",
+    "motion": "The bearded host steps forward calmly while gesturing with his open palm toward the casino floor, as the camera slowly pushes in on both hosts.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "Inside a lavish nineteenth-century casino with golden chandeliers, a clean-shaven engineer with neatly parted brown hair in a charcoal tweed suit with a pocket watch walks across the carpeted gaming room.",
+    "search": "Victorian casino",
+    "motion": "The engineer walks confidently past marble columns toward the gaming tables, while the camera tracks sideways alongside him in a smooth gliding movement.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A close view of a polished wooden desk where several clerks in formal vests quietly write tallies into thick leather notebooks while watching roulette wheels.",
+    "search": "writing notebook",
+    "motion": "Pencils scribble rhythmic tally marks across paper pages while the camera tilts down smoothly from the clerks' focused faces to their busy notebooks.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A top-down detailed view of a vintage mahogany roulette wheel spinning smoothly beneath brass spindle hardware without any printed markings.",
+    "search": "roulette wheel",
+    "motion": "The wooden wheel rotates steadily on its brass axis while the camera slowly zooms out from the central spindle to show the entire circular rim.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The co-host, a stylized 3D anime Dominican woman wearing a black three-piece suit with a black shirt and tie, crosses her arms with a curious expression next to the bearded host in their detective suits.",
+    "search": "thinking woman",
+    "motion": "The co-host raises an eyebrow inquisitively and tilts her head slightly, while the camera performs a subtle dolly in toward her expressive face.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A small white ivory ball bouncing between polished brass frets on a vintage roulette track, settling consistently into adjacent wooden compartments.",
+    "search": "roulette ball",
+    "motion": "The ivory ball bounces smoothly over three brass dividers before resting softly in a slot, as the camera circles gently around the spinning bowl.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A top-down view of green felt betting layout where stacks of colorful antique casino chips are placed intentionally across specific betting spots.",
+    "search": "casino chips",
+    "motion": "Neat stacks of ceramic casino chips slide smoothly across the green cloth into position as the camera slowly cranes upward above the felt table.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The clean-shaven engineer with neatly parted brown hair in a charcoal tweed suit with a pocket watch collects massive piles of gold chips across the gaming table.",
+    "search": "winning chips",
+    "motion": "The engineer pulls huge piles of gaming chips toward his side of the table with composed satisfaction while the camera gently pans across the counter.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "Two stern casino managers in black tailcoats stand behind the roulette wheel whispering suspiciously to each other under dimmed gas lamps.",
+    "search": "casino security",
+    "motion": "The casino managers exchange tense glances and nod in agreement while the camera slowly dollies backward into the moody shadows of the hall.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "Casino staff carrying heavy wooden roulette wheel bowls across the darkened gaming room during night hours to swap their locations.",
+    "search": "night casino",
+    "motion": "Workers carefully carry a heavy wooden roulette basin through the dim room while the camera tracks laterally following their stealthy movement.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The clean-shaven engineer with neatly parted brown hair in a charcoal tweed suit with a pocket watch leans forward to inspect a roulette bowl closely.",
+    "search": "detective magnifying",
+    "motion": "The engineer leans in with narrowed eyes to examine the wooden rim carefully as the camera slowly pushes in on his focused expression.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black three-piece suit with a black shirt and tie, smiles broadly next to the co-host inside the opulent hall.",
+    "search": "celebration casino",
+    "motion": "The bearded host gives a confident nod with an appreciative smirk while the co-host smiles beside him, as the camera slowly pulls back.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Un hombre contrató seis empleados en secreto para anotar números de ruleta sin apostar un centavo."
+   ],
+   [
+    "A",
+    "En 1873, el ingeniero británico Joseph Jagger llegó al casino de Montecarlo con un plan matemático."
+   ],
+   [
+    "B",
+    "¿Anotar números todo el día? Tremendo trabajo aburrido, ¿y para qué servía esa vaina?"
+   ],
+   [
+    "A",
+    "Jagger sospechaba que las ruedas mecánicas no eran perfectas y tenían algún defecto físico."
+   ],
+   [
+    "B",
+    "¿Un defecto? Espera, ¿creía que la rueda estaba inclinada por puro desgaste?"
+   ],
+   [
+    "A",
+    "Exacto, mano. Descubrió que una mesa repetía nueve números con demasiada frecuencia estadística."
+   ],
+   [
+    "B",
+    "¡Diantre! Entonces fue directo a esa mesa a meterle dinero duro."
+   ],
+   [
+    "A",
+    "Así es. Jagger apostó fuerte y ganó una verdadera fortuna en cuatro días."
+   ],
+   [
+    "B",
+    "Pero el casino no se iba a quedar mirando semejante pérdida, ¿oíste?"
+   ],
+   [
+    "A",
+    "Cambiaron las ruletas de sitio de noche, y Jagger empezó a perder."
+   ],
+   [
+    "B",
+    "Keloke, ¿y cómo descubrió el truco sucio de los gerentes?"
+   ],
+   [
+    "A",
+    "Vio un rasguño en su rueda, apostó de nuevo y se fue millonario."
+   ]
+  ],
+  "weights": [
+   16,
+   16,
+   14,
+   14,
+   12,
+   13,
+   11,
+   13,
+   12,
+   12,
+   10,
+   13
+  ],
+  "shape": "story",
+  "format": "story",
+  "virality": {
+   "score": 98,
+   "raw": 82,
+   "parts": {
+    "hook": 19,
+    "tension": 17,
+    "payoff": 13,
+    "broad_appeal": 14,
+    "pacing": 8,
+    "title": 6,
+    "originality": 5
+   },
+   "flags": [],
+   "tip": "Haz el título y la primera frase más punzantes resaltando la aparente imposibilidad de quebrar a Montecarlo con un simple cuaderno."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
