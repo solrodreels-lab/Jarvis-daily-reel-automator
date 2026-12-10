@@ -4,10 +4,10 @@
 - Drop casino/gambling stories for good. Monte Carlo (score 100) has 6 YouTube views (12% viewed) and 0 TikTok views after ~21 h. No "Beat the System #2".
 - Named natural phenomena win on English TikTok: Frost flowers 117, Winter snow quiet 100, James Webb rogue planet 81. Put the phenomenon's plain name in the title's first words.
 - Short "Can you...? / ¿Puedes...?" puzzle titles keep working: homographs is EN's top Short on YouTube (50) and TikTok's best recent post (68); "28 días" got 29 YT views and 54 on TikTok. Keep it adult-level, no grade labels or #grade4/#primerogrado.
-- A Short can flop on one platform and work on another: "¿Qué planeta gira de lado?" has 0 YouTube views but 103 TikTok. Don't drop a topic just because YouTube ignored it.
+- A Short can flop on one platform and work on another: "¿Qué planeta gira de lado?" has 0 YouTube views but 103 TikTok. Don't drop a topic over YouTube alone.
 - Keep titles to 8-10 words with one clear question. The 13-word titles (Monte Carlo, pupils) are EN's weakest.
 - Spanish loses people at the start (24.6% stayed to watch vs 48.2% EN, 28 days), and a Spanish TikTok comment says the video "da dolor de cabeza" (gives a headache). Open with the question as the first spoken line, both scientists already on screen, and calm the cuts and on-screen motion.
-- Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (Mexico 'pterodactyl' clips, 98M; use fossil evidence, the clips aren't real); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship orbit/catch, 72M); (3) "Why do lava lamp blobs rise and sink?" (lava lamp craze; convection).
+- Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (Mexico 'pterodactyl' clips; use fossils, clips aren't real); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship orbit/catch, 72M); (3) "Why do lava lamp blobs rise and sink?" (lava lamp craze; convection).
 ## Numbers
 15:14 run. Instagram asked for a sign-in, so its numbers are from the 11:29 read.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
