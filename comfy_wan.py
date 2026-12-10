@@ -237,7 +237,7 @@ def style_frame(ref: Path, scene_text: str, look: str, out_path: Path, seed: int
               f"art style: the same outlines, colors, shading, rendering and level of detail. The new picture shows: "
               f"{scene_text.strip().rstrip('.')}. The character from the reference is NOT in the new picture, "
               f"and no other people or characters are in it either. "
-              f"Full vertical 9:16 frame, no text, letters or logos.")
+              f"Full vertical 9:16 frame with a fully painted background, never transparent or a checkerboard pattern, no text, letters or logos.")
     return place_host(ref, scene_text, look, out_path, seed, prompt=prompt)
 
 
@@ -272,13 +272,15 @@ def place_host(ref: Path, scene_text: str, look: str, out_path: Path, seed: int,
                       f"Put both of them together in a new scene, the one "
                       f"from picture 1 in front and talking: {scene_text.strip().rstrip('.')}. {look}. "
                       f"They are two different people and both must be clearly visible: never two copies of the same "
-                      f"person, and no other people in the picture. Full vertical 9:16 frame, no text.")
+                      f"person, and no other people in the picture. Full vertical 9:16 frame with a fully painted background "
+                      f"(never transparent or a checkerboard), no text.")
         prompt = prompt or (f"Keep this exact character: same face, hair, glasses, jewelry, colors and proportions, and "
                   f"EXACTLY the same outfit as in the picture (ignore any other clothing the scene mentions). "
                   f"{_identity(ref, 'This character')}"
                   f"Place this character in a new scene: {scene_text.strip().rstrip('.')}. {look}. "
                   f"This character is the only person in the picture: no other people. "
-                  f"Full vertical 9:16 frame, dynamic pose, no text.")
+                  f"Full vertical 9:16 frame with a fully painted background (never transparent or a "
+                  f"checkerboard), dynamic pose, no text.")
         g = {
             "1": {"class_type": "LoadImage", "inputs": {"image": _host_uploads[ref]}},
             "2": {"class_type": "FluxKontextImageScale", "inputs": {"image": ["1", 0]}},
@@ -461,7 +463,8 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
     # model once instead of swapping with Wan on every shot. Same output, less waiting.
     starts = {}
     for i in shots:
-        starts[i] = media[i][1] if WAN_MODE == "i2v" else None
+        # a placeholder (Pollinations failed) is never animated as is: the local AI draws the shot
+        starts[i] = media[i][1] if WAN_MODE == "i2v" and "placeholder_" not in str(media[i][1]) else None
         ref_i = Path(scene_of(i).get("host_ref") or host_ref or "")
         key = out_dir / f"key_{i:02d}.png"
         if use_ref and scene_of(i).get("host") and ref_i.is_file():
@@ -494,4 +497,9 @@ def animate_scenes(media, scenes, durations, out_dir: Path, seed: int, style="ca
             fails = 0
         else:
             fails += 1
+    # A shot Wan couldn't animate keeps the local keyframe (same hosts, same art style) as its still image,
+    # instead of the Pollinations/placeholder picture.
+    for i in shots:
+        if result[i][0] == "image" and starts.get(i) and "key_" in str(starts[i]) and Path(starts[i]).exists():
+            result[i] = ("image", starts[i])
     return result

@@ -1779,7 +1779,10 @@ def search_pixabay_photo(pixabay_key, query, used_ids):
     return pool[0].get("largeImageURL") or pool[0].get("webformatURL")
 
 
-def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids):
+def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids, local_ai=False):
+    """local_ai=True (PC render with ComfyUI up): when Pollinations fails, the scene is left as a plain placeholder
+    image and the PC's own Qwen/Wan draws it (owner 2026-12-09: "if pollinations fail use our local ai"), never
+    Pixabay stock footage."""
     out_dir.mkdir(parents=True, exist_ok=True)
     media = []
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
@@ -1816,6 +1819,12 @@ def fetch_media(scenes, topic, out_dir, used_vid_ids, used_img_ids):
                 if AI_STATE["fail"] >= 3:
                     print("  Pollinations images failed 3 times in a row - using Pixabay for the rest")
             time.sleep(1)
+
+        if not found and local_ai:
+            dest = out_dir / f"placeholder_{i:02d}.jpg"   # comfy_wan draws a keyframe for it (name checked there)
+            create_fallback_image().save(dest, quality=92)
+            print(f"  scene {i+1} -> drawn by the local AI on the PC")
+            found = ("image", dest)
 
         if not found and pixabay_key:
             for q in unique_queries:
@@ -2311,11 +2320,25 @@ def main():
 
                 print("[2/4] scenes")
                 music = None
-                media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids)
+                media = fetch_media(data["scenes"], topic, WORK / "media", used_vid_ids, used_img_ids,
+                                    local_ai=engine == "wan" and comfy_wan.available())
                 if engine == "wan":
                     durs = scene_durations(len(media), audio_duration(audio) + 0.6, data.get("weights"))
                     media = comfy_wan.animate_scenes(media, cast_scenes(data), durs, WORK / "wan", random.randint(1, 999999),
                                                       style=STYLE, host=host_text(data), host_ref=host_ref(data))
+                    for k, (kind, pth) in enumerate(media):   # a local keyframe kept as a still: reel size, like the rest
+                        if kind == "image" and Path(pth).name.startswith("key_"):
+                            still = WORK / "media" / f"scene_{k:02d}_local.jpg"
+                            Image.open(pth).convert("RGB").save(still, quality=92)
+                            normalize_for_reel(still)
+                            media[k] = ("image", still)
+                    left = [k for k, (kind, pth) in enumerate(media) if Path(pth).name.startswith("placeholder_")]
+                    if left:   # the local AI couldn't draw these either: the old stock search, never a blank frame
+                        print(f"  {len(left)} shot(s) the local AI couldn't draw - stock search for those")
+                        sc = data["scenes"]
+                        redo = fetch_media([sc[k] for k in left], topic, WORK / "media_retry", used_vid_ids, used_img_ids)
+                        for k, m in zip(left, redo):
+                            media[k] = m
                     if comfy_wan.music_ready():
                         music = WORK / "music.mp3"
                         if not comfy_wan.compose_music(data.get("music", ""), audio_duration(audio), music, random.randint(1, 999999)):
