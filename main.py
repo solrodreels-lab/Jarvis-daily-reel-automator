@@ -46,6 +46,7 @@ SUFFIX = "" if LANG == "en" else f"_{LANG}"
 
 # Final video length target (seconds). The voice speed is nudged to land in this window.
 TARGET_MIN_SEC, TARGET_MAX_SEC = 62.0, 68.0   # ~65 s; TikTok only pays for videos over 60 s
+PAD_MAX_SEC = float(os.getenv("PAD_MAX_SEC", "5"))   # at most this much music-only ending to reach 62 s
 ALLOW_FALLBACK_UPLOAD = os.getenv("ALLOW_FALLBACK_UPLOAD", "0") == "1"
 # "wan" animates each scene still with Wan2.2 in a local ComfyUI (self-hosted runner);
 # "stills" (default) keeps the zoom-on-image look. Wan falls back to stills on any failure.
@@ -1639,6 +1640,13 @@ def _fit_length(wav):
     sh(["ffmpeg", "-y", "-i", str(wav), "-filter:a", f"atempo={tempo:.4f}", str(tmp)])
     tmp.replace(wav)
     print(f"  adjusted tempo x{tempo:.2f}: {dur:.1f}s -> {audio_duration(wav):.1f}s")
+    # Still short after the slowest natural tempo (2026-12-09: an ES video ended at 59.6 s and failed the 60 s check,
+    # so the slot fell to a reserve): end on a short music-only beat instead of losing the video.
+    short = TARGET_MIN_SEC - (audio_duration(wav) + 0.6)
+    if 0 < short <= PAD_MAX_SEC:
+        sh(["ffmpeg", "-y", "-i", str(wav), "-af", f"apad=pad_dur={short + 0.3:.2f}", str(tmp)])
+        tmp.replace(wav)
+        print(f"  added {short + 0.3:.1f}s of quiet ending -> {audio_duration(wav):.1f}s")
 
 
 def generate_voiceover(text, out_wav, voice_id=None):
