@@ -1,0 +1,317 @@
+{
+ "topic": "Qué pasaría si vivieras un año en Marte",
+ "written": "20261211-045514",
+ "data": {
+  "title": "¿Qué le pasaría a tu cuerpo si vivieras un año en Marte?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Qué pasaría si vivieras un año en Marte?",
+    "image": "Stylized 3D anime sci-fi research lab overlooking a Martian dome, showing a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, standing beside the co-host, a stylized 3D anime Dominican woman with brown skin, curly dark hair tied back, wearing dark gray sci-fi armor with glowing cyan and purple lights.",
+    "motion": "The bearded host leans forward toward the viewer with an intense look while the camera executes a slow push-in toward both scientists.",
+    "host": true,
+    "search": "Mars base",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "El que pierda esta trivia limpia todos los filtros de oxígeno del traje, ¿trato?",
+    "image": "Inside the stylized 3D anime spaceship deck, the co-host smirks playfully with arms crossed, wearing dark gray sci-fi armor with glowing cyan and purple lights, while the bearded host raises an eyebrow beside her.",
+    "motion": "The co-host extends her armored gauntlet for a handshake as the camera tracks smoothly from right to left across the sleek control consoles.",
+    "host": true,
+    "search": "sci-fi handshake",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Trato hecho. Primera pregunta: ¿cuántos días de la Tierra dura un año en Marte?",
+    "image": "The bearded host in dark gray sci-fi armor points upward toward a glowing holographic projection of Mars orbiting the Sun, his mechanical gauntlets shimmering with cyan energy in the darkened laboratory.",
+    "motion": "The bearded host swipes his hand upward to expand the holographic solar system while the camera gently tilts up following his confident gesture.",
+    "host": true,
+    "search": "Mars orbit",
+    "card": "Q: ¿Cuántos días dura un año marciano?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Esa es fácil, como gira rápido seguro dura apenas trescientos días terrestres, ¿oíste?",
+    "image": "The co-host in dark gray sci-fi armor taps her chin thoughtfully beside a glowing digital console displaying animated planetary orbits.",
+    "motion": "The co-host tilts her head and smiles smugly while the camera performs a calm pan around her shoulder toward the glowing displays.",
+    "host": false,
+    "search": "thinking astronaut",
+    "card": "X: 300 días"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Completamente falso! Dura seiscientos ochenta y siete días, porque su órbita es mucho más amplia.",
+    "image": "A vivid 3D anime cosmic rendering of the red planet Mars traveling along its vast elliptical orbital path around the glowing yellow Sun.",
+    "motion": "The red planet glides smoothly along its glowing orbital trail as the camera slowly pulls back to reveal the immense distance from Earth.",
+    "host": false,
+    "search": "Mars revolution",
+    "card": "A: 687 días terrestres"
+   },
+   {
+    "speaker": "B",
+    "narration": "Voy perdiendo. Segunda ronda: ¿qué le pasa a tu estatura si vives allá un año?",
+    "image": "The co-host in dark gray sci-fi armor scowls playfully in defeat, then raises two fingers to launch the next round inside the futuristic laboratory.",
+    "motion": "The co-host tosses her hands in mock frustration before pointing firmly forward as the camera cranes down smoothly to frame her.",
+    "host": false,
+    "search": "spaceship pilot",
+    "card": "S: 1-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "Con esa gravedad tan flojita en ese desierto, fijo que la columna se encoge.",
+    "image": "The bearded host with tattoo sleeves and a silver chain, wearing dark gray sci-fi armor, presses his hands flat toward the ground with a doubtful expression.",
+    "motion": "The bearded host presses his palms downward in a compressive gesture while the camera slowly tracks laterally to capture his animated guess.",
+    "host": true,
+    "search": "astronaut gesture",
+    "card": "X: Te encoges"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Para nada, mi pana! Al tener menos gravedad, la columna vertebral se expande y creces.",
+    "image": "A detailed 3D holographic medical scan of a human spine gently expanding and elongating under Martian microgravity against a sleek dark tech background.",
+    "motion": "The glowing cyan vertebrae gently drift apart in smooth expansion as the camera glides upward alongside the lengthening spinal column.",
+    "host": false,
+    "search": "spine decompression",
+    "card": "A: Creces de estatura"
+   },
+   {
+    "speaker": "A",
+    "narration": "Empate a uno. Pregunta definitiva: ¿de qué color se ven los atardeceres en ese planeta?",
+    "image": "The bearded host and the co-host stand side by side in dark gray sci-fi armor with glowing cyan and purple lights inside an observation cupola looking out at Mars.",
+    "motion": "Both hosts turn toward each other in intense competition while the camera slowly tracks backwards through the panoramic window frame.",
+    "host": true,
+    "search": "space station cupola",
+    "card": "S: 1-1"
+   },
+   {
+    "speaker": "B",
+    "narration": "Toda esa vaina es roja, así que el atardecer tiene que ser rojo brillante.",
+    "image": "The co-host in dark gray sci-fi armor gestures enthusiastically out the window toward the vast rusty orange dunes and rocky craters of Mars.",
+    "motion": "The co-host points with full conviction toward the rust-colored horizon while the camera gently pans past her arm toward the Martian desert.",
+    "host": false,
+    "search": "Martian surface",
+    "card": "X: Rojo brillante"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Fallo brutal! Por culpa del polvo fino en la atmósfera marciana, se ven completamente azules.",
+    "image": "A breathtaking 3D anime vista of the Martian horizon where the Sun sets, surrounded by a serene, radiant twilight glow of pure deep blue.",
+    "motion": "A cool blue glow spreads softly across the Martian sky as the pale Sun descends slowly over the silent alien ridge.",
+    "host": false,
+    "search": "blue Mars sunset",
+    "card": "A: Totalmente azules"
+   },
+   {
+    "speaker": "A",
+    "narration": "Gané dos a uno, así que prepárate para fregar los pisos de toda la nave.",
+    "image": "The bearded host in dark gray sci-fi armor pumps his fist in triumphant celebration, grinning broadly while the co-host sighs and holds a futuristic mop in defeat.",
+    "motion": "The bearded host laughs and thrusts his fists up in victory while the camera dollies out smoothly on the humorous duo.",
+    "host": true,
+    "search": "triumphant astronaut",
+    "card": "S: 2-1"
+   }
+  ],
+  "outfit": "space",
+  "music": "Upbeat sci-fi synthwave, playful competitive game-show rhythm, fast tempo with energetic synths and drums",
+  "description": "Descubre los efectos reales de vivir un año entero en el planeta rojo y compite en esta trivia científica. ¿Podrás responder correctamente antes de que los científicos revelen la verdad?\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "Marte",
+   "gravedad espacial",
+   "atardecer marciano",
+   "sistema solar"
+  ],
+  "sources": [
+   "Mars",
+   "Atmosphere of Mars",
+   "Weightlessness"
+  ],
+  "bonus": null,
+  "narration": "¿Qué pasaría si vivieras un año en Marte? El que pierda esta trivia limpia todos los filtros de oxígeno del traje, ¿trato? Trato hecho. Primera pregunta: ¿cuántos días de la Tierra dura un año en Marte? Esa es fácil, como gira rápido seguro dura apenas trescientos días terrestres, ¿oíste? ¡Completamente falso! Dura seiscientos ochenta y siete días, porque su órbita es mucho más amplia. Voy perdiendo. Segunda ronda: ¿qué le pasa a tu estatura si vives allá un año? Con esa gravedad tan flojita en ese desierto, fijo que la columna se encoge. ¡Para nada, mi pana! Al tener menos gravedad, la columna vertebral se expande y creces. Empate a uno. Pregunta definitiva: ¿de qué color se ven los atardeceres en ese planeta? Toda esa vaina es roja, así que el atardecer tiene que ser rojo brillante. ¡Fallo brutal! Por culpa del polvo fino en la atmósfera marciana, se ven completamente azules. Gané dos a uno, así que prepárate para fregar los pisos de toda la nave.",
+  "scenes": [
+   {
+    "prompt": "Stylized 3D anime sci-fi research lab overlooking a Martian dome, showing a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing dark gray sci-fi armor with glowing cyan and purple lights, standing beside the co-host, a stylized 3D anime Dominican woman with brown skin, curly dark hair tied back, wearing dark gray sci-fi armor with glowing cyan and purple lights.",
+    "search": "Mars base",
+    "motion": "The bearded host leans forward toward the viewer with an intense look while the camera executes a slow push-in toward both scientists.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "Inside the stylized 3D anime spaceship deck, the co-host smirks playfully with arms crossed, wearing dark gray sci-fi armor with glowing cyan and purple lights, while the bearded host raises an eyebrow beside her.",
+    "search": "sci-fi handshake",
+    "motion": "The co-host extends her armored gauntlet for a handshake as the camera tracks smoothly from right to left across the sleek control consoles.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host in dark gray sci-fi armor points upward toward a glowing holographic projection of Mars orbiting the Sun, his mechanical gauntlets shimmering with cyan energy in the darkened laboratory.",
+    "search": "Mars orbit",
+    "motion": "The bearded host swipes his hand upward to expand the holographic solar system while the camera gently tilts up following his confident gesture.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Cuántos días dura un año marciano?"
+   },
+   {
+    "prompt": "The co-host in dark gray sci-fi armor taps her chin thoughtfully beside a glowing digital console displaying animated planetary orbits.",
+    "search": "thinking astronaut",
+    "motion": "The co-host tilts her head and smiles smugly while the camera performs a calm pan around her shoulder toward the glowing displays.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: 300 días"
+   },
+   {
+    "prompt": "A vivid 3D anime cosmic rendering of the red planet Mars traveling along its vast elliptical orbital path around the glowing yellow Sun.",
+    "search": "Mars revolution",
+    "motion": "The red planet glides smoothly along its glowing orbital trail as the camera slowly pulls back to reveal the immense distance from Earth.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: 687 días terrestres"
+   },
+   {
+    "prompt": "The co-host in dark gray sci-fi armor scowls playfully in defeat, then raises two fingers to launch the next round inside the futuristic laboratory.",
+    "search": "spaceship pilot",
+    "motion": "The co-host tosses her hands in mock frustration before pointing firmly forward as the camera cranes down smoothly to frame her.",
+    "host": false,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "The bearded host with tattoo sleeves and a silver chain, wearing dark gray sci-fi armor, presses his hands flat toward the ground with a doubtful expression.",
+    "search": "astronaut gesture",
+    "motion": "The bearded host presses his palms downward in a compressive gesture while the camera slowly tracks laterally to capture his animated guess.",
+    "host": true,
+    "speaker": "A",
+    "card": "X: Te encoges"
+   },
+   {
+    "prompt": "A detailed 3D holographic medical scan of a human spine gently expanding and elongating under Martian microgravity against a sleek dark tech background.",
+    "search": "spine decompression",
+    "motion": "The glowing cyan vertebrae gently drift apart in smooth expansion as the camera glides upward alongside the lengthening spinal column.",
+    "host": false,
+    "speaker": "B",
+    "card": "A: Creces de estatura"
+   },
+   {
+    "prompt": "The bearded host and the co-host stand side by side in dark gray sci-fi armor with glowing cyan and purple lights inside an observation cupola looking out at Mars.",
+    "search": "space station cupola",
+    "motion": "Both hosts turn toward each other in intense competition while the camera slowly tracks backwards through the panoramic window frame.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 1-1"
+   },
+   {
+    "prompt": "The co-host in dark gray sci-fi armor gestures enthusiastically out the window toward the vast rusty orange dunes and rocky craters of Mars.",
+    "search": "Martian surface",
+    "motion": "The co-host points with full conviction toward the rust-colored horizon while the camera gently pans past her arm toward the Martian desert.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: Rojo brillante"
+   },
+   {
+    "prompt": "A breathtaking 3D anime vista of the Martian horizon where the Sun sets, surrounded by a serene, radiant twilight glow of pure deep blue.",
+    "search": "blue Mars sunset",
+    "motion": "A cool blue glow spreads softly across the Martian sky as the pale Sun descends slowly over the silent alien ridge.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Totalmente azules"
+   },
+   {
+    "prompt": "The bearded host in dark gray sci-fi armor pumps his fist in triumphant celebration, grinning broadly while the co-host sighs and holds a futuristic mop in defeat.",
+    "search": "triumphant astronaut",
+    "motion": "The bearded host laughs and thrusts his fists up in victory while the camera dollies out smoothly on the humorous duo.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 2-1"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Qué pasaría si vivieras un año en Marte?"
+   ],
+   [
+    "B",
+    "El que pierda esta trivia limpia todos los filtros de oxígeno del traje, ¿trato?"
+   ],
+   [
+    "A",
+    "Trato hecho. Primera pregunta: ¿cuántos días de la Tierra dura un año en Marte?"
+   ],
+   [
+    "B",
+    "Esa es fácil, como gira rápido seguro dura apenas trescientos días terrestres, ¿oíste?"
+   ],
+   [
+    "A",
+    "¡Completamente falso! Dura seiscientos ochenta y siete días, porque su órbita es mucho más amplia."
+   ],
+   [
+    "B",
+    "Voy perdiendo. Segunda ronda: ¿qué le pasa a tu estatura si vives allá un año?"
+   ],
+   [
+    "A",
+    "Con esa gravedad tan flojita en ese desierto, fijo que la columna se encoge."
+   ],
+   [
+    "B",
+    "¡Para nada, mi pana! Al tener menos gravedad, la columna vertebral se expande y creces."
+   ],
+   [
+    "A",
+    "Empate a uno. Pregunta definitiva: ¿de qué color se ven los atardeceres en ese planeta?"
+   ],
+   [
+    "B",
+    "Toda esa vaina es roja, así que el atardecer tiene que ser rojo brillante."
+   ],
+   [
+    "A",
+    "¡Fallo brutal! Por culpa del polvo fino en la atmósfera marciana, se ven completamente azules."
+   ],
+   [
+    "A",
+    "Gané dos a uno, así que prepárate para fregar los pisos de toda la nave."
+   ]
+  ],
+  "weights": [
+   8,
+   14,
+   14,
+   13,
+   15,
+   15,
+   14,
+   15,
+   15,
+   14,
+   15,
+   15
+  ],
+  "shape": "stakes",
+  "format": "quiz",
+  "virality": {
+   "score": 96,
+   "raw": 80,
+   "parts": {
+    "hook": 20,
+    "tension": 14,
+    "payoff": 13,
+    "broad_appeal": 12,
+    "pacing": 8,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Trim the opening banter so the quiz jumps in faster."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
