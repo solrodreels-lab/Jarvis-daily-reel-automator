@@ -1,7 +1,7 @@
 # Channel insights - 2026-12-11 04:30 MST
 ## Lessons
 - Numbers are tiny (<150 views per Short except ES YouTube): hints only.
-- Two-animal "which one" questions work in Spanish. "¿Qué felino salta más alto: jaguar o puma?" reached 347 YouTube views at 53% viewed in its first 7.5 h. That's ES YouTube's #2 Short this week, behind Pléyades (651). TikTok: 33. Do more of these: two named animals, one measurable trait.
+- Two-animal "which one" questions work in Spanish. "¿Qué felino salta más alto: jaguar o puma?" reached 347 YouTube views at 53% viewed in its first 7.5 h. TikTok: 33. Do more of these: two named animals, one measurable trait.
 - Don't treat duels as a blanket rule. Geminids vs Perseids (EN) has 0 YouTube views after 9.8 h and 33 on TikTok. Keep body/ability comparisons between animals and drop abstract "who's brighter" duels.
 - Drop casino and gambling stories for good. Monte Carlo (score 100) has 6 YouTube views and 0 on TikTok.
 - Named natural phenomena win on English TikTok (Frost flowers 117, Snow quiet 100). Put the phenomenon's plain name first in the title.
@@ -12,7 +12,7 @@
 YouTube totals cover Dec 4-10 (7d) and Nov 13-Dec 10 (28d), exact figures from Advanced mode (no new data since 03:40). Instagram is signed out (login page), so the Dec 10 numbers stay. ES YouTube kept from the 03:40 reading.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
-| YouTube EN SolRodReels | 128 | 174 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (0 in 9.8 h); Monte Carlo (6, 12%) | built-in browser (7d avg 27.4% viewed) |
+| YouTube EN SolRodReels | 128 | 174 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (0 in 9.8 h); Monte Carlo (6, 12%) | built-in browser |
 | YouTube ES SolRod en 60 | 1,247 | 1,560 | 4 | Pléyades (651); Jaguar vs puma (347 in 7.5 h, 53%) | Cuerpo brilla (2); Patagonia agua (2 in 7d) | kept 03:40 reading (switched channel) |
 | Instagram @solrodreels12 (EN) | 604 | 774 (30d) | 6 | Hidden Ocean (124); Homographs (116) | Monte Carlo (4) | not read this run (signed out) |
 | Instagram @solroden60 (ES) | 1,059 | 1,143 (30d) | 7 | Música feliz (162); Nazaré (147) | 28 días (12) | not read this run (signed out) |
