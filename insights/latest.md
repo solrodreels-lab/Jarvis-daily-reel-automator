@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-11 13:00 MST
+# Channel insights - 2026-12-11 13:10 MST
 ## Lessons
 - Tiny numbers (<150 views/Short except ES YouTube): hints only. IG reach is ~96% non-followers.
 - Two-animal "which one" questions work in Spanish. Jaguar vs puma is ES YouTube's #2 this week (347 views, 53% viewed, best % on the channel) after 14.5 h. More: two named animals, one measurable trait.
@@ -9,11 +9,11 @@
 - Spanish viewers swipe a lot (ES YouTube 31% avg viewed in 7d; EN: 47% stayed vs 53% swiped). A TikTok comment says the video "da dolor de cabeza" (gives a headache). Make the question the first spoken line and use calmer, slower cuts.
 - Trending ideas that fit: (1) "Did the asteroid that killed the dinosaurs really hit Mexico?" ("Dinosaurs in Mexico" is trending); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection; lava-lamp toys are trending).
 ## Numbers
-YouTube exact, Dec 4-10 / Nov 13-Dec 10. Studio still ends Dec 10, so EN YouTube and both TikTok 7-day totals are unchanged; ES YouTube kept from 11:25. Instagram read fresh (both accounts).
+YouTube exact, Dec 4-10 / Nov 13-Dec 10. Studio still ends Dec 10, so EN YouTube and both TikTok 7-day totals are unchanged. Instagram read fresh (both accounts).
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 128 | 174 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (0, 0%); Monte Carlo (6, 12%) | built-in browser |
-| YouTube ES SolRod en 60 | 1,247 | 1,560 | 4 | Pléyades (651, 28%); Jaguar vs puma (347, 53%) | Delfín rosado (6, 4%); Cuerpo brilla (2) | kept from 11:25 reading (Studio window unchanged) |
+| YouTube ES SolRod en 60 | 1,247 | 1,560 | 4 | Pléyades (651, 28%); Jaguar vs puma (347, 53%) | Delfín rosado (6, 4%); Cuerpo brilla (2) | built-in browser (Advanced mode, 13:10) |
 | Instagram @solrodreels12 (EN) | 549 | 784 (30d) | 6 | Hidden Ocean (124); Homographs (116, top 7d) | Dec 10 reel (2) | built-in browser |
 | Instagram @solroden60 (ES) | 1,017 | 1,157 (30d) | 7 | Música feliz (162); Nazaré (147, top 7d) | Dec 9 reel (13) | switched account |
 | TikTok @solrodreels (EN) | 853 | n/a | 1 | Frost flowers (117); Snow quiet (100) | Monte Carlo (0); Geminids (61) | built-in browser |
