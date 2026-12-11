@@ -1,6 +1,6 @@
 # Channel insights - 2026-12-11 03:40 MST
 ## Lessons
-- Numbers are still tiny (<150 views per Short except Spanish YouTube), so treat these as hints.
+- Numbers are tiny (<150 views per Short except ES YouTube): hints only.
 - Two-animal "which one" questions work in Spanish. "¿Qué felino salta más alto: jaguar o puma?" reached 347 YouTube views at 53% viewed in its first 7.5 h. That's ES YouTube's #2 Short this week, behind Pléyades (651). TikTok: 33. Do more of these: two named animals, one measurable trait.
 - Don't treat duels as a blanket rule. Geminids vs Perseids (EN) has 0 YouTube views after 8.8 h and 28 on TikTok. Keep body/ability comparisons between animals and drop abstract "who's brighter" duels.
 - Drop casino and gambling stories for good. Monte Carlo (score 100) has 6 YouTube views and 0 on TikTok.
