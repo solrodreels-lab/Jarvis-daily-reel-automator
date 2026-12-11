@@ -176,6 +176,10 @@ RENDER_LOG="$QUEUE_DIR/.render_$DAY.log"
 rm -f "$NOTIFY_DIGEST" "$RENDER_LOG"
 exec 5>&1                                   # the real job log
 exec > >(tee -a "$RENDER_LOG") 2>&1         # everything from now on also goes to RENDER_LOG
+# Hold a lock while rendering: tools/catch_up.sh waits for a missing video only while this lock is held,
+# so a crashed render or a restarted PC doesn't leave the day's posts waiting on a stale .day marker.
+exec 8>/tmp/jarvis-render.lock
+flock -w 60 8 || echo "::warning::could not take the render lock"
 
 if [ "$BOOST" = 0 ] && [ "$(now)" -lt "$RENDER_START" ]; then
   log "Waiting until 1:00 AM Mountain to start rendering"
@@ -184,7 +188,7 @@ fi
 
 # ComfyUI / VoiceStudio close every morning; start them again if they're not running.
 start_win_app() {  # $1 = exe path on Windows
-  /mnt/c/Windows/System32/cmd.exe /c start "" "$1" >/dev/null 2>&1 &
+  /mnt/c/Windows/System32/cmd.exe /c start "" "$1" >/dev/null 2>&1 8>&- &
 }
 ensure_apps() {
   if ! curl -sf http://127.0.0.1:8188/system_stats > /dev/null; then
@@ -225,7 +229,7 @@ ensure_ollama() {
   log "Ollama isn't running - starting it"
   /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -Command \
     "\$env:OLLAMA_MODELS='F:\AI models\Ollama\models'; Start-Process -WindowStyle Hidden -FilePath 'F:\AI models\Ollama\ollama.exe' -ArgumentList 'serve'" \
-    >/dev/null 2>&1 < /dev/null
+    >/dev/null 2>&1 < /dev/null 8>&-
   for i in $(seq 1 24); do curl -sf http://127.0.0.1:11434/api/tags > /dev/null && return 0; sleep 5; done
   echo "::warning::Ollama didn't start - scripts will use the online AI services"; return 1
 }
@@ -313,6 +317,7 @@ if true; then
 fi
 
 # One summary message at 9:00 AM sharp (every render is finished or stopped by 8:58).
+exec 8>&-                                   # render over: release the render lock
 exec 1>&5 2>&5                              # stop copying output to RENDER_LOG
 SUMMARY_AT=$(at $MT 09:00)
 if [ "$(now)" -lt "$SUMMARY_AT" ]; then log "Summary message goes out at 9:00 AM"; fi

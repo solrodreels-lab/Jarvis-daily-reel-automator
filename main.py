@@ -2451,6 +2451,12 @@ def main():
     if posted_topics:
         record_topics(posted_topics)
 
+    if queued and not posted_topics:
+        # The queued video went out nowhere and is back in the queue: exit 4 tells tools/catch_up.sh
+        # to free the slot in pc_slots.txt so a later sweep tries again.
+        print("\nNothing was posted - the video is back in the queue")
+        sys.exit(4)
+
     if failures:
         print("\nFAILURES:")
         for f in failures:

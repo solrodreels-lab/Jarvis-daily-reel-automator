@@ -3,9 +3,10 @@ name: Post from PC (animated duo)
 # Catch-up posting on the PC runner (WSL Ubuntu on zangetsu, label "wan").
 # Every run (scheduled or manual) runs tools/catch_up.sh: it posts EVERY slot of
 # today whose time has passed and that isn't in pc_slots.txt yet, however late,
-# from G:\Jarvis Wan2.2\queue (the animated videos). A slot is never skipped: if
-# its video doesn't exist and no render is running, it gets the quick still-image
-# version. Posts on the same language stay 20+ minutes apart.
+# from G:\Jarvis Wan2.2\queue (the animated videos). If its video doesn't exist and
+# no render is running, it gets a fact-checked reserve video (never a slideshow).
+# Posts on the same language stay 20+ minutes apart. While pc-day.yml holds the
+# runner its own background poster does this job, so these runs wait behind it.
 # The GitHub-hosted Daily Reel workflows are the last resort: they run 3 hours
 # after each slot and only post if the slot still isn't in pc_slots.txt (PC off).
 
@@ -14,7 +15,7 @@ on:
     # English: 8 PM US Eastern (minute 7; EST + EDT crons) - one post a day (Buffer: 7 a week)
     - cron: "7 1 * * *"
     - cron: "7 0 * * *"
-    # Spanish: 1 PM and 8 PM Mexico City (UTC-6 all year; minute 37)
+    # Spanish: 8 PM Mexico City (UTC-6 all year; minute 37)
     - cron: "37 2 * * *"
   workflow_dispatch:   # "Run workflow" = post everything that's overdue right now
 

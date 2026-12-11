@@ -51,8 +51,13 @@ SLOTS=$(
     done
   done | sort -n
 )
-render_running() {  # tonight's render started (day marker) but hasn't finished (no done marker)
-  [ -e "$QUEUE_DIR/.day_$DAY_MT" ] && [ ! -e "$QUEUE_DIR/.render_done_$DAY_MT" ]
+RENDER_LOCK=/tmp/jarvis-render.lock   # tools/pc_day.sh holds this lock while it renders
+render_running() {  # tonight's render started (day marker), hasn't finished (no done marker) and is still alive
+  [ -e "$QUEUE_DIR/.day_$DAY_MT" ] && [ ! -e "$QUEUE_DIR/.render_done_$DAY_MT" ] || return 1
+  # The markers alone stay behind when the render crashes or the PC restarts: then nobody holds the lock
+  if flock -n "$RENDER_LOCK" true 2>/dev/null; then
+    log "the render marker is there but no render is running (crash or restart?) - not waiting for it"; return 1
+  fi
 }
 
 git config user.name "github-actions[bot]"
@@ -98,8 +103,26 @@ while read -r -u 3 e d lang style h; do
   log "posting $mark ($style), $late min after its slot"
   ( use_lang "$lang"
     VIDEO_STYLE=$style POST_FROM_QUEUE=1 VIDEO_ENGINE=wan DUO=1 REEL_MODE=topics VIDEOS_PER_RUN=1 YT_PRIVACY=public \
-      timeout 3000 "$PY" main.py < /dev/null ) || echo "::warning::post $mark had a problem (see log above)"
+      timeout 3000 "$PY" main.py < /dev/null ); rc=$?
+  [ "$rc" != 0 ] && echo "::warning::post $mark had a problem (exit $rc, see log above)"
   last[$lang]=$(now)
+  if [ "$rc" = 4 ]; then
+    # Nothing went out anywhere and the video is back in the queue: free the slot so a later sweep (or the
+    # GitHub backup) tries again. The slot was claimed first so the backup can't post it at the same time.
+    tries_f="$QUEUE_DIR/.tries_${d}_${h}_${lang}"
+    tries=$(( $(cat "$tries_f" 2>/dev/null || echo 0) + 1 )); echo "$tries" > "$tries_f"
+    if [ "$tries" -lt "${POST_TRIES:-3}" ]; then
+      grep -v "^$mark pc\$" pc_slots.txt > pc_slots.tmp; mv pc_slots.tmp pc_slots.txt
+      git add pc_slots.txt && git commit -qm "Retry $mark (nothing was posted, try $tries)" && push_retry
+      log "$mark: nothing was posted - slot freed, the next sweep tries again"
+      open=$((open + 1))
+    else
+      log "$mark: nothing was posted after $tries tries - giving up on this slot"
+      [ -n "${NTFY_TOPIC:-}" ] && curl -s -H "Title: $lang $h:00 post FAILED" -H "Tags: rotating_light" -H "Priority: high" \
+        -d "$mark failed to post $tries times (YouTube and Buffer both refused). The video is still in the queue for the next slot." \
+        "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
+    fi
+  fi
   if [ -n "$(git status --porcelain used_topics*.txt trending*.txt virality_log.csv 2>/dev/null)" ]; then
     git add used_topics*.txt trending*.txt virality_log.csv 2>/dev/null; git commit -qm "Update topic history (PC $mark)"; push_retry
   fi

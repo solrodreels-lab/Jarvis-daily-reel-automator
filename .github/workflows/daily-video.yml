@@ -2,10 +2,10 @@ name: Daily Reel
 
 on:
   schedule:
-    # 4 videos a day: 8 AM, 12 PM, 4 PM and 8 PM Mountain time. Each run makes and posts 1 video.
+    # One video a day per channel at 8 PM in the audience's time zone (Buffer's free plan: 7 posts a week).
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
-    # Each slot has a winter (MST, UTC-7) and summer (MDT, UTC-6) cron; the gate job lets
-    # only the one that matches the current Denver offset proceed.
+    # The slot has a winter (EST, UTC-5) and summer (EDT, UTC-4) cron; the gate job lets
+    # only the one that matches the current Eastern offset proceed.
     - cron: "10 4 * * *"    # 8 PM EST slot
     - cron: "10 3 * * *"    # 8 PM EDT slot
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
       style: ${{ steps.check.outputs.style }}
       mark: ${{ steps.check.outputs.mark }}
     steps:
-      - name: Check the 1 PM / 8 PM Eastern slot was posted (else post a reserve video)
+      - name: Check the 8 PM Eastern slot was posted (else post a reserve video)
         id: check
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -71,16 +71,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Claim the slot (so the PC doesn't post it too)
-        if: needs.gate.outputs.mark != ''
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "${{ needs.gate.outputs.mark }} backup" >> pc_slots.txt
-          tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
-          git add pc_slots.txt && git commit -m "Backup posting ${{ needs.gate.outputs.mark }}"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -124,8 +114,25 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Claim the slot (only once a reserve video is in hand, so an empty reserve leaves it open for the PC)
+        if: needs.gate.outputs.mark != '' && steps.reserve.outputs.ok == 'true'
+        id: claim
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase -q
+          if grep -q "^${{ needs.gate.outputs.mark }} " pc_slots.txt; then
+            echo "::notice::The PC posted ${{ needs.gate.outputs.mark }} while the reserve was downloading - not posting it twice."
+            exit 0
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "${{ needs.gate.outputs.mark }} backup" >> pc_slots.txt
+          tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
+          git add pc_slots.txt && git commit -m "Backup posting ${{ needs.gate.outputs.mark }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
       - name: Run the reel generator
-        if: github.event_name != 'schedule' || steps.reserve.outputs.ok == 'true'
+        if: github.event_name != 'schedule' || steps.claim.outputs.ok == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
