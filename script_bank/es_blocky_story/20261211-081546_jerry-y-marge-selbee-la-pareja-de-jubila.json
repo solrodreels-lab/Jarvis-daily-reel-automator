@@ -1,0 +1,303 @@
+{
+ "topic": "Jerry y Marge Selbee, la pareja de jubilados que encontró un truco matemático en una lotería de Estados Unidos",
+ "written": "20261211-081546",
+ "data": {
+  "title": "Dos jubilados vencieron la lotería con pura matemática",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "Esta pareja de abuelos compró cientos de miles de boletos de lotería... para garantizar ganar.",
+    "image": "The bearded host, a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain, wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots, standing beside the co-host, a blocky 3D game-avatar woman with square features, curly dark hair tied up, warm brown skin, expressive eyes, block hands, wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots, inside a dimly lit cozy office.",
+    "motion": "The bearded host leans forward toward the camera while talking with open block hands as the camera slowly pushes in on both hosts.",
+    "host": true,
+    "search": "lottery ticket"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Garantizar? En la lotería nadie tiene ventaja matemática sobre el sistema, mi pana.",
+    "image": "The co-host, a blocky 3D game-avatar woman with square features, curly dark hair tied up, warm brown skin, expressive eyes, block hands, wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots, looking puzzled with crossed arms next to the bearded host in their detective trench coats.",
+    "motion": "The co-host raises one eyebrow and turns her head toward the bearded host questioning him, accompanied by a subtle horizontal camera pan.",
+    "host": true,
+    "search": "thinking person"
+   },
+   {
+    "speaker": "A",
+    "narration": "En 2003, Jerry Selbee vio un folleto del nuevo juego estatal Winfall en Michigan.",
+    "image": "A clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, standing by a counter in a small convenience store examining a colorful printed paper brochure.",
+    "motion": "The elderly man lifts the paper brochure closer to his face with his block hands while the camera slowly dollies inward toward him.",
+    "host": false,
+    "search": "convenience store"
+   },
+   {
+    "speaker": "A",
+    "narration": "Jerry tenía un título en matemáticas y descubrió una falla aritmética en las reglas.",
+    "image": "A top-down view of a wooden kitchen table where a clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, writes calculations on a blank notepad beside a pencil.",
+    "motion": "The elderly man taps his pencil tip onto the notepad thoughtfully as the camera slowly drifts downward in a gentle crane movement.",
+    "host": false,
+    "search": "math notepad"
+   },
+   {
+    "speaker": "B",
+    "narration": "Espérate, ¿qué regla tan extraña tenía esa lotería para regalar semejante ventaja?",
+    "image": "A close-up of a large blocky spinning lottery sphere filled with plain colored plastic balls rolling smoothly inside transparent glass.",
+    "motion": "The glass sphere rotates smoothly while colorful balls tumble inside, captured with a slow, steady tracking shot across the surface.",
+    "host": false,
+    "search": "lottery machine"
+   },
+   {
+    "speaker": "A",
+    "narration": "Si el premio mayor acumulaba cinco millones sin ganador, el dinero bajaba a categorías menores.",
+    "image": "A colorful game chart display on a wooden stand showing tiered prize levels, where glowing blocky coins tumble down from the top tier into lower boxes.",
+    "motion": "Golden blocky tokens cascade steadily from the upper shelf down to the lower trays as the camera slowly tilts downward.",
+    "host": false,
+    "search": "prize board"
+   },
+   {
+    "speaker": "B",
+    "narration": "O sea, ¿acertar tres números pagaba de repente diez veces más de lo habitual?",
+    "image": "A neat grid of printed paper tickets lying flat across a clean desk, each ticket stamped with simple colored square markers.",
+    "motion": "Three small square markers highlight with a soft glow across the tickets as the camera glides smoothly sideways in a horizontal tracking movement.",
+    "host": false,
+    "search": "paper grid"
+   },
+   {
+    "speaker": "A",
+    "narration": "Mano, estadísticamente cada boleto de un dólar pasaba a valer casi dos dólares.",
+    "image": "A clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, placing two neat stacks of shiny golden block tokens onto a scale.",
+    "motion": "The vintage balance scale tips deliberately toward the stacked tokens while the camera executes a calm low-angle push-in.",
+    "host": false,
+    "search": "balance scale"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Tremendo! Marge y Jerry imprimieron boletos día y noche en pequeñas tiendas locales.",
+    "image": "A clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, standing next to an elderly retired woman with short blocky white hair, a light blue knit sweater and dark slacks, feeding paper rolls into a countertop printing terminal.",
+    "motion": "Long strips of printed tickets feed out of the machine into waiting cardboard bins as the camera pans slowly across the counter.",
+    "host": false,
+    "search": "ticket printer"
+   },
+   {
+    "speaker": "A",
+    "narration": "Apostaban cientos de miles de dólares en cada ronda especial junto a varios inversionistas.",
+    "image": "Neat cardboard storage boxes filled to the brim with organized bundles of paper tickets stacked neatly inside a quiet living room.",
+    "motion": "The elderly retired woman with short blocky white hair sets a new bundle gently into an open box while the camera dollys out steadily.",
+    "host": false,
+    "search": "cardboard boxes"
+   },
+   {
+    "speaker": "B",
+    "narration": "Diantre, ¿y el gobierno no los arrestó pensando que era un tremendo fraude?",
+    "image": "The bearded host and the co-host in their long tan trench coats standing together against a warm neutral studio backdrop, both gesturing with surprise.",
+    "motion": "The co-host spreads her block hands in shock while the bearded host nods solemnly, captured in a steady medium shot.",
+    "host": true,
+    "search": "surprised partners"
+   },
+   {
+    "speaker": "A",
+    "narration": "Investigaron todo y comprobaron que era legal: ganaron veintisiete millones antes de retirar el juego.",
+    "image": "The bearded host and the co-host in their long tan trench coats smiling broadly, standing beside a small decorative wooden chest overflowing with golden tokens.",
+    "motion": "The bearded host folds his arms triumphantly while smiling at the co-host as the camera performs a smooth, celebratory crane up.",
+    "host": true,
+    "search": "treasure chest"
+   }
+  ],
+  "outfit": "detective",
+  "music": "A clever acoustic bassline, snappy finger snaps and brushed jazz drums with playful heist vibes",
+  "description": "Jerry y Marge Selbee descubrieron una falla aritmética en una lotería estatal que volvía las probabilidades a su favor. ¿Cómo lograron comprar cientos de miles de boletos sin romper la ley?\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "Jerry Selbee",
+   "Cash WinFall",
+   "Lottery Loophole",
+   "Michigan Lottery"
+  ],
+  "sources": [
+   "Jerry and Marge Go Large"
+  ],
+  "bonus": null,
+  "narration": "Esta pareja de abuelos compró cientos de miles de boletos de lotería... para garantizar ganar. ¿Garantizar? En la lotería nadie tiene ventaja matemática sobre el sistema, mi pana. En 2003, Jerry Selbee vio un folleto del nuevo juego estatal Winfall en Michigan. Jerry tenía un título en matemáticas y descubrió una falla aritmética en las reglas. Espérate, ¿qué regla tan extraña tenía esa lotería para regalar semejante ventaja? Si el premio mayor acumulaba cinco millones sin ganador, el dinero bajaba a categorías menores. O sea, ¿acertar tres números pagaba de repente diez veces más de lo habitual? Mano, estadísticamente cada boleto de un dólar pasaba a valer casi dos dólares. ¡Tremendo! Marge y Jerry imprimieron boletos día y noche en pequeñas tiendas locales. Apostaban cientos de miles de dólares en cada ronda especial junto a varios inversionistas. Diantre, ¿y el gobierno no los arrestó pensando que era un tremendo fraude? Investigaron todo y comprobaron que era legal: ganaron veintisiete millones antes de retirar el juego.",
+  "scenes": [
+   {
+    "prompt": "The bearded host, a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain, wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots, standing beside the co-host, a blocky 3D game-avatar woman with square features, curly dark hair tied up, warm brown skin, expressive eyes, block hands, wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots, inside a dimly lit cozy office.",
+    "search": "lottery ticket",
+    "motion": "The bearded host leans forward toward the camera while talking with open block hands as the camera slowly pushes in on both hosts.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The co-host, a blocky 3D game-avatar woman with square features, curly dark hair tied up, warm brown skin, expressive eyes, block hands, wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots, looking puzzled with crossed arms next to the bearded host in their detective trench coats.",
+    "search": "thinking person",
+    "motion": "The co-host raises one eyebrow and turns her head toward the bearded host questioning him, accompanied by a subtle horizontal camera pan.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, standing by a counter in a small convenience store examining a colorful printed paper brochure.",
+    "search": "convenience store",
+    "motion": "The elderly man lifts the paper brochure closer to his face with his block hands while the camera slowly dollies inward toward him.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A top-down view of a wooden kitchen table where a clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, writes calculations on a blank notepad beside a pencil.",
+    "search": "math notepad",
+    "motion": "The elderly man taps his pencil tip onto the notepad thoughtfully as the camera slowly drifts downward in a gentle crane movement.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A close-up of a large blocky spinning lottery sphere filled with plain colored plastic balls rolling smoothly inside transparent glass.",
+    "search": "lottery machine",
+    "motion": "The glass sphere rotates smoothly while colorful balls tumble inside, captured with a slow, steady tracking shot across the surface.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A colorful game chart display on a wooden stand showing tiered prize levels, where glowing blocky coins tumble down from the top tier into lower boxes.",
+    "search": "prize board",
+    "motion": "Golden blocky tokens cascade steadily from the upper shelf down to the lower trays as the camera slowly tilts downward.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A neat grid of printed paper tickets lying flat across a clean desk, each ticket stamped with simple colored square markers.",
+    "search": "paper grid",
+    "motion": "Three small square markers highlight with a soft glow across the tickets as the camera glides smoothly sideways in a horizontal tracking movement.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, placing two neat stacks of shiny golden block tokens onto a scale.",
+    "search": "balance scale",
+    "motion": "The vintage balance scale tips deliberately toward the stacked tokens while the camera executes a calm low-angle push-in.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A clean-shaven elderly retired man with short blocky grey hair, a green plaid shirt and khaki pants, standing next to an elderly retired woman with short blocky white hair, a light blue knit sweater and dark slacks, feeding paper rolls into a countertop printing terminal.",
+    "search": "ticket printer",
+    "motion": "Long strips of printed tickets feed out of the machine into waiting cardboard bins as the camera pans slowly across the counter.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "Neat cardboard storage boxes filled to the brim with organized bundles of paper tickets stacked neatly inside a quiet living room.",
+    "search": "cardboard boxes",
+    "motion": "The elderly retired woman with short blocky white hair sets a new bundle gently into an open box while the camera dollys out steadily.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host and the co-host in their long tan trench coats standing together against a warm neutral studio backdrop, both gesturing with surprise.",
+    "search": "surprised partners",
+    "motion": "The co-host spreads her block hands in shock while the bearded host nods solemnly, captured in a steady medium shot.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host and the co-host in their long tan trench coats smiling broadly, standing beside a small decorative wooden chest overflowing with golden tokens.",
+    "search": "treasure chest",
+    "motion": "The bearded host folds his arms triumphantly while smiling at the co-host as the camera performs a smooth, celebratory crane up.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Esta pareja de abuelos compró cientos de miles de boletos de lotería... para garantizar ganar."
+   ],
+   [
+    "B",
+    "¿Garantizar? En la lotería nadie tiene ventaja matemática sobre el sistema, mi pana."
+   ],
+   [
+    "A",
+    "En 2003, Jerry Selbee vio un folleto del nuevo juego estatal Winfall en Michigan."
+   ],
+   [
+    "A",
+    "Jerry tenía un título en matemáticas y descubrió una falla aritmética en las reglas."
+   ],
+   [
+    "B",
+    "Espérate, ¿qué regla tan extraña tenía esa lotería para regalar semejante ventaja?"
+   ],
+   [
+    "A",
+    "Si el premio mayor acumulaba cinco millones sin ganador, el dinero bajaba a categorías menores."
+   ],
+   [
+    "B",
+    "O sea, ¿acertar tres números pagaba de repente diez veces más de lo habitual?"
+   ],
+   [
+    "A",
+    "Mano, estadísticamente cada boleto de un dólar pasaba a valer casi dos dólares."
+   ],
+   [
+    "B",
+    "¡Tremendo! Marge y Jerry imprimieron boletos día y noche en pequeñas tiendas locales."
+   ],
+   [
+    "A",
+    "Apostaban cientos de miles de dólares en cada ronda especial junto a varios inversionistas."
+   ],
+   [
+    "B",
+    "Diantre, ¿y el gobierno no los arrestó pensando que era un tremendo fraude?"
+   ],
+   [
+    "A",
+    "Investigaron todo y comprobaron que era legal: ganaron veintisiete millones antes de retirar el juego."
+   ]
+  ],
+  "weights": [
+   15,
+   13,
+   14,
+   14,
+   12,
+   15,
+   14,
+   13,
+   13,
+   14,
+   13,
+   15
+  ],
+  "shape": "story",
+  "format": "story",
+  "virality": {
+   "score": 100,
+   "raw": 87,
+   "parts": {
+    "hook": 22,
+    "tension": 17,
+    "payoff": 13,
+    "broad_appeal": 13,
+    "pacing": 9,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Trim the repetitive dialogue to keep each line a fresh question‑answer pair, tightening overall tension."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "topic": "La superluna de diciembre: por qué será la más grande del año",
+ "written": "20261211-081321",
+ "data": {
+  "title": "¿Por qué esta superluna es la más grande del año?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Qué pasaría si la Luna se acerca más?",
+    "image": "In a futuristic observatory launchpad under a starry sky, a friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wears a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, gesturing with curiosity toward a giant glowing moon.",
+    "motion": "The bearded host steps forward calmly while pointing upward as a slow push-in frames the glowing night horizon.",
+    "host": true,
+    "search": "supermoon observatory",
+    "card": "Q: ¿Qué pasa si la Luna se acerca?"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Nos estrellamos contra esa roca gigante o salimos todos volando al espacio exterior?",
+    "image": "Inside the observation bay, the co-host in a plain white and orange astronaut suit holding her helmet raises her hands in mock horror while looking through a huge glass dome at the luminous moon.",
+    "motion": "The co-host widens her eyes dramatically and tilts her head while the camera pans gently across the curved glass dome.",
+    "host": false,
+    "search": "astronaut telescope",
+    "card": "X: ¿Choque lunar?"
+   },
+   {
+    "speaker": "A",
+    "narration": "Tranquila, cero pánico. La órbita de la Luna es ovalada y cambia constantemente.",
+    "image": "A vivid 2D orbital model showing a glowing blue Earth surrounded by an elongated elliptical dotted path with a bright crescent moon moving along the oval.",
+    "motion": "The moon icon glides smoothly along the curved oval track while a subtle crane up reveals the full elliptical trajectory.",
+    "host": false,
+    "search": "moon orbit",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "¡El famoso perigeo! Pero dime por qué una superluna supera a todas las demás.",
+    "image": "The co-host in her plain white and orange astronaut suit taps a glowing celestial globe and crosses her arms, raising an eyebrow at her partner.",
+    "motion": "The co-host spins the glowing globe with a flick of her hand as the camera dollies out slightly to show both stands.",
+    "host": false,
+    "search": "astronomy globe",
+    "card": "Q: ¿Por qué una es más grande?"
+   },
+   {
+    "speaker": "A",
+    "narration": "Cuando la Tierra se acerca al Sol, la gravedad solar estira esa elipse lunar.",
+    "image": "A cosmic diagram showing the bright golden Sun on the left pulling the elliptical path of the Moon closer to the blue Earth on the right.",
+    "motion": "Golden solar gravitational rays ripple toward the lunar orbit, subtly stretching the loop while the camera executes a slow tracking shot.",
+    "host": false,
+    "search": "solar gravity",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Y ese tremendo tirón gravitacional desata terremotos destructivos en todo nuestro planeta?",
+    "image": "Inside the dome, the co-host in her plain white and orange astronaut suit looks down anxiously at a rumbling cartoon Earth hologram with slight cracks.",
+    "motion": "The co-host leans forward nervously while the hologram pulses with red ripples and the camera drifts in smoothly.",
+    "host": false,
+    "search": "earthquake hologram",
+    "card": "X: ¿Provoca terremotos?"
+   },
+   {
+    "speaker": "A",
+    "narration": "Diablo, falso mito. Esa atracción adicional solamente sube unos centímetros las mareas oceánicas.",
+    "image": "On the observatory deck, the friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wearing a plain white and orange astronaut suit shakes his head smiling, pointing down to a hologram of calm ocean waves.",
+    "motion": "The bearded host shakes his head with a reassuring grin as water waves gently rise in the hologram under a steady camera pan.",
+    "host": true,
+    "search": "ocean tides",
+    "card": "A: Mareas más altas"
+   },
+   {
+    "speaker": "B",
+    "narration": "Keloke, fallé esa predicción, pero ahora explícame qué vemos desde aquí abajo.",
+    "image": "The co-host in her plain white and orange astronaut suit shrugs with a smile, looking up through a large brass telescope toward the sky.",
+    "motion": "The co-host chuckles while adjusting the telescope focus wheel as the camera performs a smooth tracking move across the observatory deck.",
+    "host": false,
+    "search": "stargazing telescope",
+    "card": "S: 1-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "¿Cuánto más grande luce en el cielo nocturno comparada con cualquier luna llena?",
+    "image": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wearing a plain white and orange astronaut suit holds his hands out as if sizing up two glowing spheres.",
+    "motion": "The bearded host spreads his palms apart to challenge the viewer while the camera slowly pushes in on his face.",
+    "host": true,
+    "search": "scientist question",
+    "card": "Q: ¿Cuánto crece en el cielo?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Déjame decirte: parece el doble de inmensa flotando sobre los edificios altos, ¿oíste?",
+    "image": "A nighttime cartoon cityscape showing rooftops where a gigantic stylized moon sits dramatically right above apartment balconies.",
+    "motion": "The camera tilts upward steadily from quiet city rooftops toward the massive golden lunar disc hovering above the skyline.",
+    "host": false,
+    "search": "moon cityscape",
+    "card": "X: ¿El doble de grande?"
+   },
+   {
+    "speaker": "A",
+    "narration": "Pura ilusión óptica, mano. El disco lunar solamente crece un catorce por ciento.",
+    "image": "Side-by-side comparison circles in the night sky: an average full moon on the left and a slightly wider, brighter supermoon on the right with a soft ring highlighting the minor difference.",
+    "motion": "The larger moon sphere pulses with a soft silver glow to highlight the fourteen percent boundary as the camera zooms in gently.",
+    "host": false,
+    "search": "full moon comparison",
+    "card": "A: 14% más grande"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Apenas catorce por ciento más! Fallaste las preguntas y hoy te toca pagar la cena.",
+    "image": "On the observation balcony under the massive supermoon, the friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wearing a plain white and orange astronaut suit winks playfully while the co-host playfully rolls her eyes.",
+    "motion": "The bearded host chuckles and crosses his arms victoriously while the co-host sighs good-naturedly under a gentle crane up into the starfield.",
+    "host": true,
+    "search": "astronaut celebration",
+    "card": "S: 2-0"
+   }
+  ],
+  "outfit": "space",
+  "music": "upbeat retro-electronic groove with playful bass, brisk hi-hats and bright synth chimes, game-show energy",
+  "description": "Pon a prueba tus conocimientos de astronomía con este desafío para secundaria y adultos. Descubre la ciencia real detrás del perigeo lunar sin caer en mitos apocalípticos.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "superluna",
+   "perigeo",
+   "astronomia",
+   "orbita lunar"
+  ],
+  "sources": [
+   "Supermoon",
+   "Orbit of the Moon"
+  ],
+  "bonus": null,
+  "narration": "¿Qué pasaría si la Luna se acerca más? ¿Nos estrellamos contra esa roca gigante o salimos todos volando al espacio exterior? Tranquila, cero pánico. La órbita de la Luna es ovalada y cambia constantemente. ¡El famoso perigeo! Pero dime por qué una superluna supera a todas las demás. Cuando la Tierra se acerca al Sol, la gravedad solar estira esa elipse lunar. ¿Y ese tremendo tirón gravitacional desata terremotos destructivos en todo nuestro planeta? Diablo, falso mito. Esa atracción adicional solamente sube unos centímetros las mareas oceánicas. Keloke, fallé esa predicción, pero ahora explícame qué vemos desde aquí abajo. ¿Cuánto más grande luce en el cielo nocturno comparada con cualquier luna llena? Déjame decirte: parece el doble de inmensa flotando sobre los edificios altos, ¿oíste? Pura ilusión óptica, mano. El disco lunar solamente crece un catorce por ciento. ¡Apenas catorce por ciento más! Fallaste las preguntas y hoy te toca pagar la cena.",
+  "scenes": [
+   {
+    "prompt": "In a futuristic observatory launchpad under a starry sky, a friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wears a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, gesturing with curiosity toward a giant glowing moon.",
+    "search": "supermoon observatory",
+    "motion": "The bearded host steps forward calmly while pointing upward as a slow push-in frames the glowing night horizon.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Qué pasa si la Luna se acerca?"
+   },
+   {
+    "prompt": "Inside the observation bay, the co-host in a plain white and orange astronaut suit holding her helmet raises her hands in mock horror while looking through a huge glass dome at the luminous moon.",
+    "search": "astronaut telescope",
+    "motion": "The co-host widens her eyes dramatically and tilts her head while the camera pans gently across the curved glass dome.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: ¿Choque lunar?"
+   },
+   {
+    "prompt": "A vivid 2D orbital model showing a glowing blue Earth surrounded by an elongated elliptical dotted path with a bright crescent moon moving along the oval.",
+    "search": "moon orbit",
+    "motion": "The moon icon glides smoothly along the curved oval track while a subtle crane up reveals the full elliptical trajectory.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The co-host in her plain white and orange astronaut suit taps a glowing celestial globe and crosses her arms, raising an eyebrow at her partner.",
+    "search": "astronomy globe",
+    "motion": "The co-host spins the glowing globe with a flick of her hand as the camera dollies out slightly to show both stands.",
+    "host": false,
+    "speaker": "B",
+    "card": "Q: ¿Por qué una es más grande?"
+   },
+   {
+    "prompt": "A cosmic diagram showing the bright golden Sun on the left pulling the elliptical path of the Moon closer to the blue Earth on the right.",
+    "search": "solar gravity",
+    "motion": "Golden solar gravitational rays ripple toward the lunar orbit, subtly stretching the loop while the camera executes a slow tracking shot.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "Inside the dome, the co-host in her plain white and orange astronaut suit looks down anxiously at a rumbling cartoon Earth hologram with slight cracks.",
+    "search": "earthquake hologram",
+    "motion": "The co-host leans forward nervously while the hologram pulses with red ripples and the camera drifts in smoothly.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: ¿Provoca terremotos?"
+   },
+   {
+    "prompt": "On the observatory deck, the friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wearing a plain white and orange astronaut suit shakes his head smiling, pointing down to a hologram of calm ocean waves.",
+    "search": "ocean tides",
+    "motion": "The bearded host shakes his head with a reassuring grin as water waves gently rise in the hologram under a steady camera pan.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Mareas más altas"
+   },
+   {
+    "prompt": "The co-host in her plain white and orange astronaut suit shrugs with a smile, looking up through a large brass telescope toward the sky.",
+    "search": "stargazing telescope",
+    "motion": "The co-host chuckles while adjusting the telescope focus wheel as the camera performs a smooth tracking move across the observatory deck.",
+    "host": false,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wearing a plain white and orange astronaut suit holds his hands out as if sizing up two glowing spheres.",
+    "search": "scientist question",
+    "motion": "The bearded host spreads his palms apart to challenge the viewer while the camera slowly pushes in on his face.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Cuánto crece en el cielo?"
+   },
+   {
+    "prompt": "A nighttime cartoon cityscape showing rooftops where a gigantic stylized moon sits dramatically right above apartment balconies.",
+    "search": "moon cityscape",
+    "motion": "The camera tilts upward steadily from quiet city rooftops toward the massive golden lunar disc hovering above the skyline.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: ¿El doble de grande?"
+   },
+   {
+    "prompt": "Side-by-side comparison circles in the night sky: an average full moon on the left and a slightly wider, brighter supermoon on the right with a soft ring highlighting the minor difference.",
+    "search": "full moon comparison",
+    "motion": "The larger moon sphere pulses with a soft silver glow to highlight the fourteen percent boundary as the camera zooms in gently.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: 14% más grande"
+   },
+   {
+    "prompt": "On the observation balcony under the massive supermoon, the friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain wearing a plain white and orange astronaut suit winks playfully while the co-host playfully rolls her eyes.",
+    "search": "astronaut celebration",
+    "motion": "The bearded host chuckles and crosses his arms victoriously while the co-host sighs good-naturedly under a gentle crane up into the starfield.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 2-0"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Qué pasaría si la Luna se acerca más?"
+   ],
+   [
+    "B",
+    "¿Nos estrellamos contra esa roca gigante o salimos todos volando al espacio exterior?"
+   ],
+   [
+    "A",
+    "Tranquila, cero pánico. La órbita de la Luna es ovalada y cambia constantemente."
+   ],
+   [
+    "B",
+    "¡El famoso perigeo! Pero dime por qué una superluna supera a todas las demás."
+   ],
+   [
+    "A",
+    "Cuando la Tierra se acerca al Sol, la gravedad solar estira esa elipse lunar."
+   ],
+   [
+    "B",
+    "¿Y ese tremendo tirón gravitacional desata terremotos destructivos en todo nuestro planeta?"
+   ],
+   [
+    "A",
+    "Diablo, falso mito. Esa atracción adicional solamente sube unos centímetros las mareas oceánicas."
+   ],
+   [
+    "B",
+    "Keloke, fallé esa predicción, pero ahora explícame qué vemos desde aquí abajo."
+   ],
+   [
+    "A",
+    "¿Cuánto más grande luce en el cielo nocturno comparada con cualquier luna llena?"
+   ],
+   [
+    "B",
+    "Déjame decirte: parece el doble de inmensa flotando sobre los edificios altos, ¿oíste?"
+   ],
+   [
+    "A",
+    "Pura ilusión óptica, mano. El disco lunar solamente crece un catorce por ciento."
+   ],
+   [
+    "A",
+    "¡Apenas catorce por ciento más! Fallaste las preguntas y hoy te toca pagar la cena."
+   ]
+  ],
+  "weights": [
+   8,
+   13,
+   13,
+   14,
+   14,
+   12,
+   13,
+   12,
+   13,
+   13,
+   13,
+   15
+  ],
+  "shape": "whatif",
+  "format": "quiz",
+  "virality": {
+   "score": 83,
+   "raw": 69,
+   "parts": {
+    "hook": 16,
+    "tension": 12,
+    "payoff": 11,
+    "broad_appeal": 12,
+    "pacing": 7,
+    "title": 7,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Give the viewer a clear beat or direct prompt to guess the percentage difference before revealing the answer."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
