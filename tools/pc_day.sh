@@ -89,7 +89,16 @@ AHEAD=-1
 if [ -z "$RENDER_PLAN" ] || [[ "$DAY" < "${BATCH_FROM:-2026-12-12}" ]]; then AHEAD=0
 else for p in $RENDER_PLAN; do [ "${p%%:*}" = "$WD" ] && AHEAD=${p#*:}; done; fi
 [ "$AHEAD" -lt 0 ] && [ "${FORCE:-0}" = "1" ] && AHEAD=0   # a manual forced run still renders that day
-BATCH=0; [ "$AHEAD" -gt 0 ] && BATCH=1
+# One-off double nights (owner's call 2026-12-10, "just for tonight"): a DAY listed in BOOST_DAYS renders one extra
+# day ahead (twice the usual videos; the extras fill the next slots, so the next render skips them) and starts
+# right away instead of waiting for 1 AM. Dates that have passed do nothing, so the next night is normal again.
+BOOST=0
+for b in ${BOOST_DAYS-2026-12-11}; do [ "$b" = "$DAY" ] && BOOST=1; done
+if [ "$BOOST" = 1 ]; then
+  [ "$AHEAD" -lt 0 ] && AHEAD=0
+  AHEAD=$(( AHEAD * 2 + 1 )); echo "Double night: rendering $(( AHEAD + 1 )) days of videos, starting now"
+fi
+BATCH=0; [ "$AHEAD" -gt 0 ] && [ "$BOOST" = 0 ] && BATCH=1   # a double night keeps the normal 8:58 stop and 9 AM summary
 # slots to render: "<epoch> <date> <lang> <style> <hour>" for DAY .. DAY+AHEAD, posting order
 RSLOTS=$(
   [ "$AHEAD" -ge 0 ] && for i in $(seq 0 "$AHEAD"); do
@@ -168,7 +177,7 @@ rm -f "$NOTIFY_DIGEST" "$RENDER_LOG"
 exec 5>&1                                   # the real job log
 exec > >(tee -a "$RENDER_LOG") 2>&1         # everything from now on also goes to RENDER_LOG
 
-if [ "$(now)" -lt "$RENDER_START" ]; then
+if [ "$BOOST" = 0 ] && [ "$(now)" -lt "$RENDER_START" ]; then
   log "Waiting until 1:00 AM Mountain to start rendering"
   while [ "$(now)" -lt "$RENDER_START" ]; do sleep 15; done
 fi
