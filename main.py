@@ -2319,12 +2319,23 @@ def render_video(media, audio, narration, out_mp4, title, weights=None, music=No
                                        hook=hook, bonus=data.get("bonus") if LENGTH_SPLIT else None)
         except Exception as e:  # noqa: BLE001 - graphics are a bonus, never a reason to lose the video
             print(f"  quiz cards skipped ({e})")
-    gfx_in, chain = quiz_cards.overlay_filter(overlays, WORK / "cards") if overlays else ([], ["[vin]null[vgfx]"])
     graphics = WORK / "graphics.mp4"
-    sh(["ffmpeg", "-y", "-i", str(silent), *gfx_in, "-filter_complex",
-        ";".join(["[0:v]null[vin]", *chain, f"[vgfx]ass='{ass_escaped}':fontsdir='{fonts}'[vout]"]),
-        "-map", "[vout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", str(FPS),
-        "-pix_fmt", "yuv420p", str(graphics)])
+
+    def _graphics():
+        gfx_in, chain = quiz_cards.overlay_filter(overlays, WORK / "cards") if overlays else ([], ["[vin]null[vgfx]"])
+        sh(["ffmpeg", "-y", "-i", str(silent), *gfx_in, "-filter_complex",
+            ";".join(["[0:v]null[vin]", *chain, f"[vgfx]ass='{ass_escaped}':fontsdir='{fonts}'[vout]"]),
+            "-map", "[vout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", str(FPS),
+            "-pix_fmt", "yuv420p", str(graphics)])
+    try:
+        _graphics()
+    except SystemExit:
+        if not any(o[0].info.get("anim") for o in overlays):
+            raise
+        print("  animated cards failed in this FFmpeg - plain cards instead")
+        for o in overlays:
+            o[0].info.pop("anim", None)
+        _graphics()
     if overlays:
         print(f"  quiz graphics: {len(overlays)} on-screen card(s)")
 

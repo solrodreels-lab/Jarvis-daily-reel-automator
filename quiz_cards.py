@@ -12,6 +12,8 @@ Scripts without cards (older bank scripts) simply get no graphics.
 Real on-screen motion graphics are a "produced by people" signal: they help against YouTube's
 templated/mass-produced (inauthentic content) judgement as well as with retention.
 """
+import math
+import os
 import re
 from pathlib import Path
 
@@ -128,6 +130,19 @@ def _count(n):
     return img
 
 
+# Reveals (answer, wrong-guess stamp, score, 3-2-1) pop in: they grow from POP_FROM to a small overshoot and settle,
+# like a game-show graphic; question cards slide down. POP_FROM=0 turns the pop off (plain fade + slide).
+POP_FROM = float(os.getenv("CARD_POP_FROM", "0.6"))
+POP_PEAK, POP_UP, POP_SETTLE = 1.08, 0.14, 0.14   # overshoot size, seconds to grow, seconds to settle
+POP_ROOM = 1.10   # transparent room around a popping card so the overshoot never gets clipped
+
+
+def _pop(img):
+    if POP_FROM > 0:
+        img.info["anim"] = "pop"
+    return img
+
+
 def plan(cards, starts, lengths, language="en", total=None, hook=None, bonus=None):
     """Turn per-segment cards into timed overlays: [(Image, x, y, start, end)].
     With hook (the title), a card shows it from frame 1 unless a quiz card already starts there.
@@ -163,19 +178,19 @@ def plan(cards, starts, lengths, language="en", total=None, hook=None, bonus=Non
                 c0 = max(e, ans - COUNTDOWN_SECONDS)
                 step = (ans - c0) / 3
                 for k, num in enumerate((3, 2, 1)):
-                    c = _count(num)
+                    c = _pop(_count(num))
                     out.append((c, (W - c.width) // 2, TOP + img.height + 30, c0 + k * step, c0 + (k + 1) * step))
         elif kind == "A":
-            img = _panel("A", text, lab["A"])
+            img = _pop(_panel("A", text, lab["A"]))
             end = max(e, s + 2.5)
             if bonus and i < bonus[0]:
                 end = min(end, segs[bonus[0]][1])  # never runs into the bonus (it would be cut mid-card)
             out.append((img, (W - img.width) // 2, TOP, s, end))
         elif kind == "X":
-            img = _stamp(lab["X"] + " " + text if len(text) <= 14 else lab["X"])
+            img = _pop(_stamp(lab["X"] + " " + text if len(text) <= 14 else lab["X"]))
             out.append((img, (W - img.width) // 2, TOP + 330, s, min(e, s + 2.2)))
         elif kind == "S":
-            img = _chip(text, lab["S"])
+            img = _pop(_chip(text, lab["S"]))
             end = max(e, s + 2.5)
             if bonus and i < bonus[0]:
                 end = min(end, segs[bonus[0]][1])
@@ -198,16 +213,28 @@ def overlay_filter(overlays, workdir: Path, first_input=1):
     args, chain, prev = [], [], "vin"
     for k, (img, x, y, s, e) in enumerate(overlays):
         p = workdir / f"card_{k:02d}.png"
+        pop = img.info.get("anim") == "pop" and s >= 0.05
+        if pop:   # centre the card on a slightly bigger transparent canvas, so it can grow past its size
+            cw, ch = math.ceil(img.width * POP_ROOM / 2) * 2, math.ceil(img.height * POP_ROOM / 2) * 2
+            canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+            canvas.paste(img, ((cw - img.width) // 2, (ch - img.height) // 2))
+            x, y, img = x - (cw - img.width) // 2, y - (ch - img.height) // 2, canvas
         img.save(p)
         d = e - s
         args += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(p)]
         n = first_input + k
         fade = min(0.22, d / 3)
         fade_in = "" if s < 0.05 else f"fade=t=in:st=0:d={fade:.2f}:alpha=1,"   # frame 1: fully visible at once
-        chain.append(f"[{n}:v]format=rgba,{fade_in}"
+        grow = ""
+        if pop:   # size (of the canvas) over the card's own time t: POP_FROM -> POP_PEAK -> 1, then steady
+            f = (f"if(lt(t\\,{POP_UP})\\,{POP_FROM}+{POP_PEAK - POP_FROM:.3f}*t/{POP_UP}\\,"
+                 f"if(lt(t\\,{POP_UP + POP_SETTLE:.2f})\\,{POP_PEAK}-{POP_PEAK - 1:.3f}*(t-{POP_UP})/{POP_SETTLE}\\,1))/{POP_ROOM}")
+            grow = (f"scale=w='max(2\\,trunc(iw*{f}/2)*2)':h='max(2\\,trunc(ih*{f}/2)*2)':eval=frame,"
+                    f"pad={img.width}:{img.height}:(ow-iw)/2:(oh-ih)/2:color=0x00000000:eval=frame,")
+        chain.append(f"[{n}:v]format=rgba,{grow}{fade_in}"
                      f"fade=t=out:st={d - fade:.3f}:d={fade:.2f}:alpha=1,setpts=PTS-STARTPTS+{s:.3f}/TB[c{k}]")
-        # slides down 40 px into place while fading in
-        slide = "" if s < 0.05 else f"-40*max(0\\,1-(t-{s:.3f})/0.25)"
+        # question cards slide down 40 px into place while fading in; reveals pop in where they are
+        slide = "" if s < 0.05 or pop else f"-40*max(0\\,1-(t-{s:.3f})/0.25)"
         chain.append(f"[{prev}][c{k}]overlay=x={x}:y='{y}{slide}':"
                      f"eof_action=pass:enable='between(t,{s:.3f},{e:.3f})'[o{k}]")
         prev = f"o{k}"
