@@ -1,0 +1,316 @@
+{
+ "topic": "Cheetah vs pronghorn: who wins a long race",
+ "written": "20261211-194443",
+ "data": {
+  "title": "What happens if a cheetah races a pronghorn?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "What if a cheetah raced a pronghorn?",
+    "image": "A stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, leaning over an interactive digital terrain table in a high-tech nature lab.",
+    "motion": "The bearded host leans forward eagerly over the glowing table while a slow push-in camera frames his energetic question.",
+    "host": true,
+    "search": "cheetah pronghorn",
+    "card": "Q: Who wins a long race?"
+   },
+   {
+    "speaker": "B",
+    "narration": "That cheetah wins easily because nothing on four legs beats seventy miles per hour.",
+    "image": "The stylized 3D anime co-host, a Dominican woman wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, confidently points across the lab table with a cocky smile.",
+    "motion": "The co-host smirks and crosses her arms while the camera gently pans from her gesturing hand up to her confident face.",
+    "host": true,
+    "search": "cheetah sprint",
+    "card": "X: Cheetah"
+   },
+   {
+    "speaker": "A",
+    "narration": "Step one, off the starting line, the cheetah explodes forward and takes the lead.",
+    "image": "A sleek stylized 3D anime cheetah bursting across golden grasslands in a dynamic low-angle run, dust trailing behind its paws under bright daylight.",
+    "motion": "The cheetah launches across the grassy plain in a rapid stride as a tracking shot glides smoothly alongside its galloping body.",
+    "host": false,
+    "search": "cheetah running",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "Right, so that poor pronghorn is choking on dust before finding its stride.",
+    "image": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, chuckling dismissively beside a holographic savanna display.",
+    "motion": "The co-host waves her hand flippantly as the camera slowly dollies back to show the floating projection of the race.",
+    "host": true,
+    "search": "running antelope",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Step two, thirty seconds in, the cheetah's muscles generate dangerous amounts of internal heat.",
+    "image": "A stylized 3D anime cutaway showing glowing red muscle heat building through a sprinting cheetah's torso as heat ripples shimmer in the surrounding air.",
+    "motion": "Thermal energy pulses softly through the feline model as the camera executes a slow crane up to reveal rising heat waves.",
+    "host": false,
+    "search": "cheetah resting",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "Hold on, you mean the world's ultimate sprinter is already forced to stop?",
+    "image": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, looking genuinely surprised with widened eyes.",
+    "motion": "The co-host drops her hands onto the table in disbelief as the camera executes a gentle push-in toward her puzzled face.",
+    "host": true,
+    "search": "woman surprised",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Exactly, because its temperature spikes so violently that running any longer becomes fatal.",
+    "image": "A stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, holding up two fingers to emphasize the limit.",
+    "motion": "The bearded host shakes his head solemnly while tapping his temple, framed by a slow and steady tracking shot.",
+    "host": true,
+    "search": "panting cheetah",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "Damn, so how does that prairie herbivore keep running at full speed?",
+    "image": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, leaning over holographic data readouts with curiosity.",
+    "motion": "The co-host peers intently into a floating blue light projection as the camera slowly pans across the futuristic workstation.",
+    "host": true,
+    "search": "pronghorn grassland",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Step three, the pronghorn cruises along at fifty miles per hour for miles.",
+    "image": "A stylized 3D anime pronghorn bounding effortlessly across an open prairie with smooth, continuous strides beneath a wide blue sky.",
+    "motion": "The pronghorn gallops with light, rhythmically effortless bounds while a wide tracking camera glides steadily beside the creature.",
+    "host": false,
+    "search": "pronghorn running",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "Are you telling me this little animal has better endurance than a cat?",
+    "image": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, furrowing her brow while adjusting a digital display screen.",
+    "motion": "The co-host tilts her head skeptically while the camera slowly dollies in on her puzzled expression.",
+    "host": true,
+    "search": "curious scientist",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "The pronghorn packs oversized lungs, an enormous heart, and incredible oxygen delivery systems.",
+    "image": "A stylized 3D anime anatomical breakdown highlighting the massive heart and wide windpipe inside a transparent silhouette of a pronghorn.",
+    "motion": "Internal holographic organs glow brightly with rhythmic pulses as the camera glides smoothly around the transparent animal display.",
+    "host": false,
+    "search": "pronghorn anatomy",
+    "card": "A: Pronghorn"
+   },
+   {
+    "speaker": "A",
+    "narration": "Past a quarter mile, the pronghorn leaves that exhausted cat behind and wins.",
+    "image": "A stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, laughing victoriously beside the co-host.",
+    "motion": "The bearded host points cheerfully at the scoreboard as the co-host groans, captured in a steady dolly-out shot.",
+    "host": true,
+    "search": "pronghorn wildlife",
+    "card": "S: Pronghorn wins"
+   }
+  ],
+  "outfit": "explorer",
+  "music": "upbeat electronic game-show theme with groovy bassline, snappy drum kit, and brass stabs",
+  "description": "Find out who survives a long-distance footrace between two speed icons. High school biology and zoology challenge.\n\nTwo Caribbean scientists, one curious question. Can you answer before they do? Follow for a new one every day.\n#shorts",
+  "tags": [
+   "cheetah",
+   "pronghorn",
+   "animal speed",
+   "mammal endurance"
+  ],
+  "sources": [
+   "Cheetah",
+   "Pronghorn"
+  ],
+  "bonus": null,
+  "narration": "What if a cheetah raced a pronghorn? That cheetah wins easily because nothing on four legs beats seventy miles per hour. Step one, off the starting line, the cheetah explodes forward and takes the lead. Right, so that poor pronghorn is choking on dust before finding its stride. Step two, thirty seconds in, the cheetah's muscles generate dangerous amounts of internal heat. Hold on, you mean the world's ultimate sprinter is already forced to stop? Exactly, because its temperature spikes so violently that running any longer becomes fatal. Damn, so how does that prairie herbivore keep running at full speed? Step three, the pronghorn cruises along at fifty miles per hour for miles. Are you telling me this little animal has better endurance than a cat? The pronghorn packs oversized lungs, an enormous heart, and incredible oxygen delivery systems. Past a quarter mile, the pronghorn leaves that exhausted cat behind and wins.",
+  "scenes": [
+   {
+    "prompt": "A stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, leaning over an interactive digital terrain table in a high-tech nature lab.",
+    "search": "cheetah pronghorn",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host leans forward eagerly over the glowing table while a slow push-in camera frames his energetic question.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: Who wins a long race?"
+   },
+   {
+    "prompt": "The stylized 3D anime co-host, a Dominican woman wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, confidently points across the lab table with a cocky smile.",
+    "search": "cheetah sprint",
+    "motion": "The co-host smirks and crosses her arms while the camera gently pans from her gesturing hand up to her confident face.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Cheetah"
+   },
+   {
+    "prompt": "A sleek stylized 3D anime cheetah bursting across golden grasslands in a dynamic low-angle run, dust trailing behind its paws under bright daylight.",
+    "search": "cheetah running",
+    "motion": "The cheetah launches across the grassy plain in a rapid stride as a tracking shot glides smoothly alongside its galloping body.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, chuckling dismissively beside a holographic savanna display.",
+    "search": "running antelope",
+    "motion": "The co-host waves her hand flippantly as the camera slowly dollies back to show the floating projection of the race.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A stylized 3D anime cutaway showing glowing red muscle heat building through a sprinting cheetah's torso as heat ripples shimmer in the surrounding air.",
+    "search": "cheetah resting",
+    "motion": "Thermal energy pulses softly through the feline model as the camera executes a slow crane up to reveal rising heat waves.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, looking genuinely surprised with widened eyes.",
+    "search": "woman surprised",
+    "motion": "The co-host drops her hands onto the table in disbelief as the camera executes a gentle push-in toward her puzzled face.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, holding up two fingers to emphasize the limit.",
+    "search": "panting cheetah",
+    "motion": "The bearded host shakes his head solemnly while tapping his temple, framed by a slow and steady tracking shot.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, leaning over holographic data readouts with curiosity.",
+    "search": "pronghorn grassland",
+    "motion": "The co-host peers intently into a floating blue light projection as the camera slowly pans across the futuristic workstation.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A stylized 3D anime pronghorn bounding effortlessly across an open prairie with smooth, continuous strides beneath a wide blue sky.",
+    "search": "pronghorn running",
+    "motion": "The pronghorn gallops with light, rhythmically effortless bounds while a wide tracking camera glides steadily beside the creature.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime co-host wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, furrowing her brow while adjusting a digital display screen.",
+    "search": "curious scientist",
+    "motion": "The co-host tilts her head skeptically while the camera slowly dollies in on her puzzled expression.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A stylized 3D anime anatomical breakdown highlighting the massive heart and wide windpipe inside a transparent silhouette of a pronghorn.",
+    "search": "pronghorn anatomy",
+    "motion": "Internal holographic organs glow brightly with rhythmic pulses as the camera glides smoothly around the transparent animal display.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Pronghorn"
+   },
+   {
+    "prompt": "A stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, laughing victoriously beside the co-host.",
+    "search": "pronghorn wildlife",
+    "motion": "The bearded host points cheerfully at the scoreboard as the co-host groans, captured in a steady dolly-out shot.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: Pronghorn wins"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "What if a cheetah raced a pronghorn?"
+   ],
+   [
+    "B",
+    "That cheetah wins easily because nothing on four legs beats seventy miles per hour."
+   ],
+   [
+    "A",
+    "Step one, off the starting line, the cheetah explodes forward and takes the lead."
+   ],
+   [
+    "B",
+    "Right, so that poor pronghorn is choking on dust before finding its stride."
+   ],
+   [
+    "A",
+    "Step two, thirty seconds in, the cheetah's muscles generate dangerous amounts of internal heat."
+   ],
+   [
+    "B",
+    "Hold on, you mean the world's ultimate sprinter is already forced to stop?"
+   ],
+   [
+    "A",
+    "Exactly, because its temperature spikes so violently that running any longer becomes fatal."
+   ],
+   [
+    "B",
+    "Damn, so how does that prairie herbivore keep running at full speed?"
+   ],
+   [
+    "A",
+    "Step three, the pronghorn cruises along at fifty miles per hour for miles."
+   ],
+   [
+    "B",
+    "Are you telling me this little animal has better endurance than a cat?"
+   ],
+   [
+    "A",
+    "The pronghorn packs oversized lungs, an enormous heart, and incredible oxygen delivery systems."
+   ],
+   [
+    "A",
+    "Past a quarter mile, the pronghorn leaves that exhausted cat behind and wins."
+   ]
+  ],
+  "weights": [
+   7,
+   14,
+   14,
+   13,
+   14,
+   13,
+   13,
+   12,
+   13,
+   13,
+   13,
+   13
+  ],
+  "shape": "whatif",
+  "format": "quiz",
+  "virality": {
+   "score": 86,
+   "raw": 72,
+   "parts": {
+    "hook": 16,
+    "tension": 12,
+    "payoff": 12,
+    "broad_appeal": 13,
+    "pacing": 8,
+    "title": 8,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "Directly challenge the viewer to pick a winner before revealing the cheetah's rapid overheating to boost active play-along engagement."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "topic": "Why this month's full moon is the biggest of the year",
+ "written": "20261211-195701",
+ "data": {
+  "title": "Why is tonight's full moon so massive?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "Why is tonight's full moon so massive?",
+    "image": "A friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, standing on an observatory deck under a huge glowing moon.",
+    "motion": "The bearded host points upward at the gigantic moon above with wide curious eyes as the camera slowly pushes in.",
+    "host": true,
+    "search": "full moon",
+    "card": "Q: Why is tonight's moon so massive?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Give me three seconds! Is space pulling it closer to us?",
+    "image": "A Dominican woman scientist with curly hair tied back, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, tapping her chin thoughtfully beside a large telescope.",
+    "motion": "The co-host glances upward thoughtfully, counting down three fingers while the camera gently pans right.",
+    "host": true,
+    "search": "telescope observatory",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Yes! Its oval orbit swings it to perigee, the absolute closest point to Earth.",
+    "image": "A cartoon cosmic diagram showing an exaggerated egg-shaped orbit with Earth in the center and the Moon at its closest point.",
+    "motion": "The Moon icon glides smoothly along its curved orbital path toward Earth while the camera slowly cranes down.",
+    "host": false,
+    "search": "moon orbit",
+    "card": "A: Lunar perigee"
+   },
+   {
+    "speaker": "B",
+    "narration": "That makes it look noticeably brighter, so you get one point on the board.",
+    "image": "The Dominican woman scientist wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, smiling as she tallies a score on a blank chalkboard.",
+    "motion": "The co-host sketches a single white tally line on the dark board while the camera slowly tracks left.",
+    "host": true,
+    "search": "score board",
+    "card": "S: 1-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "Now round two: is the moon truly bigger sitting right on the horizon?",
+    "image": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, gesturing toward the low horizon.",
+    "motion": "The bearded host sweeps his arm across the skyline as the camera slowly zooms out.",
+    "host": true,
+    "search": "horizon moon",
+    "card": "Q: Is horizon moon truly bigger?"
+   },
+   {
+    "speaker": "B",
+    "narration": "It definitely looks gigantic against those city rooftops! It has to physically swell up.",
+    "image": "A massive golden cartoon full moon resting directly behind a low skyline of city trees and building rooftops.",
+    "motion": "The golden lunar orb glows warm light over the silhouetted rooftops as the camera tilts gently upward.",
+    "host": false,
+    "search": "city skyline",
+    "card": "X: It physically swells"
+   },
+   {
+    "speaker": "A",
+    "narration": "Wrong! That giant low moon is purely an optical illusion.",
+    "image": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, crossing his arms and grinning.",
+    "motion": "The bearded host wags his index finger playfully and chuckles while the camera slowly pushes in.",
+    "host": true,
+    "search": "optical illusion",
+    "card": "A: Optical illusion"
+   },
+   {
+    "speaker": "B",
+    "narration": "Wait, so our silly human brains are just lying to our eyes?",
+    "image": "The Dominican woman scientist wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, pointing to her temple with wide, puzzled eyes.",
+    "motion": "The co-host raises an eyebrow and scratches her temple in disbelief while the camera dollies smoothly out.",
+    "host": true,
+    "search": "puzzled thinking",
+    "card": "S: 2-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "How can you instantly prove the low horizon moon did not grow?",
+    "image": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, holding up a sleek digital camera.",
+    "motion": "The bearded host leans forward, displaying the camera lens directly toward the viewer while the camera tracks forward.",
+    "host": true,
+    "search": "camera lens",
+    "card": "Q: How to prove it?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Hold a tiny coin at arm's length, or take two photos?",
+    "image": "A cartoon outstretched hand holding a small round silver coin directly in front of the distant full moon.",
+    "motion": "The hand holds the small coin steady, aligning its rim perfectly with the glowing lunar disc as the camera focuses sharply.",
+    "host": false,
+    "search": "holding coin",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Exactly, snap photos! The camera sensor proves the moon's width never actually changes size.",
+    "image": "A split-view screen comparing two crisp camera photos of the moon, showing identical millimeter diameters side by side.",
+    "motion": "Two photo frames slide together across the screen, aligning perfectly as the camera slowly zooms in.",
+    "host": false,
+    "search": "photo comparison",
+    "card": "A: Snap matching photos"
+   },
+   {
+    "speaker": "A",
+    "narration": "Trees trick your brain into exaggerating scale, so dinner is officially on you tonight!",
+    "image": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, triumphantly holding up a billfold while standing next to the smiling co-host.",
+    "motion": "The bearded host laughs and pats the co-host on the shoulder while the camera gently pans out to reveal the full moonlit terrace.",
+    "host": true,
+    "search": "celebration night",
+    "card": ""
+   }
+  ],
+  "outfit": "space",
+  "music": "upbeat electronic groove, playful upbeat tempo, driving synths, marimba and lively bassline, game-show energy",
+  "description": "Can you guess why tonight's full moon looks so colossal on the horizon? Play along with our hosts to test your astronomy instincts.\n\nTwo Caribbean scientists, one curious question. Can you answer before they do? Follow for a new one every day.\n#shorts",
+  "tags": [
+   "supermoon",
+   "moonillusion",
+   "lunarperigee",
+   "astronomy"
+  ],
+  "sources": [
+   "Supermoon",
+   "Moon illusion",
+   "Lunar orbit"
+  ],
+  "bonus": null,
+  "narration": "Why is tonight's full moon so massive? Give me three seconds! Is space pulling it closer to us? Yes! Its oval orbit swings it to perigee, the absolute closest point to Earth. That makes it look noticeably brighter, so you get one point on the board. Now round two: is the moon truly bigger sitting right on the horizon? It definitely looks gigantic against those city rooftops! It has to physically swell up. Wrong! That giant low moon is purely an optical illusion. Wait, so our silly human brains are just lying to our eyes? How can you instantly prove the low horizon moon did not grow? Hold a tiny coin at arm's length, or take two photos? Exactly, snap photos! The camera sensor proves the moon's width never actually changes size. Trees trick your brain into exaggerating scale, so dinner is officially on you tonight!",
+  "scenes": [
+   {
+    "prompt": "A friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, standing on an observatory deck under a huge glowing moon.",
+    "search": "full moon",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host points upward at the gigantic moon above with wide curious eyes as the camera slowly pushes in.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: Why is tonight's moon so massive?"
+   },
+   {
+    "prompt": "A Dominican woman scientist with curly hair tied back, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, tapping her chin thoughtfully beside a large telescope.",
+    "search": "telescope observatory",
+    "motion": "The co-host glances upward thoughtfully, counting down three fingers while the camera gently pans right.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A cartoon cosmic diagram showing an exaggerated egg-shaped orbit with Earth in the center and the Moon at its closest point.",
+    "search": "moon orbit",
+    "motion": "The Moon icon glides smoothly along its curved orbital path toward Earth while the camera slowly cranes down.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Lunar perigee"
+   },
+   {
+    "prompt": "The Dominican woman scientist wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, smiling as she tallies a score on a blank chalkboard.",
+    "search": "score board",
+    "motion": "The co-host sketches a single white tally line on the dark board while the camera slowly tracks left.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, gesturing toward the low horizon.",
+    "search": "horizon moon",
+    "motion": "The bearded host sweeps his arm across the skyline as the camera slowly zooms out.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: Is horizon moon truly bigger?"
+   },
+   {
+    "prompt": "A massive golden cartoon full moon resting directly behind a low skyline of city trees and building rooftops.",
+    "search": "city skyline",
+    "motion": "The golden lunar orb glows warm light over the silhouetted rooftops as the camera tilts gently upward.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: It physically swells"
+   },
+   {
+    "prompt": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, crossing his arms and grinning.",
+    "search": "optical illusion",
+    "motion": "The bearded host wags his index finger playfully and chuckles while the camera slowly pushes in.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Optical illusion"
+   },
+   {
+    "prompt": "The Dominican woman scientist wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, pointing to her temple with wide, puzzled eyes.",
+    "search": "puzzled thinking",
+    "motion": "The co-host raises an eyebrow and scratches her temple in disbelief while the camera dollies smoothly out.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 2-0"
+   },
+   {
+    "prompt": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, holding up a sleek digital camera.",
+    "search": "camera lens",
+    "motion": "The bearded host leans forward, displaying the camera lens directly toward the viewer while the camera tracks forward.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: How to prove it?"
+   },
+   {
+    "prompt": "A cartoon outstretched hand holding a small round silver coin directly in front of the distant full moon.",
+    "search": "holding coin",
+    "motion": "The hand holds the small coin steady, aligning its rim perfectly with the glowing lunar disc as the camera focuses sharply.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A split-view screen comparing two crisp camera photos of the moon, showing identical millimeter diameters side by side.",
+    "search": "photo comparison",
+    "motion": "Two photo frames slide together across the screen, aligning perfectly as the camera slowly zooms in.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Snap matching photos"
+   },
+   {
+    "prompt": "The friendly Puerto Rican scientist with short dark hair faded on the sides, a thick full dark beard, light tan skin, dark eyes, a heavyset build, tattooed forearms and a thick silver chain, wearing a plain white and orange astronaut suit with no patches or flags, holding the helmet under one arm, triumphantly holding up a billfold while standing next to the smiling co-host.",
+    "search": "celebration night",
+    "motion": "The bearded host laughs and pats the co-host on the shoulder while the camera gently pans out to reveal the full moonlit terrace.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Why is tonight's full moon so massive?"
+   ],
+   [
+    "B",
+    "Give me three seconds! Is space pulling it closer to us?"
+   ],
+   [
+    "A",
+    "Yes! Its oval orbit swings it to perigee, the absolute closest point to Earth."
+   ],
+   [
+    "B",
+    "That makes it look noticeably brighter, so you get one point on the board."
+   ],
+   [
+    "A",
+    "Now round two: is the moon truly bigger sitting right on the horizon?"
+   ],
+   [
+    "B",
+    "It definitely looks gigantic against those city rooftops! It has to physically swell up."
+   ],
+   [
+    "A",
+    "Wrong! That giant low moon is purely an optical illusion."
+   ],
+   [
+    "B",
+    "Wait, so our silly human brains are just lying to our eyes?"
+   ],
+   [
+    "A",
+    "How can you instantly prove the low horizon moon did not grow?"
+   ],
+   [
+    "B",
+    "Hold a tiny coin at arm's length, or take two photos?"
+   ],
+   [
+    "A",
+    "Exactly, snap photos! The camera sensor proves the moon's width never actually changes size."
+   ],
+   [
+    "A",
+    "Trees trick your brain into exaggerating scale, so dinner is officially on you tonight!"
+   ]
+  ],
+  "weights": [
+   7,
+   11,
+   14,
+   14,
+   13,
+   14,
+   10,
+   12,
+   12,
+   11,
+   14,
+   14
+  ],
+  "shape": "reveal",
+  "format": "quiz",
+  "virality": {
+   "score": 83,
+   "raw": 69,
+   "parts": {
+    "hook": 16,
+    "tension": 12,
+    "payoff": 11,
+    "broad_appeal": 13,
+    "pacing": 7,
+    "title": 7,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "Give the viewer an explicit second to guess before B responds, and inject your hosts' distinct Caribbean scientist voices to make the banter stand out."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
