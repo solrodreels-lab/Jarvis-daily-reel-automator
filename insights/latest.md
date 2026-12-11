@@ -1,6 +1,6 @@
 # Channel insights - 2026-12-11 16:22 MST
 ## Lessons
-- Tiny numbers (<150 views/Short but ES YouTube): hints only. IG reach is ~96% non-followers.
+- Tiny numbers (<150 views/Short but ES YouTube): hints only. IG reach ~96% non-followers.
 - Two-animal "which one" questions work in Spanish. Jaguar vs puma is ES YouTube's #2 this week (355 views, 55% viewed after 20 h; 59 on TikTok). More: two named animals, one measurable trait.
 - Keep duels about animal bodies and abilities, and drop abstract ones. Geminids vs Perseids (EN) has 0-1 YouTube views (0% viewed) and 61 on TikTok.
 - Drop casino and gambling stories for good. Monte Carlo (score 100) has 6 YouTube views (12% viewed) and 0 on TikTok.
