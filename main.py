@@ -177,6 +177,33 @@ FORMAT = os.getenv("EPISODE_FORMAT", "quiz").strip().lower()
 if FORMAT not in ("quiz", "story") or os.getenv("RESERVE", "0") == "1":
     FORMAT = "quiz"
 SERIES = {"en": "Beat the System", "es": "Ganándole al sistema"}
+# JC's call 2026-12-11: story lines ending in "[history]" / "[historia]" are a second story series about wild,
+# well-documented moments of history (one story per video), told in the same two-host explainer style.
+HISTORY_SERIES = {"en": os.getenv("HISTORY_SERIES_EN", "Forgotten History"),
+                  "es": os.getenv("HISTORY_SERIES_ES", "Historia olvidada")}
+_TAG_RE = re.compile(r"\s*\[([^\[\]]{2,30})\]\s*$")
+
+
+def topic_tag(topic):
+    """The category tag at the end of a topic line ("... [what if]" -> "what if"), or ""."""
+    m = _TAG_RE.search(str(topic or ""))
+    return m.group(1).strip().lower() if m else ""
+
+
+def plain_topic(topic):
+    """The topic without its category tag (what the writer sees)."""
+    return _TAG_RE.sub("", str(topic or "")).strip()
+
+
+def story_series(topic):
+    return "history" if topic_tag(topic) in ("history", "historia") else "system"
+
+
+def series_name(series):
+    return (HISTORY_SERIES if series == "history" else SERIES).get(LANG, SERIES["en"])
+
+
+CURRENT = {"series": "system"}   # the story series of the script being written (writer and judge prompts)
 # Quizzes are a numbered series too, so viewers have a reason to follow (Command Center recommendation, 2026-12-08).
 QUIZ_SERIES = {"en": os.getenv("QUIZ_SERIES_EN", "Science Duel"), "es": os.getenv("QUIZ_SERIES_ES", "Duelo de Ciencia")}
 # Episode 1 is the first quiz recorded after this many lines of used_topics*.txt (the length when the series began).
@@ -558,6 +585,33 @@ SHAPES = {
 }
 
 
+# JC's curated topic bank (topic_bank*.txt, 2026-12-11): the tag at the end of a topic picks the episode shape and
+# adds the angle that makes that kind of topic work as a two-host quiz.
+CURATED_SAFETY = ("These are not textbook questions, and no fact-checker is running: keep to the main, widely "
+                  "documented facts (what the English Wikipedia article says), no exact figure you aren't sure of, and "
+                  "if the popular claim is disputed or only partly true, make that part of the reveal.")
+CATEGORY_ANGLES = {
+    "what if": ("whatif", "3 escalating stages (in time: seconds, hours, years; or in depth or distance). B guesses what "
+                "happens at each stage before A reveals it. Only physics scientists agree on; it is a thought "
+                "experiment, so say what would really happen, never invent numbers."),
+    "myth vs reality": ("myth", "B believes the popular claim, A shows what experiments or records actually show. "
+                        "If the truth is 'partly true', say exactly which part. Never mock the viewer."),
+    "mind trick": ("reveal", "A runs a quick live test on B (and the viewer) that shows the effect before naming it, "
+                   "then explains it in one simple line. Educational only: never diagnose anyone, no mental-health "
+                   "or medical claims, no advice."),
+    "design": ("reveal", "B guesses why the everyday object is made that way (a wrong guess first), A reveals the real "
+               "engineering reason and shows it working."),
+    "word origins": ("stakes", "They bet on guessing which language each everyday word came from and what it first "
+                     "meant. Only origins every dictionary agrees on; say each word clearly."),
+}
+for _es, _en in (("qué pasaría si", "what if"), ("mito o realidad", "myth vs reality"), ("truco mental", "mind trick"),
+                 ("diseño", "design"), ("falsos amigos", "word origins")):
+    CATEGORY_ANGLES[_es] = CATEGORY_ANGLES[_en]
+CATEGORY_ANGLES["falsos amigos"] = ("stakes", "They bet on what each English or Spanish word really means or where it "
+                                    "came from (false friends like embarrassed / embarazada). Only meanings every "
+                                    "dictionary agrees on; say each English word slowly and clearly.")
+
+
 def pick_shape():
     """Rotate shapes by how many videos this language has made, offset per style."""
     n = len(HISTORY.read_text(encoding="utf-8").splitlines()) if HISTORY.exists() else 0
@@ -794,8 +848,58 @@ elif LANG in LANG_RULES:
     STORY_PROMPT += LANG_RULES[LANG]
 
 
+def _history_variant(text, swaps):
+    """Turn a "beat the system" story prompt into the history-series one. A swap that no longer matches is skipped
+    (the prompt still works, it just keeps that casino-flavored line) and logged, never a crash at 1 AM."""
+    for old, new in swaps:
+        if old in text:
+            text = text.replace(old, new)
+        else:
+            print(f"  history prompt: no match for {old[:50]!r}")
+    return text
+
+
+HISTORY_WRITER_SWAPS = [
+    (f'"{SERIES.get(LANG, SERIES["en"])}"', f'"{HISTORY_SERIES.get(LANG, HISTORY_SERIES["en"])}"'),
+    ("Each episode tells ONE real, well-documented story of a person who beat a casino, a game show, a lottery or\n"
+     "a company's system with a clever trick, a loophole or pure skill - and what happened next.",
+     "Each episode tells ONE real, well-documented moment of history that sounds made up (a strange war, an\n"
+     "accidental invention, a famous con, a lost object, an animal that made the news) - and how it ended."),
+    ("sly heist-movie energy", "playful old-newsreel mystery energy"),
+    ("(example\n  style: \"He lost ten dollars at roulette hundreds of times... on purpose.\")",
+     "(example\n  style: \"In 1932, an army declared war on birds... and lost.\")"),
+    ("segments 2-4 the setup (who, where, and the one rule of the game in simple words); 5-8 the trick,\n"
+     "  step by step so anyone gets it (B asks the obvious question, A answers); 9-11 the twist (how it paid off, or how\n"
+     "  they got caught); 12 the payoff: how it ended (caught, banned, rich, the rule changed) in one punchy line.",
+     "segments 2-4 the setup (who, where, when, in simple words); 5-8 what happened, step by step\n"
+     "  (B asks the obvious question, A answers); 9-11 the twist (the part nobody expects); 12 the payoff: how it\n"
+     "  ended or what it changed, in one punchy line."),
+    ("(the game, the\n  place, the decade, the bet size if it's well known)", "(the place, the year, the\n  people and the numbers everyone agrees on)"),
+    ("- It's a story about a clever trick, NOT a how-to: never tell the viewer to gamble, bet or try it, no betting tips,\n"
+     "  no casino, app or brand promotion. If what they did was illegal, say plainly that they were caught or what it cost.",
+     "- Tell it with respect: if people were hurt or died, say so in one calm, plain line, with no graphic detail and\n"
+     "  no jokes about the victims. If what someone did was illegal, say plainly what it cost them."),
+    ("Most shots show the story's scenes: the casino\n  floor, the table seen from above, chips, cards, the wheel, the slot machine, the game-show board, the people\n"
+     "  involved. Use a close-up of the key object at the moment the trick happens and a top-down view of the table when\n"
+     "  explaining a rule.",
+     "Most shots show the story's scenes: the places,\n  the period's streets, vehicles and machines, the key object, the people involved. Use a close-up of the key\n"
+     "  object at the turning point and a wide view of the place when setting the scene."),
+]
+# The fact-checker is off until 2027, and history mistakes cost trust: JC's list is full of famous stories whose
+# popular version is partly legend, so the writer must keep to what is documented and say when it isn't.
+STORY_SAFETY = """
+HISTORY ACCURACY (no fact-checker is running, so this is on you): tell only the version in the English Wikipedia
+article. Use only numbers, dates and names you are sure of; otherwise say it in general words. If the popular
+version is disputed or a legend (the topic may say so), say it on screen ("the story goes...", "legend says...")
+and never present it as proven."""
+HISTORY_STORY_PROMPT = _history_variant(STORY_PROMPT, HISTORY_WRITER_SWAPS) + STORY_SAFETY
+STORY_PROMPT += STORY_SAFETY.replace("HISTORY ACCURACY", "STORY ACCURACY")
+
+
 def writer_prompt():
-    return STORY_PROMPT if FORMAT == "story" else SINGLE_PROMPT
+    if FORMAT == "story":
+        return HISTORY_STORY_PROMPT if CURRENT["series"] == "history" else STORY_PROMPT
+    return SINGLE_PROMPT
 
 
 PART_GOALS = [
@@ -1245,7 +1349,7 @@ Score each part (integers, never above the maximum):
 - hook (0-25): does the first line make a random viewer want to test themselves in the first 2 seconds?
 - tension (0-20): do the viewer have a real moment to guess before each answer, with rising difficulty or stakes?
 - payoff (0-15): are the answers satisfying ("oh, I knew that!" or "no way") with a clean verdict at the end?
-- broad_appeal (0-15): are the questions about things everyone learned in school, not niche trivia?
+- broad_appeal (0-15): are the questions about things everyone learned in school or runs into in everyday life, not niche trivia?
 - pacing (0-10): does every line add something, with no filler or repetition?
 - title (0-10): is the title specific, honest and click-worthy without clickbait words?
 - originality (0-5): does it feel different from these recent videos on the channel: {recent}
@@ -1279,6 +1383,17 @@ encouragement to bet), shock_bait, generic_template, inaccurate, spoken_cta.
 Return ONLY JSON:
 {{"hook": 0, "tension": 0, "payoff": 0, "broad_appeal": 0, "pacing": 0, "title": 0, "originality": 0,
   "flags": [], "tip": "one short sentence: the single weakest spot and how to fix it"}}"""
+
+
+HISTORY_JUDGE_PROMPT = _history_variant(STORY_JUDGE_PROMPT, [
+    ('one true "beat the system" story per video (a person who beat a casino, a game show, a\n'
+     'lottery or a company with a clever trick)',
+     'one wild, true moment of history per video (a strange war, an accidental invention, a\n'
+     'famous con, a lost object)'),
+    ("(caught, banned, rich, the rule changed)", "(how it ended or what it changed)"),
+    ("can someone who never played the game follow it with no background?",
+     "can someone who never heard of it follow it with no background?"),
+])
 
 
 def recent_titles(k=15):
@@ -1318,7 +1433,8 @@ def score_script(data):
     """{"score": 0-100, "parts": {...}, "flags": [...], "tip": "..."} or None if no AI answered."""
     script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
     user = f"TITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
-    prompt = (STORY_JUDGE_PROMPT if FORMAT == "story" else JUDGE_PROMPT).format(recent="; ".join(recent_titles()) or "none yet")
+    story_judge = HISTORY_JUDGE_PROMPT if CURRENT["series"] == "history" else STORY_JUDGE_PROMPT
+    prompt = (story_judge if FORMAT == "story" else JUDGE_PROMPT).format(recent="; ".join(recent_titles()) or "none yet")
     active, local.ACTIVE["writer"] = local.ACTIVE["writer"], None   # one fixed judge, so the A/B is fair
     try:
         res = call_llm(prompt, user, _valid_score, attempts=1)
@@ -1420,6 +1536,12 @@ def write_and_score(topic):
     """Every script is fact-checked first: a script with wrong facts never wins over an
     accurate one, whatever its score (YouTube won't pay for AI that misleads people)."""
     shape = pick_shape() if FORMAT == "quiz" else "story"
+    tag = topic_tag(topic)
+    angle = ""
+    if FORMAT == "quiz" and tag in CATEGORY_ANGLES:
+        shape, angle = CATEGORY_ANGLES[tag]
+        angle = f"\nAngle for this kind of topic: {angle}\n{CURATED_SAFETY}"
+    CURRENT["series"] = story_series(topic) if FORMAT == "story" else "system"
     best, notes = None, ""
     rank = lambda d: (d["_accurate"], d["virality"]["score"] or 0)
     lessons = channel_lessons()
@@ -1431,9 +1553,9 @@ def write_and_score(topic):
             ws = local.writers()
             local.ACTIVE["writer"] = ws[(attempt - 1) % len(ws)]
         if FORMAT == "story":
-            user = f"The true story: {topic}" + notes
+            user = f"The true story: {plain_topic(topic)}" + notes
         else:
-            user = f"Topic: {topic}\nEpisode shape: {SHAPES[shape]}" + notes
+            user = f"Topic: {plain_topic(topic)}\nEpisode shape: {SHAPES[shape]}" + angle + notes
         if playbook and FORMAT == "quiz":   # the weekly playbook is built from quiz-niche trends
             user += "\nCHANNEL PLAYBOOK (copy what works, avoid what doesn't):\n" + playbook
         if lessons:
@@ -1443,6 +1565,8 @@ def write_and_score(topic):
         if not res:
             continue
         res["shape"], res["_topic"], res["format"] = shape, topic, FORMAT
+        if FORMAT == "story":
+            res["series"] = CURRENT["series"]
         res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
         early = res["virality"]["score"]
         if early is not None and early < DISCARD_BELOW:
@@ -1450,7 +1574,7 @@ def write_and_score(topic):
             if res["virality"].get("tip"):
                 notes = f"\nAn editor said the last draft's weakest spot was: {res['virality']['tip']} Fix that."
             continue
-        verified, errors = fact_check(res, topic)
+        verified, errors = fact_check(res, plain_topic(topic))
         repaired, first_score = False, res["virality"]
         for _ in range(FIX_ROUNDS if local.available() else 0):
             if verified or not errors:
@@ -1464,7 +1588,7 @@ def write_and_score(topic):
                 break
             fixed["shape"], fixed["_topic"], fixed["format"] = shape, topic, FORMAT
             res, repaired = fixed, True
-            verified, errors = fact_check(res, topic)
+            verified, errors = fact_check(res, plain_topic(topic))
             print(f"  fixed the flagged facts -> {'VERIFIED' if verified else str(len(errors)) + ' still flagged'}")
         res["_accurate"] = verified   # False also when too few checkers answered: never assumed accurate
         res["verified"] = verified
@@ -1496,9 +1620,9 @@ def write_and_score(topic):
     return best
 
 
-def _story_episode_number():
-    """Next episode number of the story series: story topics already used + story videos waiting in the queue + 1."""
-    stories = set(load_story_topics())
+def _story_episode_number(series="system"):
+    """Next episode number of a story series: its story topics already used + its story videos queued + 1."""
+    stories = {t for t in load_story_topics() if story_series(t) == series}
     used = set(HISTORY.read_text(encoding="utf-8").splitlines()) if HISTORY.exists() else set()
     n = len(stories & used)
     if QUEUE_DIR and Path(QUEUE_DIR).exists():
@@ -1507,7 +1631,9 @@ def _story_episode_number():
                 item = json.loads(f.read_text(encoding="utf-8"))
             except Exception:
                 continue
-            if (item.get("data") or {}).get("format") == "story" and item.get("topic") not in used:
+            d = item.get("data") or {}
+            if (d.get("format") == "story" and item.get("topic") not in used
+                    and d.get("series", story_series(item.get("topic"))) == series):
                 n += 1
     return n + 1
 
@@ -1533,12 +1659,13 @@ def _quiz_episode_number():
 
 def generate_daily_scripts():
     items = _generate_daily_scripts()
-    for _, data in items:
+    for topic, data in items:
         if "#" in str(data.get("title", "")):
             continue
         base = re.sub(r"\s*[|:\-–—]\s*$", "", str(data["title"]).strip())
         if data.get("format") == "story":
-            data["title"] = f"{base} | {SERIES.get(LANG, SERIES['en'])} #{_story_episode_number()}"
+            series = data.get("series") or story_series(topic)
+            data["title"] = f"{base} | {series_name(series)} #{_story_episode_number(series)}"
         elif not RESERVE and QUIZ_SERIES.get(LANG):
             # reserve videos post on any day, so they stay unnumbered
             data["title"] = f"{base} | {QUIZ_SERIES[LANG]} #{_quiz_episode_number()}"

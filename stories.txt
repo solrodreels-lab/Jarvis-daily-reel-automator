@@ -1,24 +1,52 @@
 # "Beat the System" true stories (story episodes, used in order, one per line). Real and well documented only.
 # Each line seeds one episode. Add more any time; when the list runs out, story slots become quizzes.
+# 2026-12-11: JC's new stories mixed in at random with the old ones. Lines ending in [history] are
+# "Forgotten History" episodes (main.STORY_SERIES); the rest are "Beat the System".
 Joseph Jagger, the engineer who found a biased roulette wheel in Monte Carlo in 1873
 Michael Larson, the man who memorized the Press Your Luck game board and won big on TV in 1984
 Edward O. Thorp, the math professor who proved blackjack could be beaten by counting cards
-Jerry and Marge Selbee, the retired couple who found a math loophole in a state lottery game
-The Eudaemons, physics students who hid a computer in a shoe to predict roulette in the 1970s
-Phil Ivey and edge sorting: millions won at baccarat, then lost in court
-David Phillips, the engineer who bought pudding cups to earn over a million airline miles
-The MIT Blackjack Team, students who counted cards as a team in Las Vegas casinos
-Mohan Srivastava, the geologist who figured out how to read unscratched lottery tickets
-Charles Wells, the man who broke the bank at Monte Carlo in 1891
-Ronald Dale Harris, the gaming regulator who hid secret code inside slot machines
-Don Johnson, the gambler who negotiated the blackjack rules and won millions in Atlantic City in 2011
-Leonard v. PepsiCo, the student who tried to claim a fighter jet with Pepsi Points
-The McDonald's Monopoly game fraud, where an insider stole the winning game pieces
-Charles Ingram, the Who Wants to Be a Millionaire contestant helped by coughs in the audience
-Tommy Glenn Carmichael, the cheat who built gadgets to trick slot machines
-The 2004 Ritz London roulette win with a hidden laser scanner, and why police let them keep the money
-Bill Benter, who built a computer model to beat horse racing bets in Hong Kong
-Eddie Tipton, the lottery IT worker who rigged the random number generator
-The 1980 Pennsylvania Lottery fix, where weighted balls decided the winning numbers
+The 1904 Olympic Marathon: the messiest race ever, with a runner who rode in a car and a winner who was given strychnine mid-race [history]
 Keith Taft, the inventor who built hidden computers to count cards at blackjack
+The $23.6 Million Amazon Book Bot War: How two competing pricing algorithms accidentally bid a biology textbook up to $23.6 million [history]
+Mohan Srivastava, the geologist who figured out how to read unscratched lottery tickets
+The Town That Elected a Dog as Mayor: How Bosco the Labrador beat two human candidates in Sunol, California, and held the title for 13 years [history]
+Phil Ivey and edge sorting: millions won at baccarat, then lost in court
+Steve Rothstein, the man who bought a lifetime unlimited first-class airline pass and flew so much that American Airlines cancelled it
 Ashley Revell, the man who sold everything he owned and bet it all on one roulette spin
+The Antikythera mechanism: a 2,000-year-old Greek machine pulled from a shipwreck that turned out to be a computer [history]
+Eddie Tipton, the lottery IT worker who rigged the random number generator
+The First Soccer Goal Net: How one angry disputed goal led a civil engineer to invent the net around 1890 [history]
+The 2004 Ritz London roulette win with a hidden laser scanner, and why police let them keep the money
+The 1958 Missing Nuclear Bomb: The true story of the bomb lost off the coast of Georgia that was never found [history]
+Ronald Dale Harris, the gaming regulator who hid secret code inside slot machines
+The U.S. Mint Coin Loophole: How people bought $1 coins with rewards credit cards and free shipping, then deposited them at the bank for endless free flights
+Tommy Glenn Carmichael, the cheat who built gadgets to trick slot machines
+The 1992 Hoover Free-Flight Disaster: How a vacuum company offered two free round-trip flights to the US with any £100 vacuum and lost about £50 million
+David Phillips, the engineer who bought pudding cups to earn over a million airline miles
+The Man Who Bought Google.com for $12: How a former Google employee noticed the domain was accidentally for sale and owned it for one minute
+The MIT Blackjack Team, students who counted cards as a team in Las Vegas casinos
+Percy Spencer and the melted chocolate bar that led to the microwave oven [history]
+Don Johnson, the gambler who negotiated the blackjack rules and won millions in Atlantic City in 2011
+The Ancient Roman Concrete Mystery: Why 2,000-year-old Roman seawalls get stronger in saltwater while modern concrete crumbles [history]
+Bill Benter, who built a computer model to beat horse racing bets in Hong Kong
+The Free First-Class Lounge Glitch: How a man in China rescheduled one refundable first-class plane ticket 300 times to eat free VIP meals for a year
+The 1980 Pennsylvania Lottery fix, where weighted balls decided the winning numbers
+The Shoe Computer That Beat Roulette: How physics students including Thomas Bass used toe-tapping microcomputers in the 1970s to predict where the roulette ball would land
+Charles Ingram, the Who Wants to Be a Millionaire contestant helped by coughs in the audience
+Unsinkable Sam, the ship's cat said to have survived three sinkings in World War II (a legend, told as one) [history]
+Jerry and Marge Selbee, the retired couple who found a math loophole in a state lottery game
+The Horse-Drawn Vacuum Cleaner of 1901: How the first powered vacuum was parked in the street with giant hoses fed through windows [history]
+Charles Wells, the man who broke the bank at Monte Carlo in 1891
+The Napoleon Rabbit Attack of 1807: How, as the story goes, a celebration rabbit hunt backfired when hundreds of tame bunnies charged straight at Napoleon [history]
+The McDonald's Monopoly game fraud, where an insider stole the winning game pieces
+The Great Emu War of 1932: When Australian soldiers with machine guns took on thousands of emus, and the emus won [history]
+Stefan Mandel, the mathematician who won the lottery 14 times by buying every possible number combination
+The Man Who Rewrote His Bank's Fine Print: How a man scanned a credit card offer, rewrote the interest rate to 0% in the fine print, and the bank signed it without reading
+The Accidental Invention of Post-it Notes: How a scientist's failed weak glue sat unused for years until a choir singer needed bookmarks [history]
+The Taco Bell Steal-a-Base Promise: How a single stolen base in the 2007 World Series triggered free tacos for an entire country [history]
+The 1919 Great Molasses Flood: How a 2.3-million-gallon tank burst in Boston and sent a 25-foot wave of molasses through the streets [history]
+The 38-Minute War: The Anglo-Zanzibar War of 1896, the shortest recorded war in human history [history]
+The 2012 Olympic Badminton Loophole: Why 8 Olympic players tried to lose on purpose to get an easier bracket and got disqualified
+Victor Lustig, the con man who sold the Eiffel Tower to a scrap-metal dealer [history]
+The Man Who Survived Both Atomic Bombs: How Tsutomu Yamaguchi survived Hiroshima on a business trip, went home to Nagasaki, survived again, and lived to age 93 [history]
+The $7 Million Pepsi Fighter Jet: How a college student tried to buy a real Harrier jet using 7 million Pepsi Points from a commercial's fine print

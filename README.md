@@ -36,6 +36,15 @@ order; when a list runs out, story days fall back to quizzes and a phone alert a
 banked in `script_bank/<lang>_<style>_story/`. Run one by hand with `EPISODE_FORMAT=story`. Reserve videos are
 always quizzes. Stories never give gambling tips or encourage betting.
 
+**Curated topics and the history series (JC, 2026-12-11).** `topic_bank.txt` / `topic_bank_es.txt` hold JC's own quiz
+topics (mind tricks, what-if science, everyday design, myth vs reality, word origins). A quiz topic comes from this
+bank or from the weekly trending list by a weighted coin flip (`CURATED_SHARE`, default 0.5), picked at random from the
+bank and never repeated. The `[tag]` at the end of a line sets the episode shape and angle (`main.CATEGORY_ANGLES`); the
+writer never sees the tag. Story lines ending in `[history]` / `[historia]` are a second series, "Forgotten History" /
+"Historia olvidada" (own episode numbers), told in the same explainer style; the rest stay "Beat the System". With the
+fact-checker off, both the curated topics and the stories carry an accuracy rule: Wikipedia's version only, no unsure
+numbers, legends said out loud as legends.
+
 ## Secrets (Settings > Secrets and variables > Actions)
 `GEMINI_API_KEY`, `GROQ_API_KEY`, `SHOCKED` (Pollinations key), `PIXABAY_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`,
 `BUFFER_KEY` (Buffer API key), `BUFFER_INSTAGRAM_ID`, `BUFFER_TIKTOK_ID` (get the IDs with Actions > List Buffer channels),

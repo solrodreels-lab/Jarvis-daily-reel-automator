@@ -1,24 +1,52 @@
 # Historias reales "Ganándole al sistema" (episodios de historia, se usan en orden, una por línea). Solo historias reales y documentadas.
 # Cada línea es un episodio. Agrega más cuando quieras; si se acaban, esos días salen quizzes.
+# 2026-12-11: historias nuevas de JC mezcladas al azar con las anteriores. Las que terminan en [historia] son
+# episodios de "Historia olvidada" (main.STORY_SERIES); el resto son "Ganándole al sistema".
 Gonzalo García-Pelayo, la familia que le ganó a la ruleta del Casino Gran Madrid encontrando ruedas desbalanceadas
 Joseph Jagger, el ingeniero que encontró una ruleta desbalanceada en Montecarlo en 1873
 Michael Larson, el hombre que se memorizó el tablero de Press Your Luck y ganó en la tele en 1984
 Edward O. Thorp, el profesor de matemáticas que demostró que el blackjack se podía ganar contando cartas
 Jerry y Marge Selbee, la pareja de jubilados que encontró un truco matemático en una lotería de Estados Unidos
 Los Eudaemons, estudiantes de física que escondieron una computadora en un zapato para predecir la ruleta
-Phil Ivey y el edge sorting: millones ganados en el baccarat y luego perdidos en la corte
-David Phillips, el ingeniero que compró vasitos de pudín para ganar más de un millón de millas aéreas
-El equipo de blackjack del MIT, estudiantes que contaban cartas en equipo en Las Vegas
-Mohan Srivastava, el geólogo que descubrió cómo leer boletos de raspadito sin rasparlos
-Charles Wells, el hombre que quebró la banca de Montecarlo en 1891
-Ronald Dale Harris, el ingeniero del regulador de juegos que escondió código secreto en las tragamonedas
-Don Johnson, el jugador que negoció las reglas del blackjack y ganó millones en Atlantic City en 2011
-Leonard contra PepsiCo, el estudiante que intentó cobrar un avión de combate con Puntos Pepsi
+El invento accidental de los Post-it: Cómo un pegamento débil y fallido estuvo olvidado años hasta que un cantante de coro lo usó como separador de hojas [historia]
 El fraude del Monopoly de McDonald's, donde alguien de adentro se robaba las piezas ganadoras
-Charles Ingram, el concursante de ¿Quién quiere ser millonario? ayudado con tosidos desde el público
-Tommy Glenn Carmichael, el tramposo que inventó aparatos para engañar a las tragamonedas
-La ganancia de 2004 en la ruleta del Ritz de Londres con un escáner láser escondido, y por qué la policía los dejó quedarse con el dinero
+La promesa de Taco Bell de robar una base: Cómo una sola base robada en la Serie Mundial de 2007 obligó a regalar tacos a todo un país [historia]
+El equipo de blackjack del MIT, estudiantes que contaban cartas en equipo en Las Vegas
+Percy Spencer y la barra de chocolate derretida que llevó al horno de microondas [historia]
+David Phillips, el ingeniero que compró vasitos de pudín para ganar más de un millón de millas aéreas
+El maratón olímpico de 1904: la carrera más loca de la historia, con un corredor que se fue en carro y un ganador al que le dieron estricnina en plena carrera [historia]
+Charles Wells, el hombre que quebró la banca de Montecarlo en 1891
+Steve Rothstein, el hombre que compró un pase ilimitado de primera clase de por vida y voló tanto que American Airlines se lo canceló
 Bill Benter, el que creó un modelo de computadora para ganarle a las apuestas de caballos en Hong Kong
-Eddie Tipton, el técnico de lotería que manipuló el generador de números al azar
+La guerra de algoritmos de Amazon de 23 millones: Cómo dos bots de precios compitiendo subieron un libro de biología a 23.6 millones de dólares [historia]
+Don Johnson, el jugador que negoció las reglas del blackjack y ganó millones en Atlantic City en 2011
+Sam el Insumergible, el gato de barco que según la leyenda sobrevivió a tres hundimientos en la Segunda Guerra Mundial [historia]
+Tommy Glenn Carmichael, el tramposo que inventó aparatos para engañar a las tragamonedas
+La aspiradora jalada por caballos de 1901: Cómo la primera aspiradora motorizada se estacionaba en la calle con mangueras gigantes que entraban por las ventanas [historia]
 El arreglo de la lotería de Pensilvania de 1980, con bolas cargadas que decidían los números ganadores
+La Gran Guerra del Emú de 1932: cuando soldados australianos con ametralladoras se enfrentaron a miles de emús, y ganaron los emús [historia]
+Charles Ingram, el concursante de ¿Quién quiere ser millonario? ayudado con tosidos desde el público
+El vacío legal de las monedas de 1 dólar: Cómo compraban monedas a la Casa de la Moneda con tarjeta de puntos y envío gratis para depositarlas en el banco y volar gratis
+Ronald Dale Harris, el ingeniero del regulador de juegos que escondió código secreto en las tragamonedas
+Stefan Mandel, el matemático que ganó la lotería 14 veces comprando todas las combinaciones posibles
+Eddie Tipton, el técnico de lotería que manipuló el generador de números al azar
+El desastre de los vuelos gratis de Hoover en 1992: Cómo una marca de aspiradoras regaló dos vuelos a Estados Unidos por comprar una aspiradora de 100 libras y perdió unos 50 millones
+Mohan Srivastava, el geólogo que descubrió cómo leer boletos de raspadito sin rasparlos
+El pueblo que eligió a un perro como alcalde: Cómo Bosco, un labrador, venció a dos candidatos humanos en Sunol, California, y tuvo el título 13 años [historia]
 Ashley Revell, el hombre que vendió todo lo que tenía y lo apostó a una sola jugada de ruleta
+El ataque de los conejos a Napoleón en 1807: Cómo, según cuenta la historia, una cacería de celebración salió mal cuando cientos de conejos domésticos persiguieron a Napoleón [historia]
+Phil Ivey y el edge sorting: millones ganados en el baccarat y luego perdidos en la corte
+El escándalo del bádminton en los Juegos Olímpicos de 2012: Por qué 8 jugadoras intentaron perder a propósito para tener un rival más fácil y fueron descalificadas
+La ganancia de 2004 en la ruleta del Ritz de Londres con un escáner láser escondido, y por qué la policía los dejó quedarse con el dinero
+El misterio del concreto romano antiguo: Por qué los muros romanos de hace 2,000 años se vuelven más fuertes con el agua salada mientras el concreto moderno se desmorona [historia]
+El avión de combate de Pepsi de 7 millones: Cómo un estudiante leyó la letra pequeña de un comercial e intentó comprar un jet Harrier con 7 millones de puntos Pepsi
+La guerra de los 38 minutos: La guerra anglo-zanzibariana de 1896, el conflicto armado más corto en la historia de la humanidad [historia]
+La primera red de fútbol: Cómo un gol polémico llevó a un ingeniero civil a inventar la red de las porterías hacia 1890 [historia]
+La bomba nuclear perdida de 1958: La historia real de la bomba que se perdió frente a la costa de Georgia y nunca apareció [historia]
+El hombre que sobrevivió a las dos bombas atómicas: Cómo Tsutomu Yamaguchi sobrevivió a Hiroshima en un viaje de trabajo, regresó a Nagasaki y vivió hasta los 93 años [historia]
+El truco de la sala VIP gratis en el aeropuerto: Cómo un hombre en China compró un boleto reembolsable de primera clase y lo reprogramó 300 veces para comer gratis todo un año
+El mecanismo de Anticitera: una máquina griega de hace 2,000 años sacada de un naufragio que resultó ser una computadora [historia]
+El hombre que compró Google.com por 12 dólares: Cómo un exempleado de Google vio el dominio en venta por error y fue su dueño durante un minuto
+La gran inundación de melaza de 1919: Cómo estalló un tanque gigante en Boston y una ola de melaza de 7 metros recorrió las calles [historia]
+Victor Lustig, el estafador que le vendió la Torre Eiffel a un comerciante de chatarra [historia]
+El hombre que reescribió la letra pequeña de su banco: Cómo escaneó una oferta de tarjeta de crédito, cambió el interés al 0% y el banco lo firmó sin leer
