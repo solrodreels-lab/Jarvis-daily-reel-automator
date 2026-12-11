@@ -108,9 +108,19 @@ def sync(q):
                     print(f"reserve: uploaded {name}")
 
 
+def _long_enough(mp4):
+    """Reserve videos of 60 s or less are never used (TikTok only pays over 60 s)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        import fftools
+        return fftools.long_enough(mp4)
+    except Exception:  # noqa: BLE001 - can't measure: don't block the slot
+        return True
+
+
 def _pick_local(q, lang, style):
     for st in [style] + [x for x in ("anime", "cartoon", "blocky") if x != style]:
-        items = sorted(local_dir(q, lang, st).glob("*.mp4"))
+        items = [m for m in sorted(local_dir(q, lang, st).glob("*.mp4")) if _long_enough(m)]
         if items:
             return st, items[0]
     return None, None

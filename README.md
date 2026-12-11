@@ -108,4 +108,8 @@ Install once inside Ubuntu on the PC: `bash tools/setup_extras.sh` (own venv at 
 - Quizzes are a numbered series: titles end in " | Science Duel #N" / " | Duelo de Ciencia #N" (`QUIZ_SERIES_*`,
   counted from `QUIZ_SERIES_FROM`). Reserve videos stay unnumbered. The running score is on screen ("S:" card
   after each scored answer).
-- Spanish quizzes open on the question alone, 8 words or fewer (`OPENER_LANGS`, `OPENER_MAX_WORDS`).
+- Quizzes in both languages open on the question alone, 8 words or fewer (`OPENER_LANGS` default `es,en`, `OPENER_MAX_WORDS`).
+- The first shot always has a host on screen, already mid-reaction from frame 1 with a steady camera (`FIRST_SHOT_MOTION`
+  is added to shot 1's motion). TikTok analytics (Dec 2026) showed most viewers leaving at 0:01.
+- Length gate: a queued or reserve video of 60.5 s or less is never posted (moved to `too_short/` with a phone alert, and
+  the next video or a reserve covers the slot), and `crosspost` never sends one to TikTok (`fftools.TIKTOK_MIN_SEC`).

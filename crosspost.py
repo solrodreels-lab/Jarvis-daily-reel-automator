@@ -171,6 +171,14 @@ def _post(channel_id, text, video_url, metadata):
     return res["post"]["id"]
 
 
+def _long_enough(path):
+    try:
+        import fftools
+        return fftools.long_enough(path)
+    except Exception:  # noqa: BLE001 - ffprobe missing: don't block the post
+        return True
+
+
 def crosspost(video_path, title, description="", hashtags=None, ai_generated=True, short_path=None):
     """Post one video to Instagram + TikTok (+ YouTube when BUFFER_YOUTUBE_ID is set). Returns {platform: 'submitted' | 'failed: ...'}. Never raises."""
     results = {}
@@ -199,6 +207,10 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
             jobs.append(("instagram", ig, ig_text[:2200],
                          {"instagram": {"type": "reel", "shouldShareToFeed": True,
                                         "isAiGenerated": bool(ai_generated)}}))
+        if tt and not _long_enough(video_path):
+            _log("TikTok skipped: the video is 60 s or shorter (TikTok only pays over 60 s)")
+            results["tiktok"] = "failed: video too short for TikTok (needs over 60 s)"
+            tt = ""
         if tt:
             jobs.append(("tiktok", tt, f"{title} {tags}".strip()[:2000],
                          {"tiktok": {"isAiGenerated": bool(ai_generated)}}))

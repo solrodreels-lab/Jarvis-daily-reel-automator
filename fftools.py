@@ -13,6 +13,9 @@ import subprocess
 
 TARGET_W, TARGET_H = 1080, 1920
 MIN_SEC, MAX_SEC = 60.0, 70.0
+# TikTok only pays for videos OVER 60 s: anything this short never goes to TikTok (a 43 s and a 60.0 s
+# video slipped through in Dec 2026). Checked again right before posting, whatever made the file.
+TIKTOK_MIN_SEC = 60.5
 
 
 def probe(path):
@@ -22,6 +25,18 @@ def probe(path):
         return json.loads(out)
     except json.JSONDecodeError:
         return {}
+
+
+def duration(path):
+    """Length of the file in seconds (0 if it can't be read)."""
+    try:
+        return float(probe(path).get("format", {}).get("duration", 0) or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def long_enough(path, min_sec=TIKTOK_MIN_SEC):
+    return duration(path) >= min_sec
 
 
 def loudness(path):

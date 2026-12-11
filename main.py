@@ -368,6 +368,19 @@ def take_from_queue():
             mp4.rename(old / mp4.name)
             print(f"  {mp4.name} was never fact-checked - moved to {old}, not posted")
             continue
+        if not fftools.long_enough(mp4):
+            # 60 s or shorter: TikTok won't pay for it - set aside, the next video or a reserve covers the slot
+            old = q / "too_short"
+            old.mkdir(exist_ok=True)
+            secs = fftools.duration(mp4)
+            meta.rename(old / meta.name)
+            mp4.rename(old / mp4.name)
+            print(f"  {mp4.name} is only {secs:.1f}s (needs over {fftools.TIKTOK_MIN_SEC:.0f}s) - moved to {old}, not posted")
+            try:
+                notify.send("Video held: too short", f"{mp4.name} is {secs:.0f}s - TikTok only pays over 60s. Using the next video or a reserve.", tags="warning")
+            except Exception:  # noqa: BLE001
+                pass
+            continue
         item["data"]["_video"] = str(mp4)
         item["data"]["_meta"] = str(meta)
         short = q / (meta.stem + ".short")
@@ -579,6 +592,8 @@ Return ONLY valid JSON, no markdown fences:
 Rules:
 - Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
 - HOOK: segment 1 throws down the challenge within 2 seconds (the grade level, the stakes or the first question).
+  Segment 1's shot starts mid-action: a host already reacting on screen from the first frame, steady camera,
+  no establishing shot, no walk-in.
   Never open with a greeting, "did you know" or a topic announcement. Never invent a statistic like "90% of adults fail".
 {OPENER_RULE}- QUESTIONS: 2 or 3 questions on the episode's topic (the episode shape says how many). Ask each question clearly and
   completely, then give the viewer a beat to think (one reaction line or a countdown) BEFORE the answer is said.
@@ -631,13 +646,16 @@ Rules:
 
 # Spanish YouTube loses most viewers in second 1 (22% stayed vs 53% in English, Dec 2026 insights): in those
 # languages the first spoken line IS the episode's question, short enough to land in about two seconds.
-OPENER_LANGS = {x.strip() for x in os.getenv("OPENER_LANGS", "es").split(",") if x.strip()}
+OPENER_LANGS = {x.strip() for x in os.getenv("OPENER_LANGS", "es,en").split(",") if x.strip()}
 OPENER_MAX_WORDS = int(os.getenv("OPENER_MAX_WORDS", "8"))
 OPENER_ON = FORMAT != "story" and LANG in OPENER_LANGS and OPENER_MAX_WORDS > 0
 SINGLE_PROMPT = SINGLE_PROMPT.replace("{OPENER_RULE}", (
     f"- OPENING LINE: segment 1's narration is ONLY the episode's main question, {OPENER_MAX_WORDS} words or fewer, ending\n"
     "  with a question mark. No intro beat, no name, no setup before it: the very first words ARE the question.\n"
 ) if OPENER_ON else "")
+FIRST_SHOT_MOTION = os.getenv("FIRST_SHOT_MOTION", "From the very first frame the host is already mid-reaction "
+                              "(leaning in, eyebrows up, pointing at the question), no walk-in or intro; "
+                              "the camera holds steady with only a slow push-in.")
 BONUS_ON = LENGTH_SPLIT and FORMAT != "story" and not RESERVE
 SINGLE_PROMPT = SINGLE_PROMPT.replace("{BONUS_RULE}", (
     "- BONUS QUESTION (segments 10 and 11): segment 10 asks one quick, self-contained bonus question with a short\n"
@@ -909,6 +927,12 @@ def valid_single(d):
     if OPENER_ON and not _short_opener(clean[0]):
         print(f"  first line isn't a question of {OPENER_MAX_WORDS} words or fewer - rejected")
         return False
+    # TikTok (Dec 2026): most viewers leave at 0:01. The first shot opens on a host already mid-reaction,
+    # with a steady camera - no walk-in, no establishing shot, no fast move.
+    first = clean[0]
+    first["host"] = True
+    if FIRST_SHOT_MOTION and FIRST_SHOT_MOTION.lower() not in first["motion"].lower():
+        first["motion"] = f"{FIRST_SHOT_MOTION} {first['motion']}".strip()
     if DUO:
         # both hosts must really talk (a script with every line on one host had slipped through)
         if min(sum(s["speaker"] == w for s in clean) for w in "AB") < 4:
