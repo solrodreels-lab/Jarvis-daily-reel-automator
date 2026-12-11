@@ -186,6 +186,15 @@ if [ "$BOOST" = 0 ] && [ "$(now)" -lt "$RENDER_START" ]; then
   while [ "$(now)" -lt "$RENDER_START" ]; do sleep 15; done
 fi
 
+# Weekend batch renders past 9 AM: the 9 AM message still goes out on time with what's done so far
+# (owner's rule: overnight results at 9 AM sharp); the rest follows when the batch ends.
+if [ "$BATCH" = 1 ]; then
+  ( SUM9=$(at $MT 09:00)
+    while [ "$(now)" -lt "$SUM9" ] && [ ! -e "$RENDER_DONE" ]; do sleep 30; done
+    [ -e "$RENDER_DONE" ] || NOTIFY_DIGEST= "$PY" tools/send_digest.py "$NOTIFY_DIGEST" "$RENDER_LOG" "$DAY" partial
+  ) 8>&- &
+fi
+
 # ComfyUI / VoiceStudio close every morning; start them again if they're not running.
 start_win_app() {  # $1 = exe path on Windows
   /mnt/c/Windows/System32/cmd.exe /c start "" "$1" >/dev/null 2>&1 8>&- &
@@ -283,6 +292,8 @@ if true; then
     if [ "$BATCH" = 1 ] && [ "$DAYTIME" = 0 ]; then
       # weekend batch: the PC isn't used, so second tries and spare videos may run into the afternoon
       RETRY_UNTIL=$(at $MT 15:00); HARD_STOP=$(at $MT 17:00)
+      # ...and the spare GPU hours build a deeper reserve (extras stay reserves: Buffer's 7 posts a week don't change)
+      RESERVE_TARGET=${RESERVE_TARGET:-${BATCH_RESERVE_TARGET:-6}}
     fi
     left() { local s=$(( HARD_STOP - $(now) )); [ $s -gt 60 ] && echo $s || echo 60; }
     declare -A need
@@ -299,7 +310,7 @@ if true; then
     done 3<<< "$RSLOTS"
     # Fill the reserve (fact-checked spare videos on timeless topics) with the GPU time left over,
     # so no slot is ever empty. RESERVE_TARGET per language and style.
-    [ "$DAYTIME" = 1 ] || for pass in 1 2 3; do
+    [ "$DAYTIME" = 1 ] || for pass in $(seq 1 "${RESERVE_TARGET:-3}"); do
       looks="cartoon blocky"; [ -e "$CHAR_APPROVED/.anime_approved" ] && looks=anime
       for lang in $langs; do for style in $looks; do
         [ "$(now)" -ge "$RETRY_UNTIL" ] && continue

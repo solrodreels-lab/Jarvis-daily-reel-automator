@@ -86,7 +86,11 @@ WIDTH, HEIGHT = 1080, 1920
 FPS = 30
 
 # Narration length accepted from the LLM (about 2.6 words per second -> ~65 s)
-MIN_WORDS, MAX_WORDS = 130, 190   # the voice tempo (0.85-1.2) evens out the rest
+# The voice tempo (0.85-1.2) and up to PAD_MAX_SEC of music-only ending even out the rest. Floors from real renders
+# (2026-12-09/11): scripts of 131 words came out at 55-59 s and failed the 60 s check after a full render. The fastest
+# voices seen: English kittentts ~2.8 words/s (needs ~133+), Spanish CosyVoice ~3.2 words/s (needs ~150+).
+MAX_WORDS = 190
+MIN_WORDS = int(os.getenv("MIN_WORDS", "150" if LANG == "es" else "140"))
 
 WORK = Path("work")
 OUT = Path("output")
@@ -332,6 +336,11 @@ def take_from_bank():
         f.unlink(missing_ok=True)
         if item.get("topic") in posted or not (item.get("data") or {}).get("verified") \
                 or (item.get("data") or {}).get("format", "quiz") != FORMAT:
+            continue
+        words = sum(len(str(x.get("narration", "")).split()) for x in (item["data"].get("segments") or [])
+                    if isinstance(x, dict))
+        if words < MIN_WORDS:   # banked before the word floor went up: it would render under 60 s
+            print(f"  skipping banked script '{item['data'].get('title')}': {words} words (needs {MIN_WORDS}+)")
             continue
         print(f"  using a banked script (written {item.get('written', '?')}): {item['data'].get('title')}")
         return item["topic"], item["data"]
@@ -985,7 +994,13 @@ def _short_opener(seg):
     narr = seg["narration"]
     m = re.match(r"\s*[¡¿]?[^?]*\?", narr)
     if not m or len(_words(m.group(0))) > OPENER_MAX_WORDS:
-        return False
+        # a short greeting before the question ("¡Keloke! ¿...?", "Okay, quick one. What...?") - keep the
+        # first short question in the line instead of throwing the whole script away (2026-12-11: local drafts
+        # were rejected for this again and again and the Spanish reserve got nothing all night)
+        m = next((q for q in re.finditer(r"(?:¿[^¿?]*|(?<=[.!¡:…]\s)[^.!?¡¿:…]*|(?<=[.!:…])[^.!?¡¿:…\s][^.!?¡¿:…]*)\?", narr)
+                  if 2 <= len(_words(q.group(0))) <= OPENER_MAX_WORDS), None)
+        if not m:
+            return False
     q = m.group(0).strip()
     if q.count("¿") > q.count("?"):
         return False
@@ -1165,7 +1180,7 @@ def _local_candidates(messages):
                 words = sum(len(str(x.get("narration", "")).split()) for x in d["segments"] if isinstance(x, dict))
                 if MIN_WORDS <= words <= MAX_WORDS:
                     break
-                fix = (f"Your script has {words} spoken words. It must have {MIN_WORDS + 20}-{MAX_WORDS - 25} words in total "
+                fix = (f"Your script has {words} spoken words. It must have {MIN_WORDS + 10}-{MAX_WORDS - 20} words in total "
                        f"(about 13-15 words in each of the 12 narrations). Rewrite the narrations to that length - same "
                        f"questions, same answers, same facts, same speakers - and return the full JSON again.")
                 more = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": fix}]
@@ -2468,6 +2483,10 @@ def main():
                     used_voice = generate_voiceover(data["narration"], audio, voice_id=story_voice)
                 print(f"  audio {audio_duration(audio):.1f}s | voice: {used_voice}")
                 data["_voice"] = used_voice
+                if audio_duration(audio) < fftools.TIKTOK_MIN_SEC:
+                    # stop now, not after ~25 min of Wan shots that the 60 s check would throw away (2026-12-11)
+                    raise SystemExit(f"voice track is {audio_duration(audio):.1f}s even at the slowest natural tempo - "
+                                     f"script too short for a {fftools.TIKTOK_MIN_SEC:.1f}s+ video")
 
                 print("[2/4] scenes")
                 music = None
