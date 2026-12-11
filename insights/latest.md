@@ -8,7 +8,7 @@
 - Short "Can you...? / ¿Puedes...?" puzzle titles keep working: homographs is EN's top YouTube Short (50) and "28 días" has 54 on TikTok. Adult-level, no grade labels.
 - Deep-earth/deep-sea questions hold EN viewers longest: Hidden Ocean 34.5% and submarines vs fish 32.7% viewed.
 - Spanish: a TikTok comment says the video "da dolor de cabeza" (gives a headache). Open with the question as the first line and calm the cuts.
-- Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (fossil evidence); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection).
+- Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?"; (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection).
 ## Numbers
 02:30: YouTube totals still end Dec 9 (ES not re-read). Instagram showed the sign-in page again, so Dec 10 numbers are kept. TikTok re-read, unchanged.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
