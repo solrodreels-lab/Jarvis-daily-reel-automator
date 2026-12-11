@@ -2,10 +2,9 @@ name: Daily Reel (Español)
 
 on:
   schedule:
-    # 4 videos a day: 8 AM, 12 PM, 4 PM and 8 PM Eastern Time (New York).
+    # One video a day per channel at 8 PM in the audience's time zone (Buffer's free plan: 7 posts a week).
     # LAST-RESORT BACKUP: runs 3 h after each slot; posts only if the PC catch-up still hasn't.
-    # Each slot has a winter (EST, UTC-5) and summer (EDT, UTC-4) cron; the first step lets
-    # only the one matching the current Eastern offset proceed.
+    # Mexico City has no daylight saving time, so one cron is enough.
     - cron: "40 5 * * *"    # 8 PM Mexico City slot (+3 h)
   workflow_dispatch:
     inputs:
@@ -70,16 +69,6 @@ jobs:
         if: steps.ready.outputs.ok == 'true'
         uses: actions/checkout@v4
 
-      - name: Claim the slot (so the PC doesn't post it too)
-        if: steps.ready.outputs.ok == 'true' && steps.ready.outputs.mark != ''
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "${{ steps.ready.outputs.mark }} backup" >> pc_slots.txt
-          tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
-          git add pc_slots.txt && git commit -m "Backup posting ${{ steps.ready.outputs.mark }}"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-
       - name: Set up Python
         if: steps.ready.outputs.ok == 'true'
         uses: actions/setup-python@v5
@@ -126,8 +115,25 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Claim the slot (only once a reserve video is in hand, so an empty reserve leaves it open for the PC)
+        if: steps.ready.outputs.ok == 'true' && steps.ready.outputs.mark != '' && steps.reserve.outputs.ok == 'true'
+        id: claim
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase -q
+          if grep -q "^${{ steps.ready.outputs.mark }} " pc_slots.txt; then
+            echo "::notice::The PC posted ${{ steps.ready.outputs.mark }} while the reserve was downloading - not posting it twice."
+            exit 0
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "${{ steps.ready.outputs.mark }} backup" >> pc_slots.txt
+          tail -n 200 pc_slots.txt > pc_slots.tmp && mv pc_slots.tmp pc_slots.txt
+          git add pc_slots.txt && git commit -m "Backup posting ${{ steps.ready.outputs.mark }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
       - name: Run the reel generator
-        if: steps.ready.outputs.ok == 'true' && (github.event_name != 'schedule' || steps.reserve.outputs.ok == 'true')
+        if: steps.ready.outputs.ok == 'true' && (github.event_name != 'schedule' || steps.claim.outputs.ok == 'true')
         env:
           LANGUAGE: es
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

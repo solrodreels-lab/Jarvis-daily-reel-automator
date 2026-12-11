@@ -37,3 +37,6 @@ jobs:
           m.render()
           m.send_sheets()
           EOF
+      - name: Close ComfyUI (frees the GPU)
+        if: always()
+        run: /mnt/c/Windows/System32/taskkill.exe /IM "Comfy Desktop.exe" /T /F > /dev/null 2>&1 || true
