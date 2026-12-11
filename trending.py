@@ -410,8 +410,27 @@ def _make_draft(month, evergreen, used, current, gemini_models, groq_models):
                 tags="memo", click=REPO_URL + NEXT.name)
 
 
+# JC's curated topic bank (2026-12-11): topic_bank*.txt, picked at random (JC: "alternate/randomize"). Quiz topics
+# come from it and from the weekly trending list at random: CURATED_SHARE is the chance a quiz topic is curated
+# (0 = trending only, 1 = curated first until the bank runs out). The weekly research never touches the bank file.
+CURATED = Path(f"topic_bank{SUF}.txt")
+CURATED_SHARE = float(os.getenv("CURATED_SHARE", "0.5"))
+
+
+def read_curated(path=CURATED):
+    if not path.exists():
+        return []
+    return [l.strip() for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+
+
+def _curated_turn():
+    """True when the next quiz topic should come from the curated bank: a coin flip weighted by CURATED_SHARE
+    (JC asked for old and new topics mixed at random)."""
+    return random.random() < CURATED_SHARE
+
+
 def pick(n, evergreen, used):
-    """n unused topics: this month's approved list first, then the evergreen list."""
+    """n unused topics: JC's curated bank and this week's list in turns, then the evergreen list."""
     remote_approval()
     if read(NEXT)[0].get("status") == "approved" and read(NEXT)[0].get("month") == _month():
         nhead, nitems = read(NEXT)   # approved from the phone since the last run: start it now
@@ -426,12 +445,16 @@ def pick(n, evergreen, used):
 
     fresh = [t for t in active if t not in used and safe(t)]
     ever = [t for t in evergreen if t not in used and safe(t)]
+    curated = [t for t in read_curated() if t not in used and safe(t)]
     chosen = []
     for _ in range(n):
-        for pool, label in ((fresh, "monthly"), (ever, "evergreen")):
+        order = [(fresh, "monthly"), (ever, "evergreen")]
+        if curated:
+            order.insert(0 if _curated_turn() else 1, (curated, "curated"))
+        for pool, label in order:
             pool = [t for t in pool if t not in chosen]
             if pool:
-                t = pool[0] if label == "monthly" else random.choice(pool)  # monthly list runs in order
+                t = pool[0] if label == "monthly" else random.choice(pool)  # the weekly list runs in order
                 chosen.append(t)
                 _log(f"picked {label} topic: {t}")
                 break
