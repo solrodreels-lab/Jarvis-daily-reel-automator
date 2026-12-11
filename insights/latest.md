@@ -9,7 +9,7 @@
 - Spanish loses people at the start, and a Spanish TikTok comment says the video "da dolor de cabeza" (gives a headache). Open with the question as the first spoken line, both scientists already on screen, and calm the cuts and on-screen motion.
 - Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (fossil evidence); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection).
 ## Numbers
-20:22: EN YouTube + both TikToks re-read, unchanged (YT data ends Dec 9; ES YT kept). Instagram: sign-in page again, 11:29 numbers kept. New: Geminids 6 TikTok / 2 YT views; jaguar vs puma (ES, 83) 0 views, 30 min in.
+20:22: EN YT + both TikToks unchanged (YT data ends Dec 9; ES YT kept). Instagram: sign-in page, 11:29 numbers kept. Geminids 6 TikTok/2 YT; jaguar vs puma 0, 30 min in.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 138 | 171 | 2 | Homographs (50, 27%); Submarines (32, 33%) | Winter snow (3, 9%); Monte Carlo (6, 12%) | built-in browser, Advanced mode |
