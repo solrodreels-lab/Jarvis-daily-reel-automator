@@ -1,0 +1,304 @@
+{
+ "topic": "Los Eudaemons, estudiantes de física que escondieron una computadora en un zapato para predecir la ruleta",
+ "written": "20261211-135850",
+ "data": {
+  "title": "Predijeron la ruleta con una computadora en el zapato",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "Unos estudiantes ganaron miles en la ruleta pulsando un botón secreto dentro de su zapato.",
+    "image": "The bearded host stands with the co-host in a dim 1970s casino hallway with geometric carpet and warm brass sconces. The bearded host is a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots. The co-host is a blocky 3D game-avatar woman with curly dark hair tied back in a high bun, light brown skin, an athletic build, block hands wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots.",
+    "motion": "The camera slowly pushes in as the bearded host raises an eyebrow and points downward toward his footwear while the co-host watches curiously.",
+    "host": true,
+    "search": "casino corridor"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿En el zapato, mi pana? ¿Qué clase de truco inventaron esos tipos?",
+    "image": "A close-up of a brown leather oxford shoe split open like a blueprint, revealing carved wood cavities inside the sole packed with miniature circuit boards.",
+    "motion": "A gentle tracking shot moves across the shoe as transparent glowing circuit layers slowly slide outward into view against a dark workshop table.",
+    "host": false,
+    "search": "shoe gadget"
+   },
+   {
+    "speaker": "A",
+    "narration": "En los setenta, físicos de California decidieron vencer el azar usando pura ciencia matemática.",
+    "image": "A university workshop cluttered with chalkboards filled with trajectory equations, oscilloscopes, wires and tools. A clean-shaven physics student with wavy blond hair in a beige jacket and brown trousers solders a small microchip.",
+    "motion": "The camera cranes down smoothly as the clean-shaven student solders the board while tiny wisps of gray smoke rise into the air.",
+    "host": false,
+    "search": "physics laboratory"
+   },
+   {
+    "speaker": "B",
+    "narration": "Pero la bola gira caótica, nadie puede predecir dónde va a caer.",
+    "image": "A top-down view of a shiny wooden roulette wheel spinning rapidly with alternating green, red and black pockets beneath bright casino chandeliers.",
+    "motion": "A calm overhead pan circles with the rotating wheel as a white ivory ball whirs rapidly along the outer wooden rim.",
+    "host": false,
+    "search": "roulette wheel"
+   },
+   {
+    "speaker": "A",
+    "narration": "Para la física clásica no es azar, diablo, sino una trayectoria medible con tiempo.",
+    "image": "The clean-shaven physics student with wavy blond hair in a beige jacket and brown trousers stands beside a wooden roulette wheel in a workshop, taking stopwatch measurements.",
+    "motion": "The camera pans horizontally as the clean-shaven student taps a metal stopwatch while watching the spinning wheel with intense analytical focus.",
+    "host": false,
+    "search": "stopwatch measurement"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Y cómo calculaban esa velocidad en pleno casino sin levantar sospechas?",
+    "image": "The bearded host and the co-host stand near a velvet casino barrier. The bearded host is a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots. The co-host is a blocky 3D game-avatar woman with curly dark hair tied back in a high bun, light brown skin, an athletic build, block hands wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots.",
+    "motion": "A gentle dolly out shows the co-host turning to the bearded host with an intrigued expression, gesturing with one open hand.",
+    "host": true,
+    "search": "curious hosts"
+   },
+   {
+    "speaker": "A",
+    "narration": "Con los dedos del pie marcaban el paso de la bola mediante interruptores ocultos.",
+    "image": "A transparent cutaway view inside a dress shoe showing microswitch buttons resting under the big toe, surrounded by dense foam padding.",
+    "motion": "A slow push-in focuses on the small mechanical switch clicking down smoothly twice in rhythm with a subtle blue electronic pulse.",
+    "host": false,
+    "search": "microswitch mechanism"
+   },
+   {
+    "speaker": "B",
+    "narration": "Keloke, ¿el microchip calculaba el octante ganador y vibraba en el pie?",
+    "image": "A glowing digital diagram of a circular roulette wheel divided into eight colored segments, highlighting one sector with a soft golden glow.",
+    "motion": "The camera glides over the circular diagram as small directional vibration waves radiate outward from the highlighted segment into a stylized sole.",
+    "host": false,
+    "search": "digital diagram"
+   },
+   {
+    "speaker": "A",
+    "narration": "Exacto, una computadora en la suela transmitía impulsos eléctricos directos a su piel.",
+    "image": "A brunette physics student in a blue denim jacket and gray trousers stands casually by a green felt roulette table, receiving subtle sensory signals through hidden wiring.",
+    "motion": "A steady tracking shot follows the brunette student discreetly placing stack of chips onto the designated numbers on the felt table.",
+    "host": false,
+    "search": "casino betting"
+   },
+   {
+    "speaker": "B",
+    "narration": "Tremenda vaina, ¿pero apostar tan rápido no les causó ningún problema serio?",
+    "image": "An imposing casino pit boss in a sharp black suit watches the gaming tables with arms crossed under bright retro casino lighting.",
+    "motion": "The camera slowly dollies sideways behind the pit boss as he narrows his eyes, surveying the crowd with suspicious authority.",
+    "host": false,
+    "search": "casino supervisor"
+   },
+   {
+    "speaker": "A",
+    "narration": "Obtuvieron cuarenta por ciento de ventaja hasta que los cables empezaron a darles descargas.",
+    "image": "A close-up of a student shoe hidden under a gaming table, showing a faint yellow spark escaping near the heel seam followed by a puff of smoke.",
+    "motion": "A slow tilt down captures the shoe vibrating as tiny electrical sparks crackle against the sole, making the foot jerk slightly.",
+    "host": false,
+    "search": "electrical spark"
+   },
+   {
+    "speaker": "A",
+    "narration": "Huyeron con sus ganancias intactas antes de que Nevada prohibiera los dispositivos electrónicos.",
+    "image": "The bearded host and the co-host stand outside a gleaming Las Vegas casino under warm neon palm trees. The bearded host is a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots. The co-host is a blocky 3D game-avatar woman with curly dark hair tied back in a high bun, light brown skin, an athletic build, block hands wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots.",
+    "motion": "The camera pulls back smoothly while the bearded host gives a confident nod and the co-host chuckles, looking toward the distant casino skyline.",
+    "host": true,
+    "search": "las vegas neon"
+   }
+  ],
+  "outfit": "detective",
+  "music": "Sly, mid-tempo vintage funk heist groove featuring upright bass, muted trumpet, and light hi-hat percussion.",
+  "description": "En los años setenta, un grupo de físicos diseñó en secreto la primera computadora portátil para vencer a la ruleta. ¿Lograron doblegar las probabilidades del casino antes de que las autoridades descubrieran su tecnología?\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "Eudaemons",
+   "J Doyne Farmer",
+   "ruleta",
+   "Las Vegas"
+  ],
+  "sources": [
+   "Eudaemons",
+   "J. Doyne Farmer"
+  ],
+  "bonus": null,
+  "narration": "Unos estudiantes ganaron miles en la ruleta pulsando un botón secreto dentro de su zapato. ¿En el zapato, mi pana? ¿Qué clase de truco inventaron esos tipos? En los setenta, físicos de California decidieron vencer el azar usando pura ciencia matemática. Pero la bola gira caótica, nadie puede predecir dónde va a caer. Para la física clásica no es azar, diablo, sino una trayectoria medible con tiempo. ¿Y cómo calculaban esa velocidad en pleno casino sin levantar sospechas? Con los dedos del pie marcaban el paso de la bola mediante interruptores ocultos. Keloke, ¿el microchip calculaba el octante ganador y vibraba en el pie? Exacto, una computadora en la suela transmitía impulsos eléctricos directos a su piel. Tremenda vaina, ¿pero apostar tan rápido no les causó ningún problema serio? Obtuvieron cuarenta por ciento de ventaja hasta que los cables empezaron a darles descargas. Huyeron con sus ganancias intactas antes de que Nevada prohibiera los dispositivos electrónicos.",
+  "scenes": [
+   {
+    "prompt": "The bearded host stands with the co-host in a dim 1970s casino hallway with geometric carpet and warm brass sconces. The bearded host is a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots. The co-host is a blocky 3D game-avatar woman with curly dark hair tied back in a high bun, light brown skin, an athletic build, block hands wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots.",
+    "search": "casino corridor",
+    "motion": "The camera slowly pushes in as the bearded host raises an eyebrow and points downward toward his footwear while the co-host watches curiously.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A close-up of a brown leather oxford shoe split open like a blueprint, revealing carved wood cavities inside the sole packed with miniature circuit boards.",
+    "search": "shoe gadget",
+    "motion": "A gentle tracking shot moves across the shoe as transparent glowing circuit layers slowly slide outward into view against a dark workshop table.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A university workshop cluttered with chalkboards filled with trajectory equations, oscilloscopes, wires and tools. A clean-shaven physics student with wavy blond hair in a beige jacket and brown trousers solders a small microchip.",
+    "search": "physics laboratory",
+    "motion": "The camera cranes down smoothly as the clean-shaven student solders the board while tiny wisps of gray smoke rise into the air.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A top-down view of a shiny wooden roulette wheel spinning rapidly with alternating green, red and black pockets beneath bright casino chandeliers.",
+    "search": "roulette wheel",
+    "motion": "A calm overhead pan circles with the rotating wheel as a white ivory ball whirs rapidly along the outer wooden rim.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The clean-shaven physics student with wavy blond hair in a beige jacket and brown trousers stands beside a wooden roulette wheel in a workshop, taking stopwatch measurements.",
+    "search": "stopwatch measurement",
+    "motion": "The camera pans horizontally as the clean-shaven student taps a metal stopwatch while watching the spinning wheel with intense analytical focus.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host and the co-host stand near a velvet casino barrier. The bearded host is a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots. The co-host is a blocky 3D game-avatar woman with curly dark hair tied back in a high bun, light brown skin, an athletic build, block hands wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots.",
+    "search": "curious hosts",
+    "motion": "A gentle dolly out shows the co-host turning to the bearded host with an intrigued expression, gesturing with one open hand.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A transparent cutaway view inside a dress shoe showing microswitch buttons resting under the big toe, surrounded by dense foam padding.",
+    "search": "microswitch mechanism",
+    "motion": "A slow push-in focuses on the small mechanical switch clicking down smoothly twice in rhythm with a subtle blue electronic pulse.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A glowing digital diagram of a circular roulette wheel divided into eight colored segments, highlighting one sector with a soft golden glow.",
+    "search": "digital diagram",
+    "motion": "The camera glides over the circular diagram as small directional vibration waves radiate outward from the highlighted segment into a stylized sole.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A brunette physics student in a blue denim jacket and gray trousers stands casually by a green felt roulette table, receiving subtle sensory signals through hidden wiring.",
+    "search": "casino betting",
+    "motion": "A steady tracking shot follows the brunette student discreetly placing stack of chips onto the designated numbers on the felt table.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "An imposing casino pit boss in a sharp black suit watches the gaming tables with arms crossed under bright retro casino lighting.",
+    "search": "casino supervisor",
+    "motion": "The camera slowly dollies sideways behind the pit boss as he narrows his eyes, surveying the crowd with suspicious authority.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A close-up of a student shoe hidden under a gaming table, showing a faint yellow spark escaping near the heel seam followed by a puff of smoke.",
+    "search": "electrical spark",
+    "motion": "A slow tilt down captures the shoe vibrating as tiny electrical sparks crackle against the sole, making the foot jerk slightly.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host and the co-host stand outside a gleaming Las Vegas casino under warm neon palm trees. The bearded host is a blocky 3D game-avatar scientist with a square head, short dark hair faded on the sides, a thick full dark beard, light tan skin, a heavyset blocky build, a friendly smile, block hands and a thick silver chain wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots. The co-host is a blocky 3D game-avatar woman with curly dark hair tied back in a high bun, light brown skin, an athletic build, block hands wearing a long tan trench coat with the collar up, a black turtleneck, dark pants and black boots.",
+    "search": "las vegas neon",
+    "motion": "The camera pulls back smoothly while the bearded host gives a confident nod and the co-host chuckles, looking toward the distant casino skyline.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Unos estudiantes ganaron miles en la ruleta pulsando un botón secreto dentro de su zapato."
+   ],
+   [
+    "B",
+    "¿En el zapato, mi pana? ¿Qué clase de truco inventaron esos tipos?"
+   ],
+   [
+    "A",
+    "En los setenta, físicos de California decidieron vencer el azar usando pura ciencia matemática."
+   ],
+   [
+    "B",
+    "Pero la bola gira caótica, nadie puede predecir dónde va a caer."
+   ],
+   [
+    "A",
+    "Para la física clásica no es azar, diablo, sino una trayectoria medible con tiempo."
+   ],
+   [
+    "B",
+    "¿Y cómo calculaban esa velocidad en pleno casino sin levantar sospechas?"
+   ],
+   [
+    "A",
+    "Con los dedos del pie marcaban el paso de la bola mediante interruptores ocultos."
+   ],
+   [
+    "B",
+    "Keloke, ¿el microchip calculaba el octante ganador y vibraba en el pie?"
+   ],
+   [
+    "A",
+    "Exacto, una computadora en la suela transmitía impulsos eléctricos directos a su piel."
+   ],
+   [
+    "B",
+    "Tremenda vaina, ¿pero apostar tan rápido no les causó ningún problema serio?"
+   ],
+   [
+    "A",
+    "Obtuvieron cuarenta por ciento de ventaja hasta que los cables empezaron a darles descargas."
+   ],
+   [
+    "A",
+    "Huyeron con sus ganancias intactas antes de que Nevada prohibiera los dispositivos electrónicos."
+   ]
+  ],
+  "weights": [
+   15,
+   12,
+   14,
+   12,
+   14,
+   11,
+   14,
+   12,
+   13,
+   12,
+   14,
+   13
+  ],
+  "shape": "story",
+  "format": "story",
+  "virality": {
+   "score": 100,
+   "raw": 88,
+   "parts": {
+    "hook": 20,
+    "tension": 17,
+    "payoff": 14,
+    "broad_appeal": 14,
+    "pacing": 9,
+    "title": 9,
+    "originality": 5
+   },
+   "flags": [],
+   "tip": "Make line 1 sharper by highlighting the paradox of turning an unpredictable casino game into pure math just by wiggling their toes."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
