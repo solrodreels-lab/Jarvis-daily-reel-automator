@@ -1,6 +1,6 @@
 # Channel insights - 2026-12-10 18:25 MST
 ## Lessons
-- Tiny numbers (most Shorts <150 views): hints only.
+- Tiny numbers (<150 views/Short): hints only.
 - Drop casino/gambling stories for good. Monte Carlo (score 100): 6 YouTube views (12% viewed), still 0 on TikTok 24 h after posting. No "Beat the System #2".
 - Named natural phenomena win on English TikTok: Frost flowers 117, Winter snow quiet 100, James Webb rogue planet 81. Put the phenomenon's plain name first in the title.
 - Short "Can you...? / ¿Puedes...?" puzzle titles keep working: homographs is EN's top Short on YouTube (50) and TikTok's best recent post (68); "28 días" got 32 YT views (19% viewed) and 54 on TikTok. Keep it adult-level, no grade labels or #grade4/#primerogrado.
@@ -9,7 +9,7 @@
 - Spanish loses people at the start, and a Spanish TikTok comment says the video "da dolor de cabeza" (gives a headache). Open with the question as the first spoken line, both scientists already on screen, and calm the cuts and on-screen motion.
 - Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (fossil evidence); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection).
 ## Numbers
-18:25 run: both YouTube channels and both TikToks re-read (YouTube data still ends Dec 9). Instagram still on its sign-in page (11:29 numbers kept).
+18:25 run: both YouTube channels and both TikToks re-read. Instagram still on its sign-in page (11:29 numbers kept).
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 138 | 171 | 2 | Homographs (50, 27%); Submarines (32, 33%) | Winter snow (3, 9%); Monte Carlo (6, 12%) | built-in browser, Advanced mode |
