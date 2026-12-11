@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-10 22:23 MST
+# Channel insights - 2026-12-10 23:23 MST
 ## Lessons
 - Tiny numbers (<150 views/Short): hints only.
 - Drop casino/gambling stories for good. Monte Carlo (score 100): 6 YouTube views (12% viewed), still 0 on TikTok 24 h after posting. No "Beat the System #2".
@@ -9,7 +9,7 @@
 - Spanish loses people at the start, and a Spanish TikTok comment says the video "da dolor de cabeza" (gives a headache). Open with the question as the first spoken line, both scientists already on screen, and calm the cuts and on-screen motion.
 - Trending ideas that fit: (1) "Could a pterosaur the size of a small plane really fly?" (fossil evidence); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection).
 ## Numbers
-22:23: Studio totals unchanged (YT data ends Dec 9). Instagram: sign-in page again, 11:29 numbers kept. Day-of: Geminids 19 TikTok, jaguar vs puma 20 TikTok.
+23:23: Studio totals unchanged (YT data ends Dec 9). Instagram: sign-in page again, 11:29 numbers kept. Day-of: Geminids 22 TikTok, jaguar vs puma 24 TikTok.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 138 | 171 | 2 | Homographs (53, 27%); Submarines (32, 33%) | Winter snow (3, 9%); Monte Carlo (6, 12%) | built-in browser, Advanced mode |
