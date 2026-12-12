@@ -1,28 +1,27 @@
 # Script playbook (rewritten every Sunday night from what top trending pages are doing)
 
-week: 2026-W50 (Dec 7-13, 2026)
-researched: 2026-12-06
+week: 2026-W51 (Dec 14-20, 2026)
+researched: 2026-12-11
 
 ## Copy this (working now)
-- ONE-SECOND HOOK: the question itself is the first line, no lead-in ("What would happen if you stood on Saturn?"). vidIQ's 2026 hook study says the swipe decision happens in about 1 second, not 3; curiosity-question and X-vs-Y hooks sit among the top-viewed Shorts hooks.
-- VIOLATED EXPECTATION: pick questions where the obvious guess is wrong (pronghorn beats the cheetah over distance, Venus is hotter than Mercury). Science-Shorts guides rank counterintuitive angles well above purely informational ones.
-- VERSUS BATTLES with a clear scoreboard: two contenders, 2-3 rounds, one winner. Comparison hooks ("X vs Y") are among the biggest-viewed Shorts formats in 2026.
-- TIMED REVEAL + PLAY ALONG: ask, let the hosts guess wrong, count down 3-2-1, then the answer. The wrong guess from one host is the comedy beat and drives comments ("I knew it!").
-- PAYOFF AT THE END, NOT EARLY: hold the answer until the last 10 seconds and end on the line that loops back to the hook. Giving the payoff away early is the No. 1 retention killer in hook guides.
-- SHOW HUMAN CREATIVE INPUT: named recurring hosts, banter, a running joke, a series tag ("Myth or Fact", "Bet") on screen. YouTube's inauthentic-content enforcement targets templated, no-creative-input channels at channel level (last ~30 uploads), so personality and variety are protection, not decoration.
-- SERIES FORMATS: recurring labels ("Myth or fact:", "Bet:", "X vs Y:") build return viewers; science guides say series boost subscriptions.
-- LENGTH 45-65 s, but make the first 16 s carry the whole question: average Shorts view duration fell to about 16 s in 2026 (Metricool, 800k videos), so the question, the stakes and the first guess must all land before then.
-- 1-3 relevant hashtags max: hashtag posts got ~10% fewer views but ~9% more engagement (Metricool).
+- ONE-SECOND QUESTION HOOK: open on the question itself, no lead-in ("What would happen if you fell into Jupiter?"). December 2026 Shorts trend write-ups still say viewers decide in the first second and that the hook is part of how the video gets distributed.
+- ONE QUESTION, ONE ANSWER: fast educational explainers that answer a single searchable question are the format called out as growing this month. Never stack two facts. Tight 45-60 s explainers are reported at about 76% watch-through.
+- RECOGNIZABLE CHARACTERS WITH A POINT OF VIEW: channels that pair AI production with consistent named characters and an original angle are the ones breaking out. Generic AI slideshow narration is being demoted. Let the two hosts disagree, keep a running joke and keep each host's voice consistent.
+- VERSUS AND MYTH-OR-FACT SERIES TAGS: recurring labels ("X vs Y", "Myth or fact", "Bet") put on screen in the first frame. Series that build return viewing are listed as working in every December trend round-up we read.
+- RIDE THE TIKTOK NEWS WAVE WITH A SCIENCE TWIST: TikTok Studio's Culture/Education trending list (Dec 11) shows "Dinosaurs in Mexico" (about 90M views) and SpaceX Starship reaching orbit (about 73M) in the top 5. Answer the real science question behind the meme, for example whether pterodactyls were dinosaurs, or the crater in Mexico that ended the dinosaurs.
+- VIRAL ANIMAL CHARACTERS AS THE DOOR IN: 2026's biggest animal moments (the "nihilist penguin", Punch the baby macaque with his plush toy, Moo Deng) worked because they had a story. Use the story as the hook, never the animal's name as the answer, then explain the science (why penguins live only in the south, why baby monkeys cling to soft toys).
+- TIMED REVEAL WITH A WRONG GUESS: one host guesses wrong, then a 3-2-1 countdown and the answer in the last 10 s, ending on a line that loops back to the hook.
+- LENGTH 45-60 s: keep under 60 s when the topic allows. The question, the stakes and the first guess must all land in the first 15 s.
 
 ## Drop this (not working)
-- Openers that warm up: greetings, "today we'll learn", "did you know" as the first words.
-- Pure fact lists with no question, no guess and no twist: informational-only science Shorts trail counterintuitive ones.
-- Same-looking uploads in a row (same backdrop, same structure, same phrasing): repetitive, templated output is exactly what the inauthentic-content policy demonetizes.
-- "They don't want you to know" / secret-style hooks: they still get views elsewhere, but they break the family-safe, no-filler rule and draw "clickbait" comments when the payoff is a normal fact.
-- Cutting the WHY to hit 30 s: one clear explanation line beats a rushed ending; viewers correct sloppy science in comments.
+- Faceless narration with no original thought: December trend round-ups list it as declining, and YouTube's 2026 inauthentic-content enforcement hits templated channels (TheNextWeb, June 2026). Every script needs banter or a host opinion, not just narration.
+- Warm-up openers: greetings, "today we'll learn", "did you know" as the first words.
+- Giving away the answer up front: result-first hooks "reveal everything without creating a reason to stay" (Bytecap hook synthesis, July 2026).
+- Dance and sound trends with no subject link (the Christmas dance and audio trends dominating TikTok in December): they don't fit a science quiz, so skip them rather than forcing a sound in.
+- Same backdrop, same phrasing and the same structure several days in a row: rotate formats every day.
 
 ## This week's angles
-- Geminids peak the night of Dec 13 into Dec 14, up to ~120 meteors/hour, moon sets early so skies are dark: post the Geminid topic Dec 11-13.
-- Closest full moon of 2026 (Cold Moon supermoon) on Dec 23; Ursids peak Dec 21-22.
-- Solstice Dec 21: shortest day for US viewers, but LONGEST day for South America. In Spanish, frame it as summer (Christmas in summer in Argentina/Chile, Patagonia penguins).
-- Holiday science and customs: Santa's speed, reindeer in the cold, 12 grapes at midnight, which country gets New Year first; monarch butterflies wintering in Mexico; Christmas Island red crab migration.
+- Geminids peak the night of Dec 13 into the 14th, with a moonless sky; run the Geminid topic first (Mon Dec 14 morning). The winter solstice is Dec 21 (the shortest day in the US and the LONGEST day in Chile and Argentina) and the Ursids peak Dec 21-22, close to the full moon.
+- Cold Supermoon on Dec 23 is the closest full moon of 2026: publish Moon topics Dec 20-23.
+- Artemis III's Orion capsule got its heat-shield backshell installed this week (NASA, Dec 8). Starship reaching orbit is still trending on TikTok, and Gaia has flagged thousands of possible exoplanets (APOD, Dec 9).
+- Holidays in Latin America: Las Posadas run Dec 16-24 in Mexico, and the poinsettia (Nochebuena) comes from Mexico. For US viewers, reindeer eyes turning from gold to blue in winter and mistletoe make good Christmas topics.
