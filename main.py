@@ -932,7 +932,14 @@ def parse_json_response(text: str):
         return json.loads(body)
     except json.JSONDecodeError:
         body = re.sub(r",\s*([}\]])", r"\1", body)
-        return json.loads(body)
+        try:
+            return json.loads(body)
+        except json.JSONDecodeError:
+            # Pollinations Text often drops the comma between two items on separate lines ("}\n {",
+            # "\"a\"\n \"b\":"): every reply failed with "Expecting ',' delimiter" on 2026-12-11/12.
+            # JSON strings can't hold a raw line break, so a value ending a line followed by a new item needs one.
+            body = re.sub(r'([}\]"]|\d|true|false|null)([ \t]*\r?\n\s*)(?=[{\["])', r"\1,\2", body)
+            return json.loads(body)
 
 
 # Casual swearing is fine (the owner's call), but never insults aimed at someone.
