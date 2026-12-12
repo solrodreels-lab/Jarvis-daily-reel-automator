@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-12 04:40 MST
+# Channel insights - 2026-12-12 05:25 MST
 ## Lessons
 - Numbers are tiny (under 150 views per Short except ES YouTube): treat these as hints.
 - Two named animals with one measurable trait is the best format so far. Jaguar vs puma: 357 YouTube views at 54% viewed (best ES Short this week). Cheetah vs pronghorn holds 34% in EN. Keep duels about animal bodies and abilities.
@@ -9,7 +9,7 @@
 - "What if" space works in Spanish: Marte has 47% viewed on YouTube and 77 TikTok views in its first day.
 - Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?" ("Dinosaurs in Mexico" trending); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?".
 ## Numbers
-YouTube figures are exact, from Advanced mode: 7d = Dec 5-11, 28d = Nov 14-Dec 11. Studio data still runs through Dec 11, so Pléyades (Dec 3) has left the ES 7-day window. EN Instagram not read: @solrodreels12 is not in the switcher.
+YouTube figures are exact (Studio cards show unrounded totals; same as Advanced mode): 7d = Dec 5-11, 28d = Nov 14-Dec 11. Re-read at 05:25: every Studio/insights number unchanged since 04:40. Studio data still runs through Dec 11, so Pléyades (Dec 3) has left the ES 7-day window. EN Instagram not read: @solrodreels12 is not in the switcher.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 130 | 188 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (1); Monte Carlo (7, 12%) | built-in browser, switched channel |
