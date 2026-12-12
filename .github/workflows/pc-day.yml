@@ -2,7 +2,7 @@ name: Jarvis day (PC - render at 1 AM, post all day)
 
 # The PC's whole day in one job (tools/pc_day.sh):
 #  - starts in the evening and waits until exactly 1:00 AM Mountain
-#  - WEEKEND BATCH (tools/pc_day.sh RENDER_PLAN): Saturday renders Sat-Tue, Sunday renders Wed-Fri
+#  - WEEKEND BATCH (tools/pc_day.sh RENDER_PLAN): renders at 1 AM Fri (Fri-Sun), Sat (Mon-Tue), Sun (Wed-Thu)
 #    (about 65 min each); Monday-Friday nights only post. Before 2026-12-12 it still renders nightly.
 #  - closes ComfyUI and VoiceStudio as soon as the last video is finished
 #  - posts every slot at its exact time; if a video isn't finished yet it waits and posts
