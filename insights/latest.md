@@ -9,7 +9,7 @@
 - "What if" space works in Spanish early: Marte got 77 TikTok views and 47% viewed on YouTube in its first hours (EN Cheetah: 12 YouTube at 34%, 8 TikTok, first 8 h).
 - Trending ideas that fit: (1) "Did the asteroid that killed the dinosaurs really hit Mexico?" ("Dinosaurs in Mexico" trending, 98M); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (lava-lamp toys trending in Nature).
 ## Numbers
-YouTube exact from Advanced mode (Dec 4-10 / Nov 13-Dec 10; Studio data still ends Dec 10). Totals unchanged since 01:22. ES Instagram 7d window now excludes the Dec 3 reels. EN Instagram not read (@solrodreels12 not in the switcher).
+YouTube exact from Advanced mode (Dec 4-10 / Nov 13-Dec 10; Studio data still ends Dec 10). Unchanged since 01:22. ES Instagram 7d window now excludes the Dec 3 reels. EN Instagram not read (@solrodreels12 not in the switcher).
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 128 | 174 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (0-1); Monte Carlo (6, 12%) | built-in browser, switched channel |
