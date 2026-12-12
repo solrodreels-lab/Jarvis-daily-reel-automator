@@ -78,11 +78,13 @@ SLOTS=$(
 echo "Today's slots (Mountain time):"
 while read -r e lang style h; do echo "  $(TZ=$MT date -d @$e +%H:%M)  $lang $style"; done <<< "$SLOTS"
 
-# Weekend batch (owner's call 2026-12-07: the PC is free on weekends, busy on weekdays).
-# RENDER_PLAN = "<weekday>:<days ahead> ..." (date +%w: 0 = Sunday, 6 = Saturday).
-#   Saturday renders Sat-Tue (8 videos), Sunday renders the rest up to Friday (Wed-Fri, 6 videos,
-#   plus anything Saturday missed). Other nights only post. RENDER_PLAN="" = render every night as before.
-RENDER_PLAN="${RENDER_PLAN-6:3 0:5}"
+# Render nights (owner's call 2026-12-11, replaces the Sat+Sun split of 2026-12-07): renders start at 1 AM on
+# Friday, Saturday and Sunday only, so the PC is free Monday-Thursday.
+# RENDER_PLAN = "<weekday>:<days ahead> ..." (date +%w: 0 = Sunday, 5 = Friday, 6 = Saturday).
+#   Friday renders Fri-Sun (6 videos), Saturday Mon-Tue (4, plus anything Friday missed), Sunday Wed-Thu
+#   (4, plus anything missed). Videos already queued are skipped. Other nights only post.
+#   RENDER_PLAN="" = render every night as before.
+RENDER_PLAN="${RENDER_PLAN-5:2 6:3 0:4}"
 WD=$(date -d "$DAY" +%w)
 AHEAD=-1
 # switch-over: nightly renders continue until the first weekend batch (nothing is queued for this week yet)
@@ -98,7 +100,9 @@ if [ "$BOOST" = 1 ]; then
   [ "$AHEAD" -lt 0 ] && AHEAD=0
   AHEAD=$(( AHEAD * 2 + 1 )); echo "Double night: rendering $(( AHEAD + 1 )) days of videos, starting now"
 fi
-BATCH=0; [ "$AHEAD" -gt 0 ] && [ "$BOOST" = 0 ] && BATCH=1   # a double night keeps the normal 8:58 stop and 9 AM summary
+# Saturday/Sunday batches may run into the afternoon (second tries, spare videos); Friday is a weekday for the
+# owner, so it keeps the normal 8:58 AM stop. A double night keeps it too.
+BATCH=0; [ "$AHEAD" -gt 0 ] && [ "$BOOST" = 0 ] && [[ " ${LONG_BATCH_DAYS:-6 0} " == *" $WD "* ]] && BATCH=1
 # slots to render: "<epoch> <date> <lang> <style> <hour>" for DAY .. DAY+AHEAD, posting order
 RSLOTS=$(
   [ "$AHEAD" -ge 0 ] && for i in $(seq 0 "$AHEAD"); do
@@ -348,7 +352,7 @@ touch "$RENDER_DONE"
 date > "$QUEUE_DIR/.render_done_$DAY"
 close_apps
 "$PY" local.py unload || true
-NEXT="1 AM tomorrow"; [ "$WD" = 0 ] && NEXT="1 AM Saturday (weekend batch)"
+NEXT="1 AM tomorrow"; [ "$WD" = 0 ] && NEXT="1 AM Friday"
 "$PY" -c "import notify, sys; notify.send('PC is free for gaming', 'Rendering is done and ComfyUI/VoiceStudio are closed. Next render: ' + sys.argv[1] + '.', tags='video_game')" "$NEXT" || true
 
 log "Waiting for the rest of today's posts"
