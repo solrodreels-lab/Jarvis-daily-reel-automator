@@ -144,7 +144,12 @@ poster() {
   while [ "$(now)" -lt "$stop" ]; do
     out=$(PY="$PY" bash tools/catch_up.sh 2>&1); echo "$out" | grep -v '^OPEN=' || true
     open=$(echo "$out" | sed -n 's/^OPEN=//p' | tail -1)
-    if [ "$open" = "0" ]; then log "poster: all of today's slots are posted"; return; fi
+    # The job starts the evening before DAY: then catch_up.sh still sees the audience's old date (all posted, OPEN=0),
+    # so only stop once DAY has begun in both audiences' time zones (2026-12-11: the poster quit at 8:10 PM the
+    # night before and the day's posts waited for the late pc-post.yml crons).
+    if [ "$open" = "0" ] && ! [[ "$(TZ=$ET date +%F)" < "$DAY" ]] && ! [[ "$(TZ=America/Mexico_City date +%F)" < "$DAY" ]]; then
+      log "poster: all of today's slots are posted"; return
+    fi
     sleep 120
   done
   log "poster: day over"
