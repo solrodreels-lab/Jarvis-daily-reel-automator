@@ -326,6 +326,7 @@ if true; then
         have=$("$PY" tools/reserve.py count "$QUEUE_DIR" $lang $style)
         [ "$have" -ge "${RESERVE_TARGET:-3}" ] && continue
         log "Reserve: rendering a spare $lang $style video ($have/${RESERVE_TARGET:-3})"
+        git pull --rebase -q 2>/dev/null || true   # reserve scripts that script-bank.yml wrote since the render began
         ( use_lang $lang
           RESERVE=1 SLOT_LABEL="reserve" VIDEO_STYLE=$style RENDER_ONLY=1 DRY_RUN=1 VIDEO_ENGINE=wan DUO=1 WAN_MAX_SECONDS=5 REEL_MODE=topics VIDEOS_PER_RUN=1 \
             timeout $(left) "$PY" main.py < /dev/null ) || echo "::warning::reserve render for $lang $style failed or was stopped at 8:58"
