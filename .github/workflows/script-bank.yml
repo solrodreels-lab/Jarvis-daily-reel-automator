@@ -47,6 +47,9 @@ jobs:
               LANGUAGE=$lang VIDEO_STYLE=$style EPISODE_FORMAT=story BANK_TARGET=2 python tools/bank_scripts.py || echo "::warning::bank $lang $style story had an error"
             done
           done
+          # Spanish spare-video scripts: at 1 AM the free online quotas are gone and the local models rarely pass,
+          # so the reserve render failed all night (2026-12-11/12). Written here by day; the render takes them first.
+          LANGUAGE=es VIDEO_STYLE=anime RESERVE=1 BANK_TARGET=3 BANK_MAX_NEW=2 python tools/bank_scripts.py || echo "::warning::bank es reserve had an error"
       - name: Save the bank
         run: |
           git config user.name "github-actions[bot]"

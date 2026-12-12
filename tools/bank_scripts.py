@@ -3,7 +3,7 @@
 For one language and style (LANGUAGE, VIDEO_STYLE env), writes, scores and fact-checks scripts
 until script_bank/<lang>_<style>/ holds BANK_TARGET of them, or the AI services run out.
 The 1 AM render takes from the bank first (main.take_from_bank), so a night with every free
-quota gone still has scripts. Usage: LANGUAGE=es VIDEO_STYLE=blocky DUO=1 [EPISODE_FORMAT=story] python tools/bank_scripts.py
+quota gone still has scripts. Usage: LANGUAGE=es VIDEO_STYLE=blocky DUO=1 [EPISODE_FORMAT=story | RESERVE=1] python tools/bank_scripts.py
 """
 import json
 import os
@@ -19,6 +19,8 @@ import main  # noqa: E402
 import trending  # noqa: E402
 
 MIN_BANK_SCORE = int(os.getenv("MIN_BANK_SCORE", "80"))  # banked scripts get posted: owner's bar is 80+
+if main.RESERVE:   # RESERVE=1: spare-video scripts (timeless topics), kept to the reserve bar
+    MIN_BANK_SCORE = min(MIN_BANK_SCORE, main.RESERVE_MIN)
 TARGET = int(os.getenv("BANK_TARGET", "4"))   # 2 days of this language/style at 2 videos a day
 MAX_NEW = int(os.getenv("BANK_MAX_NEW", "3"))  # cap per run, to spread the AI load over the day
 
@@ -39,6 +41,8 @@ while have < TARGET and made < MAX_NEW:
         print(f"topic refresh skipped: {e}")
     if main.FORMAT == "story":
         topics = main.pick_story_topics(1)
+    elif main.RESERVE:
+        topics = [t for t in main.pick_topics(1) if t not in main.bank_topics()][:1]
     else:
         topics = trending.pick(1, main.load_topics(), main.load_history())
     if not topics:

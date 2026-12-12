@@ -308,6 +308,8 @@ BANK_DIR = Path("script_bank")
 
 def bank_dir(lang=None, style=None, fmt=None):
     fmt = fmt or FORMAT
+    if RESERVE and fmt != "story":   # spare videos: timeless topics, written ahead by script-bank.yml (2026-12-12)
+        return BANK_DIR / f"{lang or LANG}_{style or STYLE}_reserve"
     return BANK_DIR / (f"{lang or LANG}_{style or STYLE}" + ("_story" if fmt == "story" else ""))
 
 
@@ -323,8 +325,8 @@ def bank_topics():
 
 def take_from_bank():
     """Oldest banked script for this language/style that wasn't posted yet, removed from the bank."""
-    d = bank_dir()
-    if RESERVE or not d.exists():
+    d = bank_dir()   # a reserve render reads its own bank (<lang>_<style>_reserve)
+    if not d.exists():
         return None
     posted = set(HISTORY.read_text(encoding="utf-8").splitlines()) if HISTORY.exists() else set()
     for f in sorted(d.glob("*.json")):
