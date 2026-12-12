@@ -1,0 +1,315 @@
+{
+ "topic": "La falacia del costo hundido: por qué te quedas a ver una película mala solo porque pagaste el boleto [truco mental]",
+ "written": "20261212-103718",
+ "data": {
+  "title": "¿Por qué te quedas viendo una película mala?",
+  "segments": [
+   {
+    "narration": "¿Por qué te quedas viendo una película mala?",
+    "image": "Inside a vibrant science laboratory set with purple neon backlighting, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, staring directly at the camera with an inquisitive frown.",
+    "motion": "The bearded host leans forward toward the lens with raised eyebrows while the camera performs a steady, slow push-in at eye level.",
+    "host": true,
+    "search": "confused scientist",
+    "card": "Q: ¿Por qué terminas una película mala?",
+    "speaker": "A"
+   },
+   {
+    "narration": "Fácil, porque pagué la entrada y no voy a botar esos diez pesos.",
+    "image": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, shrugs defensively while holding a red theater ticket in the laboratory.",
+    "motion": "The co-host rolls her eyes and gestures firmly with the theater ticket, while a gentle tracking pan slides smoothly to frame her.",
+    "host": true,
+    "search": "movie ticket",
+    "card": "X: Para no botar el dinero",
+    "speaker": "B"
+   },
+   {
+    "narration": "Ese es el gancho. Si te vas a casa ahora mismo, ¿recuperas la plata?",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points his finger with an amused smirk beside a glowing chalkboard.",
+    "motion": "The bearded host folds his arms and chuckles knowingly as the camera gently pulls back to show both hosts on the quiz set.",
+    "host": true,
+    "search": "man pointing",
+    "card": "",
+    "speaker": "A"
+   },
+   {
+    "narration": "Para nada, mi pana, la empresa del cine ya se quedó con mis cuartos.",
+    "image": "A dark movie theater box office counter with shiny brass velvet ropes, glowing popcorn warmers in the background, and an antique ticket dispenser spitting out paper tickets into a glass booth.",
+    "motion": "A ticket glides into the glass collection bin while the camera executes a slow cinematic dolly shot moving along the empty velvet ropes.",
+    "host": false,
+    "search": "cinema box office",
+    "card": "",
+    "speaker": "B"
+   },
+   {
+    "narration": "Exacto, cero centavos vuelven. Entonces, ¿qué pierdes si te quedas sentado dos horas más?",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, rests his chin on his knuckles challenging the viewer.",
+    "motion": "The bearded host leans across the laboratory desk with an intense stare while the camera slowly tracks laterally to the right.",
+    "host": true,
+    "search": "thoughtful scientist",
+    "card": "Q: ¿Qué pierdes al quedarte sentado?",
+    "speaker": "A"
+   },
+   {
+    "narration": "¿La esperanza ingenua de que la trama mejore en la última media hora?",
+    "image": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, looks up at the ceiling biting her lip in deep concentration.",
+    "motion": "The co-host taps her chin with a pen and tilts her head inquisitively as the camera executes a gentle crane upward.",
+    "host": true,
+    "search": "thinking woman",
+    "card": "X: La esperanza de que mejore",
+    "speaker": "B"
+   },
+   {
+    "narration": "¡Pierdes tu precioso tiempo! El dinero ya se esfumó y ahora regalas dos horas extras.",
+    "image": "A dramatic oversized glass hourglass glowing with turquoise light on a minimalist pedestal, its golden sand quickly draining into the bottom bulb in a dark studio.",
+    "motion": "Glowing sand streams swiftly through the narrow neck of the hourglass while the camera glides in a smooth orbit around the glass.",
+    "host": false,
+    "search": "running hourglass",
+    "card": "A: Tu tiempo libre",
+    "speaker": "A"
+   },
+   {
+    "narration": "Diablo, es verdad, pero el cerebro insiste para no admitir que tomó una mala decisión.",
+    "image": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, throws her hands up in dramatic realization beside the bearded host.",
+    "motion": "The co-host slaps her forehead in disbelief and smiles sheepishly while the camera performs a smooth pull-back revealing her reaction.",
+    "host": true,
+    "search": "facepalm reaction",
+    "card": "S: 1-0",
+    "speaker": "B"
+   },
+   {
+    "narration": "¿Cómo llaman en economía a esta trampa de aferrarse a una causa perdida?",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, holds up an illuminated digital quiz buzzer.",
+    "motion": "The bearded host taps the buzzer playfully with a mischievous grin as the camera slowly pushes in on his confident expression.",
+    "host": true,
+    "search": "quiz buzzer",
+    "card": "Q: ¿Cómo se llama esta trampa mental?",
+    "speaker": "A"
+   },
+   {
+    "narration": "Keloke, debe ser el sesgo del orgullo terco o la culpa del comprador.",
+    "image": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, counts options on her fingers with a determined face.",
+    "motion": "The co-host counts off two fingers rapidly and raises her eyebrows while the camera pans smoothly from left to right.",
+    "host": true,
+    "search": "counting fingers",
+    "card": "X: Sesgo del orgullo",
+    "speaker": "B"
+   },
+   {
+    "narration": "¡La falacia del costo hundido! Seguir perdiendo recursos para justificar lo que ya no recuperas.",
+    "image": "A glowing holographic representation of a treasure chest sinking into deep ocean waters, surrounded by floating question bubbles and neon current lines.",
+    "motion": "The treasure chest descends smoothly into the ocean depths as the camera descends alongside it in a steady vertical crane move.",
+    "host": false,
+    "search": "sinking treasure",
+    "card": "A: Costo hundido",
+    "speaker": "A"
+   },
+   {
+    "narration": "Así que si la función apesta, ¡salte de la sala y rescata tu tarde, mano!",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points both thumb fingers out toward an exit door while laughing alongside the co-host.",
+    "motion": "The bearded host gestures enthusiastically toward the exit and gives a hearty laugh as the camera pulls back smoothly to a wide finish.",
+    "host": true,
+    "search": "laughing friends",
+    "card": "S: 2-0",
+    "speaker": "A"
+   }
+  ],
+  "outfit": "lab",
+  "music": "upbeat funk game-show groove with bouncy electric bass, crisp brass stabs, and energetic drum kit",
+  "description": "¿Por qué insistimos en quedarnos viendo una película pésima solo porque pagamos la entrada? Descubre la famosa trampa psicológica que afecta tus decisiones cotidianas.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "costo hundido",
+   "sesgos cognitivos",
+   "psicología económica",
+   "toma de decisiones"
+  ],
+  "sources": [
+   "Sunk cost"
+  ],
+  "bonus": null,
+  "narration": "¿Por qué te quedas viendo una película mala? Fácil, porque pagué la entrada y no voy a botar esos diez pesos. Ese es el gancho. Si te vas a casa ahora mismo, ¿recuperas la plata? Para nada, mi pana, la empresa del cine ya se quedó con mis cuartos. Exacto, cero centavos vuelven. Entonces, ¿qué pierdes si te quedas sentado dos horas más? ¿La esperanza ingenua de que la trama mejore en la última media hora? ¡Pierdes tu precioso tiempo! El dinero ya se esfumó y ahora regalas dos horas extras. Diablo, es verdad, pero el cerebro insiste para no admitir que tomó una mala decisión. ¿Cómo llaman en economía a esta trampa de aferrarse a una causa perdida? Keloke, debe ser el sesgo del orgullo terco o la culpa del comprador. ¡La falacia del costo hundido! Seguir perdiendo recursos para justificar lo que ya no recuperas. Así que si la función apesta, ¡salte de la sala y rescata tu tarde, mano!",
+  "scenes": [
+   {
+    "prompt": "Inside a vibrant science laboratory set with purple neon backlighting, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, staring directly at the camera with an inquisitive frown.",
+    "search": "confused scientist",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host leans forward toward the lens with raised eyebrows while the camera performs a steady, slow push-in at eye level.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Por qué terminas una película mala?"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, shrugs defensively while holding a red theater ticket in the laboratory.",
+    "search": "movie ticket",
+    "motion": "The co-host rolls her eyes and gestures firmly with the theater ticket, while a gentle tracking pan slides smoothly to frame her.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Para no botar el dinero"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points his finger with an amused smirk beside a glowing chalkboard.",
+    "search": "man pointing",
+    "motion": "The bearded host folds his arms and chuckles knowingly as the camera gently pulls back to show both hosts on the quiz set.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A dark movie theater box office counter with shiny brass velvet ropes, glowing popcorn warmers in the background, and an antique ticket dispenser spitting out paper tickets into a glass booth.",
+    "search": "cinema box office",
+    "motion": "A ticket glides into the glass collection bin while the camera executes a slow cinematic dolly shot moving along the empty velvet ropes.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, rests his chin on his knuckles challenging the viewer.",
+    "search": "thoughtful scientist",
+    "motion": "The bearded host leans across the laboratory desk with an intense stare while the camera slowly tracks laterally to the right.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Qué pierdes al quedarte sentado?"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, looks up at the ceiling biting her lip in deep concentration.",
+    "search": "thinking woman",
+    "motion": "The co-host taps her chin with a pen and tilts her head inquisitively as the camera executes a gentle crane upward.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: La esperanza de que mejore"
+   },
+   {
+    "prompt": "A dramatic oversized glass hourglass glowing with turquoise light on a minimalist pedestal, its golden sand quickly draining into the bottom bulb in a dark studio.",
+    "search": "running hourglass",
+    "motion": "Glowing sand streams swiftly through the narrow neck of the hourglass while the camera glides in a smooth orbit around the glass.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Tu tiempo libre"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, throws her hands up in dramatic realization beside the bearded host.",
+    "search": "facepalm reaction",
+    "motion": "The co-host slaps her forehead in disbelief and smiles sheepishly while the camera performs a smooth pull-back revealing her reaction.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, holds up an illuminated digital quiz buzzer.",
+    "search": "quiz buzzer",
+    "motion": "The bearded host taps the buzzer playfully with a mischievous grin as the camera slowly pushes in on his confident expression.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Cómo se llama esta trampa mental?"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with curly dark brown hair tied in a high puff, warm brown skin, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, counts options on her fingers with a determined face.",
+    "search": "counting fingers",
+    "motion": "The co-host counts off two fingers rapidly and raises her eyebrows while the camera pans smoothly from left to right.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Sesgo del orgullo"
+   },
+   {
+    "prompt": "A glowing holographic representation of a treasure chest sinking into deep ocean waters, surrounded by floating question bubbles and neon current lines.",
+    "search": "sinking treasure",
+    "motion": "The treasure chest descends smoothly into the ocean depths as the camera descends alongside it in a steady vertical crane move.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Costo hundido"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points both thumb fingers out toward an exit door while laughing alongside the co-host.",
+    "search": "laughing friends",
+    "motion": "The bearded host gestures enthusiastically toward the exit and gives a hearty laugh as the camera pulls back smoothly to a wide finish.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 2-0"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Por qué te quedas viendo una película mala?"
+   ],
+   [
+    "B",
+    "Fácil, porque pagué la entrada y no voy a botar esos diez pesos."
+   ],
+   [
+    "A",
+    "Ese es el gancho. Si te vas a casa ahora mismo, ¿recuperas la plata?"
+   ],
+   [
+    "B",
+    "Para nada, mi pana, la empresa del cine ya se quedó con mis cuartos."
+   ],
+   [
+    "A",
+    "Exacto, cero centavos vuelven. Entonces, ¿qué pierdes si te quedas sentado dos horas más?"
+   ],
+   [
+    "B",
+    "¿La esperanza ingenua de que la trama mejore en la última media hora?"
+   ],
+   [
+    "A",
+    "¡Pierdes tu precioso tiempo! El dinero ya se esfumó y ahora regalas dos horas extras."
+   ],
+   [
+    "B",
+    "Diablo, es verdad, pero el cerebro insiste para no admitir que tomó una mala decisión."
+   ],
+   [
+    "A",
+    "¿Cómo llaman en economía a esta trampa de aferrarse a una causa perdida?"
+   ],
+   [
+    "B",
+    "Keloke, debe ser el sesgo del orgullo terco o la culpa del comprador."
+   ],
+   [
+    "A",
+    "¡La falacia del costo hundido! Seguir perdiendo recursos para justificar lo que ya no recuperas."
+   ],
+   [
+    "A",
+    "Así que si la función apesta, ¡salte de la sala y rescata tu tarde, mano!"
+   ]
+  ],
+  "weights": [
+   8,
+   13,
+   14,
+   14,
+   14,
+   13,
+   15,
+   15,
+   13,
+   13,
+   15,
+   15
+  ],
+  "shape": "reveal",
+  "format": "quiz",
+  "virality": {
+   "score": 89,
+   "raw": 74,
+   "parts": {
+    "hook": 18,
+    "tension": 11,
+    "payoff": 11,
+    "broad_appeal": 14,
+    "pacing": 8,
+    "title": 8,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Pause with an explicit visual or verbal countdown before naming the term so the viewer feels challenged to guess the sunk cost fallacy."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
