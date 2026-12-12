@@ -1,7 +1,7 @@
 # Channel insights - 2026-12-12 10:25 MST
 ## Lessons
 - Tiny numbers (under 150 views per Short except ES YouTube): hints only.
-- Two named animals with one measurable trait is the best format so far. Jaguar vs puma: 357 YouTube views at 54% viewed (best ES Short this week). Cheetah vs pronghorn holds 34% on EN YouTube. Keep duels about animal bodies and abilities.
+- Two named animals with one measurable trait is the best format so far. Jaguar vs puma: 357 YouTube views at 54% viewed. Cheetah vs pronghorn holds 34% on EN YouTube. Keep duels about animal bodies and abilities.
 - Drop abstract sky duels and casino stories. Geminids vs Perseids has 1 YouTube view; Monte Carlo (score 100) has 7 at 12% viewed and 0 on TikTok.
 - Named natural phenomena work on English TikTok (Frost flowers 117, Snow quiet 100) and hold on YouTube (Frost flowers 47%). Put the phenomenon's plain name first in the title.
 - "Can you...? / ¿Puedes...?" puzzles get clicks but short watches (Homographs 27%, 28 días 19%). Keep them adult-level, no grade labels, and pay off early.
