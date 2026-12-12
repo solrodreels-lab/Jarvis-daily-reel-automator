@@ -1,6 +1,6 @@
 # Channel insights - 2026-12-11 18:22 MST
 ## Lessons
-- Tiny numbers (<150 views/Short but ES YouTube): hints only. IG reach ~96% non-followers.
+- Tiny numbers (<150 views/Short but ES YouTube): hints. IG reach ~96% non-followers.
 - Two-animal "which one" questions work in Spanish. Jaguar vs puma is ES YouTube's #2 this week (347 views, 53% viewed; 59 on TikTok). More: two named animals, one measurable trait.
 - Keep duels about animal bodies and abilities, and drop abstract ones. Geminids vs Perseids (EN) has 0-1 YouTube views (0% viewed) and 61 on TikTok.
 - Drop casino and gambling stories for good. Monte Carlo (score 100) has 6 YouTube views (12% viewed) and 0 on TikTok.
@@ -9,7 +9,7 @@
 - Spanish viewers swipe a lot (ES YouTube 31% avg viewed in 7d; EN: 47% stayed vs 53% swiped). A TikTok comment says the video "da dolor de cabeza" (gives a headache). Make the question the first spoken line and use calmer, slower cuts.
 - Trending ideas that fit: (1) "Did the asteroid that killed the dinosaurs really hit Mexico?" ("Dinosaurs in Mexico" is trending); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection; lava-lamp toys are trending).
 ## Numbers
-YouTube exact, Dec 4-10 / Nov 13-Dec 10 (Studio ends Dec 10). 18:22 run: all but EN Instagram re-read; all figures unchanged since 16:22 (Studio ends Dec 10). EN Instagram not read (only @solroden60 in switcher).
+YouTube exact, Dec 4-10 / Nov 13-Dec 10 (Studio to Dec 10). 18:22 run: all but EN Instagram re-read; all figures unchanged since 16:22 (Studio ends Dec 10). EN Instagram not read (only @solroden60 in switcher).
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 128 | 174 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (0, 0%); Monte Carlo (6, 12%) | built-in browser |
