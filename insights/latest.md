@@ -1,13 +1,13 @@
 # Channel insights - 2026-12-12 03:40 MST
 ## Lessons
-- Numbers are tiny (under 150 views per Short except ES YouTube): treat these as hints. Instagram reach is about 98% non-followers.
+- Numbers are tiny (under 150 views per Short except ES YouTube): treat these as hints.
 - Two named animals with one measurable trait is the best format so far. Jaguar vs puma: 356 YouTube views at 54% viewed (best ES Short this week). Cheetah vs pronghorn holds 35% in EN. Keep duels about animal bodies and abilities.
 - Drop abstract sky duels and casino stories. Geminids vs Perseids has 1 YouTube view; Monte Carlo (score 100) has 7 at 12% viewed and 0 on TikTok.
 - Named natural phenomena work on English TikTok (Frost flowers 117, Snow quiet 100) and hold on YouTube (Frost flowers 47%). Put the phenomenon's plain name first in the title.
 - "Can you...? / ¿Puedes...?" puzzles get clicks but short watches (Homographs 27%, 28 días 19%). Keep them adult-level, no grade labels, and pay off early.
 - Spanish viewers swipe fast on slow openings (Delfín rosado 4%, Patagonia hands 14%, Nazaré 21%). A TikTok comment says the video "da dolor de cabeza" (gives a headache): ask the question as the first spoken line, then calmer, slower cuts.
 - "What if" space works in Spanish: Marte has 47% viewed on YouTube and 77 TikTok views in its first day.
-- Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?" (a "Dinosaurs in Mexico" flying-creature video is trending, 98M); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship orbit and double-catch trending); (3) "Why do lava lamp blobs rise and sink?" (lava-lamp toys trending in Nature).
+- Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?" ("Dinosaurs in Mexico" trending); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?".
 ## Numbers
 YouTube figures are exact, from Advanced mode: 7d = Dec 5-11, 28d = Nov 14-Dec 11. Studio data now runs through Dec 11, so Pléyades (Dec 3) has left the ES 7-day window. EN Instagram not read: @solrodreels12 is not in the switcher.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
