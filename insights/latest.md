@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-11 21:22 MST
+# Channel insights - 2026-12-11 22:25 MST
 ## Lessons
 - Tiny numbers (<150 views/Short but ES YouTube): hints. IG reach ~96% non-followers.
 - Two-animal "which one" questions work in Spanish. Jaguar vs puma is ES YouTube's #2 this week (347 views, 53% viewed; 59 on TikTok). More: two named animals, one measurable trait.
@@ -9,7 +9,7 @@
 - Spanish viewers swipe a lot (ES YouTube 31% avg viewed in 7d; EN: 47% stayed vs 53% swiped). A TikTok comment says the video "da dolor de cabeza" (gives a headache). Make the question the first spoken line and use calmer, slower cuts.
 - Trending ideas that fit: (1) "Did the asteroid that killed the dinosaurs really hit Mexico?" ("Dinosaurs in Mexico" is trending); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?" (convection; lava-lamp toys are trending).
 ## Numbers
-YouTube exact, Dec 4-10 / Nov 13-Dec 10. 21:22: all totals unchanged. Early: EN Cheetah 12 YT views, 1 TikTok in ~3 h; ES Marte (91) 50 TikTok in 1.5 h. EN Instagram not read (not in switcher).
+YouTube exact, Dec 4-10 / Nov 13-Dec 10 (Studio data not refreshed past Dec 10). 22:25: all totals unchanged. Early: EN Cheetah 10 YT views at 34% viewed in ~4 h, 1 on TikTok; ES Marte 73 TikTok in 2.5 h. EN Instagram not read (not in switcher).
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 128 | 174 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (0, 0%); Monte Carlo (6, 12%) | built-in browser |
