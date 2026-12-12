@@ -9,7 +9,7 @@
 - "What if" space works in Spanish: Marte holds 41% viewed on YouTube and has 80 TikTok views in its first day.
 - Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?" ("Dinosaurs in Mexico" trending); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship orbit/double catch trending); (3) "Why do lava lamp blobs rise and sink?" (lava lamps trending).
 ## Numbers
-YouTube figures are exact: 7d = Dec 5-11, 28d = Nov 14-Dec 11 (Studio still has data only to Dec 11, so unchanged since 09:26). EN TikTok fell 467 -> 297 as early-December posts rolled out of the 7-day window. EN Instagram not read: @solrodreels12 is not in the switcher.
+YouTube figures are exact: 7d = Dec 5-11, 28d = Nov 14-Dec 11 (unchanged since 09:26). EN TikTok fell 467 -> 297. EN Instagram not read: @solrodreels12 is not in the switcher.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 130 | 188 | 2 | Homographs (53, 27%); Submarines (31, 33%) | Geminids (1); Monte Carlo (7, 12%) | built-in browser (switched channel) |
@@ -19,4 +19,4 @@ YouTube figures are exact: 7d = Dec 5-11, 28d = Nov 14-Dec 11 (Studio still has 
 | TikTok @solrodreels (EN) | 297 | n/a | 1 | Geminids (61, recent); Frost flowers (117, older) | Cheetah (27, new); Monte Carlo (0) | built-in browser |
 | TikTok @solrod.en.60 (ES) | 534 | n/a | 0 | Planeta de lado (103); Marte (80, new) | Jaguar vs puma (59) | Chrome |
 ## Score check
-Still mixed. Jaguar/puma (83) and Marte (91) are doing well in Spanish, but Monte Carlo (100) and Geminids (86) flopped, and Cheetah (96) is only average so far, while "28 días" (48) did fine. The score doesn't separate winners from losers yet.
+Still mixed. Jaguar/puma (83) and Marte (91) are doing well in Spanish, but Monte Carlo (100) and Geminids (86) flopped, Cheetah (96) is average, while "28 días" (48) did fine. The score doesn't separate winners from losers yet.
