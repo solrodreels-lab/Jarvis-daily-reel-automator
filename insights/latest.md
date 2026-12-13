@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-12 16:30 MST
+# Channel insights - 2026-12-12 17:30 MST
 ## Lessons
 - Tiny numbers (under 150 views per Short except ES YouTube): hints only.
 - Two named animals with one measurable trait is the best format so far. Jaguar vs puma: 356 YouTube views at 54% viewed. Cheetah vs pronghorn holds 34% on EN YouTube. Keep duels about animal bodies and abilities.
@@ -9,11 +9,11 @@
 - "What if" space works in Spanish: Marte holds 33% viewed on YouTube (19 views) and leads Spanish TikTok's recent posts (82 views).
 - Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?" ("Dinosaurs in Mexico" trending); (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?" (Starship orbit/double catch trending); (3) "Why do lava lamp blobs rise and sink?" (lava lamps trending).
 ## Numbers
-No change since 15:24 except new-video counts. YouTube data still ends Dec 11 (both channels re-read; ES exact 28d total 1,583 from Advanced mode). EN Instagram not read: only @solroden60 is in the switcher.
+No change since 16:30: EN YouTube (data ends Dec 11), ES Instagram and both TikToks re-read, same totals. ES YouTube kept from 16:30. EN Instagram not read: only @solroden60 is in the switcher 
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 130 | 188 | 2 | Homographs (53, 27%); Cheetah (14, 34%) | Geminids (1); Monte Carlo (7, 12%) | built-in browser |
-| YouTube ES SolRod en 60 | 614 | 1,583 | 4 | Jaguar vs puma (356, 54%); Marte (19, 33%) | Delfín rosado (6, 4%); Patagonia hands (3, 14%) | built-in browser (switched channel, then back) |
+| YouTube ES SolRod en 60 | 614 | 1,583 | 4 | Jaguar vs puma (356, 54%); Marte (19, 33%) | Delfín rosado (6, 4%); Patagonia hands (3, 14%) | kept from 16:30 run (built-in browser, switched channel) |
 | Instagram @solrodreels12 (EN) | 549 (Dec 11) | 784 (30d, Dec 11) | 6 | Hidden Ocean (124) | Dec 10 reel (2) | not read this run |
 | Instagram @solroden60 (ES) | 549 | 1,178 (30d) | 6 | Música feliz (162, 30d); Nazaré (147, top 7d) | Dec 10 reel (24) | built-in browser (active account) |
 | TikTok @solrodreels (EN) | 297 | n/a | 1 | Geminids (61, recent); Frost flowers (117, older) | Cheetah (48, new); Monte Carlo (0) | built-in browser |
