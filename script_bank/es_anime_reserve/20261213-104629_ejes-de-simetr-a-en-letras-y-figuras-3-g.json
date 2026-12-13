@@ -1,0 +1,316 @@
+{
+ "topic": "Ejes de simetría en letras y figuras [3.º grado, matemáticas]",
+ "written": "20261213-104629",
+ "data": {
+  "title": "¿Qué letra tiene más ejes de simetría?",
+  "segments": [
+   {
+    "narration": "¿Tiene más simetría la H o la O?",
+    "image": "In a sleek science lab set, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points enthusiastically toward two glowing neon shapes hovering in mid-air.",
+    "motion": "The bearded host leans forward pointing at the floating shapes while a smooth camera push-in highlights his competitive smirk.",
+    "host": true,
+    "speaker": "A",
+    "search": "neon geometry",
+    "card": "Q: ¿Tiene más simetría H u O?"
+   },
+   {
+    "narration": "Yo elijo la letra O sin dudarlo ni un solo instante en este duelo.",
+    "image": "A stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, stands beside a high-tech glowing lab counter, crossing her arms with a confident smile.",
+    "motion": "The co-host steps forward with her hands on her hips as the camera gently tracks horizontally across the futuristic lab set.",
+    "host": true,
+    "speaker": "B",
+    "search": "confident scientist",
+    "card": ""
+   },
+   {
+    "narration": "Te vas a arrepentir porque la H tiene dos ejes de simetría claritos.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, holds up two fingers beside a glowing cyan letter frame.",
+    "motion": "The bearded host swipes his hand horizontally and vertically across the air while the camera pulls back slightly at eye level.",
+    "host": true,
+    "speaker": "A",
+    "search": "symmetry axis",
+    "card": "A: La H tiene dos"
+   },
+   {
+    "narration": "Eso es verdad, la doblas vertical u horizontalmente y calza perfecta en su espejo.",
+    "image": "A large holographic block shaped like an H floats above a pedestal, splitting along two glowing cyan dashed lines and folding symmetrically in half in mid-air.",
+    "motion": "The glowing holographic shape folds in half vertically then unfolds smoothly as the camera slowly cranes upward around the pedestal.",
+    "host": false,
+    "speaker": "B",
+    "search": "folding hologram",
+    "card": "S: 1-0"
+   },
+   {
+    "narration": "¿Puede acaso una letra redonda superar dos cortes de simetría tan limpios?",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, scratches his beard thoughtfully while glancing up at a floating circular ring.",
+    "motion": "The bearded host tilts his head with an inquisitive brow as the camera slowly dollies forward toward his face.",
+    "host": true,
+    "speaker": "A",
+    "search": "thoughtful scientist",
+    "card": "Q: ¿La O supera dos ejes?"
+   },
+   {
+    "narration": "Cualquiera pensaría que la O solo se dobla en cruz como un óvalo.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, gestures with both palms making a cross gesture in the air.",
+    "motion": "The bearded host chops his hands in a cross pattern while a steady tracking shot follows his animated upper body.",
+    "host": true,
+    "speaker": "A",
+    "search": "cross gesture",
+    "card": "X: Solo dos cortes"
+   },
+   {
+    "narration": "¡Keloke dices! Si dibujas la O como una circunferencia geométrica pura, cambia todo.",
+    "image": "The stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, wags her index finger playfully while gesturing toward a holographic sphere display.",
+    "motion": "The co-host steps toward the holographic projector, laughing with an energetic wave as the camera pans smoothly alongside her.",
+    "host": true,
+    "speaker": "B",
+    "search": "laboratory display",
+    "card": ""
+   },
+   {
+    "narration": "Dímelo suave: cualquier línea que cruce el centro exacto divide dos mitades idénticas.",
+    "image": "A brilliant neon circular ring floats in the center of the dark high-tech room, with glowing cyan rays spinning outward from its exact central point.",
+    "motion": "Dozens of glowing light beams slice continuously through the circle's core while the camera glides around the floating geometry.",
+    "host": false,
+    "speaker": "A",
+    "search": "circle diameter",
+    "card": ""
+   },
+   {
+    "narration": "¡Tremendo detalle! Puedes trazar incontables rectas diametrales y cada una es simétrica.",
+    "image": "The stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, rotates a glowing disc with her fingertip, beaming with pride.",
+    "motion": "The co-host spins the glowing disc smoothly between her palms while the camera pushes in on her triumphant expression.",
+    "host": true,
+    "speaker": "B",
+    "search": "spinning circle",
+    "card": ""
+   },
+   {
+    "narration": "¿O sea que una figura circular no tiene dos ejes, sino infinitos ejes?",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, widens his eyes in sudden realization, holding his head.",
+    "motion": "The bearded host stumbles back a half step with wide eyes while the camera executes a dramatic slow push-in.",
+    "host": true,
+    "speaker": "A",
+    "search": "shocked scientist",
+    "card": ""
+   },
+   {
+    "narration": "¡Exactamente, tiene simetría infinita y deja a la pobre H completamente aplastada, ¿oíste?!",
+    "image": "The stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points triumphantly at a giant shining infinity loop pulsing on the neon chalkboard.",
+    "motion": "The co-host pumps her fist in victory as radiant light radiates from behind her, captured in a steady low-angle shot.",
+    "host": true,
+    "speaker": "B",
+    "search": "victory celebration",
+    "card": "A: Infinitos ejes"
+   },
+   {
+    "narration": "¡Diablo, el círculo se llevó la corona frente a mis propios ojos, brutal!",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, claps his hands together in defeat with a huge grin.",
+    "motion": "The bearded host shakes his head laughing and applauds his co-host while the camera slowly pulls back to reveal both hosts together.",
+    "host": true,
+    "speaker": "A",
+    "search": "applause defeat",
+    "card": "S: Gana la O"
+   }
+  ],
+  "outfit": "lab",
+  "music": "Upbeat electro funk game show track with bouncy synth bass, lively brass stabs and driving rhythm.",
+  "description": "Pon a prueba tu conocimiento de geometría y descubre qué figura tiene más líneas de simetría. Un reto visual de nivel secundaria para comparar letras y círculos.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "simetría",
+   "geometría",
+   "ejes de simetría",
+   "figuras geométricas"
+  ],
+  "sources": [
+   "Reflection symmetry",
+   "Circle"
+  ],
+  "bonus": null,
+  "narration": "¿Tiene más simetría la H o la O? Yo elijo la letra O sin dudarlo ni un solo instante en este duelo. Te vas a arrepentir porque la H tiene dos ejes de simetría claritos. Eso es verdad, la doblas vertical u horizontalmente y calza perfecta en su espejo. ¿Puede acaso una letra redonda superar dos cortes de simetría tan limpios? Cualquiera pensaría que la O solo se dobla en cruz como un óvalo. ¡Keloke dices! Si dibujas la O como una circunferencia geométrica pura, cambia todo. Dímelo suave: cualquier línea que cruce el centro exacto divide dos mitades idénticas. ¡Tremendo detalle! Puedes trazar incontables rectas diametrales y cada una es simétrica. ¿O sea que una figura circular no tiene dos ejes, sino infinitos ejes? ¡Exactamente, tiene simetría infinita y deja a la pobre H completamente aplastada, ¿oíste?! ¡Diablo, el círculo se llevó la corona frente a mis propios ojos, brutal!",
+  "scenes": [
+   {
+    "prompt": "In a sleek science lab set, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points enthusiastically toward two glowing neon shapes hovering in mid-air.",
+    "search": "neon geometry",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host leans forward pointing at the floating shapes while a smooth camera push-in highlights his competitive smirk.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Tiene más simetría H u O?"
+   },
+   {
+    "prompt": "A stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, stands beside a high-tech glowing lab counter, crossing her arms with a confident smile.",
+    "search": "confident scientist",
+    "motion": "The co-host steps forward with her hands on her hips as the camera gently tracks horizontally across the futuristic lab set.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, holds up two fingers beside a glowing cyan letter frame.",
+    "search": "symmetry axis",
+    "motion": "The bearded host swipes his hand horizontally and vertically across the air while the camera pulls back slightly at eye level.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: La H tiene dos"
+   },
+   {
+    "prompt": "A large holographic block shaped like an H floats above a pedestal, splitting along two glowing cyan dashed lines and folding symmetrically in half in mid-air.",
+    "search": "folding hologram",
+    "motion": "The glowing holographic shape folds in half vertically then unfolds smoothly as the camera slowly cranes upward around the pedestal.",
+    "host": false,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, scratches his beard thoughtfully while glancing up at a floating circular ring.",
+    "search": "thoughtful scientist",
+    "motion": "The bearded host tilts his head with an inquisitive brow as the camera slowly dollies forward toward his face.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿La O supera dos ejes?"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, gestures with both palms making a cross gesture in the air.",
+    "search": "cross gesture",
+    "motion": "The bearded host chops his hands in a cross pattern while a steady tracking shot follows his animated upper body.",
+    "host": true,
+    "speaker": "A",
+    "card": "X: Solo dos cortes"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, wags her index finger playfully while gesturing toward a holographic sphere display.",
+    "search": "laboratory display",
+    "motion": "The co-host steps toward the holographic projector, laughing with an energetic wave as the camera pans smoothly alongside her.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A brilliant neon circular ring floats in the center of the dark high-tech room, with glowing cyan rays spinning outward from its exact central point.",
+    "search": "circle diameter",
+    "motion": "Dozens of glowing light beams slice continuously through the circle's core while the camera glides around the floating geometry.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, rotates a glowing disc with her fingertip, beaming with pride.",
+    "search": "spinning circle",
+    "motion": "The co-host spins the glowing disc smoothly between her palms while the camera pushes in on her triumphant expression.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, widens his eyes in sudden realization, holding his head.",
+    "search": "shocked scientist",
+    "motion": "The bearded host stumbles back a half step with wide eyes while the camera executes a dramatic slow push-in.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with warm brown skin, long curly dark hair tied in a high ponytail, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points triumphantly at a giant shining infinity loop pulsing on the neon chalkboard.",
+    "search": "victory celebration",
+    "motion": "The co-host pumps her fist in victory as radiant light radiates from behind her, captured in a steady low-angle shot.",
+    "host": true,
+    "speaker": "B",
+    "card": "A: Infinitos ejes"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, claps his hands together in defeat with a huge grin.",
+    "search": "applause defeat",
+    "motion": "The bearded host shakes his head laughing and applauds his co-host while the camera slowly pulls back to reveal both hosts together.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: Gana la O"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Tiene más simetría la H o la O?"
+   ],
+   [
+    "B",
+    "Yo elijo la letra O sin dudarlo ni un solo instante en este duelo."
+   ],
+   [
+    "A",
+    "Te vas a arrepentir porque la H tiene dos ejes de simetría claritos."
+   ],
+   [
+    "B",
+    "Eso es verdad, la doblas vertical u horizontalmente y calza perfecta en su espejo."
+   ],
+   [
+    "A",
+    "¿Puede acaso una letra redonda superar dos cortes de simetría tan limpios?"
+   ],
+   [
+    "A",
+    "Cualquiera pensaría que la O solo se dobla en cruz como un óvalo."
+   ],
+   [
+    "B",
+    "¡Keloke dices! Si dibujas la O como una circunferencia geométrica pura, cambia todo."
+   ],
+   [
+    "A",
+    "Dímelo suave: cualquier línea que cruce el centro exacto divide dos mitades idénticas."
+   ],
+   [
+    "B",
+    "¡Tremendo detalle! Puedes trazar incontables rectas diametrales y cada una es simétrica."
+   ],
+   [
+    "A",
+    "¿O sea que una figura circular no tiene dos ejes, sino infinitos ejes?"
+   ],
+   [
+    "B",
+    "¡Exactamente, tiene simetría infinita y deja a la pobre H completamente aplastada, ¿oíste?!"
+   ],
+   [
+    "A",
+    "¡Diablo, el círculo se llevó la corona frente a mis propios ojos, brutal!"
+   ]
+  ],
+  "weights": [
+   8,
+   14,
+   13,
+   14,
+   12,
+   13,
+   13,
+   13,
+   12,
+   13,
+   13,
+   13
+  ],
+  "shape": "versus",
+  "format": "quiz",
+  "virality": {
+   "score": 91,
+   "raw": 76,
+   "parts": {
+    "hook": 20,
+    "tension": 12,
+    "payoff": 12,
+    "broad_appeal": 13,
+    "pacing": 6,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Trim redundant lines to keep the dialogue snappier and maintain momentum."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
