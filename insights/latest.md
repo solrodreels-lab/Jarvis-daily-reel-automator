@@ -19,4 +19,4 @@ Totals unchanged since 19:30 (YouTube data ends Dec 11). New: Spanish García-Pe
 | TikTok @solrodreels (EN) | 297 | n/a | 1 | Thorp (79 in 80 min); Frost flowers (117, older) | Cheetah (50); Monte Carlo (0) | built-in browser |
 | TikTok @solrod.en.60 (ES) | 455 | n/a | 0 | Planeta de lado (103); Marte (82) | García-Pelayo (0, new); Jaguar vs puma (59) | Chrome |
 ## Score check
-Still mixed. Jaguar/puma (83) and Marte (91) do well in Spanish; Monte Carlo (100) and Geminids (86) flopped, Cheetah (96) is average, while "28 días" (48) did fine. Thorp (89) is off to a strong TikTok start; García-Pelayo (92) has 0 so far. The score doesn't separate winners from losers yet.
+Still mixed. Jaguar/puma (83) and Marte (91) do well in Spanish; Monte Carlo (100) and Geminids (86) flopped, Cheetah (96) is average, while "28 días" (48) did fine. Thorp (89) is off to a strong TikTok start; García-Pelayo (92) has 0 so far. Score doesn't predict results yet.
