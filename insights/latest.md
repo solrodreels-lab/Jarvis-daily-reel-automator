@@ -9,7 +9,7 @@
 - "What if" space works in Spanish: Marte holds 33% viewed on YouTube (19 views) and leads Spanish TikTok's recent posts (82 views).
 - Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?"; (2) "Why catch Starship with a tower, not legs?"; (3) "Why do lava lamp blobs rise?".
 ## Numbers
-Totals unchanged since 19:30 (YouTube data ends Dec 11). New: Spanish García-Pelayo roulette story posted 19:01, 0 TikTok views so far. EN Instagram not read again: only @solroden60 is in the switcher. ES YouTube not re-read (no new data).
+Totals unchanged since 19:30 (YouTube data ends Dec 11). New: Spanish García-Pelayo roulette story posted 19:01, 0 TikTok views so far. EN Instagram not read again: only @solroden60 is in the switcher. ES YouTube not re-read.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 130 | 188 | 2 | Homographs (53, 27%); Cheetah (14, 34%) | Geminids (1); Monte Carlo (7, 12%) | built-in browser |
