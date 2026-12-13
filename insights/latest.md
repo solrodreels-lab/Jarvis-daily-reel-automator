@@ -1,8 +1,8 @@
 # Channel insights - 2026-12-12 19:30 MST
 ## Lessons
-- Tiny numbers (under 150 views per Short except ES YouTube): hints only.
+- Tiny numbers (under 150 views per Short except ES YouTube): hints.
 - Two named animals with one measurable trait is the best format so far. Jaguar vs puma: 356 YouTube views at 54% viewed. Cheetah vs pronghorn: 34% on EN YouTube. More animal-body duels.
-- Drop abstract sky duels. Geminids vs Perseids has 1 YouTube view. Casino stories are split: Monte Carlo (score 100) got 7 YouTube views at 12% and 0 on TikTok, but Thorp (a named person with a clear method) reached 79 EN TikTok views in its first 80 min, the fastest EN start yet. For a story, name the person and the trick in the title.
+- Drop abstract sky duels. Geminids vs Perseids has 1 YouTube view. Casino stories are split: Monte Carlo (score 100) got 7 YouTube views at 12% and 0 on TikTok, but Thorp (a named person with a clear method) reached 79 EN TikTok views in its first 80 min, the fastest EN start. For a story, name the person and the trick in the title.
 - Named natural phenomena work on English TikTok (Frost flowers 117) and hold on YouTube (Frost flowers 47%, Black ice 40%). Put its plain name first in the title.
 - "Can you...? / ¿Puedes...?" puzzles get clicks but short watches (Homographs 27%, 28 días 19%). Pay off early.
 - Spanish viewers swipe fast on slow openings (Delfín rosado 4%, Patagonia 14%). A TikTok comment says "da dolor de cabeza" (gives a headache): ask the question as the first spoken line, then calmer, slower cuts.
