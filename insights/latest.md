@@ -1,20 +1,20 @@
-# Channel insights - 2026-12-13 07:35 MST
+# Channel insights - 2026-12-13 08:24 MST
 ## Lessons
 - Numbers are still tiny (under 150 views per Short except ES YouTube), so treat these as hints.
 - Two named animals with one measurable trait is still the best format. Jaguar vs puma: 357 YouTube views at 54% viewed (ES). Cheetah vs pronghorn: 29% on EN YouTube, 51 on TikTok. Make more animal-body duels.
 - Named person + clear method works in both languages: Thorp leads EN TikTok (85) and loops on YouTube (188% viewed); the García-Pelayo roulette story holds 42% viewed on ES YouTube. Keep "Beat the System" stories and open on the person and the trick.
-- The roulette video still has 0 TikTok views after about 13.5 h, while YouTube and Instagram picked it up. That points to TikTok delivery, not the story. Keep TikTok hashtags to plain topic words and skip long full-name tags like #GonzaloGarcía-Pelayo.
+- The roulette video still has 0 TikTok views after about 14.5 h, while YouTube and Instagram picked it up. That points to TikTok delivery, not the story. Keep TikTok hashtags to plain topic words and skip long full-name tags like #GonzaloGarcía-Pelayo.
 - Drop abstract sky duels. Geminids vs Perseids got 1 YouTube view, and Monte Carlo (score 100) got 7 views at 12%.
 - Named natural phenomena work in English (Frost flowers: 117 on TikTok, 47% on YouTube). Put the plain name first in the title.
 - "Can you...? / ¿Puedes...?" puzzles get clicks but short watches (Homographs 27%, 28 días 19%). Give the answer early.
 - Spanish viewers swipe fast on slow openings (Nazaré 21%, 28 días 19%; one comment said "da dolor de cabeza"). Ask the question first, then use calmer cuts.
 - Trending ideas that fit: (1) "Could pterosaurs ever have flown over Mexico?" (Ciudad Juárez clips trending); (2) "Why does Starship need about 28,000 km/h to stay in orbit?"; (3) "Can a lost cat really find its way home across a city?".
 ## Numbers
-Re-read at 07:35: YouTube EN and ES (switched channel and back; data still through Dec 12), both Instagram accounts (switched and back) and both TikTok Studios show the same figures as 06:25. TikTok Inspiration unchanged (dinosaurs in Mexico, Starship orbit).
+Re-read at 08:24: YouTube EN (data still through Dec 12; Cheetah 21 and Thorp 5 views in the last 48 h), both Instagram accounts and both TikTok Studios match 07:35. YouTube ES not re-read this run (same Dec 12 data cut-off); figures from 07:35. Inspiration unchanged.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 134 | 198 | 2 | Homographs (53, 27%); Cheetah (16, 29%) | Geminids (1); Black ice (3, 12%) | built-in browser |
-| YouTube ES SolRod en 60 | 666 | 1,649 | 4 | Jaguar vs puma (357, 54%); Ruleta (56, 42%) | Marte (22, 31%); 28 días (32, 19%) | switched channel |
+| YouTube ES SolRod en 60 | 666 | 1,649 | 4 | Jaguar vs puma (357, 54%); Ruleta (56, 42%) | Marte (22, 31%); 28 días (32, 19%) | switched channel (07:35) |
 | Instagram @solrodreels12 (EN) | 158 | 786 (30d) | 6 | Dec 8 reel (116) | Dec 10 reel (2) | switched account |
 | Instagram @solroden60 (ES) | 524 | 1,245 (30d) | 7 | Nazaré Dec 6 (147); Dec 8 (135); Dec 12 (106) | Dec 11 reel (87) | built-in browser |
 | TikTok @solrodreels (EN) | 297 | n/a | 1 | Thorp (85) | Cheetah (51) | built-in browser |
