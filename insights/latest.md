@@ -1,6 +1,6 @@
 # Channel insights - 2026-12-13 09:30 MST
 ## Lessons
-- Numbers are still tiny (under 150 views per Short except ES YouTube), so treat these as hints.
+- Numbers are tiny (under 150 views per Short except ES YouTube): treat as hints.
 - Two named animals with one measurable trait is still the best format. Jaguar vs puma: 357 YouTube views at 54% viewed (ES). Cheetah vs pronghorn: 29% on EN YouTube, 51 on TikTok. Make more animal-body duels.
 - Named person + clear method works in both languages: Thorp leads EN TikTok (87) and loops on YouTube (188% viewed); the García-Pelayo roulette story holds 42% viewed on ES YouTube. Keep "Beat the System" stories and open on the person and the trick.
 - The roulette video still has 0 TikTok views after about 15.5 h, while YouTube and Instagram picked it up. That points to TikTok delivery, not the story. Keep TikTok hashtags to plain topic words and skip long full-name tags like #GonzaloGarcía-Pelayo.
@@ -10,7 +10,7 @@
 - Spanish viewers swipe fast on slow openings (Nazaré 21%, 28 días 19%; one comment said "da dolor de cabeza"). Ask the question first, then use calmer cuts.
 - Trending ideas that fit: (1) "Could pterosaurs ever have flown over Mexico?" (Ciudad Juárez clips trending); (2) "Why does Starship need about 28,000 km/h to stay in orbit?"; (3) "Can a lost cat really find its way home across a city?".
 ## Numbers
-Re-read at 09:30: YouTube EN (data still through Dec 12; 28-day Shorts: 44.2% stayed to watch, 55.8% swiped away), both Instagram accounts and both TikTok Studios. Only change: Thorp 85 -> 87 on EN TikTok. YouTube ES not re-read (same Dec 12 cut-off); figures from 07:35. Inspiration had nothing that fits.
+Re-read at 09:30: YouTube EN (data still through Dec 12; 28-day Shorts: 44.2% stayed to watch, 55.8% swiped away), both Instagram accounts and both TikTok Studios. Only change: Thorp 85 -> 87 on EN TikTok. YouTube ES not re-read (same Dec 12 cut-off); figures from 07:35. No new trending fits.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 134 | 198 | 2 | Homographs (53, 27%); Cheetah (16, 29%) | Geminids (1); Black ice (3, 12%) | built-in browser |
