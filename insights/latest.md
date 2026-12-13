@@ -7,7 +7,7 @@
 - "Can you...? / ¿Puedes...?" puzzles get clicks but short watches (Homographs 27%, 28 días 19%). Pay off early.
 - Spanish viewers swipe fast on slow openings (Delfín rosado 4%, Patagonia 14%). A TikTok comment: "da dolor de cabeza" (gives a headache). Ask the question first, then calmer cuts.
 - "What if" space works in Spanish: Marte holds 33% viewed on YouTube (19 views) and leads Spanish TikTok's recent posts (82 views).
-- Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?"; (2) "Why does SpaceX catch Starship with a tower instead of landing it on legs?"; (3) "Why do lava lamp blobs rise and sink?".
+- Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?"; (2) "Why catch Starship with a tower, not legs?"; (3) "Why do lava lamp blobs rise?".
 ## Numbers
 Totals unchanged since 19:30 (YouTube data ends Dec 11). New: Spanish García-Pelayo roulette story posted 19:01, 0 TikTok views so far. EN Instagram not read again: only @solroden60 is in the switcher. ES YouTube not re-read (no new data).
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
