@@ -1,0 +1,305 @@
+{
+ "topic": "Keith Taft, the inventor who built hidden computers to count cards at blackjack",
+ "written": "20261213-162138",
+ "data": {
+  "title": "He hid a computer inside his shoe to beat blackjack dealers",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "He hid a computer inside his shoe to beat blackjack dealers",
+    "image": "the bearded host in detective suit pointing at a glowing shoe on a casino floor",
+    "motion": "the bearded host gestures toward the shoe while the camera slowly pushes in, focusing on the glowing outline",
+    "host": true,
+    "search": "shoe"
+   },
+   {
+    "speaker": "B",
+    "narration": "In the early 1970s, Keith Taft, a Nevada engineer, targeted casino blackjack",
+    "image": "the engineer, a lanky man with short brown hair in a gray shirt and black slacks, sitting at a blackjack table with chips",
+    "motion": "the camera pans across the bustling casino floor then tracks to the engineer as he places a bet, smooth side‑to‑side move",
+    "host": false,
+    "search": "casino"
+   },
+   {
+    "speaker": "B",
+    "narration": "Blackjack pays 3:2, but the dealer must hit on soft 17",
+    "image": "close‑up of a blackjack table, dealer dealing cards, a soft 17 hand displayed",
+    "motion": "top‑down view of the table as cards are dealt, gentle crane up to reveal the dealer’s hand",
+    "host": false,
+    "search": "cards"
+   },
+   {
+    "speaker": "B",
+    "narration": "The house edge sits at about half a percent if you play basic strategy",
+    "image": "dealer hitting a soft 17, chips stacked nearby, a small calculator on the side",
+    "motion": "dealer hits, chips wobble, camera dolly out to show the modest edge table",
+    "host": false,
+    "search": "chips"
+   },
+   {
+    "speaker": "B",
+    "narration": "Wait, you’re saying he counted cards with a hidden device, really?",
+    "image": "the co‑host in detective outfit leaning forward, eyebrows raised, hands open in disbelief",
+    "motion": "the co‑host leans forward, camera tracks slightly left‑right as she gestures, calm zoom on her face",
+    "host": true,
+    "search": "reaction"
+   },
+   {
+    "speaker": "A",
+    "narration": "He built a tiny microcomputer that instantly tallied high and low cards as they fell",
+    "image": "the engineer at a workbench, soldering a miniature circuit board that glows faintly",
+    "motion": "close‑up of his hands soldering, camera slowly rotates around the glowing board",
+    "host": false,
+    "search": "circuit"
+   },
+   {
+    "speaker": "B",
+    "narration": "How did he hide it without the casino spotting the wires?",
+    "image": "the co‑host pointing at a pair of shoes left on the floor, puzzled expression",
+    "motion": "the co‑host points, camera pans down to the shoes, then lifts back to her face",
+    "host": false,
+    "search": "shoes"
+   },
+   {
+    "speaker": "A",
+    "narration": "He tucked the circuit inside a shoe sole, wirelessly sending signals to a wristwatch display",
+    "image": "the engineer sliding a tiny chip into the sole of a shoe, a wristwatch lighting up nearby",
+    "motion": "close‑up of shoe sole as the chip slides in, wristwatch glows, gentle push‑in toward the watch",
+    "host": false,
+    "search": "watch"
+   },
+   {
+    "speaker": "B",
+    "narration": "So the dealer never knew the odds were shifting under his nose",
+    "image": "dealer dealing cards, the engineer smiling subtly, cards sliding across the felt",
+    "motion": "dealer deals, camera tracks the moving cards, then pans to the engineer’s amused grin",
+    "host": false,
+    "search": "dealer"
+   },
+   {
+    "speaker": "A",
+    "narration": "Taft and his partner won over $200,000 in months before casino security finally flagged the watch",
+    "image": "the engineer and a wiry partner high‑fiving beside a towering stack of chips",
+    "motion": "chips stack rises, camera dolly up to the towering pile as they clap, smooth upward motion",
+    "host": false,
+    "search": "chips"
+   },
+   {
+    "speaker": "B",
+    "narration": "Did they get caught and thrown out?",
+    "image": "a security guard staring at the glowing wristwatch, alarm lights flashing in the background",
+    "motion": "guard approaches, alarm pulses, camera crane down to the watch’s glow, then pulls back",
+    "host": false,
+    "search": "alarm"
+   },
+   {
+    "speaker": "A",
+    "narration": "The case forced casinos to ban any electronic devices, reshaping modern surveillance and player monitoring",
+    "image": "the bearded host and the co‑host standing before a blurred casino sign, both nodding confidently",
+    "motion": "both hosts nod, camera pulls back slowly to reveal the casino backdrop, calm fade out",
+    "host": true,
+    "search": "sign"
+   }
+  ],
+  "outfit": "detective",
+  "music": "sneaky heist‑style electronic jazz, low tempo, featuring synth bass, muted trumpet, and brushed drums",
+  "description": "A Nevada engineer hides a computer in his shoe to count cards at blackjack. How did the trick work and what did the casinos do when they finally caught him?\n\nTwo Caribbean scientists, one curious question. Can you answer before they do? Follow for a new one every day.\n#shorts",
+  "tags": [
+   "Keith Taft",
+   "blackjack card counting",
+   "hidden computer",
+   "casino surveillance"
+  ],
+  "sources": [
+   "Keith Taft",
+   "Card counting"
+  ],
+  "bonus": null,
+  "narration": "He hid a computer inside his shoe to beat blackjack dealers In the early 1970s, Keith Taft, a Nevada engineer, targeted casino blackjack Blackjack pays 3:2, but the dealer must hit on soft 17 The house edge sits at about half a percent if you play basic strategy Wait, you’re saying he counted cards with a hidden device, really? He built a tiny microcomputer that instantly tallied high and low cards as they fell How did he hide it without the casino spotting the wires? He tucked the circuit inside a shoe sole, wirelessly sending signals to a wristwatch display So the dealer never knew the odds were shifting under his nose Taft and his partner won over $200,000 in months before casino security finally flagged the watch Did they get caught and thrown out? The case forced casinos to ban any electronic devices, reshaping modern surveillance and player monitoring",
+  "scenes": [
+   {
+    "prompt": "the bearded host in detective suit pointing at a glowing shoe on a casino floor",
+    "search": "shoe",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. the bearded host gestures toward the shoe while the camera slowly pushes in, focusing on the glowing outline",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the engineer, a lanky man with short brown hair in a gray shirt and black slacks, sitting at a blackjack table with chips",
+    "search": "casino",
+    "motion": "the camera pans across the bustling casino floor then tracks to the engineer as he places a bet, smooth side‑to‑side move",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "close‑up of a blackjack table, dealer dealing cards, a soft 17 hand displayed",
+    "search": "cards",
+    "motion": "top‑down view of the table as cards are dealt, gentle crane up to reveal the dealer’s hand",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "dealer hitting a soft 17, chips stacked nearby, a small calculator on the side",
+    "search": "chips",
+    "motion": "dealer hits, chips wobble, camera dolly out to show the modest edge table",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the co‑host in detective outfit leaning forward, eyebrows raised, hands open in disbelief",
+    "search": "reaction",
+    "motion": "the co‑host leans forward, camera tracks slightly left‑right as she gestures, calm zoom on her face",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the engineer at a workbench, soldering a miniature circuit board that glows faintly",
+    "search": "circuit",
+    "motion": "close‑up of his hands soldering, camera slowly rotates around the glowing board",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the co‑host pointing at a pair of shoes left on the floor, puzzled expression",
+    "search": "shoes",
+    "motion": "the co‑host points, camera pans down to the shoes, then lifts back to her face",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the engineer sliding a tiny chip into the sole of a shoe, a wristwatch lighting up nearby",
+    "search": "watch",
+    "motion": "close‑up of shoe sole as the chip slides in, wristwatch glows, gentle push‑in toward the watch",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "dealer dealing cards, the engineer smiling subtly, cards sliding across the felt",
+    "search": "dealer",
+    "motion": "dealer deals, camera tracks the moving cards, then pans to the engineer’s amused grin",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the engineer and a wiry partner high‑fiving beside a towering stack of chips",
+    "search": "chips",
+    "motion": "chips stack rises, camera dolly up to the towering pile as they clap, smooth upward motion",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "a security guard staring at the glowing wristwatch, alarm lights flashing in the background",
+    "search": "alarm",
+    "motion": "guard approaches, alarm pulses, camera crane down to the watch’s glow, then pulls back",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host and the co‑host standing before a blurred casino sign, both nodding confidently",
+    "search": "sign",
+    "motion": "both hosts nod, camera pulls back slowly to reveal the casino backdrop, calm fade out",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "He hid a computer inside his shoe to beat blackjack dealers"
+   ],
+   [
+    "B",
+    "In the early 1970s, Keith Taft, a Nevada engineer, targeted casino blackjack"
+   ],
+   [
+    "B",
+    "Blackjack pays 3:2, but the dealer must hit on soft 17"
+   ],
+   [
+    "B",
+    "The house edge sits at about half a percent if you play basic strategy"
+   ],
+   [
+    "B",
+    "Wait, you’re saying he counted cards with a hidden device, really?"
+   ],
+   [
+    "A",
+    "He built a tiny microcomputer that instantly tallied high and low cards as they fell"
+   ],
+   [
+    "B",
+    "How did he hide it without the casino spotting the wires?"
+   ],
+   [
+    "A",
+    "He tucked the circuit inside a shoe sole, wirelessly sending signals to a wristwatch display"
+   ],
+   [
+    "B",
+    "So the dealer never knew the odds were shifting under his nose"
+   ],
+   [
+    "A",
+    "Taft and his partner won over $200,000 in months before casino security finally flagged the watch"
+   ],
+   [
+    "B",
+    "Did they get caught and thrown out?"
+   ],
+   [
+    "A",
+    "The case forced casinos to ban any electronic devices, reshaping modern surveillance and player monitoring"
+   ]
+  ],
+  "weights": [
+   11,
+   12,
+   11,
+   14,
+   11,
+   15,
+   11,
+   15,
+   12,
+   16,
+   7,
+   15
+  ],
+  "shape": "story",
+  "format": "story",
+  "series": "system",
+  "virality": {
+   "score": 100,
+   "raw": 86,
+   "parts": {
+    "hook": 22,
+    "tension": 17,
+    "payoff": 13,
+    "broad_appeal": 12,
+    "pacing": 9,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Trim the technical house‑edge detail; keep every line driving the story forward."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
