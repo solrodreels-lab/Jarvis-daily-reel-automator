@@ -1,0 +1,4 @@
+# Platforms Jarvis will NOT post to, one "<language> <platform>" per line (language: en, es or all; platform: instagram, tiktok, youtube).
+# To turn a platform back on, delete its line or put # in front of it. Everything else keeps posting.
+# 2026-12-13: English Instagram (SolRodReels) deactivated, appeal submitted. Remove this line when the appeal clears.
+en instagram

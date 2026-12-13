@@ -179,6 +179,29 @@ def _long_enough(path):
         return True
 
 
+# Pause one platform for one language without touching Buffer (e.g. while an account is under appeal).
+# paused_platforms.txt in the repo root: one "<lang> <platform>" per line ("en instagram"); # starts a comment.
+# The PAUSED_PLATFORMS env var ("en:instagram,es:tiktok") replaces the file when set; "none" clears it.
+PAUSE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paused_platforms.txt")
+
+
+def paused_platforms(lang=None):
+    """Platforms paused for this language (default: LANGUAGE env)."""
+    lang = (lang or os.getenv("LANGUAGE", "en")).strip().lower() or "en"
+    env = os.environ.get("PAUSED_PLATFORMS")
+    pairs = []
+    if env is not None and env.strip():
+        if env.strip().lower() != "none":
+            pairs = [p.replace(":", " ").split() for p in env.split(",")]
+    else:
+        try:
+            with open(PAUSE_FILE, encoding="utf-8") as f:
+                pairs = [ln.split("#", 1)[0].split() for ln in f]
+        except OSError:
+            pairs = []
+    return {p[1].lower() for p in pairs if len(p) >= 2 and p[0].lower() in (lang, "all")}
+
+
 def crosspost(video_path, title, description="", hashtags=None, ai_generated=True, short_path=None):
     """Post one video to Instagram + TikTok (+ YouTube when BUFFER_YOUTUBE_ID is set). Returns {platform: 'submitted' | 'failed: ...'}. Never raises."""
     results = {}
@@ -187,6 +210,15 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
         ig = os.environ.get("BUFFER_INSTAGRAM_ID", "").strip()
         tt = os.environ.get("BUFFER_TIKTOK_ID", "").strip()
         yt = os.environ.get("BUFFER_YOUTUBE_ID", "").strip()
+        paused = paused_platforms()
+        for name in sorted(paused & {"instagram", "tiktok", "youtube"}):
+            _log(f"{name} is paused for this language (paused_platforms.txt) - not posting there")
+        if "instagram" in paused:
+            ig = ""
+        if "tiktok" in paused:
+            tt = ""
+        if "youtube" in paused:
+            yt = ""
         if missing or not (ig or tt or yt):
             _log(f"not set up yet (missing: {', '.join(missing) or 'channel ids'}) - skipping Instagram/TikTok")
             return results
