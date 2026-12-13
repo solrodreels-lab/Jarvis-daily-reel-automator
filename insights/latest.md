@@ -10,7 +10,7 @@
 - Spanish viewers swipe fast on slow openings (Nazaré 21%, 28 días 19%; one comment said "da dolor de cabeza"). Ask the question first, then use calmer cuts.
 - Trending ideas that fit: (1) "Could pterosaurs ever have flown over Mexico?"; (2) "Why does Starship need about 28,000 km/h to stay in orbit?"; (3) "Why can a chess pawn jump two squares on its first move?" (pawn-rule clips trending).
 ## Numbers
-Re-read at 11:22: YouTube EN (data still through Dec 12; 28-day Shorts: 44.2% stayed to watch, 55.8% swiped away), both Instagram accounts and both TikTok Studios. Only TikTok moved: EN 297 to 340, ES 455 to 485 (7d). YouTube ES not re-read (same Dec 12 cut-off); figures from 07:35. Trending ideas carried over from 10:30.
+Re-read at 11:22: YouTube EN (data still through Dec 12; 28-day Shorts: 44.2% stayed to watch, 55.8% swiped away), both Instagram accounts and both TikTok Studios. Only TikTok moved: EN 297 to 340, ES 455 to 485 (7d). YouTube ES not re-read (same Dec 12 cut-off); figures from 07:35.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 134 | 198 | 2 | Homographs (53, 27%); Cheetah (16, 29%) | Geminids (1); Black ice (3, 12%) | built-in browser |
