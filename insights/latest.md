@@ -1,22 +1,22 @@
-# Channel insights - 2026-12-12 20:30 MST
+# Channel insights - 2026-12-12 21:35 MST
 ## Lessons
 - Tiny numbers (<150 views/Short except ES YouTube): hints only.
 - Two named animals with one measurable trait is the best format so far. Jaguar vs puma: 356 YouTube views at 54% viewed. Cheetah vs pronghorn: 34% on EN YouTube. More animal-body duels.
-- Drop abstract sky duels. Geminids vs Perseids has 1 YouTube view. Casino stories split: Monte Carlo (100) got 7 YouTube views at 12%, Spanish García-Pelayo roulette story (score 92) has 0 TikTok views 80 min in, but Thorp (named person, clear method) hit 79 EN TikTok views in 80 min. Spanish: prefer animal/space duels over casino stories (early hint).
-- Named natural phenomena work on English TikTok (Frost flowers 117) and hold on YouTube (Frost flowers 47%, Black ice 40%). Plain name first in the title.
+- Named person + clear method works in English: Thorp casino math is EN TikTok's best recent post (81 views in 3.5 h). The Spanish García-Pelayo roulette story is still at 0 TikTok views after 2.5 h. Spanish: prefer animal/space duels over casino stories.
+- Drop abstract sky duels. Geminids vs Perseids has 1 YouTube view; Monte Carlo (score 100) has 7 at 12%.
+- Named natural phenomena work in English (Frost flowers 117 TikTok, 47% on YouTube). Plain name first in the title.
 - "Can you...? / ¿Puedes...?" puzzles get clicks but short watches (Homographs 27%, 28 días 19%). Pay off early.
-- Spanish viewers swipe fast on slow openings (Delfín rosado 4%, Patagonia 14%). A TikTok comment: "da dolor de cabeza" (gives a headache). Ask the question first, then calmer cuts.
-- "What if" space works in Spanish: Marte holds 33% viewed on YouTube (19 views) and leads Spanish TikTok's recent posts (82 views).
-- Trending ideas that fit: (1) "Could a pterosaur really be flying over Mexico today?"; (2) "Why catch Starship with a tower, not legs?"; (3) "Why do lava lamp blobs rise?".
+- Spanish viewers swipe fast on slow openings (Delfín rosado 4%, Patagonia 14%; comment: "da dolor de cabeza"). Ask the question first, then calmer cuts.
+- Trending ideas that fit: (1) "Could dinosaurs have lived where Mexico City is today?"; (2) "Why does Starship need 28,000 km/h to stay in orbit?"; (3) "Can a lost cat really find its way home across a city?".
 ## Numbers
-Totals unchanged since 19:30 (YouTube data ends Dec 11). New: Spanish García-Pelayo roulette story posted 19:01, 0 TikTok views so far. EN Instagram not read again: only @solroden60 is in the switcher. ES YouTube not re-read.
+English Instagram read again this run (switched account, then back to @solroden60): 7-day views fell 549 -> 226 as the Dec 3-8 reels age out. ES TikTok gained its first follower. YouTube data still ends Dec 11; ES YouTube not re-read.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 130 | 188 | 2 | Homographs (53, 27%); Cheetah (14, 34%) | Geminids (1); Monte Carlo (7, 12%) | built-in browser |
-| YouTube ES SolRod en 60 | 614 | 1,583 | 4 | Jaguar vs puma (356, 54%); Marte (19, 33%) | Delfín rosado (6, 4%); Patagonia hands (3, 14%) | switched channel (earlier run) |
-| Instagram @solrodreels12 (EN) | 549 (Dec 11) | 784 (30d, Dec 11) | 6 | Hidden Ocean (124) | Dec 10 reel (2) | not read this run |
-| Instagram @solroden60 (ES) | 549 | 1,178 (30d) | 6 | Música feliz (162, 30d); Nazaré (147, top 7d) | Dec 10 reel (24) | built-in browser (active account) |
-| TikTok @solrodreels (EN) | 297 | n/a | 1 | Thorp (79 in 80 min); Frost flowers (117, older) | Cheetah (50); Monte Carlo (0) | built-in browser |
-| TikTok @solrod.en.60 (ES) | 455 | n/a | 0 | Planeta de lado (103); Marte (82) | García-Pelayo (0, new); Jaguar vs puma (59) | Chrome |
+| YouTube ES SolRod en 60 | 614 | 1,583 | 4 | Jaguar vs puma (356, 54%); Marte (19, 33%) | Delfín rosado (6, 4%) | switched channel (earlier run) |
+| Instagram @solrodreels12 (EN) | 226 | 785 (30d) | 6 | Dec 8 reel (116) | Dec 10 reel (2) | switched account |
+| Instagram @solroden60 (ES) | 549 | 1,178 (30d) | 7 | Música feliz (162, 30d); Nazaré (147) | Dec 12 reel (55, new) | built-in browser |
+| TikTok @solrodreels (EN) | 297 | n/a | 1 | Thorp (81); Frost flowers (117, older) | Cheetah (51) | built-in browser |
+| TikTok @solrod.en.60 (ES) | 455 | n/a | 1 | Planeta de lado (103); Marte (82) | García-Pelayo (0) | Chrome |
 ## Score check
-Still mixed. Jaguar/puma (83) and Marte (91) do well in Spanish; Monte Carlo (100) and Geminids (86) flopped, Cheetah (96) is average, while "28 días" (48) did fine. Thorp (89) is off to a strong TikTok start; García-Pelayo (92) has 0 so far. Score doesn't predict results yet.
+Still mixed. Jaguar/puma (83) and Marte (91) do well in Spanish and Thorp (89) leads EN TikTok, but Monte Carlo (100), García-Pelayo (92) and Geminids (86) flopped while "28 días" (48) did fine. Scores don't predict results yet.
