@@ -997,7 +997,7 @@ def _words(text):
     return re.findall(r"[^\W_]+(?:['’][^\W_]+)?", text)
 
 
-def _short_opener(seg):
+def _short_opener(seg, title=""):
     """Spanish quizzes open on the question alone. A short question followed by a little extra
     ("¿X? ¡A ver!") keeps just the question; a long or missing question is rejected."""
     narr = seg["narration"]
@@ -1009,6 +1009,13 @@ def _short_opener(seg):
         m = next((q for q in re.finditer(r"(?:¿[^¿?]*|(?<=[.!¡:…]\s)[^.!?¡¿:…]*|(?<=[.!:…])[^.!?¡¿:…\s][^.!?¡¿:…]*)\?", narr)
                   if 2 <= len(_words(q.group(0))) <= OPENER_MAX_WORDS), None)
         if not m:
+            # 2026-12-12: the local Spanish writers kept opening with a greeting or a statement and every spare
+            # video was rejected all night. When the title is itself a short question, that question opens the video.
+            t = re.sub(r"\s*[|(\[].*$", "", str(title or "")).strip()
+            if t.endswith("?") and 2 <= len(_words(t)) <= OPENER_MAX_WORDS and t.count("?") == 1:
+                seg["narration"] = ("¿" + t.lstrip("¿¡") if LANG == "es" else t)
+                print("  opening line replaced by the title's question")
+                return True
             return False
     q = m.group(0).strip()
     if q.count("¿") > q.count("?"):
@@ -1052,7 +1059,7 @@ def valid_single(d):
                       "motion": str(s.get("motion", "")).strip(), "host": bool(s.get("host", False)),
                       "speaker": "B" if str(s.get("speaker", "")).strip().upper() == "B" else "A",
                       "card": _clean_card(s.get("card", ""))})
-    if OPENER_ON and not _short_opener(clean[0]):
+    if OPENER_ON and not _short_opener(clean[0], d.get("title", "")):
         print(f"  first line isn't a question of {OPENER_MAX_WORDS} words or fewer - rejected")
         return False
     # TikTok (Dec 2026): most viewers leave at 0:01. The first shot opens on a host already mid-reaction,
@@ -1156,7 +1163,7 @@ def gemini_models():
     return DEFAULT_GEMINI_MODELS
 
 
-def llm_candidates(system_prompt: str, user_prompt: str):
+def llm_candidates(system_prompt: str, user_prompt: str, judge=False):
     """Yield parsed JSON from each provider in order. English: the PC's local AI first, the online services as
     backups. Spanish: the online services first while their free limits allow (better Spanish), the PC's AI
     (Gemma) as backup (owner's choice, 2026-12-06)."""
@@ -1164,7 +1171,13 @@ def llm_candidates(system_prompt: str, user_prompt: str):
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_prompt},
     ]
-    if LANG == "es" and os.getenv("ES_ONLINE_FIRST", "1") == "1":
+    # Grading (2026-12-12): one judge for both languages - the PC's gpt-oss when it runs, then the online services,
+    # never Pollinations (2026-12-12 night: with every free quota gone it was the only Spanish judge left and graded
+    # every Spanish draft 6-40, so no Spanish spare video was made, while English drafts graded by gpt-oss scored 92-100).
+    if judge:
+        yield from _local_candidates(messages)
+        yield from _online_candidates(messages, pollinations=False)
+    elif LANG == "es" and os.getenv("ES_ONLINE_FIRST", "1") == "1":
         yield from _online_candidates(messages)
         yield from _local_candidates(messages)
     else:
@@ -1205,7 +1218,7 @@ def _local_candidates(messages):
 
 
 
-def _online_candidates(messages):
+def _online_candidates(messages, pollinations=True):
     system_prompt, user_prompt = messages[0]["content"], messages[1]["content"]
     gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gem_key and not limits.out("gemini"):
@@ -1277,6 +1290,8 @@ def _online_candidates(messages):
         except Exception as e:  # noqa: BLE001
             print(f"  OpenAI reply not usable: {e}")
 
+    if not pollinations:
+        return
     try:
         pol_key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
         headers = {"Content-Type": "application/json"}
@@ -1295,11 +1310,11 @@ def _online_candidates(messages):
         print(f"  Pollinations Text error: {e}")
 
 
-def call_llm(system_prompt: str, user_prompt: str, validate, attempts=2):
+def call_llm(system_prompt: str, user_prompt: str, validate, attempts=2, judge=False):
     for attempt in range(1, attempts + 1):
         if not local.available():
             limits.wait_for_any(["gemini", "groq", "openrouter", "openai"])
-        for res in llm_candidates(system_prompt, user_prompt):
+        for res in llm_candidates(system_prompt, user_prompt, judge=judge):
             if validate(res):
                 return res
             print("  LLM output failed validation, trying next provider")
@@ -1439,8 +1454,8 @@ SCORE_EASE = float(os.getenv("SCORE_EASE", "1.2"))
 
 
 def _valid_score(d):
-    if not isinstance(d, dict):
-        return False
+    if not isinstance(d, dict) or any(k not in d for k in SCORE_PARTS):
+        return False   # a reply missing grades is not a grade of 0
     try:
         parts = {k: max(0, min(int(round(float(d.get(k, 0)))), mx)) for k, mx in SCORE_PARTS.items()}
     except (TypeError, ValueError):
@@ -1453,15 +1468,19 @@ def _valid_score(d):
     return True
 
 
+LOCAL_JUDGE = os.getenv("LOCAL_JUDGE", "gpt-oss:20b")
+
+
 def score_script(data):
     """{"score": 0-100, "parts": {...}, "flags": [...], "tip": "..."} or None if no AI answered."""
     script = "\n".join(f"{who}: {line}" for who, line in data.get("lines", []))
     user = f"TITLE: {data.get('title', '')}\nSCRIPT:\n{script}"
     story_judge = HISTORY_JUDGE_PROMPT if CURRENT["series"] == "history" else STORY_JUDGE_PROMPT
     prompt = (story_judge if FORMAT == "story" else JUDGE_PROMPT).format(recent="; ".join(recent_titles()) or "none yet")
-    active, local.ACTIVE["writer"] = local.ACTIVE["writer"], None   # one fixed judge, so the A/B is fair
+    # one fixed judge, so the A/B is fair and both languages are graded alike
+    active, local.ACTIVE["writer"] = local.ACTIVE["writer"], (LOCAL_JUDGE if local.has(LOCAL_JUDGE) else None)
     try:
-        res = call_llm(prompt, user, _valid_score, attempts=1)
+        res = call_llm(prompt, user, _valid_score, attempts=1, judge=True)
     finally:
         local.ACTIVE["writer"] = active
     if res:
@@ -1472,6 +1491,10 @@ def score_script(data):
 # Owner's call 2026-12-06: no fact-checking (it was rejecting most scripts). Extended 2026-12-07: off for the
 # rest of December to see how the videos do for a whole month; it switches itself back on after FACTCHECK_OFF_UNTIL.
 FACTCHECK_OFF_UNTIL = os.getenv("FACTCHECK_OFF_UNTIL", "2026-12-31")
+
+
+def FACTCHECK_SKIPPED():
+    return bool(FACTCHECK_OFF_UNTIL) and time.strftime("%Y-%m-%d") <= FACTCHECK_OFF_UNTIL
 
 
 def fact_check(data, topic):
@@ -1594,6 +1617,7 @@ def write_and_score(topic):
         res["virality"] = score_script(res) or {"score": None, "parts": {}, "flags": [], "tip": ""}
         early = res["virality"]["score"]
         if early is not None and early < DISCARD_BELOW:
+            CURRENT["best_seen"] = max(CURRENT.get("best_seen") or 0, early)
             print(f"  script {attempt}: virality {early}/100 - under {DISCARD_BELOW}, thrown away  {res['title']}")
             if res["virality"].get("tip"):
                 notes = f"\nAn editor said the last draft's weakest spot was: {res['virality']['tip']} Fix that."
@@ -1720,8 +1744,9 @@ def _generate_daily_scripts():
     for t in topics:
         res, tried = None, [t]
         for n in range(TOPIC_TRIES):
+            CURRENT["best_seen"] = 0   # best grade of a draft that was thrown away (else "best 0" hid the real grade)
             cand = write_and_score(tried[-1])
-            sc = ((cand or {}).get("virality") or {}).get("score") or 0
+            sc = ((cand or {}).get("virality") or {}).get("score") or CURRENT["best_seen"]
             ok = bool(cand and cand.get("verified")) and sc >= MIN_SCORE   # 70+ to post, 65+ for a reserve
             if ok and (res is None or sc > ((res.get("virality") or {}).get("score") or 0)):
                 res, t = cand, tried[-1]
@@ -1742,12 +1767,15 @@ def _generate_daily_scripts():
                 alt = []
             if not alt:
                 break
-            print(f"  no verified script at {MIN_SCORE}+ for '{tried[-1]}' (best {sc}/100) - trying: {alt[0]}")
+            why = f"best {sc}/100" if sc else "no draft passed the script rules"
+            print(f"  no script at {MIN_SCORE}+ for '{tried[-1]}' ({why}) - trying: {alt[0]}")
             tried.append(alt[0])
         if res is None:
             print("  NO VERIFIED SCRIPT - nothing will be rendered for this slot (the reserve covers it)")
-            notify.send(f"{LANG.upper()} {STYLE}: no verified script",
-                        f"Tried {len(tried)} topics; none passed the fact-check. The slot will use a reserve video.",
+            bar = "the fact-check and " if not FACTCHECK_SKIPPED() else ""
+            notify.send(f"{LANG.upper()} {STYLE}: no script good enough",
+                        f"Tried {len(tried)} topics; no script passed {bar}the {MIN_SCORE}+ score. "
+                        + ("No spare video was made this time." if RESERVE else "The slot will use a reserve video."),
                         tags="warning")
             continue
         results.append((t, res))
