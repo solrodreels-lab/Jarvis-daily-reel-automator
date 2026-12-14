@@ -1,0 +1,317 @@
+{
+ "topic": "Los animales más altos, más rápidos y más grandes [2.º grado, ciencias]",
+ "written": "20261214-020141",
+ "data": {
+  "title": "¿Jirafa, pez vela o ballena? El duelo de los animales",
+  "segments": [
+   {
+    "narration": "¿Quién es más alto, jirafa o avestruz?",
+    "image": "the bearded host standing on a quiz set, pointing at towering silhouettes of a giraffe and an ostrich behind him",
+    "motion": "the bearded host gestures upward with his hand, a slow push‑in camera zooms toward the silhouettes as they shimmer slightly",
+    "host": true,
+    "search": "giraffe, ostrich",
+    "card": "Q: ¿Más alto?",
+    "speaker": "A"
+   },
+   {
+    "narration": "Mmm, déjame pensar un segundo, cuenta 3, 2, 1, ¡listo y ya, vamos por favor!",
+    "image": "the co-host sitting at a desk, a floating holographic countdown timer appears beside her",
+    "motion": "the co-host taps the timer, it ticks down, gentle pan right reveals the numbers fading",
+    "host": true,
+    "search": "timer",
+    "card": "",
+    "speaker": "B"
+   },
+   {
+    "narration": "La jirafa alcanza cinco metros de altura, el avestruz solo dos, así que la jirafa gana.",
+    "image": "the bearded host holding a glowing ruler comparing a tall giraffe model to a short ostrich model",
+    "motion": "the ruler slides from left to right, highlighting the giraffe's height, camera dolly out slowly to show both models",
+    "host": true,
+    "search": "ruler, model",
+    "card": "A: jirafa",
+    "speaker": "A"
+   },
+   {
+    "narration": "¡Brutal, esa altura sí que impresiona, nadie se lo esperaba, qué vista tan alta!",
+    "image": "the bearded host with a shocked expression, a giant giraffe hologram towers behind him",
+    "motion": "the hologram glows brighter, the camera crane lifts up slightly to emphasize its height",
+    "host": true,
+    "search": "hologram",
+    "card": "S: 1-0",
+    "speaker": "A"
+   },
+   {
+    "narration": "¿Quién es más rápido, guepardo o pez vela?",
+    "image": "the co-host standing between a sleek cheetah model on the left and a sleek sailfish model on the right",
+    "motion": "the co-host points to each model alternately, a gentle tracking shot follows her hand movement",
+    "host": true,
+    "search": "cheetah, sailfish",
+    "card": "Q: ¿Más rápido?",
+    "speaker": "B"
+   },
+   {
+    "narration": "Keloke, eso es difícil, cuenta 3, 2, 1, ¡ya y vamos, no te rindas!",
+    "image": "the bearded host with thought bubbles showing a cheetah sprinting and a sailfish cutting through water",
+    "motion": "thought bubbles float upward, camera slowly pushes in on the sailfish bubble as it glows",
+    "host": true,
+    "search": "thought bubble",
+    "card": "",
+    "speaker": "A"
+   },
+   {
+    "narration": "El pez vela alcanza más de ciento diez kilómetros por hora en picada, claramente gana.",
+    "image": "the co-host holding a glowing speedometer, a fast‑moving sailfish animation darts across the screen",
+    "motion": "the speedometer needle spins, the sailfish streaks across, gentle pan left follows its trail",
+    "host": true,
+    "search": "speedometer, sailfish",
+    "card": "A: pez vela",
+    "speaker": "B"
+   },
+   {
+    "narration": "¡Tremendo, el mar también es una pista de velocidad increíble, casi como una autopista!",
+    "image": "the co-host laughing, waves with speed lines ripple behind her, a faint cheetah silhouette fades away",
+    "motion": "waves ripple outward, camera crane lifts slightly, speed lines animate forward",
+    "host": true,
+    "search": "waves",
+    "card": "S: 1-1",
+    "speaker": "B"
+   },
+   {
+    "narration": "¿Quién es más grande, elefante africano o ballena azul?",
+    "image": "the bearded host between a massive elephant statue on the left and a huge blue whale projection on the right",
+    "motion": "the whale projection expands, camera tracks from elephant to whale in a smooth dolly move",
+    "host": true,
+    "search": "elephant, blue whale",
+    "card": "Q: ¿Más grande?",
+    "speaker": "A"
+   },
+   {
+    "narration": "Déjame decirte, esto es enorme, 3, 2, 1, ¡listo y ya, vamos allá!",
+    "image": "the co-host with a giant digital clock overlay, ocean waves crashing behind her",
+    "motion": "the clock counts down, waves swell, camera gently pans right as the numbers fade",
+    "host": true,
+    "search": "clock, ocean",
+    "card": "",
+    "speaker": "B"
+   },
+   {
+    "narration": "La ballena mide más de treinta metros, mucho más que el elefante, es gigante.",
+    "image": "the bearded host presenting a towering blue whale model next to a smaller elephant model on a pedestal",
+    "motion": "the whale model rises on a lift, camera pushes in to emphasize its size compared to the elephant",
+    "host": true,
+    "search": "model",
+    "card": "A: ballena",
+    "speaker": "A"
+   },
+   {
+    "narration": "¡Paga la apuesta, mano, la ballena gana el duelo final, eso es todo!",
+    "image": "the bearded host holding a glowing trophy shaped like a whale, a betting slip flies away",
+    "motion": "the trophy shines, the camera slowly pulls back revealing the full set, ending with a soft fade",
+    "host": true,
+    "search": "trophy",
+    "card": "",
+    "speaker": "A"
+   }
+  ],
+  "outfit": "explorer",
+  "music": "electronic pop, upbeat, fast tempo, synth leads, drum groove, electric guitar, game‑show energy",
+  "description": "Compite conmigo en tres duelos de altura, velocidad y tamaño. Nivel secundaria.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "jirafa",
+   "pez vela",
+   "ballena azul",
+   "duelo animal"
+  ],
+  "sources": [
+   "Giraffe",
+   "Sailfish",
+   "Blue whale"
+  ],
+  "bonus": null,
+  "narration": "¿Quién es más alto, jirafa o avestruz? Mmm, déjame pensar un segundo, cuenta 3, 2, 1, ¡listo y ya, vamos por favor! La jirafa alcanza cinco metros de altura, el avestruz solo dos, así que la jirafa gana. ¡Brutal, esa altura sí que impresiona, nadie se lo esperaba, qué vista tan alta! ¿Quién es más rápido, guepardo o pez vela? Keloke, eso es difícil, cuenta 3, 2, 1, ¡ya y vamos, no te rindas! El pez vela alcanza más de ciento diez kilómetros por hora en picada, claramente gana. ¡Tremendo, el mar también es una pista de velocidad increíble, casi como una autopista! ¿Quién es más grande, elefante africano o ballena azul? Déjame decirte, esto es enorme, 3, 2, 1, ¡listo y ya, vamos allá! La ballena mide más de treinta metros, mucho más que el elefante, es gigante. ¡Paga la apuesta, mano, la ballena gana el duelo final, eso es todo!",
+  "scenes": [
+   {
+    "prompt": "the bearded host standing on a quiz set, pointing at towering silhouettes of a giraffe and an ostrich behind him",
+    "search": "giraffe, ostrich",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. the bearded host gestures upward with his hand, a slow push‑in camera zooms toward the silhouettes as they shimmer slightly",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Más alto?"
+   },
+   {
+    "prompt": "the co-host sitting at a desk, a floating holographic countdown timer appears beside her",
+    "search": "timer",
+    "motion": "the co-host taps the timer, it ticks down, gentle pan right reveals the numbers fading",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host holding a glowing ruler comparing a tall giraffe model to a short ostrich model",
+    "search": "ruler, model",
+    "motion": "the ruler slides from left to right, highlighting the giraffe's height, camera dolly out slowly to show both models",
+    "host": true,
+    "speaker": "A",
+    "card": "A: jirafa"
+   },
+   {
+    "prompt": "the bearded host with a shocked expression, a giant giraffe hologram towers behind him",
+    "search": "hologram",
+    "motion": "the hologram glows brighter, the camera crane lifts up slightly to emphasize its height",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "the co-host standing between a sleek cheetah model on the left and a sleek sailfish model on the right",
+    "search": "cheetah, sailfish",
+    "motion": "the co-host points to each model alternately, a gentle tracking shot follows her hand movement",
+    "host": true,
+    "speaker": "B",
+    "card": "Q: ¿Más rápido?"
+   },
+   {
+    "prompt": "the bearded host with thought bubbles showing a cheetah sprinting and a sailfish cutting through water",
+    "search": "thought bubble",
+    "motion": "thought bubbles float upward, camera slowly pushes in on the sailfish bubble as it glows",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the co-host holding a glowing speedometer, a fast‑moving sailfish animation darts across the screen",
+    "search": "speedometer, sailfish",
+    "motion": "the speedometer needle spins, the sailfish streaks across, gentle pan left follows its trail",
+    "host": true,
+    "speaker": "B",
+    "card": "A: pez vela"
+   },
+   {
+    "prompt": "the co-host laughing, waves with speed lines ripple behind her, a faint cheetah silhouette fades away",
+    "search": "waves",
+    "motion": "waves ripple outward, camera crane lifts slightly, speed lines animate forward",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 1-1"
+   },
+   {
+    "prompt": "the bearded host between a massive elephant statue on the left and a huge blue whale projection on the right",
+    "search": "elephant, blue whale",
+    "motion": "the whale projection expands, camera tracks from elephant to whale in a smooth dolly move",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Más grande?"
+   },
+   {
+    "prompt": "the co-host with a giant digital clock overlay, ocean waves crashing behind her",
+    "search": "clock, ocean",
+    "motion": "the clock counts down, waves swell, camera gently pans right as the numbers fade",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host presenting a towering blue whale model next to a smaller elephant model on a pedestal",
+    "search": "model",
+    "motion": "the whale model rises on a lift, camera pushes in to emphasize its size compared to the elephant",
+    "host": true,
+    "speaker": "A",
+    "card": "A: ballena"
+   },
+   {
+    "prompt": "the bearded host holding a glowing trophy shaped like a whale, a betting slip flies away",
+    "search": "trophy",
+    "motion": "the trophy shines, the camera slowly pulls back revealing the full set, ending with a soft fade",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Quién es más alto, jirafa o avestruz?"
+   ],
+   [
+    "B",
+    "Mmm, déjame pensar un segundo, cuenta 3, 2, 1, ¡listo y ya, vamos por favor!"
+   ],
+   [
+    "A",
+    "La jirafa alcanza cinco metros de altura, el avestruz solo dos, así que la jirafa gana."
+   ],
+   [
+    "A",
+    "¡Brutal, esa altura sí que impresiona, nadie se lo esperaba, qué vista tan alta!"
+   ],
+   [
+    "B",
+    "¿Quién es más rápido, guepardo o pez vela?"
+   ],
+   [
+    "A",
+    "Keloke, eso es difícil, cuenta 3, 2, 1, ¡ya y vamos, no te rindas!"
+   ],
+   [
+    "B",
+    "El pez vela alcanza más de ciento diez kilómetros por hora en picada, claramente gana."
+   ],
+   [
+    "B",
+    "¡Tremendo, el mar también es una pista de velocidad increíble, casi como una autopista!"
+   ],
+   [
+    "A",
+    "¿Quién es más grande, elefante africano o ballena azul?"
+   ],
+   [
+    "B",
+    "Déjame decirte, esto es enorme, 3, 2, 1, ¡listo y ya, vamos allá!"
+   ],
+   [
+    "A",
+    "La ballena mide más de treinta metros, mucho más que el elefante, es gigante."
+   ],
+   [
+    "A",
+    "¡Paga la apuesta, mano, la ballena gana el duelo final, eso es todo!"
+   ]
+  ],
+  "weights": [
+   7,
+   15,
+   16,
+   14,
+   8,
+   14,
+   15,
+   14,
+   9,
+   13,
+   14,
+   13
+  ],
+  "shape": "versus",
+  "format": "quiz",
+  "virality": {
+   "score": 88,
+   "raw": 73,
+   "parts": {
+    "hook": 15,
+    "tension": 14,
+    "payoff": 12,
+    "broad_appeal": 13,
+    "pacing": 8,
+    "title": 8,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "Start with a bold challenge or surprising fact to hook viewers instantly."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "topic": "La fricción y por qué las llantas tienen surcos [4.º grado, ciencias]",
+ "written": "20261214-020012",
+ "data": {
+  "title": "¿Quién tiene más fricción, surcos o lisa?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Quién tiene más fricción, surcos o lisa?",
+    "image": "the bearded host stands at a lab table holding a smooth tire in one hand and a treaded tire in the other, bright lights highlight the rubber",
+    "motion": "the bearded host slams his palm onto the table, the camera pushes in slowly to focus on the two tires as they glint under studio lights",
+    "host": true,
+    "search": "tire",
+    "card": "Q: ¿Quién tiene más fricción?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Yo apuesto por la llanta con surcos, porque el agua se escapa en la pista",
+    "image": "the co-host holds the treaded tire up, water droplets splash off its grooves, she points confidently at it",
+    "motion": "the co-host lifts the tire, water sprays outward, the camera tracks left to follow the motion, then gently pans to her face",
+    "host": true,
+    "search": "tire tread",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Yo digo que la lisa gana, su superficie plana pega mejor al asfalto, incluso caliente",
+    "image": "the bearded host grips the smooth tire, pressing it flat against a glossy asphalt panel",
+    "motion": "he presses the tire onto the panel, the surface gleams, camera dolly out to reveal the full contact area",
+    "host": true,
+    "search": "asphalt",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "Primera ronda: en carretera seca, con velocidad constante, ¿qué neumático produce mayor frenado?",
+    "image": "a stylized 3D road scene shows a dry asphalt stretch with both tires positioned side by side, speed lines indicate constant speed",
+    "motion": "speed lines flow across the road, the camera glides forward along the lane, then pans to the two tires awaiting test",
+    "host": true,
+    "search": "dry road",
+    "card": "Q: ¿Mayor frenado seco?"
+   },
+   {
+    "speaker": "A",
+    "narration": "Yo pienso que la lisa frena más, su contacto total genera más agarre en curvas cerradas",
+    "image": "the bearded host points to a digital gauge displaying higher braking force for the smooth tire while a curve arrow spins",
+    "motion": "the gauge needle jumps upward, the camera pushes in on the needle, then tilts up to capture the host’s confident grin",
+    "host": true,
+    "search": "braking force",
+    "card": "A: lisa"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Estás seguro? Vamos a medir con la tabla de fricción para ser justos",
+    "image": "the co-host unfolds a large friction test board, small wheels roll over it as she readies a stopwatch",
+    "motion": "the board slides open, wheels roll, the camera tracks the wheels left to right, then steadies on the stopwatch display",
+    "host": true,
+    "search": "friction test",
+    "card": "S: 1-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "Los datos muestran que la lisa tiene unos kilogramos más de tracción en prueba corta",
+    "image": "a 3D bar graph hovers, the smooth tire bar rises higher than the treaded bar, glowing cyan highlights",
+    "motion": "bars rise smoothly, the camera cranes up to view the full chart, then gently pans across the labels",
+    "host": false,
+    "search": "graph",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "Ronda dos: en lluvia, a 80 km/h, ¿qué neumático mantiene mejor el control?",
+    "image": "wet road scene with splashing water, both tires spinning, droplets flying, a speedometer reads 80 km/h",
+    "motion": "water sprays dramatically, the camera tracks the droplets, then pans to the two tires as they spin on the slick surface",
+    "host": true,
+    "search": "wet road",
+    "card": "Q: ¿Mejor control mojado?"
+   },
+   {
+    "speaker": "A",
+    "narration": "Yo creo que los surcos expulsan agua y evitan el deslizamiento sobre el asfalto mojado",
+    "image": "the bearded host gestures to the treaded tire as water streams through its grooves, a dry patch appears behind it",
+    "motion": "water rushes through grooves, the camera follows the flow, then pulls back to show the host’s satisfied expression",
+    "host": true,
+    "search": "water displacement",
+    "card": "A: surcos"
+   },
+   {
+    "speaker": "B",
+    "narration": "La prueba confirma que los surcos aumentan la fricción y evitan el aquaplaning en condiciones reales",
+    "image": "another 3D bar graph, this time the treaded bar towers above the smooth bar, a splash icon fades out",
+    "motion": "bars ascend, the splash icon dissolves, the camera glides over the top of the higher bar, then settles on the host’s grin",
+    "host": false,
+    "search": "graph",
+    "card": "S: 1-1"
+   },
+   {
+    "speaker": "A",
+    "narration": "Ronda final: en nieve compacta, a 30 km/h, ¿quién frena mejor?",
+    "image": "snowy compact road with both tires, soft snow drifts, a speed indicator shows 30 km/h",
+    "motion": "snow swirls as the tires roll, the camera tracks forward along the snowy path, then pauses on the two tires",
+    "host": true,
+    "search": "snow road",
+    "card": "Q: ¿Mejor frenado nieve?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Resulta que la lisa frena mejor en nieve, ¡cambio de juego! Marcador 2-1 a la lisa",
+    "image": "the bearded host throws his arms up in triumph, a digital scoreboard flashes 2-1 favor lisa, confetti of snowflakes bursts",
+    "motion": "the host leaps, the camera follows his upward motion, then zooms to the scoreboard as snow confetti rains down",
+    "host": true,
+    "search": "scoreboard",
+    "card": "A: lisa"
+   }
+  ],
+  "outfit": "winter",
+  "music": "electronic synth, upbeat, fast tempo, 120 BPM, with drum beats and electric guitar, game-show energy",
+  "description": "Compite la llanta lisa contra la con surcos para ver quién frena mejor en diferentes superficies. Nivel secundario.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "friccion de neumáticos",
+   "surcos vs lisa",
+   "frenado en mojado"
+  ],
+  "sources": [
+   "Tire tread",
+   "Friction",
+   "Aquaplaning"
+  ],
+  "bonus": null,
+  "narration": "¿Quién tiene más fricción, surcos o lisa? Yo apuesto por la llanta con surcos, porque el agua se escapa en la pista Yo digo que la lisa gana, su superficie plana pega mejor al asfalto, incluso caliente Primera ronda: en carretera seca, con velocidad constante, ¿qué neumático produce mayor frenado? Yo pienso que la lisa frena más, su contacto total genera más agarre en curvas cerradas ¿Estás seguro? Vamos a medir con la tabla de fricción para ser justos Los datos muestran que la lisa tiene unos kilogramos más de tracción en prueba corta Ronda dos: en lluvia, a 80 km/h, ¿qué neumático mantiene mejor el control? Yo creo que los surcos expulsan agua y evitan el deslizamiento sobre el asfalto mojado La prueba confirma que los surcos aumentan la fricción y evitan el aquaplaning en condiciones reales Ronda final: en nieve compacta, a 30 km/h, ¿quién frena mejor? Resulta que la lisa frena mejor en nieve, ¡cambio de juego! Marcador 2-1 a la lisa",
+  "scenes": [
+   {
+    "prompt": "the bearded host stands at a lab table holding a smooth tire in one hand and a treaded tire in the other, bright lights highlight the rubber",
+    "search": "tire",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. the bearded host slams his palm onto the table, the camera pushes in slowly to focus on the two tires as they glint under studio lights",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Quién tiene más fricción?"
+   },
+   {
+    "prompt": "the co-host holds the treaded tire up, water droplets splash off its grooves, she points confidently at it",
+    "search": "tire tread",
+    "motion": "the co-host lifts the tire, water sprays outward, the camera tracks left to follow the motion, then gently pans to her face",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host grips the smooth tire, pressing it flat against a glossy asphalt panel",
+    "search": "asphalt",
+    "motion": "he presses the tire onto the panel, the surface gleams, camera dolly out to reveal the full contact area",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "a stylized 3D road scene shows a dry asphalt stretch with both tires positioned side by side, speed lines indicate constant speed",
+    "search": "dry road",
+    "motion": "speed lines flow across the road, the camera glides forward along the lane, then pans to the two tires awaiting test",
+    "host": true,
+    "speaker": "B",
+    "card": "Q: ¿Mayor frenado seco?"
+   },
+   {
+    "prompt": "the bearded host points to a digital gauge displaying higher braking force for the smooth tire while a curve arrow spins",
+    "search": "braking force",
+    "motion": "the gauge needle jumps upward, the camera pushes in on the needle, then tilts up to capture the host’s confident grin",
+    "host": true,
+    "speaker": "A",
+    "card": "A: lisa"
+   },
+   {
+    "prompt": "the co-host unfolds a large friction test board, small wheels roll over it as she readies a stopwatch",
+    "search": "friction test",
+    "motion": "the board slides open, wheels roll, the camera tracks the wheels left to right, then steadies on the stopwatch display",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "a 3D bar graph hovers, the smooth tire bar rises higher than the treaded bar, glowing cyan highlights",
+    "search": "graph",
+    "motion": "bars rise smoothly, the camera cranes up to view the full chart, then gently pans across the labels",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "wet road scene with splashing water, both tires spinning, droplets flying, a speedometer reads 80 km/h",
+    "search": "wet road",
+    "motion": "water sprays dramatically, the camera tracks the droplets, then pans to the two tires as they spin on the slick surface",
+    "host": true,
+    "speaker": "B",
+    "card": "Q: ¿Mejor control mojado?"
+   },
+   {
+    "prompt": "the bearded host gestures to the treaded tire as water streams through its grooves, a dry patch appears behind it",
+    "search": "water displacement",
+    "motion": "water rushes through grooves, the camera follows the flow, then pulls back to show the host’s satisfied expression",
+    "host": true,
+    "speaker": "A",
+    "card": "A: surcos"
+   },
+   {
+    "prompt": "another 3D bar graph, this time the treaded bar towers above the smooth bar, a splash icon fades out",
+    "search": "graph",
+    "motion": "bars ascend, the splash icon dissolves, the camera glides over the top of the higher bar, then settles on the host’s grin",
+    "host": false,
+    "speaker": "B",
+    "card": "S: 1-1"
+   },
+   {
+    "prompt": "snowy compact road with both tires, soft snow drifts, a speed indicator shows 30 km/h",
+    "search": "snow road",
+    "motion": "snow swirls as the tires roll, the camera tracks forward along the snowy path, then pauses on the two tires",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Mejor frenado nieve?"
+   },
+   {
+    "prompt": "the bearded host throws his arms up in triumph, a digital scoreboard flashes 2-1 favor lisa, confetti of snowflakes bursts",
+    "search": "scoreboard",
+    "motion": "the host leaps, the camera follows his upward motion, then zooms to the scoreboard as snow confetti rains down",
+    "host": true,
+    "speaker": "B",
+    "card": "A: lisa"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Quién tiene más fricción, surcos o lisa?"
+   ],
+   [
+    "B",
+    "Yo apuesto por la llanta con surcos, porque el agua se escapa en la pista"
+   ],
+   [
+    "A",
+    "Yo digo que la lisa gana, su superficie plana pega mejor al asfalto, incluso caliente"
+   ],
+   [
+    "B",
+    "Primera ronda: en carretera seca, con velocidad constante, ¿qué neumático produce mayor frenado?"
+   ],
+   [
+    "A",
+    "Yo pienso que la lisa frena más, su contacto total genera más agarre en curvas cerradas"
+   ],
+   [
+    "B",
+    "¿Estás seguro? Vamos a medir con la tabla de fricción para ser justos"
+   ],
+   [
+    "A",
+    "Los datos muestran que la lisa tiene unos kilogramos más de tracción en prueba corta"
+   ],
+   [
+    "B",
+    "Ronda dos: en lluvia, a 80 km/h, ¿qué neumático mantiene mejor el control?"
+   ],
+   [
+    "A",
+    "Yo creo que los surcos expulsan agua y evitan el deslizamiento sobre el asfalto mojado"
+   ],
+   [
+    "B",
+    "La prueba confirma que los surcos aumentan la fricción y evitan el aquaplaning en condiciones reales"
+   ],
+   [
+    "A",
+    "Ronda final: en nieve compacta, a 30 km/h, ¿quién frena mejor?"
+   ],
+   [
+    "B",
+    "Resulta que la lisa frena mejor en nieve, ¡cambio de juego! Marcador 2-1 a la lisa"
+   ]
+  ],
+  "weights": [
+   7,
+   15,
+   15,
+   13,
+   16,
+   13,
+   15,
+   13,
+   15,
+   16,
+   11,
+   16
+  ],
+  "shape": "versus",
+  "format": "quiz",
+  "virality": {
+   "score": 89,
+   "raw": 74,
+   "parts": {
+    "hook": 18,
+    "tension": 15,
+    "payoff": 10,
+    "broad_appeal": 12,
+    "pacing": 7,
+    "title": 8,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Cut repetitive lines—make each round more concise to keep the 60‑second pace sharp."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
