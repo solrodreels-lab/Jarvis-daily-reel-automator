@@ -9,7 +9,7 @@
 - "Can you...? / ¿Puedes...?" puzzles still get short watches (26%, 19%). Give the answer early or drop the format. Space works when it is about a body or survival (Mars: 31%, best ES TikTok at 82), not abstract sky duels (Geminids: 1 view).
 - Trending ideas that fit: (1) "Why does a rocket have to go sideways, not straight up, to reach orbit?" (Starship orbit trend); (2) "Could a pterosaur really be flying over Mexico today?" (pterodactyl-in-Mexico videos; evidence: extinct 66 million years); (3) "Which dinosaurs actually lived in what is now Mexico?"
 ## Numbers
-Read 18:24-18:29 MST. Only EN TikTok moved (340 -> 439 in 7d). YouTube data still ends Dec 13. ES YouTube and ES Instagram not re-read this run (earlier readings kept). EN Saturn duel (posted 18:02) has 0-1 views so far. ES TikTok read in Chrome.
+Read 18:24-18:29 MST. Only EN TikTok moved (340 -> 439 in 7d). YouTube data still ends Dec 13. ES YouTube and ES Instagram not re-read this run (earlier readings kept). ES TikTok read in Chrome.
 | Platform / account | Views 7d | Views 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN SolRodReels | 115 (33.5% avg) | 204 | 2 | Homographs (53, 27%); Tree bark (14, 34%) | Geminids (1); Thorp #3 (1) | built-in browser |
