@@ -9,7 +9,7 @@
 - Leave roulette out of it: all 3 roulette stories had 0 TikTok views at last read, despite 130 and 115 on Spanish Instagram. Try pudding-cup air miles or a memorized game-show board.
 - Trending ideas that fit: Why catch a rocket with giant arms instead of landing on legs? Could a pterosaur be flying over Mexico today? (no, extinct 66 million years) Why does a lava lamp blob rise, then sink?
 ## Numbers
-5 of 6 accounts read 00:23-00:32 MST. TikTok ES not read: Chrome not reachable, so its row is the Dec 15 21:32 Studio reading. YouTube totals end Dec 14. TikTok 28d = last 7 days + prior 7 (first posts were about Dec 1). Recent = posted since Dec 8.
+5 of 6 accounts read 00:23-00:30 MST. TikTok ES not read: Chrome not reachable, so its row is the Dec 15 21:32 Studio reading. YouTube totals end Dec 14. TikTok 28d = last 7 days + prior 7 (first posts were about Dec 1). Recent = posted since Dec 8.
 | Account | Views 7d | 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 109 (32.7%) | 220 | 2 | Homographs (53, 27%) | Thorp #3 (1) | switched channel |
