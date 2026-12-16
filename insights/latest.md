@@ -1,8 +1,8 @@
-# Channel insights - 2026-12-16 12:30 MST
+# Channel insights - 2026-12-16 13:30 MST
 ## Lessons
 - Small numbers: hints, not proof.
-- Tell a story, don't just compare. "One clever person beats the system" held English TikTok viewers longest (Thorp #3 19.1 s average) vs volcanoes (7.0 s) and Saturn (4.6 s). On Spanish YouTube the same shape got 43% viewed (78 views) vs 19% for volcanoes (84 views).
-- Use that shape with a non-gambling subject: pudding-cup air miles, a memorized game-show board. No casino or roulette for now: the Jagger roulette video still has 0 TikTok views (marked "not eligible for recommendation" in an earlier read).
+- Tell a story, don't just compare. "One clever person beats the system" held English TikTok viewers longest (Thorp #3 19.1 s average) vs volcanoes (7.7 s, 62 views) and Saturn (4.6 s). On Spanish YouTube the same shape got 43% viewed (77 views) vs 19% for volcanoes (84 views).
+- Use that shape with a non-gambling subject: pudding-cup air miles, a memorized game-show board. No casino or roulette for now: the Jagger roulette video still has 0 TikTok views (rechecked today: marked "not eligible for recommendation").
 - First words = the question plus one scientist's wrong guess, subject on screen. Most English TikTok viewers leave at 0:02, even on the best video. No greeting or setup.
 - Put the viewer in the scene. On YouTube "what if you..." kept more people from swiping (Saturn 67% stayed, Mars 50%; 14-22 views each) than "X vs Y" (jaguar/puma 10%, cheetah/pronghorn 19%). Jaguar/puma held those who stayed (53% viewed), so open on the scene, not the two names.
 - Timely: the solstice is days away. "Why does December have the longest night?" is Spanish YouTube's #3 in 28 days (275 views, 52% stayed, but only 22% viewed). Try a new angle with a reversal: is the longest night also the coldest?
@@ -10,7 +10,7 @@
 - Rest "which country has the most...": 19% viewed on Spanish YouTube, 5% finished on English TikTok.
 - Trending ideas that fit: Why catch a rocket with giant arms instead of landing on legs? Could a pterosaur be flying over Mexico today? (no, extinct 66 million years) Why does a lava lamp blob rise, then sink?
 ## Numbers
-5 of 6 accounts read today, 12:23-12:30 MST. YouTube and TikTok run to Dec 15. Recent = posted since Dec 8. (%) = average viewed.
+5 of 6 accounts read today, 13:23-13:30 MST. YouTube and TikTok run to Dec 15. Recent = posted since Dec 8. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 89 (31.0%) | 225 | 2 | Homographs (53) | Thorp #3 (1) | built-in browser |
