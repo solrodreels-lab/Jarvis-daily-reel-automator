@@ -9,7 +9,7 @@
 - A season question drew views in Spanish: "¿Por qué diciembre tiene la noche más larga?" got 274 YouTube and 142 TikTok views. Before the Dec 21 solstice, try a new angle: why is that the LONGEST day in Chile and Argentina?
 - Trending ideas that fit: (1) "Why catch a rocket with giant arms instead of landing it on legs?"; (2) "Could a pterosaur really be flying over Mexico today?" (no: extinct 66 million years, and not a dinosaur); (3) "Why does the blob in a lava lamp rise, then sink?"
 ## Numbers
-All 6 accounts read 19:23-19:35 MST. YouTube totals end Dec 14. TikTok 28d = last 7 days + prior 7 (Studio shows only 1.8K / 1.7K). Recent = posted since Dec 8.
+All 6 accounts read 19:23-19:32 MST. YouTube totals end Dec 14. TikTok 28d = last 7 days + prior 7 (Studio shows only 1.8K / 1.7K). Recent = posted since Dec 8.
 | Account | Views 7d | 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 109 (32.7%) | 220 | 2 | Homographs (53, 27%) | Thorp #3 (1) | switched channel |
