@@ -9,7 +9,7 @@
 - No casino, roulette or blackjack: TikTok restricted all 4 roulette videos (0 views). Use inventions, loopholes. Thorp, Jagger and Larson are used.
 - Trending ideas that fit: Are Geminids bits of a comet or an asteroid? (Phaethon; Geminids trend at 29M) Seasonal: Is Earth farther from the Sun in winter? (no, closest in early January)
 ## Numbers
-4 of 6 accounts read 11:23-11:36 MST; no totals moved since 10:27. Instagram EN and ES not read: signed out in the built-in browser; rows below are the 05:31 (EN) and 04:30 (ES) readings. YouTube runs to Dec 16. TikTok 28d carried from earlier runs today. Recent = since Dec 8, at least a day old. (%) = average viewed.
+4 of 6 accounts read 11:23-11:30 MST; no totals moved since 10:27. Instagram EN and ES not read: signed out in the built-in browser; rows below are the 05:31 (EN) and 04:30 (ES) readings. YouTube runs to Dec 16. TikTok 28d carried from earlier runs today. Recent = since Dec 8, at least a day old. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 56 (41.9%, inflated by one rewatched video) | 227 | 2 | Homographs (53, 27%) | Thorp #3 (1) | built-in browser |
