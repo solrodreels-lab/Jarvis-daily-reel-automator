@@ -9,7 +9,7 @@
 - Avoid "which country has the most" and "what if you stood on...": volcanoes held 19% (Spanish YouTube), Saturn 4.6 s (English TikTok).
 - Trending ideas that fit: Are Geminid meteors bits of a comet or an asteroid? (asteroid Phaethon; say it's unusual) No other science trend fit this hour.
 ## Numbers
-All 6 accounts read 02:23-02:32 MST; no totals moved since 01:30. YouTube/TikTok totals still run to Dec 15. TikTok 28d was not re-read; carried from earlier runs. Some watch times are from earlier runs. Recent = since Dec 8, at least a day old. (%) = average viewed.
+All 6 accounts read 02:23-02:29 MST; no totals moved since 01:30. YouTube/TikTok totals still run to Dec 15. TikTok 28d was not re-read; carried from earlier runs. Some watch times are from earlier runs. Recent = since Dec 8, at least a day old. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 89 (31.0%) | 225 | 2 | Homographs (53, 15% this week) | Thorp #3 (1) | built-in browser |
