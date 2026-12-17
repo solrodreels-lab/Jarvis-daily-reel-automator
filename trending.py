@@ -291,7 +291,7 @@ def _lessons():
         return ""
     m = re.search(r"^## Lessons\s*\n(.*?)(?=^## |\Z)", f.read_text(encoding="utf-8"), re.M | re.S)
     body = (m.group(1) if m else "").strip()
-    return "" if not body or "No data yet" in body else body[:1200]
+    return "" if not body or "No data yet" in body else body[:2500]
 
 
 def generate(month, existing, gemini_models, groq_models):

@@ -801,7 +801,7 @@ if LANG in LANG_RULES:
     STORY_4PART_PROMPT += LANG_RULES[LANG]
 
 STORY_HEAD = """You write ~65 second vertical YouTube Shorts told with {VISUALS}: TRUE-STORY episodes of the series
-"{SERIES}". Each episode tells ONE real, well-documented story of a person who beat a casino, a game show, a lottery or
+"{SERIES}". Each episode tells ONE real, well-documented story of a person who beat a game show, a lottery or
 a company's system with a clever trick, a loophole or pure skill - and what happened next. The two hosts tell it like
 friends sharing a crazy story: host A tells most of it, co-host B asks exactly what the viewer is thinking ("wait, on
 purpose?", "so how did nobody notice?"), reacts, and tells parts of it too. B speaks in at least 5 of the 12 segments;
@@ -828,7 +828,7 @@ Return ONLY valid JSON, no markdown fences:
 Rules:
 - Give exactly 12 segments. The narration across all segments must total 150-165 words (about 65 seconds).
 - HOOK: segment 1 is the strangest true fact of the story in one line - a paradox that makes no sense yet (example
-  style: "He lost ten dollars at roulette hundreds of times... on purpose."). No greeting, no "did you know", no
+  style: "He bought twelve thousand cups of pudding... to fly for free."). No greeting, no "did you know", no
   "today we...", no topic announcement.
 - STORY ARC: segments 2-4 the setup (who, where, and the one rule of the game in simple words); 5-8 the trick,
   step by step so anyone gets it (B asks the obvious question, A answers); 9-11 the twist (how it paid off, or how
@@ -839,11 +839,11 @@ Rules:
 - It's a story about a clever trick, NOT a how-to: never tell the viewer to gamble, bet or try it, no betting tips,
   no casino, app or brand promotion. If what they did was illegal, say plainly that they were caught or what it cost.
 - ENDING: no goodbye, no recap, no "follow/like/subscribe", no question to the comments.
-- TITLE: the hook as one plain sentence (example style: "He Lost $10 at Roulette Hundreds of Times on Purpose").
+- TITLE: the hook as one plain sentence (example style: "He Bought 12,000 Puddings to Fly for Free").
   No filler words like terrifying, bizarre, secret, weird, strange, surprising, hidden, shocking, mind-blowing. No ALL
   CAPS, no emojis. Do NOT add the series name or an episode number - they are added automatically.
-- VISUALS (explainer-cartoon look): show the STORY, not a studio. Most shots show the story's scenes: the casino
-  floor, the table seen from above, chips, cards, the wheel, the slot machine, the game-show board, the people
+- VISUALS (explainer-cartoon look): show the STORY, not a studio. Most shots show the story's scenes: the real
+  place, the key object, the rule being used, the game-show board or ticket or product, the people
   involved. Use a close-up of the key object at the moment the trick happens and a top-down view of the table when
   explaining a rule. Set "host" to true ONLY for segment 1, the last segment and 1-2 reaction shots in between.
 - The story's real people appear as ORIGINAL cartoon characters, never a real person's likeness: give each one a
@@ -884,12 +884,12 @@ def _history_variant(text, swaps):
 
 HISTORY_WRITER_SWAPS = [
     (f'"{SERIES.get(LANG, SERIES["en"])}"', f'"{HISTORY_SERIES.get(LANG, HISTORY_SERIES["en"])}"'),
-    ("Each episode tells ONE real, well-documented story of a person who beat a casino, a game show, a lottery or\n"
+    ("Each episode tells ONE real, well-documented story of a person who beat a game show, a lottery or\n"
      "a company's system with a clever trick, a loophole or pure skill - and what happened next.",
      "Each episode tells ONE real, well-documented moment of history that sounds made up (a strange war, an\n"
      "accidental invention, a famous con, a lost object, an animal that made the news) - and how it ended."),
     ("sly heist-movie energy", "playful old-newsreel mystery energy"),
-    ("(example\n  style: \"He lost ten dollars at roulette hundreds of times... on purpose.\")",
+    ("(example\n  style: \"He bought twelve thousand cups of pudding... to fly for free.\")",
      "(example\n  style: \"In 1932, an army declared war on birds... and lost.\")"),
     ("segments 2-4 the setup (who, where, and the one rule of the game in simple words); 5-8 the trick,\n"
      "  step by step so anyone gets it (B asks the obvious question, A answers); 9-11 the twist (how it paid off, or how\n"
@@ -902,7 +902,7 @@ HISTORY_WRITER_SWAPS = [
      "  no casino, app or brand promotion. If what they did was illegal, say plainly that they were caught or what it cost.",
      "- Tell it with respect: if people were hurt or died, say so in one calm, plain line, with no graphic detail and\n"
      "  no jokes about the victims. If what someone did was illegal, say plainly what it cost them."),
-    ("Most shots show the story's scenes: the casino\n  floor, the table seen from above, chips, cards, the wheel, the slot machine, the game-show board, the people\n"
+    ("Most shots show the story's scenes: the real\n  place, the key object, the rule being used, the game-show board or ticket or product, the people\n"
      "  involved. Use a close-up of the key object at the moment the trick happens and a top-down view of the table when\n"
      "  explaining a rule.",
      "Most shots show the story's scenes: the places,\n  the period's streets, vehicles and machines, the key object, the people involved. Use a close-up of the key\n"
@@ -1542,7 +1542,7 @@ def weekly_playbook(max_chars=2200):
     return out
 
 
-def channel_lessons(max_chars=1200):
+def channel_lessons(max_chars=2500):
     """The '## Lessons' part of insights/latest.md (written daily from the real analytics)."""
     f = Path("insights/latest.md")
     if not f.exists():
