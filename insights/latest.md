@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-17 04:30 MST
+# Channel insights - 2026-12-17 05:31 MST
 ## Lessons
 - Small numbers: hints, not proof. Most important first.
 - Most viewers leave at 0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
@@ -9,13 +9,13 @@
 - Animal myths draw Spanish viewers (ostrich: 109 Instagram, 88 TikTok), but it held 5.4 s. Twist earlier.
 - Trending ideas that fit: Is Earth farther from the Sun in winter? (no, closest in early January; solstice is Dec 21) Are Geminids bits of a comet or an asteroid? (Phaethon)
 ## Numbers
-All 6 accounts read 04:23-04:31 MST. No 7d or 28d total moved since 03:32. YouTube runs to Dec 16, TikTok to Dec 15. TikTok 28d shows rounded (2K, 1.7K); exact figures carried from earlier runs. Recent = since Dec 8, at least a day old. (%) = average viewed.
+5 of 6 accounts read 05:23-05:31 MST; no total moved since 04:30. Instagram ES not read: Instagram signed the browser out when switching accounts; its row is the 04:30 reading. YouTube runs to Dec 16, TikTok to Dec 15. TikTok 28d shows rounded (2K, 1.7K); exact figures carried from earlier runs. Recent = since Dec 8, at least a day old. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 56 (41.9%, inflated by one rewatched video) | 227 | 2 | Homographs (53) | Thorp #3 (1) | built-in browser |
 | YouTube ES | 570 (37.5%) | 1,776 | 4 | Jaguar/puma (352, 53%) | Uranus (0, earlier) | switched channel |
 | Instagram EN | 13 | 787 (30d) | 6 | Homographs (117) | Geminids (2) | built-in browser |
-| Instagram ES | 574 | 1,717 (30d) | 35 | Uranus (135) | 28 days (14, earlier) | switched account |
+| Instagram ES | 574 | 1,717 (30d) | 35 | Uranus (135) | 28 days (14, earlier) | not read this run |
 | TikTok EN | 745 | 1,999 | 4 | Thorp #3 (258) | Jagger (0, restricted) | built-in browser |
 | TikTok ES | 386 | 1,743 | 2 | Uranus (103) | Ruleta #1, #2 (0, restricted) | Chrome |
 
