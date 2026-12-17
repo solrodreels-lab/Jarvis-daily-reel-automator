@@ -203,6 +203,16 @@ def story_series(topic):
     return "history" if topic_tag(topic) in ("history", "historia") else "system"
 
 
+_CASINO_RE = re.compile(r"\b(?:casinos?|roulettes?|ruletas?|blackjack|baccarat|poker|craps|slot machines?|"
+                        r"tragamonedas|tragaperras|monte ?carlo)\b", re.I)
+
+
+def video_kind(topic, data):
+    """"casino" for a true story about a casino game, else None. paused_platforms.txt can pause a kind."""
+    text = f"{topic} {data.get('title', '')}"
+    return "casino" if data.get("format") == "story" and _CASINO_RE.search(text) else None
+
+
 def series_name(series):
     return (HISTORY_SERIES if series == "history" else SERIES).get(LANG, SERIES["en"])
 
@@ -2623,7 +2633,7 @@ def main():
         print("[+] cross-post through Buffer")
         desc = re.sub(r"#shorts\b", "", data.get("description", ""), flags=re.I).strip()
         results = crosspost(str(video), data["title"], desc, hashtags=data.get("tags", []),
-                            short_path=str(short_mp4) if short_mp4 else None)
+                            short_path=str(short_mp4) if short_mp4 else None, kind=video_kind(topic, data))
         if any(s in ("submitted", "published") for s in results.values()) and topic not in posted_topics:
             posted_topics.append(topic)
         if yt_via_buffer and results.get("youtube") not in ("submitted", "published"):
