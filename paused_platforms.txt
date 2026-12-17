@@ -2,7 +2,3 @@
 # To turn a platform back on, delete its line or put # in front of it. Everything else keeps posting.
 # 2026-12-13: English Instagram (SolRodReels) deactivated, appeal submitted. Remove this line when the appeal clears.
 # en instagram   (resumed 2026-12-13: appeal cleared, account back)
-# A third word pauses only one kind of video ("casino" = true stories about casino games); other videos keep posting.
-# A date after it is the first day of the pause.
-# 2026-12-16: TikTok blocked all three Spanish roulette stories from the For You feed. JC: pause from the weekend on.
-es tiktok casino 2026-12-19

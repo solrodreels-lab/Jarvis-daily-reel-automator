@@ -203,14 +203,15 @@ def story_series(topic):
     return "history" if topic_tag(topic) in ("history", "historia") else "system"
 
 
+# Owner's call 2026-12-16: no new casino-themed videos in either language (TikTok blocked the Spanish roulette
+# stories). Finished ones still post everywhere. CASINO_STORIES=1 brings the topics back.
+CASINO_STORIES = os.getenv("CASINO_STORIES", "0") == "1"
 _CASINO_RE = re.compile(r"\b(?:casinos?|roulettes?|ruletas?|blackjack|baccarat|poker|craps|slot machines?|"
                         r"tragamonedas|tragaperras|monte ?carlo)\b", re.I)
 
 
-def video_kind(topic, data):
-    """"casino" for a true story about a casino game, else None. paused_platforms.txt can pause a kind."""
-    text = f"{topic} {data.get('title', '')}"
-    return "casino" if data.get("format") == "story" and _CASINO_RE.search(text) else None
+def casino_blocked(text):
+    return not CASINO_STORIES and bool(_CASINO_RE.search(str(text or "")))
 
 
 def series_name(series):
@@ -347,7 +348,8 @@ def take_from_bank():
             continue
         f.unlink(missing_ok=True)
         if item.get("topic") in posted or not (item.get("data") or {}).get("verified") \
-                or (item.get("data") or {}).get("format", "quiz") != FORMAT:
+                or (item.get("data") or {}).get("format", "quiz") != FORMAT \
+                or casino_blocked(f"{item.get('topic')} {item['data'].get('title')}"):
             continue
         words = sum(len(str(x.get("narration", "")).split()) for x in (item["data"].get("segments") or [])
                     if isinstance(x, dict))
@@ -511,7 +513,7 @@ def load_story_topics():
 
 def pick_story_topics(n=1, skip=()):
     used = load_history() | set(skip)
-    return [t for t in load_story_topics() if t not in used][:n]
+    return [t for t in load_story_topics() if t not in used and not casino_blocked(t)][:n]
 
 
 def pick_topics(n=4):
@@ -912,7 +914,9 @@ STORY_SAFETY = """
 HISTORY ACCURACY (no fact-checker is running, so this is on you): tell only the version in the English Wikipedia
 article. Use only numbers, dates and names you are sure of; otherwise say it in general words. If the popular
 version is disputed or a legend (the topic may say so), say it on screen ("the story goes...", "legend says...")
-and never present it as proven."""
+and never present it as proven.
+NO CASINO THEME: unless the story itself happens there, never mention or show casinos, roulette, cards, chips or
+slot machines, even though the examples above do."""
 HISTORY_STORY_PROMPT = _history_variant(STORY_PROMPT, HISTORY_WRITER_SWAPS) + STORY_SAFETY
 STORY_PROMPT += STORY_SAFETY.replace("HISTORY ACCURACY", "STORY ACCURACY")
 
@@ -2633,7 +2637,7 @@ def main():
         print("[+] cross-post through Buffer")
         desc = re.sub(r"#shorts\b", "", data.get("description", ""), flags=re.I).strip()
         results = crosspost(str(video), data["title"], desc, hashtags=data.get("tags", []),
-                            short_path=str(short_mp4) if short_mp4 else None, kind=video_kind(topic, data))
+                            short_path=str(short_mp4) if short_mp4 else None)
         if any(s in ("submitted", "published") for s in results.values()) and topic not in posted_topics:
             posted_topics.append(topic)
         if yt_via_buffer and results.get("youtube") not in ("submitted", "published"):
