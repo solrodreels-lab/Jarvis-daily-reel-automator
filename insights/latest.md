@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-17 05:31 MST
+# Channel insights - 2026-12-17 06:29 MST
 ## Lessons
 - Small numbers: hints, not proof. Most important first.
 - Most viewers leave at 0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
@@ -7,18 +7,18 @@
 - Stories: one real, clever person outsmarts a system. Thorp held 18.8 s on English TikTok, but Larson only 8.0 s, like the volcano quiz (7.4 s). Put the trick or the danger in line one.
 - No casino, roulette or blackjack: TikTok restricted all 4 roulette videos (0 views). Use inventions, game shows, loopholes. Thorp, Jagger and Larson are used.
 - Animal myths draw Spanish viewers (ostrich: 109 Instagram, 88 TikTok), but it held 5.4 s. Twist earlier.
-- Trending ideas that fit: Is Earth farther from the Sun in winter? (no, closest in early January; solstice is Dec 21) Are Geminids bits of a comet or an asteroid? (Phaethon)
+- Trending ideas that fit: Is Earth farther from the Sun in winter? (no, closest in early January; solstice is Dec 21) Are Geminids bits of a comet or an asteroid? (Phaethon; Geminids still trending)
 ## Numbers
-5 of 6 accounts read 05:23-05:31 MST; no total moved since 04:30. Instagram ES not read: Instagram signed the browser out when switching accounts; its row is the 04:30 reading. YouTube runs to Dec 16, TikTok to Dec 15. TikTok 28d shows rounded (2K, 1.7K); exact figures carried from earlier runs. Recent = since Dec 8, at least a day old. (%) = average viewed.
+4 of 6 accounts read 06:23-06:29 MST; none of their totals moved since 05:31. Instagram EN and ES not read: Instagram is signed out in the built-in browser and asks for a login; rows below are the 05:31 (EN) and 04:30 (ES) readings. YouTube runs to Dec 16, TikTok to Dec 15. TikTok 28d shows rounded (2K, 1.7K); exact figures carried from earlier runs. Recent = since Dec 8, at least a day old. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 56 (41.9%, inflated by one rewatched video) | 227 | 2 | Homographs (53) | Thorp #3 (1) | built-in browser |
 | YouTube ES | 570 (37.5%) | 1,776 | 4 | Jaguar/puma (352, 53%) | Uranus (0, earlier) | switched channel |
-| Instagram EN | 13 | 787 (30d) | 6 | Homographs (117) | Geminids (2) | built-in browser |
+| Instagram EN | 13 | 787 (30d) | 6 | Homographs (117) | Geminids (2) | not read this run |
 | Instagram ES | 574 | 1,717 (30d) | 35 | Uranus (135) | 28 days (14, earlier) | not read this run |
 | TikTok EN | 745 | 1,999 | 4 | Thorp #3 (258) | Jagger (0, restricted) | built-in browser |
 | TikTok ES | 386 | 1,743 | 2 | Uranus (103) | Ruleta #1, #2 (0, restricted) | Chrome |
 
-Instagram EN: no new reel since Dec 10. The ostrich Short is missing on YouTube ES. The writers read only the first 1,200 characters of Lessons, so keep it shorter than that.
+Instagram EN: no new reel since Dec 10 (as of 05:31). The ostrich Short is missing on YouTube ES. The writers read only the first 1,200 characters of Lessons, so keep it shorter than that.
 ## Score check
 Not lining up. Ruleta #3 (98) is restricted on TikTok like #1, #2 and Jagger EN (100); Volcanoes ES scored 86 but holds 19%; Nazaré scored 51 and got 145 YouTube views.
