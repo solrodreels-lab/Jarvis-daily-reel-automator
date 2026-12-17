@@ -9,7 +9,7 @@
 - Animal myths are a good lead: the ostrich myth has 109 views on Spanish Instagram. Pick a common belief, then let the evidence break it.
 - Trending ideas that fit (TikTok's list looks about a month old): Why catch a rocket with giant arms instead of landing on legs? Could a pterosaur fly over Mexico today? (no, long extinct) Why does a lava lamp blob rise, then sink?
 ## Numbers
-5 of 6 accounts read 18:23-18:32 MST; 7d totals unchanged since 17:28. TikTok EN 28d page shows "2K"; 1,999 is from earlier today. YouTube/TikTok run to Dec 15. Recent = since Dec 8. (%) = average viewed.
+5 of 6 accounts read 18:23-18:29 MST; 7d totals unchanged since 17:28. TikTok EN 28d page shows "2K"; 1,999 is from earlier today. YouTube/TikTok run to Dec 15. Recent = since Dec 8. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent (views, % viewed) | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 89 (31.0%) | 225 | 2 | Homographs (53, 27%) | Thorp #3 (1) | built-in browser |
