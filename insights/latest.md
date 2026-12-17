@@ -1,15 +1,15 @@
-# Channel insights - 2026-12-17 08:29 MST
+# Channel insights - 2026-12-17 09:29 MST
 ## Lessons
 - Small numbers: hints, not proof. Most important first.
 - Most viewers leave at 0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
-- Prefer "why" mysteries. Spanish YouTube viewers who stayed: longest night 52%, Nazaré waves 43%. "A vs B" openings: jaguar/puma 10%, cheetah/pronghorn 19% (English).
+- Prefer "why" mysteries. Spanish YouTube viewers who stayed: longest night 52%, Nazaré waves 43%. "A vs B" openings: jaguar/puma 10%, cheetah/pronghorn 19%. "Which country has the most" (volcanoes) held just 19% of the video.
 - If it is a comparison, open on the surprising moment, not the two names: those who stayed for the jaguar watched 53%.
-- Stories: one real, clever person outsmarts a system. Thorp held 18.8 s on English TikTok, but Larson only 8.0 s, like the volcano quiz (7.4 s). Put the trick or the danger in line one.
-- No casino, roulette or blackjack: TikTok restricted all 4 roulette videos (0 views). Use inventions, game shows, loopholes. Thorp, Jagger and Larson are used.
+- Stories: one real, clever person outsmarts a system. Thorp held 18.8 s on English TikTok, but Larson only 8.0 s. Put the trick or the danger in line one.
+- No casino, roulette or blackjack: TikTok restricted all 4 roulette videos (0 views). Use inventions, loopholes. Thorp, Jagger and Larson are used.
 - Animal myths draw Spanish viewers (ostrich: 88 on TikTok) but it held 5.4 s. Twist earlier. Spanish TikTok searches that found us: jaguar vs puma, pink dolphin, Nazaré.
-- Trending ideas that fit: Is Earth farther from the Sun in winter? (no, closest in early January; solstice is Dec 21) Are Geminids bits of a comet or an asteroid? (Phaethon; Geminids still trending)
+- Trending ideas that fit: Is Earth farther from the Sun in winter? (no, closest in early January; solstice is Dec 21) Are Geminids bits of a comet or an asteroid? (Phaethon)
 ## Numbers
-4 of 6 accounts read 08:23-08:29 MST; none of their totals moved since 07:29. Instagram EN and ES not read: Instagram is still signed out in the built-in browser and asks for a login; rows below are the 05:31 (EN) and 04:30 (ES) readings. YouTube runs to Dec 16, TikTok to Dec 15. TikTok 28d shows rounded (2K, 1.7K); exact figures carried from earlier runs. Recent = since Dec 8, at least a day old. (%) = average viewed.
+4 of 6 accounts read 09:23-09:29 MST; no totals moved since 08:29. Instagram EN and ES not read: still signed out in the built-in browser; rows below are the 05:31 (EN) and 04:30 (ES) readings. YouTube runs to Dec 16, TikTok to Dec 15. TikTok 28d shows rounded (2K, 1.7K); exact figures carried from earlier runs. "Stayed" and TikTok seconds also carried. Recent = since Dec 8, at least a day old. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 56 (41.9%, inflated by one rewatched video) | 227 | 2 | Homographs (53) | Thorp #3 (1) | built-in browser |
