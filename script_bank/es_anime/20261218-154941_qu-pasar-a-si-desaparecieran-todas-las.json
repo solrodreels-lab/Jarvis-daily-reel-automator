@@ -1,0 +1,317 @@
+{
+ "topic": "¿Qué pasaría si desaparecieran todas las abejas mañana? [qué pasaría si]",
+ "written": "20261218-154941",
+ "data": {
+  "title": "¿Qué pasaría realmente si se extinguieran todas las abejas?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Qué pasaría si mañana mueren todas las abejas?",
+    "image": "In a lush botanical dome, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots looks at a holographic plant.",
+    "motion": "The bearded host leans forward examining a glowing holographic flower as the camera smoothly pushes in toward his focused expression.",
+    "host": true,
+    "search": "botanical garden",
+    "card": "Q: ¿Qué pasa si mueren las abejas?"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Nos quedamos sin miel y ya? Eso no suena tan grave para nosotros.",
+    "image": "Inside the botanical dome, a stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, shrugs skeptically beside a glass jar.",
+    "motion": "The co-host raises her hands in disbelief and turns toward her partner while the camera tracks gently sideways.",
+    "host": false,
+    "search": "honey jar",
+    "card": "X: Solo sin miel"
+   },
+   {
+    "speaker": "A",
+    "narration": "Paso uno: en pocos meses desaparecen las manzanas, fresas, almendras, café y los tomates.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots gestures toward wooden market crates emptying rapidly.",
+    "motion": "The bearded host points at empty fruit stands while colorful berries and apples fade away with a slow pan right.",
+    "host": true,
+    "search": "fruit market",
+    "card": "A: Colapso de cosechas"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Diantre! ¿Tantas frutas y vegetales dependen de esas pequeñas criaturas para poder nacer?",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, touches her forehead in sudden realization.",
+    "motion": "The co-host gasps with wide eyes, taking half a step backward as the camera slowly pulls out.",
+    "host": false,
+    "search": "greenhouse plants",
+    "card": "S: 0-1"
+   },
+   {
+    "speaker": "A",
+    "narration": "Setenta de los cien cultivos que alimentan al planeta dependen directamente de la polinización.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots taps a luminous circular interface hovering in the air.",
+    "motion": "The bearded host swipes his arm across glowing floating icons of crops while the camera cranes up slowly.",
+    "host": true,
+    "search": "agriculture field",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "A ver, mi pana, ¿y qué pasa entonces con la carne de res?",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, folds her arms and tilts her head curiously.",
+    "motion": "The co-host shifts her weight and leans forward inquisitively as the camera glides smoothly around her.",
+    "host": false,
+    "search": "pasture farm",
+    "card": "Q: ¿Afecta la carne y leche?"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Las vacas solamente comen pasto silvestre, no necesitan flores para nada!",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, wags her finger with a confident smirk in front of a pasture backdrop.",
+    "motion": "The co-host gestures decisively with her hand while the camera holds steady in a medium close-up.",
+    "host": false,
+    "search": "cattle meadow",
+    "card": "X: Solo comen pasto"
+   },
+   {
+    "speaker": "A",
+    "narration": "Paso dos: el ganado come alfalfa polinizada por abejas, desatando una tremenda crisis lechera.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots inspects wilted alfalfa sprigs on a research table.",
+    "motion": "The bearded host shakes his head while lifting dry foliage from the table as the camera pushes in.",
+    "host": true,
+    "search": "alfalfa crop",
+    "card": "A: Escasez de alfalfa"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Tremenda vaina! ¿Entonces la especie humana se extingue por completo en cuatro años?",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, clutches both sides of her face in panic.",
+    "motion": "The co-host widens her eyes in genuine shock and leans backward as the camera tracks right.",
+    "host": false,
+    "search": "desert landscape",
+    "card": "S: 0-2"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Leí esa famosa frase en internet y decían que era el fin absoluto!",
+    "image": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, points nervously toward an ominous holographic globe.",
+    "motion": "The co-host points rapidly at the globe while pacing slightly to the left, tracked by a smooth pan.",
+    "host": false,
+    "search": "hologram earth",
+    "card": "X: Extinción total"
+   },
+   {
+    "speaker": "A",
+    "narration": "Paso tres: falso, el arroz, el trigo y el maíz se polinizan con viento.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots stands beside flourishing golden wheat stalks swaying in a gentle breeze.",
+    "motion": "The bearded host brushes his hand through glowing stalks of wheat as the camera glides left across the field.",
+    "host": true,
+    "search": "wheat field",
+    "card": "A: Sobreviven los cereales"
+   },
+   {
+    "speaker": "A",
+    "narration": "No nos extinguimos, pero la desnutrición global sería brutal. ¡Perdiste la apuesta, pagas tú, mano!",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots chuckles triumphantly beside the sulking co-host.",
+    "motion": "The bearded host laughs and nudges his companion playfully with his elbow as the camera pulls back smoothly.",
+    "host": true,
+    "search": "scientific laboratory",
+    "card": "S: 0-3"
+   }
+  ],
+  "outfit": "explorer",
+  "music": "upbeat orchestral game show tune with rhythmic marimba, plucky strings and energetic brass percussion",
+  "description": "¿Qué pasaría con la humanidad si desaparecieran todas las abejas de repente? Pon a prueba tu conocimiento sobre la cadena alimentaria mundial.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "polinización",
+   "abejas",
+   "ecosistemas",
+   "agricultura"
+  ],
+  "sources": [
+   "Pollination",
+   "Colony collapse disorder",
+   "Decline in insect populations"
+  ],
+  "bonus": null,
+  "narration": "¿Qué pasaría si mañana mueren todas las abejas? ¿Nos quedamos sin miel y ya? Eso no suena tan grave para nosotros. Paso uno: en pocos meses desaparecen las manzanas, fresas, almendras, café y los tomates. ¡Diantre! ¿Tantas frutas y vegetales dependen de esas pequeñas criaturas para poder nacer? Setenta de los cien cultivos que alimentan al planeta dependen directamente de la polinización. A ver, mi pana, ¿y qué pasa entonces con la carne de res? ¡Las vacas solamente comen pasto silvestre, no necesitan flores para nada! Paso dos: el ganado come alfalfa polinizada por abejas, desatando una tremenda crisis lechera. ¡Tremenda vaina! ¿Entonces la especie humana se extingue por completo en cuatro años? ¡Leí esa famosa frase en internet y decían que era el fin absoluto! Paso tres: falso, el arroz, el trigo y el maíz se polinizan con viento. No nos extinguimos, pero la desnutrición global sería brutal. ¡Perdiste la apuesta, pagas tú, mano!",
+  "scenes": [
+   {
+    "prompt": "In a lush botanical dome, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots looks at a holographic plant.",
+    "search": "botanical garden",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host leans forward examining a glowing holographic flower as the camera smoothly pushes in toward his focused expression.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Qué pasa si mueren las abejas?"
+   },
+   {
+    "prompt": "Inside the botanical dome, a stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, shrugs skeptically beside a glass jar.",
+    "search": "honey jar",
+    "motion": "The co-host raises her hands in disbelief and turns toward her partner while the camera tracks gently sideways.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: Solo sin miel"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots gestures toward wooden market crates emptying rapidly.",
+    "search": "fruit market",
+    "motion": "The bearded host points at empty fruit stands while colorful berries and apples fade away with a slow pan right.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Colapso de cosechas"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, touches her forehead in sudden realization.",
+    "search": "greenhouse plants",
+    "motion": "The co-host gasps with wide eyes, taking half a step backward as the camera slowly pulls out.",
+    "host": false,
+    "speaker": "B",
+    "card": "S: 0-1"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots taps a luminous circular interface hovering in the air.",
+    "search": "agriculture field",
+    "motion": "The bearded host swipes his arm across glowing floating icons of crops while the camera cranes up slowly.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, folds her arms and tilts her head curiously.",
+    "search": "pasture farm",
+    "motion": "The co-host shifts her weight and leans forward inquisitively as the camera glides smoothly around her.",
+    "host": false,
+    "speaker": "B",
+    "card": "Q: ¿Afecta la carne y leche?"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, wags her finger with a confident smirk in front of a pasture backdrop.",
+    "search": "cattle meadow",
+    "motion": "The co-host gestures decisively with her hand while the camera holds steady in a medium close-up.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: Solo comen pasto"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots inspects wilted alfalfa sprigs on a research table.",
+    "search": "alfalfa crop",
+    "motion": "The bearded host shakes his head while lifting dry foliage from the table as the camera pushes in.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Escasez de alfalfa"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, clutches both sides of her face in panic.",
+    "search": "desert landscape",
+    "motion": "The co-host widens her eyes in genuine shock and leans backward as the camera tracks right.",
+    "host": false,
+    "speaker": "B",
+    "card": "S: 0-2"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican woman with long curly dark hair tied in a high ponytail and tan skin, wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots, points nervously toward an ominous holographic globe.",
+    "search": "hologram earth",
+    "motion": "The co-host points rapidly at the globe while pacing slightly to the left, tracked by a smooth pan.",
+    "host": false,
+    "speaker": "B",
+    "card": "X: Extinción total"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots stands beside flourishing golden wheat stalks swaying in a gentle breeze.",
+    "search": "wheat field",
+    "motion": "The bearded host brushes his hand through glowing stalks of wheat as the camera glides left across the field.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Sobreviven los cereales"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing a black tactical vest with glowing cyan trim, black cargo pants and black boots chuckles triumphantly beside the sulking co-host.",
+    "search": "scientific laboratory",
+    "motion": "The bearded host laughs and nudges his companion playfully with his elbow as the camera pulls back smoothly.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 0-3"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Qué pasaría si mañana mueren todas las abejas?"
+   ],
+   [
+    "B",
+    "¿Nos quedamos sin miel y ya? Eso no suena tan grave para nosotros."
+   ],
+   [
+    "A",
+    "Paso uno: en pocos meses desaparecen las manzanas, fresas, almendras, café y los tomates."
+   ],
+   [
+    "B",
+    "¡Diantre! ¿Tantas frutas y vegetales dependen de esas pequeñas criaturas para poder nacer?"
+   ],
+   [
+    "A",
+    "Setenta de los cien cultivos que alimentan al planeta dependen directamente de la polinización."
+   ],
+   [
+    "B",
+    "A ver, mi pana, ¿y qué pasa entonces con la carne de res?"
+   ],
+   [
+    "B",
+    "¡Las vacas solamente comen pasto silvestre, no necesitan flores para nada!"
+   ],
+   [
+    "A",
+    "Paso dos: el ganado come alfalfa polinizada por abejas, desatando una tremenda crisis lechera."
+   ],
+   [
+    "B",
+    "¡Tremenda vaina! ¿Entonces la especie humana se extingue por completo en cuatro años?"
+   ],
+   [
+    "B",
+    "¡Leí esa famosa frase en internet y decían que era el fin absoluto!"
+   ],
+   [
+    "A",
+    "Paso tres: falso, el arroz, el trigo y el maíz se polinizan con viento."
+   ],
+   [
+    "A",
+    "No nos extinguimos, pero la desnutrición global sería brutal. ¡Perdiste la apuesta, pagas tú, mano!"
+   ]
+  ],
+  "weights": [
+   8,
+   13,
+   14,
+   13,
+   14,
+   13,
+   11,
+   14,
+   13,
+   13,
+   14,
+   15
+  ],
+  "shape": "whatif",
+  "format": "quiz",
+  "virality": {
+   "score": 89,
+   "raw": 74,
+   "parts": {
+    "hook": 22,
+    "tension": 8,
+    "payoff": 10,
+    "broad_appeal": 14,
+    "pacing": 7,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Add a clear pause before each fact so viewers can guess the impact, boosting tension."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
