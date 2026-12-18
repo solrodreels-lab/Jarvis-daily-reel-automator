@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-18 00:26 MST
+# Channel insights - 2026-12-18 01:30 MST
 ## Lessons
 - Small numbers: hints.
 - Most viewers leave at 0:01-0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
@@ -9,7 +9,7 @@
 - Prefer "why" mysteries; avoid "which has the most" (volcanoes: 19% viewed on YouTube ES, 10% EN). A new twist every few seconds, never a list.
 - Trending ideas that fit: Are Geminids bits of a comet or an asteroid? (Phaethon) Could a 12-foot python really break glass? (constriction vs strike force) Seasonal: Is Earth farther from the Sun in northern winter? (no, closest in early January)
 ## Numbers
-Read 00:22-00:26 MST. All Studio totals are unchanged from 23:30: YouTube and TikTok data still end Dec 16. YouTube EN read by switching channel. TikTok 28d is the Studio daily-chart sum from the last run (same date range). Instagram not read: still signed out in the built-in browser; rows are the Dec 17 readings. (%) = average viewed.
+Read 01:23-01:30 MST. All Studio totals are unchanged since 23:30: YouTube data still ends Dec 16, TikTok 7d unchanged (Taft #4 still 0 views). YouTube EN read by switching channel. TikTok 28d is the Studio daily-chart sum from the last run (same date range). Instagram not read: still signed out in the built-in browser (login page); rows are the Dec 17 readings. Inspiration not re-read this run; ideas below are from 00:26. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 56 (41.9%, inflated by a rewatched video) | 227 | 2 | Homographs (53) | Larson #3 (4, 0% so far) | switched channel |
