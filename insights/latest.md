@@ -9,7 +9,7 @@
 - Prefer "why" mysteries; avoid "which has the most" (volcanoes: 19% viewed on YouTube ES, 10% EN). A new twist every few seconds, never a list.
 - Trending ideas that fit: Are Geminids bits of a comet or an asteroid? (Phaethon) Could a 12-foot python really break glass? (constriction vs strike force) Seasonal: Is Earth farther from the Sun in northern winter? (no, closest in early January)
 ## Numbers
-Read 01:23-01:30 MST. All Studio totals are unchanged since 23:30: YouTube data still ends Dec 16, TikTok 7d unchanged (Taft #4 still 0 views). YouTube EN read by switching channel. TikTok 28d is the Studio daily-chart sum from the last run (same date range). Instagram not read: still signed out in the built-in browser (login page); rows are the Dec 17 readings. Inspiration not re-read this run; ideas below are from 00:26. (%) = average viewed.
+Read 01:23-01:30 MST. All Studio totals are unchanged since 23:30: YouTube data still ends Dec 16, TikTok 7d unchanged (Taft #4 still 0 views). YouTube EN read by switching channel. TikTok 28d is the Studio daily-chart sum from the last run (same date range). Instagram not read: still signed out in the built-in browser (login page); rows are the Dec 17 readings. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 56 (41.9%, inflated by a rewatched video) | 227 | 2 | Homographs (53) | Larson #3 (4, 0% so far) | switched channel |
@@ -19,6 +19,6 @@ Read 01:23-01:30 MST. All Studio totals are unchanged since 23:30: YouTube data 
 | TikTok EN | 756 | 2,081 | 4 | Thorp #3 (258, 29%) | Taft #4, Jagger (0, restricted) | built-in browser |
 | TikTok ES | 364 | 1,841 | 2 | Uranus (103) | Ruleta #1-#3 (0, restricted) | Chrome |
 
-Newest: Post-it (ES TikTok, Dec 17 7:01 PM) 69 views after 5.4 h (67 an hour earlier: slowing). Taft #4 (EN TikTok, 6 PM) 0. The YouTube dashboards still show Larson (EN) and Ruleta #3 (ES) as the latest Shorts: Taft and Post-it do not appear on YouTube yet.
+Newest: Post-it (ES TikTok) 69 views at 00:26. Taft #4 (EN TikTok, 6 PM) 0. The YouTube dashboards still show Larson (EN) and Ruleta #3 (ES) as the latest Shorts: Taft and Post-it do not appear on YouTube yet.
 ## Score check
 Not lining up. Ruleta #3 (98) has 2 YouTube views and 0 TikTok; Taft (83) has 0; Post-it (95) is the best of the night but only 69 views. Topic risk (restricted gambling) matters more than the score.
