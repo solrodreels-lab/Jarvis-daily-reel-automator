@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-17 18:35 MST
+# Channel insights - 2026-12-17 19:24 MST
 ## Lessons
 - Small numbers: hints, not proof.
 - Most viewers leave at 0:01-0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
@@ -9,7 +9,7 @@
 - Prefer "why" mysteries; avoid "which has the most" (volcanoes: 19% viewed on YouTube ES, 10% EN). A new twist every few seconds, never a list.
 - Trending ideas that fit: Are Geminids bits of a comet or an asteroid? (Phaethon; 29M trend) Is Krampus really an ancient pagan figure, or much newer? (24M trend; check sources.) Seasonal, not from TikTok: Is Earth farther from the Sun in northern winter? (no, closest in early January)
 ## Numbers
-Re-read 18:25-18:35 MST: TikTok EN, TikTok ES and YouTube ES unchanged (Studio data still runs to Dec 16). YouTube EN kept from 15:27 (same Dec 10-16 window; channel not switched). Instagram not read: still signed out in the built-in browser; rows are the 05:31 (EN) and 04:30 (ES) readings. TikTok 28d is summed from Studio's daily chart. Recent = since Dec 8, at least a day old. (%) = average viewed.
+Re-read 19:15-19:24 MST: TikTok EN, TikTok ES and YouTube ES unchanged (Studio data still runs to Dec 16). YouTube EN kept from 15:27 (Studio is on the ES channel, so EN analytics give 403). Instagram not read: still signed out in the built-in browser; rows are the 05:31 (EN) and 04:30 (ES) readings. TikTok 28d is summed from Studio's daily chart. Recent = since Dec 8, at least a day old. (%) = average viewed.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 56 (41.9%, inflated by a rewatched video) | 227 | 2 | Homographs (53, 27%) | Thorp #3 (1) | switched channel |
@@ -19,6 +19,6 @@ Re-read 18:25-18:35 MST: TikTok EN, TikTok ES and YouTube ES unchanged (Studio d
 | TikTok EN | 756 | 2,081 | 4 | Thorp #3 (258, 29%) | Jagger (0, restricted) | built-in browser |
 | TikTok ES | 364 | 1,841 | 2 | Uranus (103) | Ruleta #1, #2 (0, restricted) | Chrome |
 
-Newest: Larson (Dec 16) 71 TikTok, 3 YouTube; Ruleta #3 0 TikTok, 2 YouTube (8% viewed); Taft #4 (Dec 17, 6 PM) 0 TikTok so far.
+Newest: Larson (Dec 16) 71 TikTok, 3 YouTube; Ruleta #3 0 TikTok, 2 YouTube (8% viewed); Taft #4 (Dec 17, 6 PM) still 0 TikTok after 1.5 h - likely restricted (gambling). Post-it (Historia olvidada #1, ES, 7:01 PM) is the first non-gambling story; 0 so far.
 ## Score check
 Not lining up. Ruleta #3 (98) has 1 view at most; cheetah (96) held TikTok viewers 3.5 s; Nazaré scored 51 and got 145 YouTube views.
