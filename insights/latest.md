@@ -19,6 +19,6 @@ Re-read 20:22-20:30 MST: TikTok EN, TikTok ES and YouTube ES unchanged (Studio d
 | TikTok EN | 756 | 2,081 | 4 | Thorp #3 (258, 29%) | Jagger (0, restricted) | built-in browser |
 | TikTok ES | 364 | 1,841 | 2 | Uranus (103) | Ruleta #1, #2 (0, restricted) | Chrome |
 
-Newest: Larson (Dec 16) 71 TikTok, 3 YouTube; Ruleta #3 0 TikTok, 2 YouTube (8% viewed); Taft #4 (Dec 17, 6 PM) still 0 TikTok after 2.5 h - likely restricted (gambling). Post-it (Historia olvidada #1, ES, 7:01 PM), the first non-gambling story, has 4 TikTok views after 1.5 h - not restricted.
+Newest: Larson (Dec 16) 71 TikTok, 3 YouTube; Ruleta #3 0 TikTok, 2 YouTube (8% viewed); Taft #4 (Dec 17, 6 PM) still 0 TikTok after 2.5 h: likely restricted. Post-it (Historia olvidada #1, ES, 7:01 PM), the first non-gambling story, has 4 TikTok views after 1.5 h, so not restricted.
 ## Score check
 Not lining up. Ruleta #3 (98) has 1 view at most; cheetah (96) held TikTok viewers 3.5 s; Nazaré scored 51 and got 145 YouTube views.
