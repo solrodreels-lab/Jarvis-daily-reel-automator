@@ -1,6 +1,6 @@
 # Channel insights - 2026-12-17 20:30 MST
 ## Lessons
-- Small numbers: hints, not proof.
+- Small numbers: hints only.
 - Most viewers leave at 0:01-0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
 - Tell it as one person with a problem and a trick, not a tour of facts. TikTok EN average watch: Thorp 18.8 s, Larson 8.0 s, volcanoes 7.4 s, Saturn 4.6 s.
 - "A vs B" titles hold TikTok viewers worst: Geminids 4.3 s, cheetah 3.5 s, jaguar/puma 2.2 s. If it is a comparison, open on the surprising moment, not the two names. (Jaguar/puma did well on YouTube ES: 53% viewed.)
