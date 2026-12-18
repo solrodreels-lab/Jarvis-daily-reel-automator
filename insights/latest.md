@@ -1,6 +1,6 @@
 # Channel insights - 2026-12-18 07:30 MST
 ## Lessons
-- Small numbers: hints, not proof.
+- Small numbers: hints only.
 - Most viewers leave at 0:01-0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
 - Tell it as one person with a problem and a trick, not a tour of facts. TikTok EN average watch: Thorp 18.8 s, Larson 8.0 s, volcanoes 7.4 s, Saturn 4.6 s.
 - No casino, roulette or blackjack at all: Taft #4 (blackjack, EN) is still 0 TikTok views after 12.5 h, like all 4 roulette videos (restricted). Post-it (forgotten invention, ES) is the night's best at 78. More forgotten-invention and accident-discovery stories instead. Used: Thorp, Jagger, García-Pelayo, Larson, Taft, Post-it.
