@@ -10,7 +10,7 @@
 - Prefer "why" mysteries; avoid "which has the most" (volcanoes: 19% viewed on YouTube ES, 10% EN). New twist every few seconds, no lists.
 - Trending ideas that fit: Are Geminids bits of a comet or an asteroid? (Phaethon) Could a 12-foot python really break glass? (constriction vs strike force) Seasonal: Is Earth farther from the Sun in northern winter? (no, closest in early January).
 ## Numbers
-Read ~21:25 MST: all 7-day totals unchanged since 19:25 (YouTube data still ends Dec 17). TikTok EN 28d shows 2.2K (rounded; exact 2,163 from earlier today). YouTube EN: no permission on this login (403). Instagram not read: still signed out; Dec 17 rows.
+Read ~21:25 MST: all 7-day totals unchanged since 19:25 (YT data ends Dec 17). TikTok EN 28d shows 2.2K (rounded; exact 2,163 from earlier today). YouTube EN: no permission on this login (403). Instagram not read: still signed out; Dec 17 rows.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 58 (41.9%) | 232 | 2 | Cheetah #2 (21 in 7d, 27%) | Larson #3 (4, no % yet) | not read this run (earlier reading today) |
