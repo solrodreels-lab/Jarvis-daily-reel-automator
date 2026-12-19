@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-19 08:25 MST
+# Channel insights - 2026-12-19 09:25 MST
 ## Lessons
 - Small numbers (under 100 views per video on most posts): hints only.
 - Most viewers leave at 0:01-0:02. First words = the question or the strangest true fact plus one scientist's wrong guess, subject on screen.
@@ -9,7 +9,7 @@
 - Animal "myth or true?" is worth more tries (ostrich ES: 88 TikTok, longest ES watch).
 - Trending ideas that fit: meteor-shower posts trending (Ursids peak ~Dec 22) - "Why do meteor showers come back on the same night every year?". Still good: Is Earth farther from the Sun in northern winter? (no, closest in early January).
 ## Numbers
-Read ~08:25 MST Dec 19: totals unchanged since 05:35 (YouTube data Dec 12-18, TikTok still ends Dec 17). YouTube ES not re-read (same data window, 07:25 rows kept). Instagram: still signed out (login page), not read.
+Read ~09:25 MST Dec 19: totals unchanged since 05:35 (YouTube EN 28d still 248, data to Dec 18; TikTok EN 838 and ES 315 unchanged). YouTube ES not re-read (same data window, earlier rows kept). Instagram: still signed out (login page), not read.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 60 (38.8% avg) | 248 | 2 | Saturn #3 (14 in 7d, 28%) | Volcanoes #4 (2, 10%) | built-in browser, switched channel (Advanced mode, exact) |
@@ -19,6 +19,6 @@ Read ~08:25 MST Dec 19: totals unchanged since 05:35 (YouTube data Dec 12-18, Ti
 | TikTok EN | 838 | 2,163 | 4 | Thorp #3 (264) | Taft #4 (0, restricted) | built-in browser |
 | TikTok ES | 315 | ~1,800 | 2 | Uranus (103); Post-it (92) | Ruleta #3 (0, restricted) | Chrome |
 
-Newest: Milk #5 (EN) 40 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
+Newest: Milk #5 (EN) 44 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
 ## Score check
 Not lining up. Ruleta #3 (98) has 2 YouTube and 0 TikTok views; Taft (83) has 0; Post-it (95) and sunk cost (89) lead recent ES posts; Milk (84) holds viewers best on EN YouTube. Topic risk (restricted gambling) matters more than the score.
