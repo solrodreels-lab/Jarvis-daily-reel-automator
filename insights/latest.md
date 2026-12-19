@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-19 14:25 MST
+# Channel insights - 2026-12-19 15:23 MST
 ## Lessons
 - Small numbers (under 100 views per video on most posts): hints only.
 - Most viewers leave at 0:01-0:02. First words = the question or the strangest true fact plus one scientist's wrong guess, subject on screen.
@@ -9,7 +9,7 @@
 - Animal "myth or true?" is worth more tries (ostrich ES: 88 TikTok, longest ES watch).
 - Trending ideas that fit: meteor-shower posts trending (Ursids peak ~Dec 22) - "Why do meteor showers come back on the same night every year?". Still good: Is Earth farther from the Sun in northern winter? (no, closest in early January).
 ## Numbers
-Read ~14:25 MST Dec 19. TikTok EN 7d fell 838 -> 776 as the Dec 12 spike left the window; TikTok ES 315 unchanged. YouTube overview still data to Dec 18 (EN 248 28d, same), so YouTube rows kept from earlier today. Instagram: still signed out (login page), not read. TikTok Inspiration (Nature, Culture/Edu/Tech): gift, Pantone, movie trends only, nothing that fits.
+Read ~15:23 MST Dec 19. TikTok EN 776 and ES 315, unchanged since 14:25 (EN down from 838 this morning). YouTube overview still data to Dec 18 (EN 248 28d, same), so YouTube rows kept from earlier today. Instagram: still signed out (login page), not read. TikTok Inspiration: Harry Potter, celebrity and game trends only, nothing that fits.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 60 (38.8% avg) | 248 | 2 | Saturn #3 (14 in 7d, 28%) | Volcanoes #4 (2, 10%) | built-in browser, switched channel (earlier today, exact) |
@@ -19,6 +19,6 @@ Read ~14:25 MST Dec 19. TikTok EN 7d fell 838 -> 776 as the Dec 12 spike left th
 | TikTok EN | 776 | 2,167 | 4 | Thorp #3 (267) | Taft #4 (0, restricted) | built-in browser (28d from Studio daily chart) |
 | TikTok ES | 315 | 1,942 | 2 | Uranus (103); Post-it (92) | Ruleta #3 (0, restricted) | Chrome, @solrod.en.60 (28d from Studio daily chart, card 1.9K) |
 
-Newest: Milk #5 (EN) 56 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
+Newest: Milk #5 (EN) 61 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
 ## Score check
 Not lining up. Ruleta #3 (98) has 2 YouTube and 0 TikTok views; Taft (83) has 0; Post-it (95) and sunk cost (89) lead recent ES posts; Milk (84) holds viewers best on EN YouTube. Topic risk (restricted gambling) matters more than the score.
