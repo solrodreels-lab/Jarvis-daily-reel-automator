@@ -1,0 +1,317 @@
+{
+ "topic": "Which country has the most islands in the world",
+ "written": "20261219-214422",
+ "data": {
+  "title": "Which country has the most islands on Earth?",
+  "segments": [
+   {
+    "narration": "Which country boasts the most islands on Earth?",
+    "image": "the bearded host in explorer outfit stands beside a floating 3D globe as tiny islands burst outward",
+    "motion": "the bearded host slams the globe, islands erupt, camera pushes in slowly to focus on his excited face",
+    "host": true,
+    "search": "globe, islands",
+    "card": "Q: Most islands?",
+    "speaker": "A"
+   },
+   {
+    "narration": "I think it's Indonesia, with its endless archipelago for sure, no doubt",
+    "image": "the co-host in explorer outfit slides a map panel left, pointing at Indonesia, archipelago icons ripple",
+    "motion": "the co-host slides the map, points at Indonesia, islands ripple, camera tracks left to right smoothly",
+    "host": true,
+    "search": "Indonesia map, archipelago",
+    "card": "X: Indonesia",
+    "speaker": "B"
+   },
+   {
+    "narration": "Let's count down together, give me your guess before the reveal, while the clock ticks",
+    "image": "a glowing digital timer hovers center stage, numbers flickering, no characters",
+    "motion": "timer digits spin rapidly, each glowing, camera gently zooms toward the center as seconds tick down",
+    "host": false,
+    "search": "timer, countdown",
+    "card": "",
+    "speaker": "A"
+   },
+   {
+    "narration": "The answer is Sweden, the island champion of the world, crystal clear",
+    "image": "the bearded host lifts a glowing Swedish flag, islands swirl around him",
+    "motion": "the bearded host raises the flag, islands swirl, camera does a slow crane up to reveal the flag fully",
+    "host": true,
+    "search": "Swedish flag, islands",
+    "card": "A: Sweden",
+    "speaker": "A"
+   },
+   {
+    "narration": "Sweden’s coastlines and countless lakes create more than a quarter‑million islands across the Baltic and inland",
+    "image": "a stylized 3D map of Sweden fills the screen, tiny island icons popping up everywhere",
+    "motion": "island icons cascade across the map, each popping, camera pans left along the coastline",
+    "host": false,
+    "search": "Sweden map, islands",
+    "card": "",
+    "speaker": "B"
+   },
+   {
+    "narration": "Now tell me, roughly how many islands does Sweden contain, give your best estimate",
+    "image": "the co-host writes a question on a chalkboard, chalk dust rises, silhouette of islands appears behind",
+    "motion": "the co-host scribbles on the board, chalk dust floats, camera dolly out to reveal the full board",
+    "host": true,
+    "search": "chalkboard, question",
+    "card": "Q: How many islands?",
+    "speaker": "A"
+   },
+   {
+    "narration": "I’d guess around one hundred thousand, maybe a bit more, but I’m probably way off",
+    "image": "the co-host holds a thought bubble showing \"100k\", looks uncertain, eyebrows raised",
+    "motion": "the co-host displays the bubble, numbers flash, she shakes her head, camera pushes in to her face",
+    "host": true,
+    "search": "thought bubble, number",
+    "card": "X: 100k",
+    "speaker": "B"
+   },
+   {
+    "narration": "Three... two... one... think fast before I spill the truth, now ready?",
+    "image": "a giant countdown clock with bold numbers 3,2,1 glows, no characters",
+    "motion": "numbers flash larger each second, camera circles slowly around the clock as it counts down",
+    "host": false,
+    "search": "clock, numbers",
+    "card": "",
+    "speaker": "A"
+   },
+   {
+    "narration": "Sweden actually has over 267,000 islands, the highest on the planet, a staggering amount",
+    "image": "the bearded host tosses a pile of tiny island models into the air, Swedish flag atop",
+    "motion": "the host flings island models upward, they spin, camera tracks up then down to his grin",
+    "host": true,
+    "search": "island models, Sweden",
+    "card": "A: Over 267k",
+    "speaker": "A"
+   },
+   {
+    "narration": "Stockholm spreads across fourteen islands, and Helsinki rests on dozens, making it a paradise for explorers",
+    "image": "3D view of Stockholm archipelago and Helsinki icons, bridges forming between islands",
+    "motion": "islands animate, bridges appear, camera glides over the archipelago showcasing connections",
+    "host": false,
+    "search": "Stockholm map, archipelago",
+    "card": "",
+    "speaker": "B"
+   },
+   {
+    "narration": "Score update: you guessed wrong twice, but you learned facts, and you earned points for curiosity",
+    "image": "a floating digital scoreboard shows \"Score 2-0\" with glowing numbers",
+    "motion": "scoreboard flips numbers, highlights 2‑0, camera tracks upward to the top display",
+    "host": true,
+    "search": "scoreboard, numbers",
+    "card": "S: 2-0",
+    "speaker": "A"
+   },
+   {
+    "narration": "Final verdict: you win the island challenge, keep exploring the world, stay curious!",
+    "image": "the bearded host throws his arms wide as island fireworks explode behind him",
+    "motion": "host spreads arms, island fireworks burst, camera does a slow push‑in to his smiling face",
+    "host": true,
+    "search": "fireworks, celebration",
+    "card": "",
+    "speaker": "A"
+   }
+  ],
+  "outfit": "explorer",
+  "music": "upbeat electronic pop, energetic, 120 BPM, synth leads, drums and electric bass, game‑show vibe",
+  "description": "Try to guess which nation holds the record for the most islands. Suitable for high‑school and up.\n\nTwo Caribbean scientists, one curious question. Can you answer before they do? Follow for a new one every day.\n#shorts",
+  "tags": [
+   "Sweden islands",
+   "most islands country",
+   "geography quiz",
+   "island statistics"
+  ],
+  "sources": [
+   "List of islands of Sweden",
+   "Sweden",
+   "Indonesia"
+  ],
+  "bonus": null,
+  "narration": "Which country boasts the most islands on Earth? I think it's Indonesia, with its endless archipelago for sure, no doubt Let's count down together, give me your guess before the reveal, while the clock ticks The answer is Sweden, the island champion of the world, crystal clear Sweden’s coastlines and countless lakes create more than a quarter‑million islands across the Baltic and inland Now tell me, roughly how many islands does Sweden contain, give your best estimate I’d guess around one hundred thousand, maybe a bit more, but I’m probably way off Three... two... one... think fast before I spill the truth, now ready? Sweden actually has over 267,000 islands, the highest on the planet, a staggering amount Stockholm spreads across fourteen islands, and Helsinki rests on dozens, making it a paradise for explorers Score update: you guessed wrong twice, but you learned facts, and you earned points for curiosity Final verdict: you win the island challenge, keep exploring the world, stay curious!",
+  "scenes": [
+   {
+    "prompt": "the bearded host in explorer outfit stands beside a floating 3D globe as tiny islands burst outward",
+    "search": "globe, islands",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. the bearded host slams the globe, islands erupt, camera pushes in slowly to focus on his excited face",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: Most islands?"
+   },
+   {
+    "prompt": "the co-host in explorer outfit slides a map panel left, pointing at Indonesia, archipelago icons ripple",
+    "search": "Indonesia map, archipelago",
+    "motion": "the co-host slides the map, points at Indonesia, islands ripple, camera tracks left to right smoothly",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Indonesia"
+   },
+   {
+    "prompt": "a glowing digital timer hovers center stage, numbers flickering, no characters",
+    "search": "timer, countdown",
+    "motion": "timer digits spin rapidly, each glowing, camera gently zooms toward the center as seconds tick down",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host lifts a glowing Swedish flag, islands swirl around him",
+    "search": "Swedish flag, islands",
+    "motion": "the bearded host raises the flag, islands swirl, camera does a slow crane up to reveal the flag fully",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Sweden"
+   },
+   {
+    "prompt": "a stylized 3D map of Sweden fills the screen, tiny island icons popping up everywhere",
+    "search": "Sweden map, islands",
+    "motion": "island icons cascade across the map, each popping, camera pans left along the coastline",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the co-host writes a question on a chalkboard, chalk dust rises, silhouette of islands appears behind",
+    "search": "chalkboard, question",
+    "motion": "the co-host scribbles on the board, chalk dust floats, camera dolly out to reveal the full board",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: How many islands?"
+   },
+   {
+    "prompt": "the co-host holds a thought bubble showing \"100k\", looks uncertain, eyebrows raised",
+    "search": "thought bubble, number",
+    "motion": "the co-host displays the bubble, numbers flash, she shakes her head, camera pushes in to her face",
+    "host": true,
+    "speaker": "B",
+    "card": "X: 100k"
+   },
+   {
+    "prompt": "a giant countdown clock with bold numbers 3,2,1 glows, no characters",
+    "search": "clock, numbers",
+    "motion": "numbers flash larger each second, camera circles slowly around the clock as it counts down",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host tosses a pile of tiny island models into the air, Swedish flag atop",
+    "search": "island models, Sweden",
+    "motion": "the host flings island models upward, they spin, camera tracks up then down to his grin",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Over 267k"
+   },
+   {
+    "prompt": "3D view of Stockholm archipelago and Helsinki icons, bridges forming between islands",
+    "search": "Stockholm map, archipelago",
+    "motion": "islands animate, bridges appear, camera glides over the archipelago showcasing connections",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "a floating digital scoreboard shows \"Score 2-0\" with glowing numbers",
+    "search": "scoreboard, numbers",
+    "motion": "scoreboard flips numbers, highlights 2‑0, camera tracks upward to the top display",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 2-0"
+   },
+   {
+    "prompt": "the bearded host throws his arms wide as island fireworks explode behind him",
+    "search": "fireworks, celebration",
+    "motion": "host spreads arms, island fireworks burst, camera does a slow push‑in to his smiling face",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Which country boasts the most islands on Earth?"
+   ],
+   [
+    "B",
+    "I think it's Indonesia, with its endless archipelago for sure, no doubt"
+   ],
+   [
+    "A",
+    "Let's count down together, give me your guess before the reveal, while the clock ticks"
+   ],
+   [
+    "A",
+    "The answer is Sweden, the island champion of the world, crystal clear"
+   ],
+   [
+    "B",
+    "Sweden’s coastlines and countless lakes create more than a quarter‑million islands across the Baltic and inland"
+   ],
+   [
+    "A",
+    "Now tell me, roughly how many islands does Sweden contain, give your best estimate"
+   ],
+   [
+    "B",
+    "I’d guess around one hundred thousand, maybe a bit more, but I’m probably way off"
+   ],
+   [
+    "A",
+    "Three... two... one... think fast before I spill the truth, now ready?"
+   ],
+   [
+    "A",
+    "Sweden actually has over 267,000 islands, the highest on the planet, a staggering amount"
+   ],
+   [
+    "B",
+    "Stockholm spreads across fourteen islands, and Helsinki rests on dozens, making it a paradise for explorers"
+   ],
+   [
+    "A",
+    "Score update: you guessed wrong twice, but you learned facts, and you earned points for curiosity"
+   ],
+   [
+    "A",
+    "Final verdict: you win the island challenge, keep exploring the world, stay curious!"
+   ]
+  ],
+  "weights": [
+   8,
+   12,
+   15,
+   12,
+   16,
+   14,
+   15,
+   12,
+   14,
+   16,
+   16,
+   13
+  ],
+  "shape": "reveal",
+  "format": "quiz",
+  "virality": {
+   "score": 83,
+   "raw": 69,
+   "parts": {
+    "hook": 15,
+    "tension": 10,
+    "payoff": 13,
+    "broad_appeal": 12,
+    "pacing": 7,
+    "title": 9,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "The hook is a bit generic—start with a bold claim or surprising fact to immediately capture curiosity."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
