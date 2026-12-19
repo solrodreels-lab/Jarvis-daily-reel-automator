@@ -1,4 +1,4 @@
-# Channel insights - 2026-12-19 12:25 MST
+# Channel insights - 2026-12-19 13:23 MST
 ## Lessons
 - Small numbers (under 100 views per video on most posts): hints only.
 - Most viewers leave at 0:01-0:02. First words = the question or the strangest true fact plus one scientist's wrong guess, subject on screen.
@@ -9,7 +9,7 @@
 - Animal "myth or true?" is worth more tries (ostrich ES: 88 TikTok, longest ES watch).
 - Trending ideas that fit: meteor-shower posts trending (Ursids peak ~Dec 22) - "Why do meteor showers come back on the same night every year?". Still good: Is Earth farther from the Sun in northern winter? (no, closest in early January).
 ## Numbers
-Read ~12:25 MST Dec 19: totals unchanged (YouTube EN overview still 248 28d, data to Dec 18, so YouTube rows kept from earlier today; TikTok EN 838 and ES 315 re-read, same). Instagram: still signed out (login page), not read.
+Read ~13:23 MST Dec 19: totals unchanged (YouTube EN overview still 248 28d, data to Dec 18, so YouTube rows kept from earlier today; TikTok EN 838 and ES 315 re-read, same). Instagram: still signed out (login page), not read. TikTok Inspiration (Culture/Edu/Tech): only phone/AI-app trends, nothing that fits.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 60 (38.8% avg) | 248 | 2 | Saturn #3 (14 in 7d, 28%) | Volcanoes #4 (2, 10%) | built-in browser, switched channel (Advanced mode, exact) |
@@ -19,6 +19,6 @@ Read ~12:25 MST Dec 19: totals unchanged (YouTube EN overview still 248 28d, dat
 | TikTok EN | 838 | 2,163 | 4 | Thorp #3 (264) | Taft #4 (0, restricted) | built-in browser |
 | TikTok ES | 315 | ~1,800 | 2 | Uranus (103); Post-it (92) | Ruleta #3 (0, restricted) | Chrome |
 
-Newest: Milk #5 (EN) 53 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
+Newest: Milk #5 (EN) 54 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
 ## Score check
 Not lining up. Ruleta #3 (98) has 2 YouTube and 0 TikTok views; Taft (83) has 0; Post-it (95) and sunk cost (89) lead recent ES posts; Milk (84) holds viewers best on EN YouTube. Topic risk (restricted gambling) matters more than the score.
