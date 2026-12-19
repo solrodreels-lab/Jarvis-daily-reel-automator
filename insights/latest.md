@@ -1,15 +1,15 @@
-# Channel insights - 2026-12-18 16:24 MST
+# Channel insights - 2026-12-18 17:23 MST
 ## Lessons
 - Small numbers: hints only.
 - Most viewers leave at 0:01-0:02. First words = the question or strangest true fact plus one scientist's wrong guess, subject on screen.
 - Tell it as one person with a problem and a trick, not a tour of facts. TikTok EN average watch: Thorp 18.8 s, Larson 8.0 s, volcanoes 7.4 s, Saturn 4.6 s.
-- No casino, roulette or blackjack at all: Taft #4 (blackjack, EN) is still 0 TikTok views after 22.5 h, like all 4 roulette videos (restricted). Post-it (forgotten invention, ES) is the night's best at 82. More forgotten-invention and accident-discovery stories instead. Used: Thorp, Jagger, García-Pelayo, Larson, Taft, Post-it.
+- No casino, roulette or blackjack at all: Taft #4 (blackjack, EN) is still 0 TikTok views after 23.5 h, like all 4 roulette videos (restricted). Post-it (forgotten invention, ES) is the night's best at 89. More forgotten-invention and accident-discovery stories instead. Used: Thorp, Jagger, García-Pelayo, Larson, Taft, Post-it.
 - "A vs B" titles hold TikTok viewers worst (Geminids 4.3 s, cheetah 3.5 s, jaguar/puma 2.2 s). If it is a comparison, open on the surprising moment, not the two names. (Jaguar/puma still the best hold on YouTube ES: 53% viewed.)
 - Animal "myth or true?" is worth more tries: the ostrich had the longest watch of 5 TikTok ES videos checked (5.4 s).
 - Prefer "why" mysteries; avoid "which has the most" (volcanoes: 19% viewed on YouTube ES, 10% EN). A new twist every few seconds, never a list.
 - Trending ideas that fit: Are Geminids bits of a comet or an asteroid? (Phaethon) Could a 12-foot python really break glass? (constriction vs strike force) Seasonal: Is Earth farther from the Sun in northern winter? (no, closest in early January).
 ## Numbers
-Read ~16:24 MST: no change since 14:24 (Post-it ES TikTok 84). TikTok EN 7d 838, TikTok ES 315 (Dec 11-17); ES 28d 1.8K (rounded, no exact figure). YouTube ES unchanged (data ends Dec 17); EN channel 403, not reachable. Instagram not read: signed out (login page); Dec 17 rows. (%) = average viewed, 7 days.
+Read ~17:23 MST: little change since 14:24 (Post-it ES TikTok 89). TikTok EN 7d 838, TikTok ES 315 (Dec 11-17); ES 28d 1.8K (rounded, no exact figure). YouTube ES unchanged (data ends Dec 17); EN channel 403, not reachable. Instagram not read: signed out (login page); Dec 17 rows. (%) = average viewed, 7 days.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 58 (41.9%) | 232 | 2 | Cheetah #2 (21 in 7d, 27%) | Larson #3 (4, no % yet) | not read this run (earlier reading today) |
@@ -19,6 +19,6 @@ Read ~16:24 MST: no change since 14:24 (Post-it ES TikTok 84). TikTok EN 7d 838,
 | TikTok EN | 838 | 2,163 | 4 | Thorp #3 (260, 29%) | Taft #4, Jagger (0, restricted) | built-in browser |
 | TikTok ES | 315 | ~1,800 | 2 | Uranus (103) | Ruleta #1-#3 (0, restricted) | Chrome |
 
-Newest: Post-it (ES TikTok) 84 views, 1 like (flat for 5 h). ES TikTok search traffic comes from jaguar/puma and pink-dolphin queries. Taft #4 (EN TikTok) still 0 after 22.5 h. Larson #3 (EN TikTok) 73.
+Newest: Post-it (ES TikTok) 89 views, 1 like (slow, +5 in 1 h). ES TikTok search traffic comes from jaguar/puma and pink-dolphin queries. Taft #4 (EN TikTok) still 0 after 23.5 h. Larson #3 (EN TikTok) 73.
 ## Score check
-Not lining up. Ruleta #3 (98) has 2 YouTube views and 0 TikTok; Taft (83) has 0; Post-it (95) is the night's best but only 84 views. Topic risk (restricted gambling) matters more than the score.
+Not lining up. Ruleta #3 (98) has 2 YouTube views and 0 TikTok; Taft (83) has 0; Post-it (95) is the night's best but only 89 views. Topic risk (restricted gambling) matters more than the score.
