@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One PC "day" for Jarvis (run by .github/workflows/pc-day.yml on the zangetsu runner).
 #
-#  1. Waits until exactly 1:00 AM Mountain.
+#  1. Waits until exactly 1:00 AM Mountain (RENDER_AT).
 #  2. Renders that day's animated videos (1 per language at 8 PM, cartoon and blocky on alternate days) in
 #     posting order into G:\Jarvis Wan2.2\queue (about 65 min each), then a second try for
 #     any slot whose render failed. Each finished video sends a phone message (ntfy) with its
@@ -56,7 +56,8 @@ style_for() {
 # videos already queued for a language, in any look (finished videos are kept when the look changes)
 qcount() { ls "$QUEUE_DIR/$1"_anime/*.mp4 "$QUEUE_DIR/$1"_cartoon/*.mp4 "$QUEUE_DIR/$1"_blocky/*.mp4 2>/dev/null | wc -l; }
 fmt_for() { [ $(( 10#$(date -d "$1" +%j) / 2 % 2 )) = 1 ] && echo story || echo quiz; }
-RENDER_START=$(at $MT 01:00)
+RENDER_AT=${RENDER_AT:-01:00}
+RENDER_START=$(at $MT $RENDER_AT)
 RENDER_DONE="${RUNNER_TEMP:-/tmp}/jarvis-render.done"
 rm -f "$RENDER_DONE"
 VIDEO_TIMEOUT=9000   # a single video that hangs for 2.5 h is stopped so the rest still get made
@@ -100,9 +101,18 @@ if [ "$BOOST" = 1 ]; then
   [ "$AHEAD" -lt 0 ] && AHEAD=0
   AHEAD=$(( AHEAD * 2 + 1 )); echo "Double night: rendering $(( AHEAD + 1 )) days of videos, starting now"
 fi
+# One-off render marathons (owner's call 2026-12-19: "start now and push as many videos as you can until Monday
+# morning", PC unused all weekend): a DAY in MARATHON_DAYS starts right away, renders MARATHON_AHEAD days of slots
+# (already-queued ones are skipped), then fills the reserve, and runs like a weekend batch (until 5 PM).
+MARATHON=0; JOB_T0=$(now)
+for b in ${MARATHON_DAYS-2026-12-20}; do [ "$b" = "$DAY" ] && MARATHON=1; done
+if [ "$MARATHON" = 1 ]; then
+  AHEAD=${MARATHON_AHEAD:-8}; echo "Render marathon: up to $(( AHEAD + 1 )) days of videos, starting now"
+fi
 # Saturday/Sunday batches may run into the afternoon (second tries, spare videos); Friday is a weekday for the
 # owner, so it keeps the normal 8:58 AM stop. A double night keeps it too.
 BATCH=0; [ "$AHEAD" -gt 0 ] && [ "$BOOST" = 0 ] && [[ " ${LONG_BATCH_DAYS:-6 0} " == *" $WD "* ]] && BATCH=1
+[ "$MARATHON" = 1 ] && BATCH=1
 # slots to render: "<epoch> <date> <lang> <style> <hour>" for DAY .. DAY+AHEAD, posting order
 RSLOTS=$(
   [ "$AHEAD" -ge 0 ] && for i in $(seq 0 "$AHEAD"); do
@@ -190,8 +200,8 @@ exec > >(tee -a "$RENDER_LOG") 2>&1         # everything from now on also goes t
 exec 8>/tmp/jarvis-render.lock
 flock -w 60 8 || echo "::warning::could not take the render lock"
 
-if [ "$BOOST" = 0 ] && [ "$(now)" -lt "$RENDER_START" ]; then
-  log "Waiting until 1:00 AM Mountain to start rendering"
+if [ "$BOOST" = 0 ] && [ "$MARATHON" = 0 ] && [ "$(now)" -lt "$RENDER_START" ]; then
+  log "Waiting until $RENDER_AT Mountain to start rendering"
   while [ "$(now)" -lt "$RENDER_START" ]; do sleep 15; done
 fi
 
@@ -293,7 +303,7 @@ if true; then
     RETRY_UNTIL=$(at $MT 07:50)   # last start for second tries / reserve (~65 min each)
     HARD_STOP=$(at $MT 08:58)     # everything is done before the 9:00 AM summary
     DAYTIME=0
-    if [ "$(now)" -ge "$RETRY_UNTIL" ] && [ "${FORCE:-0}" = "1" ]; then
+    if [ "$(now)" -ge "$RETRY_UNTIL" ] && [ "${FORCE:-0}" = "1" ] && [ "$MARATHON" = 0 ]; then
       # a forced rerun during the day: one second try for a failed video, no spare videos
       # (the PC is wanted back for gaming)
       DAYTIME=1; RETRY_UNTIL=$(( $(now) + 3*3600 )); HARD_STOP=$(( RETRY_UNTIL + 3600 ))
@@ -303,6 +313,8 @@ if true; then
       RETRY_UNTIL=$(at $MT 15:00); HARD_STOP=$(at $MT 17:00)
       # ...and the spare GPU hours build a deeper reserve (extras stay reserves: Buffer's 7 posts a week don't change)
       RESERVE_TARGET=${RESERVE_TARGET:-${BATCH_RESERVE_TARGET:-6}}
+      # marathon: no afternoon stop, run as long as the job may (GitHub ends a job after 24 h)
+      [ "$MARATHON" = 1 ] && { RETRY_UNTIL=$(( JOB_T0 + 21*3600 )); HARD_STOP=$(( JOB_T0 + 22*3600 + 1800 )); }
     fi
     left() { local s=$(( HARD_STOP - $(now) )); [ $s -gt 60 ] && echo $s || echo 60; }
     declare -A need
