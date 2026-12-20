@@ -171,6 +171,38 @@ def _post(channel_id, text, video_url, metadata):
     return res["post"]["id"]
 
 
+def _account_channels():
+    """[(id, service)] of every channel on this Buffer key's account."""
+    out = []
+    orgs = _gql("query { account { organizations { id } } }")["account"]["organizations"]
+    for org in orgs:
+        chans = _gql("query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service } }",
+                     {"o": org["id"]})["channels"]
+        out += [(c["id"], c["service"]) for c in chans]
+    return out
+
+
+def resolve_channel(service, cid, chans=None):
+    """Buffer gives a channel a NEW id when it is disconnected and connected again (English Instagram,
+    Dec 19), so the id in the secret stops working. If cid isn't on the account any more, use the
+    account's only channel for that service and say so. Any lookup problem keeps cid as it is."""
+    if not cid:
+        return cid
+    try:
+        chans = chans if chans is not None else _account_channels()
+        if any(c == cid for c, _ in chans):
+            return cid
+        same = [c for c, s in chans if s == service]
+        if len(same) == 1:
+            _log(f"{service}: channel id in the secret is gone from Buffer (reconnected?) - using {same[0]}; "
+                 f"update the BUFFER_{service.upper()}_ID secret to it")
+            return same[0]
+        _log(f"{service}: channel id not on the Buffer account and {len(same)} {service} channels there - keeping it")
+    except Exception as e:  # noqa: BLE001
+        _log(f"{service}: channel check skipped ({e})")
+    return cid
+
+
 def _long_enough(path):
     try:
         import fftools
@@ -222,6 +254,15 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
         if missing or not (ig or tt or yt):
             _log(f"not set up yet (missing: {', '.join(missing) or 'channel ids'}) - skipping Instagram/TikTok")
             return results
+
+        try:
+            chans = _account_channels()
+        except Exception as e:  # noqa: BLE001
+            _log(f"channel check skipped ({e})")
+            chans = None
+        if chans is not None:
+            ig, tt, yt = (resolve_channel("instagram", ig, chans), resolve_channel("tiktok", tt, chans),
+                          resolve_channel("youtube", yt, chans))
 
         tags = " ".join("#" + str(h).lstrip("#").replace(" ", "") for h in (hashtags or [])[:5])
         url = host_publicly(video_path)
@@ -279,6 +320,13 @@ def list_channels():
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "--list-channels":
         list_channels()
+    elif len(sys.argv) >= 5 and sys.argv[1] == "--post-url":
+        # --post-url <instagram|tiktok> <public video url> <caption>: one post to one channel (manual repost/test)
+        svc, vurl, text = sys.argv[2], sys.argv[3], sys.argv[4]
+        cid = resolve_channel(svc, os.environ.get(f"BUFFER_{svc.upper()}_ID", "").strip() or "missing")
+        meta = ({"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}} if svc == "instagram"
+                else {"tiktok": {"isAiGenerated": True}})
+        print(f"{svc}: sent to Buffer (post {_post(cid, text[:2200], vurl, meta)})")
     elif len(sys.argv) >= 3:
         print(crosspost(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ""))
     else:

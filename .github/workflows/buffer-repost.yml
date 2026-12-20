@@ -1,0 +1,42 @@
+name: Repost one video through Buffer
+
+# Manual only: send one already-hosted video (public URL) to ONE platform, e.g. a post Instagram
+# missed while its Buffer channel was disconnected. Counts toward Buffer's weekly cap.
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "Which Buffer account"
+        type: choice
+        options: [english, spanish]
+        default: english
+      platform:
+        description: "Where to post"
+        type: choice
+        options: [instagram, tiktok]
+        default: instagram
+      video_url:
+        description: "Public .mp4 link (e.g. a jarvis-media release asset)"
+        required: true
+      caption:
+        description: "Caption / title text"
+        required: true
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Post
+        env:
+          BUFFER_API_KEY: ${{ inputs.account == 'spanish' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
+          BUFFER_INSTAGRAM_ID: ${{ inputs.account == 'spanish' && secrets.BUFFER_INSTAGRAM_ID_ES || secrets.BUFFER_INSTAGRAM_ID }}
+          BUFFER_TIKTOK_ID: ${{ inputs.account == 'spanish' && secrets.BUFFER_TIKTOK_ID_ES || secrets.BUFFER_TIKTOK_ID }}
+          PLATFORM: ${{ inputs.platform }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          CAPTION: ${{ inputs.caption }}
+        run: python crosspost.py --post-url "$PLATFORM" "$VIDEO_URL" "$CAPTION"
