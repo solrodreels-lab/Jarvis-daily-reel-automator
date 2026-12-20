@@ -8,6 +8,7 @@ the still image for that scene, so a video is always produced.
 import math
 import os
 import shutil
+import subprocess
 import time
 import uuid
 from pathlib import Path
@@ -50,6 +51,18 @@ CTA_SCENE = ("in his bright cartoon science lab studio, the host faces the camer
              "with one hand and then points at the viewer, friendly and upbeat")
 CFG = float(os.getenv("WAN_CFG", "5"))
 CLIP_TIMEOUT = int(os.getenv("WAN_CLIP_TIMEOUT", "600"))
+# Wan2.2 I2V A14B (fp8, two experts) + Lightx2v 4-step LoRAs: much steadier hosts and motion than 5B.
+# Same graph JC uses for Frutas IA: 720x1280, 81 frames at 16 fps, 2 high-noise + 2 low-noise steps,
+# cfg 1, about 4.3 min per 5 s shot on the RTX 5080. Clips are smoothed to 24 fps afterwards.
+# Any shot 14B can't make (models missing, error, timeout, no start image) is made with 5B as before.
+WAN_MODEL = os.getenv("WAN_MODEL", "14b").strip().lower()
+UNET_14B = os.getenv("WAN_UNET_14B", "wan2.2_i2v_{}_noise_14B_fp8_scaled.safetensors")
+LORA_14B = os.getenv("WAN_LORA_14B", "wan2.2_i2v_lightx2v_4steps_lora_v1_{}_noise.safetensors")
+VAE_14B = os.getenv("WAN_VAE_14B", "wan_2.1_vae.safetensors")
+W14 = int(os.getenv("WAN_14B_WIDTH", "720"))
+H14 = int(os.getenv("WAN_14B_HEIGHT", "1280"))
+FPS_14B = 16
+USE_14B = None  # decided once by available()
 NEGATIVE = (
     "static, still image, slideshow, slow motion, frozen pose, blurry, low quality, distorted face, "
     "extra limbs, text, letters, watermark, logo, flicker, photorealistic, live action, "
@@ -67,6 +80,15 @@ def available():
         if UNET not in models:
             print(f"  Wan: {UNET} not found in ComfyUI - using still images")
             return False
+        global USE_14B
+        if USE_14B is None:
+            USE_14B = False
+            if WAN_MODEL == "14b":
+                need = {"diffusion_models": [UNET_14B.format(n) for n in ("high", "low")],
+                        "loras": [LORA_14B.format(n) for n in ("high", "low")], "vae": [VAE_14B]}
+                missing = [m for folder, names in need.items() for m in names if not _has_model(folder, m)]
+                USE_14B = not missing
+                print("  Wan: 14B model ON (5B backup)" if USE_14B else f"  Wan: 14B files missing {missing} - using 5B")
         return True
     except Exception as e:
         print(f"  Wan: ComfyUI not reachable at {COMFY} ({e}) - using still images")
@@ -121,14 +143,76 @@ def _graph(image_name, prompt, frames, seed, prefix, steps=None):
     return g
 
 
+def _graph_14b(image_name, prompt, frames, seed, prefix):
+    """Wan2.2 I2V A14B fp8 + Lightx2v 4-step: 2 high-noise steps, then 2 low-noise steps, cfg 1."""
+    g = {
+        "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": TEXT_ENCODER, "type": "wan", "device": "default"}},
+        "3": {"class_type": "VAELoader", "inputs": {"vae_name": VAE_14B}},
+        "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": prompt}},
+        "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": NEGATIVE}},
+        "12": {"class_type": "LoadImage", "inputs": {"image": image_name}},
+        "13": {"class_type": "ImageScale", "inputs": {"image": ["12", 0], "upscale_method": "lanczos",
+                                                      "width": W14, "height": H14, "crop": "center"}},
+        "7": {"class_type": "WanImageToVideo", "inputs": {
+            "positive": ["4", 0], "negative": ["5", 0], "vae": ["3", 0], "start_image": ["13", 0],
+            "width": W14, "height": H14, "length": frames, "batch_size": 1}},
+        "9": {"class_type": "VAEDecode", "inputs": {"samples": ["8low", 0], "vae": ["3", 0]}},
+        "10": {"class_type": "CreateVideo", "inputs": {"images": ["9", 0], "fps": float(FPS_14B)}},
+        "11": {"class_type": "SaveVideo", "inputs": {
+            "video": ["10", 0], "filename_prefix": prefix, "format": "auto", "codec": "auto"}},
+    }
+    for n in ("high", "low"):
+        hi = n == "high"
+        g["1" + n] = {"class_type": "UNETLoader", "inputs": {"unet_name": UNET_14B.format(n), "weight_dtype": "default"}}
+        g["l" + n] = {"class_type": "LoraLoaderModelOnly", "inputs": {
+            "model": ["1" + n, 0], "lora_name": LORA_14B.format(n), "strength_model": 1.0}}
+        g["6" + n] = {"class_type": "ModelSamplingSD3", "inputs": {"model": ["l" + n, 0], "shift": 5.0}}
+        g["8" + n] = {"class_type": "KSamplerAdvanced", "inputs": {
+            "model": ["6" + n, 0], "positive": ["7", 0], "negative": ["7", 1],
+            "latent_image": ["7", 2] if hi else ["8high", 0],
+            "add_noise": "enable" if hi else "disable", "noise_seed": seed, "steps": 4, "cfg": 1.0,
+            "sampler_name": "euler", "scheduler": "simple", "start_at_step": 0 if hi else 2,
+            "end_at_step": 2 if hi else 4, "return_with_leftover_noise": "enable" if hi else "disable"}}
+    return g
+
+
+def _smooth(path: Path):
+    """16 fps 14B clip -> 24 fps with motion interpolation (keeps the raw clip if ffmpeg fails)."""
+    tmp = path.with_suffix(".24fps.mp4")
+    try:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-vf",
+                        f"minterpolate=fps={WAN_FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-an", str(tmp)],
+                       check=True, timeout=300)
+        if tmp.stat().st_size > 10000:
+            tmp.replace(path)
+    except Exception as e:
+        print(f"  Wan: 24 fps smoothing skipped ({e})")
+        tmp.unlink(missing_ok=True)
+
+
 def animate(image, prompt: str, seconds: float, out_path: Path, seed: int, steps=None):
-    """Make one shot. With an image, animate it; without, generate from text. Never raises."""
+    """Make one shot: 14B from the start image when it's on, else (or if 14B fails) 5B. Never raises."""
+    if USE_14B and image:
+        if _animate(image, prompt, seconds, out_path, seed, steps, big=True):
+            _smooth(out_path)
+            return True
+        print("  Wan: 14B shot failed - making it with 5B instead")
+    return _animate(image, prompt, seconds, out_path, seed, steps)
+
+
+def _animate(image, prompt: str, seconds: float, out_path: Path, seed: int, steps=None, big=False):
     try:
         t0 = time.time()
-        frames = frames_for(seconds)
+        if big:
+            n = max(1, math.ceil(min(seconds, MAX_SECONDS) * FPS_14B / 4))
+            frames = 4 * min(n, 20) + 1   # 81 frames = 5 s at 16 fps, what the 14B model was trained on
+        else:
+            frames = frames_for(seconds)
         name = _upload(image) if image else None
         prefix = f"jarvis/{time.strftime('%Y%m%d')}_{uuid.uuid4().hex[:6]}"
-        r = requests.post(f"{COMFY}/prompt", json={"prompt": _graph(name, prompt, frames, seed, prefix, steps)}, timeout=30)
+        graph = _graph_14b(name, prompt, frames, seed, prefix) if big else _graph(name, prompt, frames, seed, prefix, steps)
+        r = requests.post(f"{COMFY}/prompt", json={"prompt": graph}, timeout=30)
         r.raise_for_status()
         body = r.json()
         if body.get("node_errors"):
@@ -163,7 +247,7 @@ def animate(image, prompt: str, seconds: float, out_path: Path, seed: int, steps
         )
         v.raise_for_status()
         out_path.write_bytes(v.content)
-        print(f"  Wan: {frames} frames in {time.time() - t0:.0f}s")
+        print(f"  Wan{' 14B' if big else ''}: {frames} frames in {time.time() - t0:.0f}s")
         return len(v.content) > 10000
     except Exception as e:
         print(f"  Wan: clip error ({e})")
