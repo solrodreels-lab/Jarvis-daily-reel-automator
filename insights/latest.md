@@ -10,7 +10,7 @@
 - ES TikTok searches that found us: "geografía latinoamérica", "delfín rosado amazonas", "jaguar vs puma". Put the plain animal/place name early in title and first line.
 - Trending ideas that fit: meteor-shower posts trending (Ursids peak ~Dec 22) - "Why do meteor showers come back on the same night every year?".
 ## Numbers
-Read ~18:25 MST. TikTok EN 776 and ES 341, both same as last run. YouTube EN still data to Dec 18 (unchanged; ES not re-read, same data date). Instagram: Chrome still shows the login screen for BOTH accounts (signed out), so both IG rows kept from earlier today. Inspiration: celebrity/games only, nothing fits.
+Read ~18:25 MST. TikTok EN 776 and ES 341, both same as last run. YouTube EN still data to Dec 18 (unchanged; ES not re-read, same data date). Instagram: Chrome still shows the login screen for BOTH accounts (signed out), so both IG rows kept from earlier today. Inspiration: nothing fits.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 60 (38.8% avg) | 248 | 2 | Saturn #3 (14 in 7d, 28%) | Volcanoes #4 (2, 10%) | built-in browser, switched channel (earlier today) |
