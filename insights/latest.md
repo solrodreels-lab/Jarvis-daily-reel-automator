@@ -10,7 +10,7 @@
 - Put the plain object/animal/place name early in title and first line: TikTok searches finding us include "plantas de flor de hielo", "ondas gigantes na nazaré", "cheetah vs".
 - Trending ideas that fit: no new fit in Inspiration at 22:25 (Christmas markets, phones, AI apps). Earlier pick still stands: "Why do meteor showers come back on the same night every year?" (Ursids peak ~Dec 22).
 ## Numbers
-Read ~22:25 MST. TikTok 7-day numbers unchanged since 19:23 (Studio not refreshed); 28-day cards show 2.2K / 1.9K (rounded), consistent with the exact 2,167 / 1,942 read earlier today, kept. YouTube data still ends Dec 18 (rows kept from earlier today). Instagram EN signed in again in Chrome; switching to @solroden60 asked for a password, so ES not read (row kept from earlier today).
+Read ~22:25 MST. TikTok unchanged since 19:23; 28d cards round (2.2K/1.9K), exact 2,167/1,942 from earlier today kept. YouTube data still ends Dec 18. IG ES switch asked for a password: not read.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
 | YouTube EN | 60 (38.8% avg) | 248 | 2 | Saturn #3 (14 in 7d, 28%) | Volcanoes #4 (2, 10%) | built-in browser (data to Dec 18, same as earlier) |
