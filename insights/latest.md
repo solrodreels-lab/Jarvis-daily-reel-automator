@@ -20,6 +20,6 @@ Read ~18:25 MST. TikTok EN 776 and ES 341, both same as last run. YouTube EN sti
 | TikTok EN | 776 | 2,167 | 4 | Thorp #3 (267) | Taft #4 (0, restricted) | built-in browser |
 | TikTok ES | 341 | 1,942 | 2 | Uranus (103); Post-it (92) | Ruleta #3 (0, restricted) | Chrome, @solrod.en.60 |
 
-Newest: Manhole #6 (EN, posted 18:01) 2 TikTok, 0 YouTube in first 20 min. Milk #5 (EN) 64 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
+Newest: Manhole #6 (EN): 2 TikTok, 0 YouTube at 20 min. Milk #5 (EN) 64 TikTok, 8 YouTube (31% viewed). Costo hundido #6 (ES) 64 TikTok, 32 YouTube (22%).
 ## Score check
 Not lining up. Ruleta #3 (98): 2 YouTube, 0 TikTok; Taft (83): 0; Post-it (95) and sunk cost (89) lead recent ES posts; Milk (84) holds viewers best on EN YouTube. Topic risk (restricted gambling) matters more than the score.
