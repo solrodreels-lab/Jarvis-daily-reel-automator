@@ -1,12 +1,12 @@
 # Channel insights - 2026-12-20 22:29 MST
 ## Lessons
-- Numbers are still small (most videos under 100 views per platform). Treat these as hints, not proof.
+- Small numbers (most videos under 100 views): hints, not proof.
 - Clear "how did one person beat the system" stories with a plain name in the title are starting fast tonight. McDonald's Monopoly (ES) got 89 TikTok views and 68% viewed on YouTube in its first ~3 h. The EN Book Bot story got 177 Instagram views in ~4 h. Keep using real, checkable history stories, but never casinos or gambling: those stay at 0 TikTok views.
 - Everyday-object "why is it like this?" questions are still our best EN format. Manhole #6 has 793 IG views, 68 on TikTok and 62% viewed on YouTube. Keep picking objects people see every day.
 - Myth and daily-life questions keep viewers on TikTok ES: Avestruces 89, Hielo 75, Costo hundido 64. "Which country has the most..." comparisons get clicks but are watched least (Volcanes ES 19% viewed). If you use one, open on the surprise, not on two names.
 - Most YouTube viewers swipe in the first 1-2 s. The first words should be the question plus one scientist's wrong guess, with the object on screen right away.
 - Put the plain name of the thing in the title and first line. TikTok searches that found us: "beat the system game", "press your luck game show", "ocean inside of earth", "Jaguar vs puma", "delfin rosa amazonas".
-- Trending ideas that fit: (1) "Can a house cat meow louder than a vacuum cleaner?" (Donut, a deaf cat, set the record at 82.7 dB). (2) "Why do meteor showers come back on the same night every year?" (the Ursids peak ~Dec 22). The rest of Inspiration is AI apps, Marvel and Harry Potter, which don't fit.
+- Trending ideas that fit: (1) "Can a house cat meow louder than a vacuum cleaner?" (Donut, a deaf cat, set the record at 82.7 dB). (2) "Why do meteor showers come back on the same night every year?" (the Ursids peak ~Dec 22).
 ## Numbers
 Read 22:29 MST. YouTube data still ends Dec 19, so it hasn't changed since this morning. Instagram account totals lag behind the per-reel counts.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
