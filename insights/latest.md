@@ -1,24 +1,23 @@
-# Channel insights - 2026-12-20 09:29 MST
+# Channel insights - 2026-12-20 22:29 MST
 ## Lessons
-- Still small numbers (most videos under 100 views per platform). Read these as hints, not proof.
-- Everyday-object "why is it like this?" questions are our strongest EN format. Manhole #6 has 790 Instagram views (6x any other EN reel), 47.9% viewed and 75% stayed on YouTube, and 64 on TikTok. Keep picking objects people see every day.
-- Myth/daily-life questions keep viewers: Milk #5 (EN) had 31% viewed and 85.7% stayed on YouTube. Costo hundido #6 (ES) had 22% viewed. Ask about the viewer's own store, brain or home.
-- "Which country/animal has the most…" comparisons get clicks but lose people fast. Volcanoes ES got 91 YouTube views in 7 d but only 19% viewed, and volcanoes EN got 10%. If a comparison is used, open on the surprising answer's moment, not on two names.
-- Most YouTube viewers swipe in the first 1-2 s (ES only 36% stayed this week). First words = the question plus one scientist's wrong guess, with the object on screen right away.
-- Still no casino or gambling topics: Taft #4 (EN) and both Ruleta #2/#3 (ES) are at 0 TikTok views (restricted). Forgotten-invention stories are working instead (Post-it ES: 203 IG views, 92 on TikTok).
-- Put the plain name of the thing in the title and first line. TikTok ES search terms that found us include "los paises de america con mas volcanes", "Jaguar blanco" and "la noche se hace larga y oscura".
-- Trending ideas that fit: Inspiration is mostly AI apps, Christmas markets and a record-breaking cat ("Donut"). One honest fit: "How big can a house cat actually get?" The earlier pick still stands too: "Why do meteor showers come back on the same night every year?" (Ursids peak ~Dec 22).
+- Numbers are still small (most videos under 100 views per platform). Treat these as hints, not proof.
+- Clear "how did one person beat the system" stories with a plain name in the title are starting fast tonight. McDonald's Monopoly (ES) got 89 TikTok views and 68% viewed on YouTube in its first ~3 h. The EN Book Bot story got 177 Instagram views in ~4 h. Keep using real, checkable history stories, but never casinos or gambling: those stay at 0 TikTok views.
+- Everyday-object "why is it like this?" questions are still our best EN format. Manhole #6 has 793 IG views, 68 on TikTok and 62% viewed on YouTube. Keep picking objects people see every day.
+- Myth and daily-life questions keep viewers on TikTok ES: Avestruces 89, Hielo 75, Costo hundido 64. "Which country has the most..." comparisons get clicks but are watched least (Volcanes ES 19% viewed). If you use one, open on the surprise, not on two names.
+- Most YouTube viewers swipe in the first 1-2 s. The first words should be the question plus one scientist's wrong guess, with the object on screen right away.
+- Put the plain name of the thing in the title and first line. TikTok searches that found us: "beat the system game", "press your luck game show", "ocean inside of earth", "Jaguar vs puma", "delfin rosa amazonas".
+- Trending ideas that fit: (1) "Can a house cat meow louder than a vacuum cleaner?" (Donut, a deaf cat, set the record at 82.7 dB). (2) "Why do meteor showers come back on the same night every year?" (the Ursids peak ~Dec 22). The rest of Inspiration is AI apps, Marvel and Harry Potter, which don't fit.
 ## Numbers
-Read ~09:29 MST. YouTube data ends Dec 19. TikTok daily data ends Dec 18, so its figures are unchanged since last night.
+Read 22:29 MST. YouTube data still ends Dec 19, so it hasn't changed since this morning. Instagram account totals lag behind the per-reel counts.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
-| YouTube EN | 54 (28.6% avg) | 252 (38.6%) | 2 | Saturn #3 (14, 28%); Manhole #6 (4, 48%) | Volcanoes #4 (2, 10%) | built-in browser |
-| YouTube ES | 202 (21.8% avg) | 1,838 (33.7%) | 4 | Volcanes #4 (91, 19%) | Ruleta #3 (2, 8%) | built-in browser, switched channel |
-| Instagram EN | 1 | 787 (30d) | 11 | Manhole #6 (790, Dec 19) | - | Chrome, @solrodreels12 |
-| Instagram ES | 795 | 2,040 (30d) | 44 | Post-it (203, Dec 17) | - | Chrome, switched to @solroden60 |
-| TikTok EN | 776 | 2,167 | 4 | Thorp #3 (279) | Taft #4 (0, restricted) | built-in browser |
-| TikTok ES | 341 | 1,942 | 2 | Post-it (92); Hielo #7 (70 in ~14 h) | Ruleta #2/#3 (0, restricted) | Chrome, @solrod.en.60 |
+| YouTube EN | 54 | 252 | 2 | Saturn #3 (14, 28%); Manhole #6 (8 in first day, 62%) | Volcanoes #4 (2, 10%) | built-in browser |
+| YouTube ES | 202 | 1,838 | 4 | Volcanes #4 (91, 19%); McDonald's (12 in 3 h, 68%) | Ruleta #3 (2) | built-in browser, switched channel |
+| Instagram EN | 1 | 787 (30d) | 11 | Manhole #6 (793); Book Bot (177, Dec 20) | - | Chrome, @solrodreels |
+| Instagram ES | 795 | 2,040 (30d) | 44 | Post-it (203); McDonald's (156 in ~3 h) | - | Chrome, switched to @solroden60 |
+| TikTok EN | 803 | 2,244 | 4 | Saturn #3 (82), Larson #3 (77) | Taft #4 (0, restricted) | built-in browser |
+| TikTok ES | 325 | 2,011 | 2 | Post-it (92), McDonald's (89 in ~3 h) | Ruleta #3 (0, restricted) | Chrome, @solrod.en.60 |
 
-IG EN 7-day card (1) lags behind the reel's 790 views; saved as shown.
+TikTok 28-day figures are exact sums of Studio's daily views (the cards round them to 2.2K and 2K). The IG EN handle now shows as @solrodreels in the nav; history.csv keeps the key solrodreels12.
 ## Score check
-For safe topics the scores roughly line up: Manhole (91) is the best EN reel on Instagram and YouTube % viewed. They miss on topic risk: Ruleta #3 (98) and Taft (83) are near 0, and Larson (91) held only 16% on YouTube.
+The scores line up for safe topics: Manhole (91) and McDonald's (100) are leading. They still miss on topic risk: Ruleta #3 (98) and Taft (83) are at 0, so the score should mark casino topics down.
