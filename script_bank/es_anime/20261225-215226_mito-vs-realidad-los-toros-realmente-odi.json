@@ -1,0 +1,316 @@
+{
+ "topic": "Mito vs Realidad: ¿los toros realmente odian el color rojo? [mito o realidad]",
+ "written": "20261225-215226",
+ "data": {
+  "title": "¿Los toros realmente odian el color rojo?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Los toros odian el color rojo?",
+    "image": "The bearded host stands in a futuristic laboratory set, pointing directly at the camera with a confident expression, surrounded by glowing blue lab equipment.",
+    "motion": "Slow push-in camera move towards the bearded host as he points forward, his arm extending smoothly with a sharp expression.",
+    "host": true,
+    "search": "bull red cape",
+    "card": "Q: ¿Los toros odian el rojo?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Keloke, obvio que sí, mano. ¡Les enciende la sangre ver esa capa roja en la arena!",
+    "image": "The co-host stands next to a glowing laboratory workbench, shaking her head firmly with a dramatic expression, wearing a black sleeveless tech hoodie.",
+    "motion": "Gentle pan left as the co-host crosses her arms and tosses her head back in mock disbelief, camera panning smoothly to follow her movement.",
+    "host": true,
+    "search": "bullfighter cape arena",
+    "card": "X: ¡Sí, por la capa!"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Te equivocaste de cabo a rabo, mi pana! Esa es una de las mentiras más grandes del mundo.",
+    "image": "The bearded host laughs heartily, slapping his knee in amusement while standing inside the sleek laboratory set with neon blue accents.",
+    "motion": "Tracking shot moving right as the bearded host tilts his head back in laughter and slaps his leg, camera gliding smoothly with the action.",
+    "host": true,
+    "search": "bull laughing experiment",
+    "card": "S: 0-1"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Cómo que mentira? ¡Si el torero la mueve enfrente y el toro se vuelve loco embistiendo!",
+    "image": "The co-host leans forward over the laboratory workbench with wide eyes, gesturing with both hands in absolute confusion.",
+    "motion": "Slow zoom in on the co-host as she throws her hands up in frustration, the camera moving closer to capture her animated reaction.",
+    "host": true,
+    "search": "bull running angry",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "¿Tú sabes qué pasa en realidad? Los toros no distinguen el rojo porque son daltónicos.",
+    "image": "A 3D animated bull stands calmly in a green pasture under a bright sun, showing a calm demeanor without any anger toward a fabric.",
+    "motion": "Crane up shot starting low on the grass and rising smoothly to show the calm bull grazing peacefully in an open field.",
+    "host": false,
+    "search": "bull pasture grass",
+    "card": "A: Son daltónicos"
+   },
+   {
+    "speaker": "B",
+    "narration": "Espérate, ¿me estás diciendo que no ven el rojo? ¿Entonces por qué corren?",
+    "image": "The co-host drops her jaw in pure shock inside the laboratory set, gripping the edge of the metallic workbench with both hands.",
+    "motion": "Dolly out shot revealing more of the laboratory as the co-host gasps and grips the table, camera pulling back slowly for dramatic effect.",
+    "host": true,
+    "search": "shocked scientist lab",
+    "card": "S: 0-2"
+   },
+   {
+    "speaker": "A",
+    "narration": "Atenta a esto. Lo que los vuelve locos no es el color, sino el movimiento brusco de la tela.",
+    "image": "A 3D animated red fabric flutters dramatically against a dark backdrop, showing motion lines to highlight the fast movement.",
+    "motion": "Slow panning shot across the floating red fabric as it ripples and waves in mid-air with smooth, fluid motion.",
+    "host": false,
+    "search": "red cloth motion",
+    "card": ""
+   },
+   {
+    "speaker": "B",
+    "narration": "Diablo, qué vaina. Toda la vida creyendo en el cuento de la capa roja.",
+    "image": "The co-host slaps her forehead with one hand in realization, smiling sheepishly while standing inside the laboratory set.",
+    "motion": "Slow push-in on the co-host as she brings her hand down to her forehead and shakes her head with a self-deprecating grin.",
+    "host": true,
+    "search": "facepalm reaction",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Y te va otra pregunta rápida, ¿por qué usan ese color entonces si el toro ni lo ve?",
+    "image": "The bearded host raises one eyebrow inquisitively, pointing two fingers toward his temple while leaning against the laboratory console.",
+    "motion": "Gentle arc shot moving in a semicircle around the bearded host as he leans and points to his head with a knowing smile.",
+    "host": true,
+    "search": "thinking scientist pose",
+    "card": "Q: ¿Por qué usan rojo?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Déjame adivinar... ¿para que no se note la sangre en la arena?",
+    "image": "The co-host points a finger forward with a mischievous smirk, standing upright in the sleek laboratory set.",
+    "motion": "Tracking shot moving left as the co-host winks and points an accusing finger directly at the camera with smooth precision.",
+    "host": true,
+    "search": "smart guess pose",
+    "card": "X: Ocultar sangre"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Exacto, mi pana! Es pura tradición para impresionar al público, no por el animal.",
+    "image": "The bearded host claps his hands together in triumph, flashing a wide grin inside the glowing laboratory environment.",
+    "motion": "Slow push-in as the bearded host brings his hands together in a sharp clap, his face lighting up with a victorious smile.",
+    "host": true,
+    "search": "applause celebration",
+    "card": "A: Pura tradición"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Quedaste 2 a 0 hoy, mano!",
+    "image": "Both hosts stand side by side in the futuristic laboratory, the bearded host holding up two fingers while the co-host laughs.",
+    "motion": "Gentle crane up shot showing both hosts standing together in the lab, celebrating the final score with bright smiles and relaxed postures.",
+    "host": true,
+    "search": "two hosts smiling",
+    "card": "S: 0-2"
+   }
+  ],
+  "outfit": "lab",
+  "music": "Upbeat electronic game show groove, playful and energetic, featuring light synth pads and crisp drums",
+  "description": "Descubre si los toros realmente odian el color rojo en este duelo de mitos y realidades. Un reto de nivel general para poner a prueba lo que sabes.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "toros",
+   "tauromaquia",
+   "daltonismo animal",
+   "mitos y realidades"
+  ],
+  "sources": [
+   "Bullfighting",
+   "Color vision in mammals"
+  ],
+  "bonus": null,
+  "narration": "¿Los toros odian el color rojo? Keloke, obvio que sí, mano. ¡Les enciende la sangre ver esa capa roja en la arena! ¡Te equivocaste de cabo a rabo, mi pana! Esa es una de las mentiras más grandes del mundo. ¿Cómo que mentira? ¡Si el torero la mueve enfrente y el toro se vuelve loco embistiendo! ¿Tú sabes qué pasa en realidad? Los toros no distinguen el rojo porque son daltónicos. Espérate, ¿me estás diciendo que no ven el rojo? ¿Entonces por qué corren? Atenta a esto. Lo que los vuelve locos no es el color, sino el movimiento brusco de la tela. Diablo, qué vaina. Toda la vida creyendo en el cuento de la capa roja. Y te va otra pregunta rápida, ¿por qué usan ese color entonces si el toro ni lo ve? Déjame adivinar... ¿para que no se note la sangre en la arena? ¡Exacto, mi pana! Es pura tradición para impresionar al público, no por el animal. ¡Quedaste 2 a 0 hoy, mano!",
+  "scenes": [
+   {
+    "prompt": "The bearded host stands in a futuristic laboratory set, pointing directly at the camera with a confident expression, surrounded by glowing blue lab equipment.",
+    "search": "bull red cape",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. Slow push-in camera move towards the bearded host as he points forward, his arm extending smoothly with a sharp expression.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Los toros odian el rojo?"
+   },
+   {
+    "prompt": "The co-host stands next to a glowing laboratory workbench, shaking her head firmly with a dramatic expression, wearing a black sleeveless tech hoodie.",
+    "search": "bullfighter cape arena",
+    "motion": "Gentle pan left as the co-host crosses her arms and tosses her head back in mock disbelief, camera panning smoothly to follow her movement.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: ¡Sí, por la capa!"
+   },
+   {
+    "prompt": "The bearded host laughs heartily, slapping his knee in amusement while standing inside the sleek laboratory set with neon blue accents.",
+    "search": "bull laughing experiment",
+    "motion": "Tracking shot moving right as the bearded host tilts his head back in laughter and slaps his leg, camera gliding smoothly with the action.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 0-1"
+   },
+   {
+    "prompt": "The co-host leans forward over the laboratory workbench with wide eyes, gesturing with both hands in absolute confusion.",
+    "search": "bull running angry",
+    "motion": "Slow zoom in on the co-host as she throws her hands up in frustration, the camera moving closer to capture her animated reaction.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "A 3D animated bull stands calmly in a green pasture under a bright sun, showing a calm demeanor without any anger toward a fabric.",
+    "search": "bull pasture grass",
+    "motion": "Crane up shot starting low on the grass and rising smoothly to show the calm bull grazing peacefully in an open field.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Son daltónicos"
+   },
+   {
+    "prompt": "The co-host drops her jaw in pure shock inside the laboratory set, gripping the edge of the metallic workbench with both hands.",
+    "search": "shocked scientist lab",
+    "motion": "Dolly out shot revealing more of the laboratory as the co-host gasps and grips the table, camera pulling back slowly for dramatic effect.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 0-2"
+   },
+   {
+    "prompt": "A 3D animated red fabric flutters dramatically against a dark backdrop, showing motion lines to highlight the fast movement.",
+    "search": "red cloth motion",
+    "motion": "Slow panning shot across the floating red fabric as it ripples and waves in mid-air with smooth, fluid motion.",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "The co-host slaps her forehead with one hand in realization, smiling sheepishly while standing inside the laboratory set.",
+    "search": "facepalm reaction",
+    "motion": "Slow push-in on the co-host as she brings her hand down to her forehead and shakes her head with a self-deprecating grin.",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host raises one eyebrow inquisitively, pointing two fingers toward his temple while leaning against the laboratory console.",
+    "search": "thinking scientist pose",
+    "motion": "Gentle arc shot moving in a semicircle around the bearded host as he leans and points to his head with a knowing smile.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Por qué usan rojo?"
+   },
+   {
+    "prompt": "The co-host points a finger forward with a mischievous smirk, standing upright in the sleek laboratory set.",
+    "search": "smart guess pose",
+    "motion": "Tracking shot moving left as the co-host winks and points an accusing finger directly at the camera with smooth precision.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Ocultar sangre"
+   },
+   {
+    "prompt": "The bearded host claps his hands together in triumph, flashing a wide grin inside the glowing laboratory environment.",
+    "search": "applause celebration",
+    "motion": "Slow push-in as the bearded host brings his hands together in a sharp clap, his face lighting up with a victorious smile.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Pura tradición"
+   },
+   {
+    "prompt": "Both hosts stand side by side in the futuristic laboratory, the bearded host holding up two fingers while the co-host laughs.",
+    "search": "two hosts smiling",
+    "motion": "Gentle crane up shot showing both hosts standing together in the lab, celebrating the final score with bright smiles and relaxed postures.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 0-2"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Los toros odian el color rojo?"
+   ],
+   [
+    "B",
+    "Keloke, obvio que sí, mano. ¡Les enciende la sangre ver esa capa roja en la arena!"
+   ],
+   [
+    "A",
+    "¡Te equivocaste de cabo a rabo, mi pana! Esa es una de las mentiras más grandes del mundo."
+   ],
+   [
+    "B",
+    "¿Cómo que mentira? ¡Si el torero la mueve enfrente y el toro se vuelve loco embistiendo!"
+   ],
+   [
+    "A",
+    "¿Tú sabes qué pasa en realidad? Los toros no distinguen el rojo porque son daltónicos."
+   ],
+   [
+    "B",
+    "Espérate, ¿me estás diciendo que no ven el rojo? ¿Entonces por qué corren?"
+   ],
+   [
+    "A",
+    "Atenta a esto. Lo que los vuelve locos no es el color, sino el movimiento brusco de la tela."
+   ],
+   [
+    "B",
+    "Diablo, qué vaina. Toda la vida creyendo en el cuento de la capa roja."
+   ],
+   [
+    "A",
+    "Y te va otra pregunta rápida, ¿por qué usan ese color entonces si el toro ni lo ve?"
+   ],
+   [
+    "B",
+    "Déjame adivinar... ¿para que no se note la sangre en la arena?"
+   ],
+   [
+    "A",
+    "¡Exacto, mi pana! Es pura tradición para impresionar al público, no por el animal."
+   ],
+   [
+    "A",
+    "¡Quedaste 2 a 0 hoy, mano!"
+   ]
+  ],
+  "weights": [
+   6,
+   16,
+   18,
+   16,
+   15,
+   13,
+   19,
+   14,
+   18,
+   12,
+   14,
+   6
+  ],
+  "shape": "myth",
+  "format": "quiz",
+  "virality": {
+   "score": 94,
+   "raw": 78,
+   "parts": {
+    "hook": 20,
+    "tension": 12,
+    "payoff": 12,
+    "broad_appeal": 14,
+    "pacing": 7,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Add a clear pause after the question so viewers have time to guess before the answer is revealed."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
