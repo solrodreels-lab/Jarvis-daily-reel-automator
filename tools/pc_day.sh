@@ -106,9 +106,9 @@ fi
 # (already-queued ones are skipped), then fills the reserve, with no afternoon stop. Used 2026-12-20 (spares skipped
 # on JC's call so Frutas got the GPU); empty = off.
 MARATHON=0; JOB_T0=$(now)
-for b in ${MARATHON_DAYS-}; do [ "$b" = "$DAY" ] && MARATHON=1; done
+for b in ${MARATHON_DAYS-2026-12-25}; do [ "$b" = "$DAY" ] && MARATHON=1; done
 if [ "$MARATHON" = 1 ]; then
-  AHEAD=${MARATHON_AHEAD:-8}; echo "Render marathon: up to $(( AHEAD + 1 )) days of videos, starting now"
+  AHEAD=${MARATHON_AHEAD:-9}; echo "Render marathon: up to $(( AHEAD + 1 )) days of videos, starting now"
 fi
 # Saturday/Sunday batches may run into the afternoon (second tries, spare videos); Friday is a weekday for the
 # owner, so it keeps the normal 8:58 AM stop. A double night keeps it too.
