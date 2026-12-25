@@ -1,0 +1,306 @@
+{
+ "topic": "La guerra de algoritmos de Amazon de 23 millones: Cómo dos bots de precios compitiendo subieron un libro de biología a 23.6 millones de dólares [historia]",
+ "written": "20261225-033707",
+ "data": {
+  "title": "Bots de Amazon subieron un libro a 23.6 millones",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "Dos bots de Amazon pelearon por un libro de biología y lo subieron a 23.6 millones.",
+    "image": "the bearded host standing in a stylized 3D office with floating Amazon logo, a cheap biology textbook hovering, price tag exploding",
+    "motion": "the bearded host gestures toward the floating book, the price tag balloons upward, camera slowly pushes in",
+    "host": true,
+    "search": "office, price tag"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Cómo un libro de $30 terminó en la lista de precios más alta?",
+    "image": "the co-host sitting at a desk, looking puzzled, with a floating $30 price tag beside a small biology book",
+    "motion": "the co-host tilts head, the price tag hovers and glows, camera pans gently right",
+    "host": true,
+    "search": "desk, price tag"
+   },
+   {
+    "speaker": "A",
+    "narration": "En 2021, Amazon usó algoritmos automáticos para ajustar precios de millones de ítems.",
+    "image": "a cartoon seller with short brown hair in a teal suit and red tie, typing on a laptop, Amazon UI background",
+    "motion": "the seller clicks, numbers on screen rise, camera dolly out to show the warehouse",
+    "host": false,
+    "search": "seller, laptop"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Entonces los bots podían cambiar cualquier precio sin intervención humana?",
+    "image": "two glowing algorithm icons shaped like gears, arrows pointing at each other, a digital price meter in between",
+    "motion": "the gears spin faster, arrows flicker, price meter climbs, camera pans upward slowly",
+    "host": false,
+    "search": "gear, price meter"
+   },
+   {
+    "speaker": "A",
+    "narration": "Sí, cada bot seguía reglas de competencia: bajar precio si otro lo supera.",
+    "image": "a rule list on a screen with bullet points, a red exclamation, and a price slider moving up",
+    "motion": "icons bounce, the slider slides upward, camera pushes in on the red exclamation",
+    "host": false,
+    "search": "screen, slider"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Y el libro barato entró en esa guerra sin que nadie lo notara?",
+    "image": "a cheap biology textbook on a shelf with a $0.99 tag, two small robot eyes watching from above",
+    "motion": "the robot eyes blink, the $0.99 tag flickers, camera tilts down toward the book",
+    "host": false,
+    "search": "book, robot"
+   },
+   {
+    "speaker": "A",
+    "narration": "Cuando un vendedor redujo el libro a $0.99, los bots empezaron a pujar.",
+    "image": "the seller pressing a big red button labeled 'Set Price $0.99', bots light up in green",
+    "motion": "the seller presses, green lights pulse on bots, price number drops, camera tracks upward",
+    "host": false,
+    "search": "button, bot"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Cómo una puja automática llegó a millones de dólares en minutos?",
+    "image": "price numbers rapidly counting up to millions, bots with angry faces, a flashing '23.6M' overlay",
+    "motion": "numbers roll fast, bots shake, camera zooms out to show the huge total",
+    "host": false,
+    "search": "numbers, bot"
+   },
+   {
+    "speaker": "A",
+    "narration": "Los bots no tenían límite y cada algoritmo subía el precio para superar al rival.",
+    "image": "two bots exchanging glowing bid arrows, a price bar climbing steeply, looped arrows indicating endless war",
+    "motion": "bots throw bids, price bar rises, camera circles around the exchange",
+    "host": false,
+    "search": "bid, price bar"
+   },
+   {
+    "speaker": "B",
+    "narration": "¿Nadie se dio cuenta hasta que el precio explotó en la página?",
+    "image": "Amazon product page on a screen showing $23.6 million price, a shocked shopper avatar",
+    "motion": "shopper avatar gasps, price flashes red, camera dolly in on the screen",
+    "host": false,
+    "search": "screen, shopper"
+   },
+   {
+    "speaker": "A",
+    "narration": "Amazon cerró la cuenta del vendedor y reinició los algoritmos, bajando el precio a cero.",
+    "image": "Amazon admin dashboard with 'Account Suspended' notice, price reset to $0.00, alert symbols",
+    "motion": "dashboard flashes red, the $0.00 label appears, camera cranes up to reveal the notice",
+    "host": false,
+    "search": "dashboard, alert"
+   },
+   {
+    "speaker": "A",
+    "narration": "Al final, el libro volvió a $30 y la lección quedó: los bots pueden crear caos.",
+    "image": "the bearded host and the co-host standing together, the biology book on a shelf labeled $30, both smiling",
+    "motion": "both hosts laugh, the $30 tag glows softly, camera slowly pushes in on their faces",
+    "host": true,
+    "search": "shelf, book"
+   }
+  ],
+  "outfit": "detective",
+  "music": "Playful old‑newsreel mystery with brisk tempo, using piano, upright bass, and muted trumpet",
+  "description": "En 2021, dos algoritmos de Amazon empezaron una guerra de precios sobre un libro barato. ¿Cómo terminaron subiendo su valor a 23.6 millones de dólares?\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "Amazon",
+   "algoritmos de precios",
+   "libro de biología",
+   "bots"
+  ],
+  "sources": [
+   "Amazon (company)",
+   "Dynamic pricing",
+   "Amazon Marketplace"
+  ],
+  "bonus": null,
+  "narration": "Dos bots de Amazon pelearon por un libro de biología y lo subieron a 23.6 millones. ¿Cómo un libro de $30 terminó en la lista de precios más alta? En 2021, Amazon usó algoritmos automáticos para ajustar precios de millones de ítems. ¿Entonces los bots podían cambiar cualquier precio sin intervención humana? Sí, cada bot seguía reglas de competencia: bajar precio si otro lo supera. ¿Y el libro barato entró en esa guerra sin que nadie lo notara? Cuando un vendedor redujo el libro a $0.99, los bots empezaron a pujar. ¿Cómo una puja automática llegó a millones de dólares en minutos? Los bots no tenían límite y cada algoritmo subía el precio para superar al rival. ¿Nadie se dio cuenta hasta que el precio explotó en la página? Amazon cerró la cuenta del vendedor y reinició los algoritmos, bajando el precio a cero. Al final, el libro volvió a $30 y la lección quedó: los bots pueden crear caos.",
+  "scenes": [
+   {
+    "prompt": "the bearded host standing in a stylized 3D office with floating Amazon logo, a cheap biology textbook hovering, price tag exploding",
+    "search": "office, price tag",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. the bearded host gestures toward the floating book, the price tag balloons upward, camera slowly pushes in",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the co-host sitting at a desk, looking puzzled, with a floating $30 price tag beside a small biology book",
+    "search": "desk, price tag",
+    "motion": "the co-host tilts head, the price tag hovers and glows, camera pans gently right",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "a cartoon seller with short brown hair in a teal suit and red tie, typing on a laptop, Amazon UI background",
+    "search": "seller, laptop",
+    "motion": "the seller clicks, numbers on screen rise, camera dolly out to show the warehouse",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "two glowing algorithm icons shaped like gears, arrows pointing at each other, a digital price meter in between",
+    "search": "gear, price meter",
+    "motion": "the gears spin faster, arrows flicker, price meter climbs, camera pans upward slowly",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "a rule list on a screen with bullet points, a red exclamation, and a price slider moving up",
+    "search": "screen, slider",
+    "motion": "icons bounce, the slider slides upward, camera pushes in on the red exclamation",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "a cheap biology textbook on a shelf with a $0.99 tag, two small robot eyes watching from above",
+    "search": "book, robot",
+    "motion": "the robot eyes blink, the $0.99 tag flickers, camera tilts down toward the book",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "the seller pressing a big red button labeled 'Set Price $0.99', bots light up in green",
+    "search": "button, bot",
+    "motion": "the seller presses, green lights pulse on bots, price number drops, camera tracks upward",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "price numbers rapidly counting up to millions, bots with angry faces, a flashing '23.6M' overlay",
+    "search": "numbers, bot",
+    "motion": "numbers roll fast, bots shake, camera zooms out to show the huge total",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "two bots exchanging glowing bid arrows, a price bar climbing steeply, looped arrows indicating endless war",
+    "search": "bid, price bar",
+    "motion": "bots throw bids, price bar rises, camera circles around the exchange",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "Amazon product page on a screen showing $23.6 million price, a shocked shopper avatar",
+    "search": "screen, shopper",
+    "motion": "shopper avatar gasps, price flashes red, camera dolly in on the screen",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "Amazon admin dashboard with 'Account Suspended' notice, price reset to $0.00, alert symbols",
+    "search": "dashboard, alert",
+    "motion": "dashboard flashes red, the $0.00 label appears, camera cranes up to reveal the notice",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host and the co-host standing together, the biology book on a shelf labeled $30, both smiling",
+    "search": "shelf, book",
+    "motion": "both hosts laugh, the $30 tag glows softly, camera slowly pushes in on their faces",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Dos bots de Amazon pelearon por un libro de biología y lo subieron a 23.6 millones."
+   ],
+   [
+    "B",
+    "¿Cómo un libro de $30 terminó en la lista de precios más alta?"
+   ],
+   [
+    "A",
+    "En 2021, Amazon usó algoritmos automáticos para ajustar precios de millones de ítems."
+   ],
+   [
+    "B",
+    "¿Entonces los bots podían cambiar cualquier precio sin intervención humana?"
+   ],
+   [
+    "A",
+    "Sí, cada bot seguía reglas de competencia: bajar precio si otro lo supera."
+   ],
+   [
+    "B",
+    "¿Y el libro barato entró en esa guerra sin que nadie lo notara?"
+   ],
+   [
+    "A",
+    "Cuando un vendedor redujo el libro a $0.99, los bots empezaron a pujar."
+   ],
+   [
+    "B",
+    "¿Cómo una puja automática llegó a millones de dólares en minutos?"
+   ],
+   [
+    "A",
+    "Los bots no tenían límite y cada algoritmo subía el precio para superar al rival."
+   ],
+   [
+    "B",
+    "¿Nadie se dio cuenta hasta que el precio explotó en la página?"
+   ],
+   [
+    "A",
+    "Amazon cerró la cuenta del vendedor y reinició los algoritmos, bajando el precio a cero."
+   ],
+   [
+    "A",
+    "Al final, el libro volvió a $30 y la lección quedó: los bots pueden crear caos."
+   ]
+  ],
+  "weights": [
+   16,
+   13,
+   13,
+   10,
+   13,
+   13,
+   13,
+   11,
+   15,
+   12,
+   15,
+   16
+  ],
+  "shape": "story",
+  "format": "story",
+  "series": "history",
+  "virality": {
+   "score": 96,
+   "raw": 80,
+   "parts": {
+    "hook": 20,
+    "tension": 18,
+    "payoff": 10,
+    "broad_appeal": 12,
+    "pacing": 8,
+    "title": 9,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "Clarify the mechanics of the price surge so viewers can follow the rapid rise in dollars."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "mistral-small3.2:24b"
+ }
+}
