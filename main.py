@@ -2486,6 +2486,9 @@ def upload_to_youtube(video, meta):
             "selfDeclaredMadeForKids": False,
         },
     }
+    due = os.getenv("BUFFER_DUE_AT", "").strip()
+    if due:  # scheduled ahead: upload private now, YouTube publishes it at the slot time
+        body["status"].update(privacyStatus="private", publishAt=due)
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None

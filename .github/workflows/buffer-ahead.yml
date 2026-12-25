@@ -1,0 +1,62 @@
+name: Schedule videos ahead in Buffer (PC)
+
+# Manual: puts the finished videos for every slot from tomorrow through "until" into Buffer as scheduled posts
+# (tools/buffer_ahead.sh), for weeks the PC will be off. Buffer's free plan holds about 10 per channel.
+
+on:
+  workflow_dispatch:
+    inputs:
+      until:
+        description: "Last date to schedule (YYYY-MM-DD)"
+        default: "2027-01-03"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pc-post
+  cancel-in-progress: false
+
+jobs:
+  ahead:
+    runs-on: [self-hosted, linux, wan]
+    timeout-minutes: 600
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Schedule the slots in Buffer
+        env:
+          AHEAD_UNTIL: ${{ inputs.until }}
+          ES_READY: ${{ secrets.YT_REFRESH_TOKEN_ES }}${{ secrets.BUFFER_KEY_ES }}
+          QUEUE_DIR: /mnt/g/Jarvis Wan2.2/queue
+          VOICE_DIR: /mnt/g/Jarvis Wan2.2/voice
+          WAN_CACHE: /mnt/g/Jarvis Wan2.2/cache
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          MEDIA_REPO: ${{ secrets.MEDIA_REPO }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          POLL_EN: ${{ secrets.SHOCKED }}
+          POLL_ES: ${{ secrets.POLLINATIONS_KEY_ES }}
+          YT_RT_EN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_RT_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+          BUF_EN: ${{ secrets.BUFFER_KEY }}
+          BUF_ES: ${{ secrets.BUFFER_KEY_ES }}
+          BUF_IG_EN: ${{ secrets.BUFFER_INSTAGRAM_ID }}
+          BUF_IG_ES: ${{ secrets.BUFFER_INSTAGRAM_ID_ES }}
+          BUF_TT_EN: ${{ secrets.BUFFER_TIKTOK_ID }}
+          BUF_TT_ES: ${{ secrets.BUFFER_TIKTOK_ID_ES }}
+          BUF_YT_EN: ${{ secrets.BUFFER_YOUTUBE_ID }}
+          BUF_YT_ES: ${{ secrets.BUFFER_YOUTUBE_ID_ES }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: bash tools/buffer_ahead.sh
