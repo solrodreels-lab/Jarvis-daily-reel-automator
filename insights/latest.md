@@ -8,7 +8,7 @@
 - ES: the bad-movie duel (#6) got 38 views but only 22% viewed, and Náhuatl #8 is at 9%. Psychology and word-guessing questions lose Spanish viewers. Pick physical or nature duels with a clear winner.
 - Instagram is the biggest audience for both languages (EN 1,250, ES 879 views in 7 days), almost all from non-followers. Hooks must work for strangers: name the object or the question in the first line.
 - Keep gambling out, including lotteries and scratch cards.
-- Trending ideas that fit: (1) "Is catching a falling rocket harder than landing it?" (SpaceX Starship catch, Culture/Education, 18M). (2) "Does a supermoon really look bigger, or is it your brain?" (Dec 23 supermoon, 3.1M). (3) "Did people really dance themselves to death in Strasbourg in 1518?" (Nature, 3.2M). Check every number before scripting.
+- Trending ideas that fit: (1) "Is catching a falling rocket harder than landing it?" (SpaceX Starship catch, Culture/Education, 18M). (2) "Does a supermoon really look bigger, or is it your brain?" (Dec 23 supermoon, 3.1M). (3) "Did people really dance themselves to death in Strasbourg in 1518?" (Nature, 3.2M). Check every number first.
 ## Numbers
 YouTube read 10:03 MST (data to Dec 23, unchanged at 19:50); Instagram and TikTok read 19:45-19:56 MST.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
