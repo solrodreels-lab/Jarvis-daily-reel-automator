@@ -32,6 +32,7 @@ import requests
 BUFFER_API = "https://api.buffer.com"
 GH_API = "https://api.github.com"
 KEEP_DAYS = 3
+AHEAD_KEEP_DAYS = 21   # releases of posts scheduled ahead in Buffer
 
 # Call-to-action added to every Instagram caption (one picked at random so posts don't look templated).
 # Override with a single line via the IG_CTA environment variable; set IG_CTA=off to disable.
@@ -95,7 +96,9 @@ def _cleanup_old_releases(repo, keep_tag=None):
             created = datetime.fromisoformat(when.replace("Z", "+00:00"))
             if rel["tag_name"] == keep_tag:
                 continue
-            if rel["tag_name"].startswith("reel-") and created < cutoff:
+            old = created < cutoff if rel["tag_name"].startswith("reel-") else \
+                created < datetime.now(timezone.utc) - timedelta(days=AHEAD_KEEP_DAYS)
+            if rel["tag_name"].startswith(("reel-", "ahead-")) and old:
                 requests.delete(f"{GH_API}/repos/{repo}/releases/{rel['id']}", headers=_gh_headers(), timeout=30)
                 requests.delete(f"{GH_API}/repos/{repo}/git/refs/tags/{rel['tag_name']}",
                                 headers=_gh_headers(), timeout=30)
@@ -104,10 +107,16 @@ def _cleanup_old_releases(repo, keep_tag=None):
         _log(f"cleanup skipped: {e}")
 
 
+def due_at():
+    """BUFFER_DUE_AT (ISO time, UTC) = schedule the post in Buffer for then instead of sharing now."""
+    return os.environ.get("BUFFER_DUE_AT", "").strip()
+
+
 def host_publicly(path, suffix=""):
     """Upload the video to a release in the public MEDIA_REPO and return its public URL."""
     repo = os.environ["MEDIA_REPO"].strip()
-    tag = "reel-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + suffix
+    # Posts scheduled ahead get "ahead-" releases, which the 3-day cleanup leaves alone (Buffer may fetch late).
+    tag = ("ahead-" if due_at() else "reel-") + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + suffix
 
     def go():
         r = requests.post(f"{GH_API}/repos/{repo}/releases", headers=_gh_headers(), timeout=30,
@@ -159,7 +168,7 @@ def _post(channel_id, text, video_url, metadata):
     data = _gql(CREATE_POST, {"input": {
         "channelId": channel_id,
         "text": text,
-        "mode": "shareNow",
+        **({"mode": "customScheduled", "dueAt": due_at()} if due_at() else {"mode": "shareNow"}),
         "schedulingType": "automatic",
         "needsApproval": False,
         "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": 1500}}}],
@@ -298,7 +307,7 @@ def crosspost(video_path, title, description="", hashtags=None, ai_generated=Tru
                 u = url if name == "tiktok" else short_url
                 pid = _retry(lambda c=cid, t=text, m=meta, u=u: _post(c, t, u, m), f"post to {name}")
                 results[name] = "submitted"
-                _log(f"{name}: sent to Buffer (post {pid})")
+                _log(f"{name}: sent to Buffer (post {pid}){' scheduled for ' + due_at() if due_at() else ''}")
             except Exception as e:  # noqa: BLE001
                 results[name] = f"failed: {e}"
     except Exception as e:  # noqa: BLE001
