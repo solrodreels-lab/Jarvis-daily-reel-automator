@@ -1,23 +1,23 @@
-# Channel insights - 2026-12-24 22:35 MST
+# Channel insights - 2026-12-25 09:27 MST
 ## Lessons
-- Small numbers (most videos under 200 views): hints, not proof. Weekly totals did not move since 19:56; only per-video counts changed.
-- Everyday-object "why is it like this?" questions start fastest in both languages. ES Cans #9 got 54 TikTok views and 119 Instagram views in its first 3 h. EN Manhole #6 is still the best EN video (794 IG, 59% viewed on YouTube). Make tonight's episodes object or place duels.
-- EN psychology questions start slowly: Coffee/Pratfall #8 has 8 TikTok views after 3 h. Prefer physical, nature or object questions with a clear winner for English.
-- ES word-guessing is mixed: Náhuatl #8 is now the top Spanish TikTok (181 views) but kept only 9% viewed on YouTube. It pulls clicks but doesn't hold. If you use a guess shape, reveal the first answer within 10 s.
-- ES real "beat the system" stories hold best on YouTube (McDonald's #3 55%, roulette #1 50% viewed). Keep them for Spanish, always with a fresh story, never a retell.
-- EN "Steam" (blocky, swap shape, scored 47) reached 39 TikTok views but 0 on YouTube. School-level topics with no duel don't travel. Keep the two-sided duel.
-- Instagram is still the biggest audience (EN 1,250, ES 879 views in 7 days), 97-98% non-followers. Name the object or question in the first line so strangers get it.
-- Keep gambling out, including lotteries and scratch cards.
-- Trending ideas that fit (from earlier today): (1) "Is catching a falling rocket harder than landing it?" (2) "Does a supermoon really look bigger, or is it your brain?" (3) "Did people really dance themselves to death in Strasbourg in 1518?" Check every number first.
+- Breakout: ES "Por qué las latas de refresco tienen el fondo hundido" (Cans #9, reveal shape, scored 96) hit 1,249 YouTube views (1.3K realtime) in 14 h with 59% average viewed, 31 likes and 3 new subscribers. One video, so a strong hint, not proof - but it is the clearest signal yet.
+- Make more everyday-object "why is it built like this?" duels (cans, manhole covers, bottles, zippers, keys). Both of our best videos ever (ES Cans, EN Manhole #6) are this type. Name the object in the first line and the title.
+- Spanish YouTube now beats every other channel on views (1,450 in 7 days vs 29 for English YouTube). Keep the Spanish format exactly as Cans: object question, clear reveal, about 1 minute.
+- English psychology "mind trick" topics stay weak: Coffee/Pratfall #8 has only 30 TikTok views. For English, prefer physical, object, nature or space questions with a clear winner.
+- The ES guess shape (Náhuatl #8) pulls TikTok clicks (181) but held only 9% on YouTube. If you use a guess, give the first answer within 10 s.
+- A Spanish TikTok comment says the video "gives a headache" (old, but worth watching): keep cuts and on-screen text calm, not frantic.
+- Keep the two-sided duel. The blocky "Steam" episode with no duel stayed at 0 YouTube views.
+- Trending ideas that fit: (1) "Is catching a falling Starship harder than landing it?" (SpaceX caught both stages this week) (2) "Did people really dance themselves to death in Strasbourg in 1518?" (3) "How loud can a dog bark? The record-breaking bark" (a Guinness bark record is trending). Check every number first.
 ## Numbers
-YouTube EN overview re-read 22:25 MST (data still to Dec 23, unchanged); YouTube ES not re-read (kept 10:03 reading). Instagram and TikTok re-read 22:25-22:35 MST.
+Read 09:22-09:27 MST. YouTube data runs to Dec 24 (exact Advanced-mode Total rows).
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
-| YouTube EN | 34 | 261 | 2 | Game Show #3 (11, 16%); Manhole #6 (9, 59%) | Steam, Bees #7 (0) | built-in browser (earlier Advanced-mode reading) |
-| YouTube ES | 201 | 1,977 | 4 | McDonald's #3 (63, 55%) | Náhuatl #8 (15, 9%) | earlier reading, switched channel |
-| Instagram EN | 1,250 | 2,037 (30d) | 13 | Manhole #6 (794) | Dec 22 reel (122) | Chrome |
-| Instagram ES | 879 | 2,596 (30d) | 50 | Dec 20 reel (160); Cans #9 (119 in 3 h) | Dec 18 reel (114) | Chrome, switched account |
-| TikTok EN | 443 | 2,524 | 5 | Game Show #3 (81) | Coffee #8 (8 in 3 h) | built-in browser |
-| TikTok ES | 664 | 2,505 | 2 | Náhuatl #8 (181) | Hielo #7 (75) | Chrome |
+| YouTube EN | 29 | 261 | 2 | Manhole #6 (9 in 7d) | Steam (0) | built-in browser |
+| YouTube ES | 1,450 | 3,236 | 7 | Cans #9 (1,249, 59%) | Náhuatl #8 (15, 9%) | built-in browser, switched channel |
+| Instagram EN | 1,394 | 2,181 (30d) | 14 | Manhole #6 (794) | Dec 22 reel (122) | Chrome |
+| Instagram ES | 873 | 2,599 (30d) | 51 | Dec 20 reel (160) | Dec 22 reel (114) | Chrome, switched account |
+| TikTok EN | 443 | not read | 5 | Game Show #3 (81) | Coffee #8 (30) | built-in browser |
+| TikTok ES | 664 | not read | 2 | Náhuatl #8 (181) | Cans #9 (62 so far) | Chrome |
+TikTok 7-day totals have not refreshed since yesterday. The 28-day analytics page showed "Something went wrong".
 ## Score check
-Partly. Steam's low score (47) matched its weak YouTube start, and the high ES Cans score (96) matches its fast start. But EN stories (Book Bot 100, Scratch 96) still beat the 91-scored Manhole only on clicks, not on viewing, and Coffee (84) is starting slowly. Story and psychology shapes are scored too high in English.
+Partly. Cans scored 96 and became the breakout, and Steam scored 47 and flopped, so the extremes line up. But the EN stories (Book Bot 100, Scratch 96) and the psychology Coffee episode (84) did worse than their scores, so story and mind-trick shapes are still scored too high.
