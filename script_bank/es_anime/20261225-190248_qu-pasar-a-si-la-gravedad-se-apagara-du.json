@@ -1,0 +1,316 @@
+{
+ "topic": "¿Qué pasaría si la gravedad se apagara durante 5 segundos? [qué pasaría si]",
+ "written": "20261225-190248",
+ "data": {
+  "title": "¿Qué pasaría si la gravedad desaparece cinco segundos?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Qué pasaría si la gravedad desaparece cinco segundos?",
+    "image": "Inside a high-tech sci-fi command deck, the bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, leans forward with wide curious eyes.",
+    "motion": "The bearded host leans over a holographic console and points toward the viewer while the camera slowly pushes in on his questioning expression.",
+    "host": true,
+    "search": "sci-fi laboratory",
+    "card": "Q: ¿Gravedad cero 5 segundos?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Fácil, mi pana: todos flotamos relajados por el aire como si fuéramos astronautas.",
+    "image": "Inside the sci-fi command deck, the co-host, a stylized 3D anime Dominican woman wearing dark gray sci-fi armor with glowing cyan and purple lights, crosses her arms and smirks with absolute confidence.",
+    "motion": "The co-host raises both hands playfully miming floating in zero gravity, smiling confidently as the camera gently tracks sideways across her position.",
+    "host": true,
+    "search": "astronaut floating",
+    "card": "X: Flotamos suaves"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Falso! La Tierra rota rapidísimo, así que saldríamos disparados en línea recta al cielo.",
+    "image": "A dramatic stylized 3D anime space view showing the rotating Earth, where vehicles and unanchored objects instantly fling sideways off the surface into space along straight tangent lines.",
+    "motion": "Cars and boulders fly tangentially into dark space from the rapidly spinning planet while the camera slowly cranes upward to capture the wide orbital perspective.",
+    "host": false,
+    "search": "earth rotation",
+    "card": "A: Salimos disparados"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Diantre, qué peligroso! Pero al menos los edificios y las casas se quedan quietos.",
+    "image": "Back on the command deck, the co-host clutches her armor collar in mild shock while the bearded host smirks beside her, shaking his head.",
+    "motion": "The co-host blinks in surprise and leans backward, gesturing nervously while the camera smoothly dollies out to show both hosts together.",
+    "host": true,
+    "search": "surprised woman",
+    "card": "S: 0-1"
+   },
+   {
+    "speaker": "A",
+    "narration": "¿Tú crees? ¿Qué piensas que le pasaría a la corteza terrestre sin gravedad?",
+    "image": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, taps his chin thoughtfully.",
+    "motion": "The bearded host taps his holographic screen, bringing up a pulsing cross-section of a planet while the camera executes a slow push-in.",
+    "host": true,
+    "search": "planet core",
+    "card": "Q: ¿Qué le pasa al suelo?"
+   },
+   {
+    "speaker": "B",
+    "narration": "La roca es súper sólida y pesada, seguro resiste perfectamente cinco segundos enteros.",
+    "image": "The co-host, a stylized 3D anime Dominican woman wearing dark gray sci-fi armor with glowing cyan and purple lights, inspects a holographic rock slab confidently.",
+    "motion": "The co-host strikes an assertive pose, tapping her armored knuckles together as the camera pans gently from her hands up to her confident face.",
+    "host": true,
+    "search": "stone rock",
+    "card": "X: Nada, resiste"
+   },
+   {
+    "speaker": "B",
+    "narration": "Keloke, no me inventes vainas raras porque una piedra no se rompe sola.",
+    "image": "A close-up view of a stylized 3D anime model of continental bedrock cracking, with deep glowing fractures appearing across the dark tectonic plates.",
+    "motion": "Fissures open smoothly along the tectonic rock model as glowing fissures spread, while the camera slowly tracks forward along the surface crack.",
+    "host": false,
+    "search": "ground crack",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Te equivocas, diablo! La enorme presión interna del núcleo desintegraría el suelo en pedazos gigantes.",
+    "image": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, holds up a fist and opens it explosively.",
+    "motion": "The bearded host throws his hands outward to mimic a massive explosion while the camera tilts down smoothly from his face to his armored hands.",
+    "host": true,
+    "search": "explosion physics",
+    "card": "A: El suelo estalla"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Tremendo susto! Además los océanos y toda la atmósfera se escaparían directos al espacio.",
+    "image": "A stylized 3D anime visualization of massive blue tidal waves and swirling white atmospheric clouds peeling away from a fragmented Earth into deep space.",
+    "motion": "Enormous curtains of seawater and vapor billow into the vacuum of space while the camera pans gracefully around the rim of the dissolving atmosphere.",
+    "host": false,
+    "search": "ocean waves",
+    "card": "S: 0-2"
+   },
+   {
+    "speaker": "A",
+    "narration": "¿Y qué crees que sucedería con todo cuando la gravedad regrese de repente?",
+    "image": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, raises an eyebrow challenging the co-host.",
+    "motion": "The bearded host folds his arms and raises a single eyebrow with a cunning smile as the camera slowly pushes in toward him.",
+    "host": true,
+    "search": "thinking man",
+    "card": "Q: ¿Qué pasa al regresar?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Caeríamos despacito como plumas flotando en el aire y nos salvamos sin rasguños.",
+    "image": "The co-host, a stylized 3D anime Dominican woman wearing dark gray sci-fi armor with glowing cyan and purple lights, smiles hopefully, holding her palms upward.",
+    "motion": "The co-host sways gently from side to side pretending to descend gently, while the camera slowly dollies back to reveal her hopeful grin.",
+    "host": true,
+    "search": "feather falling",
+    "card": "X: Caemos ilesos"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Brutal impacto! Todo caería a velocidad destructiva contra el suelo rocoso; me debes una cena.",
+    "image": "Inside the sci-fi command deck, the bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, laughs victoriously while the co-host facepalms.",
+    "motion": "The bearded host points at the co-host laughing triumphantly while she drops her head in defeat, with the camera holding steady on their reactions.",
+    "host": true,
+    "search": "victory celebration",
+    "card": "A: Choque catastrófico"
+   }
+  ],
+  "outfit": "space",
+  "music": "Driving electronic sci-fi quiz track with energetic synth bass, punchy drums, and tension arpeggios.",
+  "description": "Descubre las consecuencias físicas extremas si la gravedad desapareciera cinco segundos. Pon a prueba tus conocimientos de física básica con este reto científico.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "gravedad",
+   "física",
+   "astronomía",
+   "ciencia divertida"
+  ],
+  "sources": [
+   "Gravity of Earth",
+   "Earth's rotation"
+  ],
+  "bonus": null,
+  "narration": "¿Qué pasaría si la gravedad desaparece cinco segundos? Fácil, mi pana: todos flotamos relajados por el aire como si fuéramos astronautas. ¡Falso! La Tierra rota rapidísimo, así que saldríamos disparados en línea recta al cielo. ¡Diantre, qué peligroso! Pero al menos los edificios y las casas se quedan quietos. ¿Tú crees? ¿Qué piensas que le pasaría a la corteza terrestre sin gravedad? La roca es súper sólida y pesada, seguro resiste perfectamente cinco segundos enteros. Keloke, no me inventes vainas raras porque una piedra no se rompe sola. ¡Te equivocas, diablo! La enorme presión interna del núcleo desintegraría el suelo en pedazos gigantes. ¡Tremendo susto! Además los océanos y toda la atmósfera se escaparían directos al espacio. ¿Y qué crees que sucedería con todo cuando la gravedad regrese de repente? Caeríamos despacito como plumas flotando en el aire y nos salvamos sin rasguños. ¡Brutal impacto! Todo caería a velocidad destructiva contra el suelo rocoso; me debes una cena.",
+  "scenes": [
+   {
+    "prompt": "Inside a high-tech sci-fi command deck, the bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, leans forward with wide curious eyes.",
+    "search": "sci-fi laboratory",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host leans over a holographic console and points toward the viewer while the camera slowly pushes in on his questioning expression.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Gravedad cero 5 segundos?"
+   },
+   {
+    "prompt": "Inside the sci-fi command deck, the co-host, a stylized 3D anime Dominican woman wearing dark gray sci-fi armor with glowing cyan and purple lights, crosses her arms and smirks with absolute confidence.",
+    "search": "astronaut floating",
+    "motion": "The co-host raises both hands playfully miming floating in zero gravity, smiling confidently as the camera gently tracks sideways across her position.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Flotamos suaves"
+   },
+   {
+    "prompt": "A dramatic stylized 3D anime space view showing the rotating Earth, where vehicles and unanchored objects instantly fling sideways off the surface into space along straight tangent lines.",
+    "search": "earth rotation",
+    "motion": "Cars and boulders fly tangentially into dark space from the rapidly spinning planet while the camera slowly cranes upward to capture the wide orbital perspective.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Salimos disparados"
+   },
+   {
+    "prompt": "Back on the command deck, the co-host clutches her armor collar in mild shock while the bearded host smirks beside her, shaking his head.",
+    "search": "surprised woman",
+    "motion": "The co-host blinks in surprise and leans backward, gesturing nervously while the camera smoothly dollies out to show both hosts together.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 0-1"
+   },
+   {
+    "prompt": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, taps his chin thoughtfully.",
+    "search": "planet core",
+    "motion": "The bearded host taps his holographic screen, bringing up a pulsing cross-section of a planet while the camera executes a slow push-in.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Qué le pasa al suelo?"
+   },
+   {
+    "prompt": "The co-host, a stylized 3D anime Dominican woman wearing dark gray sci-fi armor with glowing cyan and purple lights, inspects a holographic rock slab confidently.",
+    "search": "stone rock",
+    "motion": "The co-host strikes an assertive pose, tapping her armored knuckles together as the camera pans gently from her hands up to her confident face.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Nada, resiste"
+   },
+   {
+    "prompt": "A close-up view of a stylized 3D anime model of continental bedrock cracking, with deep glowing fractures appearing across the dark tectonic plates.",
+    "search": "ground crack",
+    "motion": "Fissures open smoothly along the tectonic rock model as glowing fissures spread, while the camera slowly tracks forward along the surface crack.",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, holds up a fist and opens it explosively.",
+    "search": "explosion physics",
+    "motion": "The bearded host throws his hands outward to mimic a massive explosion while the camera tilts down smoothly from his face to his armored hands.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: El suelo estalla"
+   },
+   {
+    "prompt": "A stylized 3D anime visualization of massive blue tidal waves and swirling white atmospheric clouds peeling away from a fragmented Earth into deep space.",
+    "search": "ocean waves",
+    "motion": "Enormous curtains of seawater and vapor billow into the vacuum of space while the camera pans gracefully around the rim of the dissolving atmosphere.",
+    "host": false,
+    "speaker": "B",
+    "card": "S: 0-2"
+   },
+   {
+    "prompt": "The bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, raises an eyebrow challenging the co-host.",
+    "search": "thinking man",
+    "motion": "The bearded host folds his arms and raises a single eyebrow with a cunning smile as the camera slowly pushes in toward him.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Qué pasa al regresar?"
+   },
+   {
+    "prompt": "The co-host, a stylized 3D anime Dominican woman wearing dark gray sci-fi armor with glowing cyan and purple lights, smiles hopefully, holding her palms upward.",
+    "search": "feather falling",
+    "motion": "The co-host sways gently from side to side pretending to descend gently, while the camera slowly dollies back to reveal her hopeful grin.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Caemos ilesos"
+   },
+   {
+    "prompt": "Inside the sci-fi command deck, the bearded host, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wearing dark gray sci-fi armor with glowing cyan and purple lights, laughs victoriously while the co-host facepalms.",
+    "search": "victory celebration",
+    "motion": "The bearded host points at the co-host laughing triumphantly while she drops her head in defeat, with the camera holding steady on their reactions.",
+    "host": true,
+    "speaker": "A",
+    "card": "A: Choque catastrófico"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Qué pasaría si la gravedad desaparece cinco segundos?"
+   ],
+   [
+    "B",
+    "Fácil, mi pana: todos flotamos relajados por el aire como si fuéramos astronautas."
+   ],
+   [
+    "A",
+    "¡Falso! La Tierra rota rapidísimo, así que saldríamos disparados en línea recta al cielo."
+   ],
+   [
+    "B",
+    "¡Diantre, qué peligroso! Pero al menos los edificios y las casas se quedan quietos."
+   ],
+   [
+    "A",
+    "¿Tú crees? ¿Qué piensas que le pasaría a la corteza terrestre sin gravedad?"
+   ],
+   [
+    "B",
+    "La roca es súper sólida y pesada, seguro resiste perfectamente cinco segundos enteros."
+   ],
+   [
+    "B",
+    "Keloke, no me inventes vainas raras porque una piedra no se rompe sola."
+   ],
+   [
+    "A",
+    "¡Te equivocas, diablo! La enorme presión interna del núcleo desintegraría el suelo en pedazos gigantes."
+   ],
+   [
+    "B",
+    "¡Tremendo susto! Además los océanos y toda la atmósfera se escaparían directos al espacio."
+   ],
+   [
+    "A",
+    "¿Y qué crees que sucedería con todo cuando la gravedad regrese de repente?"
+   ],
+   [
+    "B",
+    "Caeríamos despacito como plumas flotando en el aire y nos salvamos sin rasguños."
+   ],
+   [
+    "A",
+    "¡Brutal impacto! Todo caería a velocidad destructiva contra el suelo rocoso; me debes una cena."
+   ]
+  ],
+  "weights": [
+   8,
+   13,
+   14,
+   14,
+   13,
+   13,
+   13,
+   15,
+   14,
+   13,
+   13,
+   15
+  ],
+  "shape": "whatif",
+  "format": "quiz",
+  "virality": {
+   "score": 100,
+   "raw": 86,
+   "parts": {
+    "hook": 22,
+    "tension": 16,
+    "payoff": 13,
+    "broad_appeal": 14,
+    "pacing": 8,
+    "title": 9,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Tighten the dialogue exchanges so the scientific escalation lands with punchier delivery before the final payoff."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
