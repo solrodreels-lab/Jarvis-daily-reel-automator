@@ -1,0 +1,305 @@
+{
+ "topic": "Steve Rothstein, the man who bought a lifetime unlimited first-class airline pass and flew so much that American Airlines cancelled it",
+ "written": "20261226-035928",
+ "data": {
+  "title": "He bought a forever first‑class ticket… and kept flying until AA stopped it",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "He bought a lifetime unlimited first‑class ticket… and kept flying until AA stopped it.",
+    "image": "the bearded host standing in an airport terminal, gesturing at a floating first‑class ticket icon",
+    "motion": "the bearded host points at the floating ticket, camera slowly pushes in toward his face",
+    "host": true,
+    "search": "airport"
+   },
+   {
+    "speaker": "B",
+    "narration": "In 2005, Steve Rothstein, a businessman, bought the pass from a private airline program.",
+    "image": "a clean‑shaven businessman with short brown hair in a teal suit and red tie holding a glossy pass in an airport background",
+    "motion": "he flips the pass open, camera pans right to reveal the pass details",
+    "host": false,
+    "search": "pass"
+   },
+   {
+    "speaker": "A",
+    "narration": "The pass promised first‑class flights on any AA route for life, no fees.",
+    "image": "close‑up of the pass showing \"Unlimited First‑Class\" text, blurred AA logo in background",
+    "motion": "camera zooms into the pass, then pulls back to a top‑down view of a route map",
+    "host": false,
+    "search": "ticket"
+   },
+   {
+    "speaker": "B",
+    "narration": "He started booking nonstop trips, hopping from New York to Tokyo, then back, every week.",
+    "image": "Steve boarding a first‑class cabin, luggage cart, plane interior with spacious seats",
+    "motion": "he walks down the aisle, camera tracks forward then crane up to a window view of clouds",
+    "host": false,
+    "search": "plane"
+   },
+   {
+    "speaker": "A",
+    "narration": "He found a loophole: the airline logged the pass as a credit, so cancellations didn’t count.",
+    "image": "Steve at an airline desk, employee handing a credit slip while the pass glows softly",
+    "motion": "credit slip floats to the pass, camera gently pans across the desk surface",
+    "host": false,
+    "search": "credit"
+   },
+   {
+    "speaker": "B",
+    "narration": "Wait, so they let him keep flying forever without paying?",
+    "image": "the co‑host in the same airport, eyebrows raised, holding an invisible question mark bubble",
+    "motion": "co‑host leans forward, camera does a slow dolly‑in then slight pan to her face",
+    "host": true,
+    "search": "question"
+   },
+   {
+    "speaker": "A",
+    "narration": "Exactly, each flight only deducted a tiny credit, letting him stack endless trips at full price.",
+    "image": "Steve at a boarding gate, scanning the pass as a green light glows indicating a credit deduction",
+    "motion": "the pass glows, camera circles around him, then pushes in on the gate display",
+    "host": false,
+    "search": "gate"
+   },
+   {
+    "speaker": "B",
+    "narration": "So the airline never saw a loss, but the system was being abused.",
+    "image": "airline finance team in a dim office, charts showing spikes, team members looking shocked",
+    "motion": "team points at the chart, camera tracks upward then gently pans across the room",
+    "host": false,
+    "search": "charts"
+   },
+   {
+    "speaker": "A",
+    "narration": "After two years, AA’s finance team flagged the abnormal usage and froze the account.",
+    "image": "AA executive slams a red \"Frozen\" stamp on the pass, Steve looking stunned beside it",
+    "motion": "stamp falls onto the pass, camera zooms onto the stamp then pulls back",
+    "host": false,
+    "search": "stamp"
+   },
+   {
+    "speaker": "B",
+    "narration": "How did they finally stop him? Did they just cancel the pass?",
+    "image": "the co‑host with a skeptical expression, holding an invisible gavel icon",
+    "motion": "co‑host shakes her head, camera slowly pushes in then pans to the side",
+    "host": true,
+    "search": "gavel"
+   },
+   {
+    "speaker": "A",
+    "narration": "They revoked the lifetime clause, issued a settlement, and barred him from future AA flights.",
+    "image": "Steve signing settlement papers, lawyer handing a large check, crossed‑out AA logo in background",
+    "motion": "the check floats upward, camera tracks upward then down to Steve’s face",
+    "host": false,
+    "search": "check"
+   },
+   {
+    "speaker": "A",
+    "narration": "In the end, Rothstein got a multi‑million settlement and the program vanished forever.",
+    "image": "the bearded host delivering the line, empty runway at sunset behind him",
+    "motion": "host gestures, camera slowly cranes up to the sky then dolly out",
+    "host": true,
+    "search": "runway"
+   }
+  ],
+  "outfit": "detective",
+  "music": "sly heist‑style synth, low‑tempo, jazzy piano, muted brass, steady mid‑beat",
+  "description": "A businessman bought a lifetime unlimited first‑class airline pass and used it nonstop. How far can one exploit a loophole before the carrier finally cracks down?\n\nTwo Caribbean scientists, one curious question. Can you answer before they do? Follow for a new one every day.\n#shorts",
+  "tags": [
+   "Steve Rothstein",
+   "American Airlines",
+   "Lifetime First-Class Pass",
+   "airline loophole"
+  ],
+  "sources": [
+   "Steve Rothstein",
+   "American Airlines"
+  ],
+  "bonus": null,
+  "narration": "He bought a lifetime unlimited first‑class ticket… and kept flying until AA stopped it. In 2005, Steve Rothstein, a businessman, bought the pass from a private airline program. The pass promised first‑class flights on any AA route for life, no fees. He started booking nonstop trips, hopping from New York to Tokyo, then back, every week. He found a loophole: the airline logged the pass as a credit, so cancellations didn’t count. Wait, so they let him keep flying forever without paying? Exactly, each flight only deducted a tiny credit, letting him stack endless trips at full price. So the airline never saw a loss, but the system was being abused. After two years, AA’s finance team flagged the abnormal usage and froze the account. How did they finally stop him? Did they just cancel the pass? They revoked the lifetime clause, issued a settlement, and barred him from future AA flights. In the end, Rothstein got a multi‑million settlement and the program vanished forever.",
+  "scenes": [
+   {
+    "prompt": "the bearded host standing in an airport terminal, gesturing at a floating first‑class ticket icon",
+    "search": "airport",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. the bearded host points at the floating ticket, camera slowly pushes in toward his face",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "a clean‑shaven businessman with short brown hair in a teal suit and red tie holding a glossy pass in an airport background",
+    "search": "pass",
+    "motion": "he flips the pass open, camera pans right to reveal the pass details",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "close‑up of the pass showing \"Unlimited First‑Class\" text, blurred AA logo in background",
+    "search": "ticket",
+    "motion": "camera zooms into the pass, then pulls back to a top‑down view of a route map",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "Steve boarding a first‑class cabin, luggage cart, plane interior with spacious seats",
+    "search": "plane",
+    "motion": "he walks down the aisle, camera tracks forward then crane up to a window view of clouds",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "Steve at an airline desk, employee handing a credit slip while the pass glows softly",
+    "search": "credit",
+    "motion": "credit slip floats to the pass, camera gently pans across the desk surface",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the co‑host in the same airport, eyebrows raised, holding an invisible question mark bubble",
+    "search": "question",
+    "motion": "co‑host leans forward, camera does a slow dolly‑in then slight pan to her face",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "Steve at a boarding gate, scanning the pass as a green light glows indicating a credit deduction",
+    "search": "gate",
+    "motion": "the pass glows, camera circles around him, then pushes in on the gate display",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "airline finance team in a dim office, charts showing spikes, team members looking shocked",
+    "search": "charts",
+    "motion": "team points at the chart, camera tracks upward then gently pans across the room",
+    "host": false,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "AA executive slams a red \"Frozen\" stamp on the pass, Steve looking stunned beside it",
+    "search": "stamp",
+    "motion": "stamp falls onto the pass, camera zooms onto the stamp then pulls back",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the co‑host with a skeptical expression, holding an invisible gavel icon",
+    "search": "gavel",
+    "motion": "co‑host shakes her head, camera slowly pushes in then pans to the side",
+    "host": true,
+    "speaker": "B",
+    "card": ""
+   },
+   {
+    "prompt": "Steve signing settlement papers, lawyer handing a large check, crossed‑out AA logo in background",
+    "search": "check",
+    "motion": "the check floats upward, camera tracks upward then down to Steve’s face",
+    "host": false,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "the bearded host delivering the line, empty runway at sunset behind him",
+    "search": "runway",
+    "motion": "host gestures, camera slowly cranes up to the sky then dolly out",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "He bought a lifetime unlimited first‑class ticket… and kept flying until AA stopped it."
+   ],
+   [
+    "B",
+    "In 2005, Steve Rothstein, a businessman, bought the pass from a private airline program."
+   ],
+   [
+    "A",
+    "The pass promised first‑class flights on any AA route for life, no fees."
+   ],
+   [
+    "B",
+    "He started booking nonstop trips, hopping from New York to Tokyo, then back, every week."
+   ],
+   [
+    "A",
+    "He found a loophole: the airline logged the pass as a credit, so cancellations didn’t count."
+   ],
+   [
+    "B",
+    "Wait, so they let him keep flying forever without paying?"
+   ],
+   [
+    "A",
+    "Exactly, each flight only deducted a tiny credit, letting him stack endless trips at full price."
+   ],
+   [
+    "B",
+    "So the airline never saw a loss, but the system was being abused."
+   ],
+   [
+    "A",
+    "After two years, AA’s finance team flagged the abnormal usage and froze the account."
+   ],
+   [
+    "B",
+    "How did they finally stop him? Did they just cancel the pass?"
+   ],
+   [
+    "A",
+    "They revoked the lifetime clause, issued a settlement, and barred him from future AA flights."
+   ],
+   [
+    "A",
+    "In the end, Rothstein got a multi‑million settlement and the program vanished forever."
+   ]
+  ],
+  "weights": [
+   14,
+   14,
+   13,
+   15,
+   16,
+   10,
+   16,
+   13,
+   14,
+   12,
+   15,
+   13
+  ],
+  "shape": "story",
+  "format": "story",
+  "series": "system",
+  "virality": {
+   "score": 89,
+   "raw": 74,
+   "parts": {
+    "hook": 20,
+    "tension": 12,
+    "payoff": 12,
+    "broad_appeal": 12,
+    "pacing": 7,
+    "title": 8,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "The hook could be sharpened by adding a more immediate paradox—e.g., 'He bought a lifetime first‑class ticket and flew forever—until the airline tried to catch "
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
