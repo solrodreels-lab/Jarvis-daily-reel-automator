@@ -1,21 +1,21 @@
-# Channel insights - 2026-12-27 00:30 MST
+# Channel insights - 2026-12-27 12:25 MST
 ## Lessons
-- Spanish Cans #9 ("Por qué las latas de refresco tienen el fondo hundido", reveal, score 96) is still the breakout: 1,305 of Spanish YouTube's 1,476 views this week (88%), 59% average viewed. One video: a strong hint, not proof.
-- Keep making everyday-object "why is it built this way?" duels (cans, manhole covers, bottle caps, zippers, keys). Name the object in the first line and title. EN TikTok's 7-day top 4 are similar: Scratch #5 (68), Manhole #6 (68), Milk #5 (64), Fly Book #1 (62).
-- Put the real searchable name in the title and first line. 9% of English TikTok views come from search ("Press your luck 1980", "frost flowers"): people search the exact thing.
-- Spanish reveal episodes hold best on YouTube (Cans 59%, Monopoly #3 55%, roulette #1 47%). Guess-the-words episodes hold worst (Náhuatl #8 9%). If you use a guess, give the first answer within 10 s.
-- English psychology topics stay weak (Coffee/Pratfall #8: 41 TikTok views). For English, choose physical, object, nature or space questions with a clear winner.
-- Posting is back (EN Nuclear Bomb #4 and ES Hong Kong horses #6 went up Dec 26), but English TikTok views fell 41.5% week on week after the 2-day gap. Posting every day matters more than any lesson above.
-- Trending ideas that fit: (1) "Why catch a falling Starship with arms instead of landing it on legs?" (SpaceX catch trending) (2) "Did people really dance themselves to death in Strasbourg in 1518?" (trending in Nature) (3) "Was Egypt's Prince Khaemwaset the world's first archaeologist?" (tomb find trending).
+- Everyday-object "why is it built this way?" duels still win. Spanish Cans #9 (score 96) has 1,307 of Spanish YouTube's 1,470 weekly views at 59% viewed, and EN Manhole #6 is English YouTube's best hold (59.2%). Make more: bottle caps, zippers, keys, stadium seats.
+- English TikTok viewers leave at 0:02. On Scratch #5 (best EN TikTok, 76 views) most viewers stopped at 0:02 and only 16.7% watched to the end. Open on the question itself with the object or person named, not on a setup line.
+- English "Beat the System" stories hold poorly on YouTube (Press Your Luck 15.6%, Monte Carlo 12.3%), but the Spanish ones hold well (Monopoly #3 55%, roulette #1 58%). Keep stories mainly for Spanish. English should get physical, nature or space duels with a clear winner.
+- Keep the real searchable name in the title and first line. 9.9% of English TikTok views come from search ("scratch off ticket wins", "Press your luck 1980", "man is the only animal that blushes").
+- Avoid psychology/mind-trick topics in English: Coffee/Pratfall #8 is still last on EN TikTok (41 views). Spanish Ben Franklin #12 is queued, so watch whether Spanish behaves differently.
+- Guess-the-words episodes hold worst (Náhuatl #8 8.9% on YouTube). If you use a guess, give the first answer within 10 s.
+- Trending ideas that fit: (1) "Did people carve this temple-like cliff in Bengkulu, or did erosion?" (2) "Did people really dance themselves to death in Strasbourg in 1518?" (3) "Why catch Starship with tower arms instead of landing it on legs?".
 ## Numbers
-Read 00:10-00:30 MST Dec 27 (counted as 2026-12-26). YouTube data still ends Dec 25. TikTok EN 28d is the exact sum of Studio's daily views.
+Read 12:18-12:25 MST Dec 27. YouTube data ends Dec 26. TikTok 28d = exact sum of Studio's daily chart (EN missing 2 early days, ES missing 3).
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
-| YouTube EN | 15 | 263 | 2 | Manhole #6 (9 views) | Bees #7 (0) | built-in browser |
-| YouTube ES | 1,476 | 3,300 | 7 | Cans #9 (1,305, 59%) | Náhuatl #8 (16, 9%) | built-in browser, switched channel |
-| Instagram EN | 1,510 | 2,297 (30d) | 14 | Manhole (794) | Dec 22 reel (122) | not read this run (Chrome offline), earlier reading kept |
-| Instagram ES | 828 | 2,718 (30d) | 51 | Dec 20 reel (162) | Dec 22 reel (114) | not read this run (Chrome offline), earlier reading kept |
-| TikTok EN | 454 | 2,621 | 5 | Scratch #5 (68) | Nuclear Bomb #4 (30, 5 h old) | built-in browser |
-| TikTok ES | 661 | not read | 2 | Náhuatl #8 (182) | Cans #9 (74) | not read this run (Chrome offline), earlier reading kept |
+| YouTube EN | 15 | 267 | 2 | Saturn #3 (14, 27.9%) / Manhole #6 (9, 59.2%) | Bees #7 (0) | built-in browser |
+| YouTube ES | 1,470 | 3,308 | 7 | Cans #9 (1,307, 59.0%) | Náhuatl #8 (16, 8.9%) | built-in browser, switched channel |
+| Instagram EN | 1,512 | 2,299 (30d) | 15 | Manhole Dec 19 (794) | Dec 24 reel (115) | Chrome |
+| Instagram ES | 691 | 2,731 (30d) | 52 | Dec 26 reel, likely Hong Kong #6 (192) | Dec 22 reel (114) | Chrome, switched account |
+| TikTok EN | 384 | 2,628 | 5 | Scratch #5 (76, 17 s avg, 16.7% full) | Steam (40) | built-in browser |
+| TikTok ES | 602 | 2,613 | 2 | Cans #9 (74) | Hong Kong #6 (54, <1 day) | Chrome |
 ## Score check
-Partly. Cans (96) broke out and Steam (47) flopped, so the extremes line up. But English stories (Book Bot 100, Scratch 96) and psychology (Coffee 84) did far worse than their scores, so story and mind-trick shapes are still scored too high. virality_log.csv has 16 "posted" rows from 23:47-23:51 UTC Dec 26, but only one new EN Short is live, so those can't be scored yet.
+Partly. Cans (96) broke out and Steam flopped, so the extremes line up. But English stories and psychology (Book Bot 100, Scratch 96, Coffee 84) do far worse than their scores. Early numbers on Hong Kong #6 (100) and Nuclear Bomb #4 (94) are middling (TikTok 54 and 62, YouTube 0-1 in the first 16 h), which again says the scorer rates story episodes too high. The 16 "posted" rows from Dec 26 23:47-23:51 UTC still aren't live on YouTube, so they can't be scored.
