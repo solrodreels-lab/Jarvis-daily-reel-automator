@@ -4,7 +4,7 @@
 - English TikTok viewers leave at 0:02. On Scratch #5 (best EN TikTok, 76 views) most viewers stopped at 0:02 and only 16.7% watched to the end. Open on the question itself with the object or person named, not on a setup line.
 - English "Beat the System" stories hold poorly on YouTube (Press Your Luck 15.6%, Monte Carlo 12.3%), but the Spanish ones hold well (Monopoly #3 55%, roulette #1 58%). Keep stories mainly for Spanish. English should get physical, nature or space duels with a clear winner.
 - Keep the real searchable name in the title and first line: 9.9% of EN TikTok views come from search.
-- Avoid psychology/mind-trick topics in English: Coffee/Pratfall #8 is still last on EN TikTok (41 views). Spanish Ben Franklin #12 is queued, so watch whether Spanish behaves differently.
+- Avoid psychology/mind-trick topics in English: Coffee/Pratfall #8 is still last on EN TikTok (41 views).
 - Spanish loophole stories keep working on Instagram: the Dec 27 reel (likely Pudding #4) hit 254 views in hours, ES Instagram's top reel of 30 days (TikTok: 21 so far). Keep one Spanish story in the mix.
 - Guess-the-words episodes hold worst (Náhuatl #8 8.9% on YouTube). If you use a guess, give the first answer within 10 s.
 - Trending ideas that fit: (1) "Did people carve this temple-like cliff in Bengkulu, or did erosion?" (2) "Did people really dance themselves to death in Strasbourg in 1518?" (3) "Why catch Starship with tower arms instead of landing it on legs?".
