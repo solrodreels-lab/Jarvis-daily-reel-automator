@@ -4,7 +4,7 @@
 - Spanish loophole stories are Instagram's best format: the Dec 27 ES reel (likely Pudding #4) jumped to 565 views overnight, ES Instagram's top reel of 30 days, while the same story has 70 on TikTok. Keep one Spanish story a day.
 - English TikTok viewers leave at 0:02 (Scratch #5: most stopped at 0:02, 16.7% watched to the end). Open on the question itself with the object or person named, not a setup line.
 - English history stories wake up slowly on TikTok: Antikythera #2 went 15 -> 62 and Nuclear Bomb #4 is at 64 in a day, roughly the EN median, but they hold poorly on YouTube. Keep English mainly on physical, nature or space duels with a clear winner.
-- Keep the real searchable name in the title and first line: 11.7% of EN TikTok views come from search ("scratch off ticket", "Press your luck 1980", "james webb telescope").
+- Keep the real searchable name in the title and first line: 11.7% of EN TikTok views come from search.
 - Avoid psychology/mind-trick topics in English (Coffee/Pratfall #8 41 views, Steam 40 - the two lowest recent EN TikToks).
 - Guess-the-words episodes hold worst on YouTube (Nahuatl #8 8.9%), even though Nahuatl #8 leads ES TikTok (182). If you use a guess, give the first answer within 10 s.
 - Trending ideas that fit: (1) "Did archaeologists really find the tomb of Ramses II's son Khaemwaset?" (2) "Did people really dance themselves to death in Strasbourg in 1518?" (3) "Why catch Starship with tower arms instead of landing it on legs?"
