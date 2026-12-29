@@ -1,7 +1,7 @@
 # Banco de temas curado (elegidos por JC, 2026-12-11). Los quizzes toman temas de aquí y de la lista semanal de
 # tendencias por turnos (trending.CURATED_SHARE, mitad por defecto), al azar y sin repetir. La etiqueta entre
 # [corchetes] decide la forma del episodio (main.CATEGORY_ANGLES). Solo temas bien documentados: el verificador
-# está apagado hasta 2027, así que lo dudoso va como pregunta de mito o realidad.
+# está apagado, así que lo dudoso va como pregunta de mito o realidad.
 El Efecto Ben Franklin: por qué pedirle un pequeño favor a alguien hace que le caigas mejor [truco mental]
 El Efecto Pratfall: por qué cometer un pequeño error hace que la gente capaz caiga mejor [truco mental]
 El Efecto Barnum: por qué los horóscopos y tests de personalidad parecen tan exactos [truco mental]

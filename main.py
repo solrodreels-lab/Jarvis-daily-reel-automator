@@ -908,7 +908,7 @@ HISTORY_WRITER_SWAPS = [
      "Most shots show the story's scenes: the places,\n  the period's streets, vehicles and machines, the key object, the people involved. Use a close-up of the key\n"
      "  object at the turning point and a wide view of the place when setting the scene."),
 ]
-# The fact-checker is off until 2027, and history mistakes cost trust: JC's list is full of famous stories whose
+# The fact-checker is off, and history mistakes cost trust: JC's list is full of famous stories whose
 # popular version is partly legend, so the writer must keep to what is documented and say when it isn't.
 STORY_SAFETY = """
 HISTORY ACCURACY (no fact-checker is running, so this is on you): tell only the version in the English Wikipedia
@@ -1502,9 +1502,9 @@ def score_script(data):
     return None
 
 
-# Owner's call 2026-12-06: no fact-checking (it was rejecting most scripts). Extended 2026-12-07: off for the
-# rest of December to see how the videos do for a whole month; it switches itself back on after FACTCHECK_OFF_UNTIL.
-FACTCHECK_OFF_UNTIL = os.getenv("FACTCHECK_OFF_UNTIL", "2026-12-31")
+# Owner's call 2026-12-06: no fact-checking (it was rejecting most scripts). 2026-12-28: off indefinitely, it never
+# comes back by itself. To turn it on again, set FACTCHECK_OFF_UNTIL to a past date (or empty).
+FACTCHECK_OFF_UNTIL = os.getenv("FACTCHECK_OFF_UNTIL", "9999-12-31")
 
 
 def FACTCHECK_SKIPPED():
@@ -1513,7 +1513,7 @@ def FACTCHECK_SKIPPED():
 
 def fact_check(data, topic):
     """Multi-layer check (factcheck.py). Returns (verified, errors)."""
-    if FACTCHECK_OFF_UNTIL and time.strftime("%Y-%m-%d") <= FACTCHECK_OFF_UNTIL:
+    if FACTCHECK_SKIPPED():
         data["fact_status"], data["fact_checkers"] = "skipped", []
         return True, []
     gk = os.environ.get("GROQ_API_KEY", "").strip()
