@@ -13,6 +13,10 @@ on:
         description: "How many to move now: list = only show the plan, 0 = all, check:<video ids> = are they public"
         default: "list"
 
+      redo:
+        description: "Instead: start of one Short's title, to rebuild it from its Instagram post"
+        default: ""
+
 permissions:
   contents: read
 
@@ -37,9 +41,12 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           COUNT: ${{ inputs.count }}
+          REDO: ${{ inputs.redo }}
         run: |
           case "$COUNT" in check:*)  # check:<id>,<id> - is each video public? (title = yes, an error = no)
             for id in $(echo "${COUNT#check:}" | tr , ' '); do
               echo "$id $(curl -s -w ' HTTP %{http_code}' "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$id" | sed -E 's/"author_url.*\}/}/')"
             done; exit 0;; esac
-          if [ "$COUNT" = list ]; then python tools/youtube_direct.py; else python tools/youtube_direct.py --go "$COUNT"; fi
+          args=(); [ -n "$REDO" ] && args+=(--redo "$REDO")
+          [ "$COUNT" = list ] || args+=(--go "$COUNT")
+          python tools/youtube_direct.py "${args[@]}"
