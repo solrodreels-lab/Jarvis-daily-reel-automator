@@ -2639,6 +2639,8 @@ def main():
                 print(f"Upload failed: {e}")
                 print("Video saved in output/")
                 failures.append(f"video {idx}: upload failed ({e})")
+                notify.send(f"{LANG.upper()} YouTube Short did NOT upload", f"{data['title']}\n{str(e)[:300]}",
+                            priority="high", tags="rotating_light")
 
         # Instagram Reels + TikTok. Problems here never fail the run, so they
         # can't cause the same topic to be re-posted on YouTube; they show up
