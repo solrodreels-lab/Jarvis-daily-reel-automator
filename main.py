@@ -2484,6 +2484,7 @@ def upload_to_youtube(video, meta):
         "status": {
             "privacyStatus": os.getenv("YT_PRIVACY", "public"),
             "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True,  # the AI label Buffer used to set
         },
     }
     due = os.getenv("BUFFER_DUE_AT", "").strip()
@@ -2496,6 +2497,9 @@ def upload_to_youtube(video, meta):
         status, response = req.next_chunk()
         if status:
             print(f"  upload {int(status.progress()*100)}%")
+    st = response.get("status", {})
+    print(f"  YouTube: {response.get('snippet', {}).get('channelTitle')} | {st.get('privacyStatus')} | "
+          f"publishes {st.get('publishAt') or 'now'} | {st.get('uploadStatus')}")
     return response["id"]
 
 
@@ -2620,6 +2624,8 @@ def main():
             short_mp4 = Path(tempfile.mkdtemp()) / (Path(video).stem + "_short.mp4")
             shutil.copyfile(data["_video_short"], short_mp4)
             print(f"  YouTube/Instagram get the {audio_duration(short_mp4):.0f}s cut, TikTok the full {audio_duration(video):.0f}s")
+        if os.getenv("YT_DIRECT", "1") == "1":  # Buffer's free plan stopped publishing Shorts (Dec 28, 2026)
+            os.environ.pop("BUFFER_YOUTUBE_ID", None)
         yt_via_buffer = bool(os.environ.get("BUFFER_YOUTUBE_ID", "").strip())
         if yt_via_buffer:
             print("  YouTube goes through Buffer (BUFFER_YOUTUBE_ID is set)")

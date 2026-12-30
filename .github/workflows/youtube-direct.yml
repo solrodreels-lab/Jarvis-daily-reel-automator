@@ -1,0 +1,41 @@
+name: Move YouTube Shorts from Buffer to direct upload
+
+# Manual. Buffer's free plan stopped publishing Shorts (Dec 28, 2026). This uploads the ones it refused or still
+# holds straight to YouTube (private, with a publish time) and deletes their Buffer posts. See tools/youtube_direct.py.
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        type: choice
+        options: [english, spanish]
+        default: english
+      count:
+        description: "How many to move now: list = only show the plan, 0 = all"
+        default: "list"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-direct-${{ inputs.account }}
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r requirements.txt
+      - name: Move the Shorts
+        env:
+          LANGUAGE: ${{ inputs.account == 'spanish' && 'es' || 'en' }}
+          BUFFER_API_KEY: ${{ inputs.account == 'spanish' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
+          YT_REFRESH_TOKEN: ${{ inputs.account == 'spanish' && secrets.YT_REFRESH_TOKEN_ES || secrets.YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          if [ "$COUNT" = list ]; then python tools/youtube_direct.py; else python tools/youtube_direct.py --go "$COUNT"; fi
