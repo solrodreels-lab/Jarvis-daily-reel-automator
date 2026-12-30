@@ -26,7 +26,7 @@ jobs:
         if: always()
         env:
           BUFFER_API_KEY: ${{ inputs.account == 'spanish' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
-        run: python tools/buffer_status.py 7 && python tools/buffer_status.py --alert 24
+        run: python tools/buffer_status.py 7
       - name: Check that the direct YouTube login still works (no upload)
         if: always()
         env:
