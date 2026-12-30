@@ -105,6 +105,7 @@ POLLINATIONS_IMAGE_URL = "https://gen.pollinations.ai/image/"
 PIXABAY_VIDEO_URL = "https://pixabay.com/api/videos/"
 PIXABAY_PHOTO_URL = "https://pixabay.com/api/"
 HF_VOICES_ROOT = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
+YT_CHANNEL = {"en": "SolRodReels", "es": "SolRod en 60"}
 YT_TOKEN_URI = "https://oauth2.googleapis.com/token"
 YT_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 
@@ -2500,6 +2501,11 @@ def upload_to_youtube(video, meta):
     st = response.get("status", {})
     print(f"  YouTube: {response.get('snippet', {}).get('channelTitle')} | {st.get('privacyStatus')} | "
           f"publishes {st.get('publishAt') or 'now'} | {st.get('uploadStatus')}")
+    # A login made for the other channel uploads there without any error (Dec 30, 2026).
+    got = (response.get("snippet", {}).get("channelTitle") or "").strip()
+    if got and got != YT_CHANNEL[LANG]:
+        raise RuntimeError(f"WRONG CHANNEL: the {LANG} login uploaded to {got}, not {YT_CHANNEL[LANG]} - "
+                           f"delete https://studio.youtube.com/video/{response['id']}/edit by hand")
     return response["id"]
 
 
