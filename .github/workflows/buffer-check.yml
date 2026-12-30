@@ -1,0 +1,30 @@
+name: Check that Buffer really published yesterday's posts
+
+# Buffer accepting a post doesn't mean the platform published it. Every morning (9 AM Mountain in winter, with the
+# other alerts) this looks at the last day's posts and sends one phone alert per language if any of them failed.
+on:
+  schedule:
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, es]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Look for failed posts
+        env:
+          BUFFER_API_KEY: ${{ matrix.lang == 'es' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python tools/buffer_status.py --alert 24
