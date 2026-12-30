@@ -22,3 +22,24 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ inputs.account == 'spanish' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
         run: python crosspost.py --list-channels
+      - name: Show what Buffer really did with recent and queued posts
+        if: always()
+        env:
+          BUFFER_API_KEY: ${{ inputs.account == 'spanish' && secrets.BUFFER_KEY_ES || secrets.BUFFER_KEY }}
+        run: python tools/buffer_status.py 7 && python tools/buffer_status.py --alert 24
+      - name: Check that the direct YouTube login still works (no upload)
+        if: always()
+        env:
+          RT: ${{ inputs.account == 'spanish' && secrets.YT_REFRESH_TOKEN_ES || secrets.YT_REFRESH_TOKEN }}
+          CID: ${{ secrets.YT_CLIENT_ID }}
+          CS: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          v = {k: os.environ.get(k, "").strip() for k in ("RT", "CID", "CS")}
+          print("secrets set:", {k: bool(x) for k, x in v.items()})
+          r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={"grant_type": "refresh_token",
+                            "refresh_token": v["RT"], "client_id": v["CID"], "client_secret": v["CS"]})
+          d = r.json()
+          print("youtube login:", r.status_code, {k: d.get(k) for k in ("error", "error_description", "scope")})
+          PY
