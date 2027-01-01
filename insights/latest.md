@@ -6,7 +6,7 @@
 - Nuclear Bomb #4 kept only 10% viewed on English YouTube. Open on the question or surprising claim in the first second, not a date or setup.
 - English TikTok is flat at 421 views in 7 days, each video 56-75 views. 15% of views come from search ("black outage", "internet outage", "james webb telescope"), so put the plain topic phrase in the title and first caption line.
 - Numbers are tiny; a gap under ~20 views is noise.
-- Trending ideas that fit: (1) "Why does 2027 use the exact same calendar as 2021?" (Culture & Education, 14M, trending again) (2) "How can a skyscraper like the Burj Khalifa stand up to desert wind?" (Dubai New Year light show trending in Nature, 10M) (3) "Why does New Zealand reach the new year before almost everyone?" (Auckland fireworks, 7.2M)
+- Trending ideas that fit: (1) "Why does 2027 use the exact same calendar as 2021?" (Culture & Education, 14M) (2) "How can a skyscraper like the Burj Khalifa stand up to desert wind?" (Dubai New Year light show trending in Nature, 10M) (3) "Why does New Zealand reach the new year before almost everyone?" (Auckland fireworks, 7.2M)
 ## Numbers
 YouTube and English TikTok read 09:20-09:30 MST Jan 1, pages reloaded; YouTube data runs through Dec 31. Chrome was not reachable this run, so Instagram and Spanish TikTok show yesterday's 09:30 reading (Dec 31). TikTok 28-day totals are shown only rounded.
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
