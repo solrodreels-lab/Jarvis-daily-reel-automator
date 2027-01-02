@@ -1,0 +1,316 @@
+{
+ "topic": "Por qué las ventanas de los aviones tienen un huequito [diseño]",
+ "written": "20270102-102711",
+ "data": {
+  "title": "¿Por qué las ventanillas de avión tienen un huequito?",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "¿Por qué las ventanillas de avión tienen huequito?",
+    "image": "In a modern cel-shaded anime physics lab, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points inquisitively at a glowing acrylic airplane window model.",
+    "motion": "The bearded host leans forward pointing with one finger as the model window slowly rotates, with a steady slow push-in focusing on his curious expression.",
+    "host": true,
+    "search": "airplane window",
+    "card": "Q: ¿Por qué las ventanillas tienen huequito?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Esa vaina me asustó al viajar. ¿Es para que respiremos si falta oxígeno?",
+    "image": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, stands beside the window model touching her neck with a puzzled look.",
+    "motion": "The co-host shakes her head with a raised eyebrow while crossing her arms, as the camera gently dollies to the right keeping both hosts framed.",
+    "host": true,
+    "search": "passenger cabin",
+    "card": "X: ¿Para respirar?"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Para nada! Tienen tres segundos antes de que revele la verdadera razón de ingeniería.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, raises three fingers with an energetic grin.",
+    "motion": "The bearded host counts down on his fingers while smiling playfully, with a smooth upward tilt of the camera.",
+    "host": true,
+    "search": "countdown clock",
+    "card": ""
+   },
+   {
+    "speaker": "A",
+    "narration": "Regula la presión del aire entre la cabina y el exterior del avión.",
+    "image": "A close-up 3D cel-shaded schematic of an airplane window structure showing airflow arrows moving smoothly through a tiny central hole between layered transparent panes.",
+    "motion": "Cyan air pressure streams glide smoothly through the tiny bleed hole as the camera glides horizontally in a macro tracking shot.",
+    "host": false,
+    "search": "airplane fuselage",
+    "card": "A: Regular la presión"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Tremendo dato! ¿Oíste? Pero la ventana tiene tres capas. ¿Cuál aguanta la presión dura?",
+    "image": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, examines an exploded holographic display of three acrylic panes.",
+    "motion": "The co-host taps her chin thoughtfully while inspecting the layers, with a slow zoom-out revealing the floating neon graphics.",
+    "host": true,
+    "search": "airplane interior",
+    "card": "S: 1-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "Segunda pregunta, mi gente. ¿La capa exterior o la del medio aguanta el viaje?",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, presents two illuminated window layer props.",
+    "motion": "The bearded host balances two glass props in his hands like a scale while shifting weight, accompanied by a slow pan across both props.",
+    "host": true,
+    "search": "acrylic panel",
+    "card": "Q: ¿Cuál capa resiste la presión?"
+   },
+   {
+    "speaker": "B",
+    "narration": "Yo creo que la del medio, porque ahí mismo está el pequeño agujerito.",
+    "image": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, confidently taps the middle pane with a knowing smirk.",
+    "motion": "The co-host steps forward with an assertive gesture toward the center piece, while the camera tracks her movement in a slow leftward arc.",
+    "host": true,
+    "search": "aircraft window",
+    "card": "X: Capa del medio"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Fallo total! La capa exterior resiste toda la fuerza y la intermedia queda de reserva.",
+    "image": "A 3D cross-section diagram of an airliner cabin wall in flight, showing high pressure pushing against the thick outer pane while the middle pane remains relaxed.",
+    "motion": "Glowing stress lines highlight the outer pane absorbing force while arrows gently trace around the middle layer, filmed with a calm slow zoom-in.",
+    "host": false,
+    "search": "cockpit flight",
+    "card": "A: Capa exterior"
+   },
+   {
+    "speaker": "B",
+    "narration": "Diantre, tiene sentido. Pero falta la sorpresa final: ¿qué evita que aparezca entre vidrios?",
+    "image": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, looks toward the viewer with raised hands in anticipation.",
+    "motion": "The co-host gestures wide in disbelief and smiles, with the camera smoothly dollying backward to capture her full reaction.",
+    "host": true,
+    "search": "frost window",
+    "card": "S: 2-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "Adivinen qué fenómeno del frío bloquea ese agujero diminuto durante el vuelo en altura.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, cups his chin playfully challenged.",
+    "motion": "The bearded host tilts his head with an inviting grin, as the camera performs a subtle slow push-in onto his face.",
+    "host": true,
+    "search": "winter frost",
+    "card": "Q: ¿Qué fenómeno frío previene?"
+   },
+   {
+    "speaker": "B",
+    "narration": "¡Esa sí me la sé! Evita que se congele y se llene de escarcha.",
+    "image": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, pumps her fist enthusiastically with an excited smile.",
+    "motion": "The co-host snaps her fingers and smiles victoriously, framed by a gentle tracking shot moving across her silhouette.",
+    "host": true,
+    "search": "ice crystals",
+    "card": "A: Previene escarcha"
+   },
+   {
+    "speaker": "A",
+    "narration": "¡Brutal! Desvía la humedad y evita escarcha para que disfrutes las nubes sin peligro.",
+    "image": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, laughs alongside the co-host in front of a sparkling clear airplane window displaying fluffy cartoon clouds.",
+    "motion": "The bearded host gives a double thumbs-up while nodding in approval, with the camera pulling out slowly into a stable wide hero shot.",
+    "host": true,
+    "search": "clouds sky",
+    "card": "S: 2-1"
+   }
+  ],
+  "outfit": "lab",
+  "music": "Fun upbeat electronic game show synth groove with rhythmic claps, bass guitar and warm organ",
+  "description": "¿Sabes realmente por qué las ventanillas de los aviones tienen ese agujero diminuto? Pon a prueba tus conocimientos de aviación y física en este reto rápido.\n\nDos científicos caribeños, una pregunta curiosa. ¿La respondes antes que ellos? Síguenos para una nueva cada día.\n#shorts",
+  "tags": [
+   "aviación",
+   "física",
+   "ingeniería",
+   "aeronáutica"
+  ],
+  "sources": [
+   "Aircraft window",
+   "Cabin pressurization"
+  ],
+  "bonus": null,
+  "narration": "¿Por qué las ventanillas de avión tienen huequito? Esa vaina me asustó al viajar. ¿Es para que respiremos si falta oxígeno? ¡Para nada! Tienen tres segundos antes de que revele la verdadera razón de ingeniería. Regula la presión del aire entre la cabina y el exterior del avión. ¡Tremendo dato! ¿Oíste? Pero la ventana tiene tres capas. ¿Cuál aguanta la presión dura? Segunda pregunta, mi gente. ¿La capa exterior o la del medio aguanta el viaje? Yo creo que la del medio, porque ahí mismo está el pequeño agujerito. ¡Fallo total! La capa exterior resiste toda la fuerza y la intermedia queda de reserva. Diantre, tiene sentido. Pero falta la sorpresa final: ¿qué evita que aparezca entre vidrios? Adivinen qué fenómeno del frío bloquea ese agujero diminuto durante el vuelo en altura. ¡Esa sí me la sé! Evita que se congele y se llene de escarcha. ¡Brutal! Desvía la humedad y evita escarcha para que disfrutes las nubes sin peligro.",
+  "scenes": [
+   {
+    "prompt": "In a modern cel-shaded anime physics lab, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, points inquisitively at a glowing acrylic airplane window model.",
+    "search": "airplane window",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host leans forward pointing with one finger as the model window slowly rotates, with a steady slow push-in focusing on his curious expression.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Por qué las ventanillas tienen huequito?"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, stands beside the window model touching her neck with a puzzled look.",
+    "search": "passenger cabin",
+    "motion": "The co-host shakes her head with a raised eyebrow while crossing her arms, as the camera gently dollies to the right keeping both hosts framed.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: ¿Para respirar?"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, raises three fingers with an energetic grin.",
+    "search": "countdown clock",
+    "motion": "The bearded host counts down on his fingers while smiling playfully, with a smooth upward tilt of the camera.",
+    "host": true,
+    "speaker": "A",
+    "card": ""
+   },
+   {
+    "prompt": "A close-up 3D cel-shaded schematic of an airplane window structure showing airflow arrows moving smoothly through a tiny central hole between layered transparent panes.",
+    "search": "airplane fuselage",
+    "motion": "Cyan air pressure streams glide smoothly through the tiny bleed hole as the camera glides horizontally in a macro tracking shot.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Regular la presión"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, examines an exploded holographic display of three acrylic panes.",
+    "search": "airplane interior",
+    "motion": "The co-host taps her chin thoughtfully while inspecting the layers, with a slow zoom-out revealing the floating neon graphics.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, presents two illuminated window layer props.",
+    "search": "acrylic panel",
+    "motion": "The bearded host balances two glass props in his hands like a scale while shifting weight, accompanied by a slow pan across both props.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Cuál capa resiste la presión?"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, confidently taps the middle pane with a knowing smirk.",
+    "search": "aircraft window",
+    "motion": "The co-host steps forward with an assertive gesture toward the center piece, while the camera tracks her movement in a slow leftward arc.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Capa del medio"
+   },
+   {
+    "prompt": "A 3D cross-section diagram of an airliner cabin wall in flight, showing high pressure pushing against the thick outer pane while the middle pane remains relaxed.",
+    "search": "cockpit flight",
+    "motion": "Glowing stress lines highlight the outer pane absorbing force while arrows gently trace around the middle layer, filmed with a calm slow zoom-in.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Capa exterior"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, looks toward the viewer with raised hands in anticipation.",
+    "search": "frost window",
+    "motion": "The co-host gestures wide in disbelief and smiles, with the camera smoothly dollying backward to capture her full reaction.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 2-0"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, cups his chin playfully challenged.",
+    "search": "winter frost",
+    "motion": "The bearded host tilts his head with an inviting grin, as the camera performs a subtle slow push-in onto his face.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: ¿Qué fenómeno frío previene?"
+   },
+   {
+    "prompt": "The stylized 3D anime Dominican female co-host with long wavy dark brown hair, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, pumps her fist enthusiastically with an excited smile.",
+    "search": "ice crystals",
+    "motion": "The co-host snaps her fingers and smiles victoriously, framed by a gentle tracking shot moving across her silhouette.",
+    "host": true,
+    "speaker": "B",
+    "card": "A: Previene escarcha"
+   },
+   {
+    "prompt": "The stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain, wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers, laughs alongside the co-host in front of a sparkling clear airplane window displaying fluffy cartoon clouds.",
+    "search": "clouds sky",
+    "motion": "The bearded host gives a double thumbs-up while nodding in approval, with the camera pulling out slowly into a stable wide hero shot.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 2-1"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "¿Por qué las ventanillas de avión tienen huequito?"
+   ],
+   [
+    "B",
+    "Esa vaina me asustó al viajar. ¿Es para que respiremos si falta oxígeno?"
+   ],
+   [
+    "A",
+    "¡Para nada! Tienen tres segundos antes de que revele la verdadera razón de ingeniería."
+   ],
+   [
+    "A",
+    "Regula la presión del aire entre la cabina y el exterior del avión."
+   ],
+   [
+    "B",
+    "¡Tremendo dato! ¿Oíste? Pero la ventana tiene tres capas. ¿Cuál aguanta la presión dura?"
+   ],
+   [
+    "A",
+    "Segunda pregunta, mi gente. ¿La capa exterior o la del medio aguanta el viaje?"
+   ],
+   [
+    "B",
+    "Yo creo que la del medio, porque ahí mismo está el pequeño agujerito."
+   ],
+   [
+    "A",
+    "¡Fallo total! La capa exterior resiste toda la fuerza y la intermedia queda de reserva."
+   ],
+   [
+    "B",
+    "Diantre, tiene sentido. Pero falta la sorpresa final: ¿qué evita que aparezca entre vidrios?"
+   ],
+   [
+    "A",
+    "Adivinen qué fenómeno del frío bloquea ese agujero diminuto durante el vuelo en altura."
+   ],
+   [
+    "B",
+    "¡Esa sí me la sé! Evita que se congele y se llene de escarcha."
+   ],
+   [
+    "A",
+    "¡Brutal! Desvía la humedad y evita escarcha para que disfrutes las nubes sin peligro."
+   ]
+  ],
+  "weights": [
+   8,
+   13,
+   14,
+   13,
+   14,
+   14,
+   13,
+   15,
+   14,
+   14,
+   14,
+   14
+  ],
+  "shape": "reveal",
+  "format": "quiz",
+  "virality": {
+   "score": 100,
+   "raw": 83,
+   "parts": {
+    "hook": 21,
+    "tension": 16,
+    "payoff": 13,
+    "broad_appeal": 14,
+    "pacing": 8,
+    "title": 8,
+    "originality": 3
+   },
+   "flags": [],
+   "tip": "Give the viewer a clearer countdown or visual pause on the first question instead of answering it almost immediately."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
