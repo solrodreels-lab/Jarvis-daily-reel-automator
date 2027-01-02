@@ -1,0 +1,10 @@
+# Week of Mon 2027-01-04 to Sun 2027-01-10, picked from the channels' own analytics (read 2027-01-02).
+# One episode per line, used in this order before any other topic: <exact topic line> || <opening line, optional>.
+# Lines that are also in stories.txt become story episodes, the rest are quizzes. Used lines are skipped on their own.
+Why soda cans have an indented dome on the bottom [design] || Why do soda cans have a sunken bottom?
+Why escalators have brushes along the sides [design]
+Steve Rothstein, the man who bought a lifetime unlimited first-class airline pass and flew so much that American Airlines cancelled it
+David Phillips, the engineer who bought pudding cups to earn over a million airline miles || He bought 12,150 cups of pudding and got over a million airline miles.
+Why fire hydrants use five-sided bolts [design] || Why do fire hydrants have five-sided bolts?
+Why airplane windows have a tiny hole in them [design] || Why do airplane windows have a tiny hole?
+The U.S. Mint Coin Loophole: How people bought $1 coins with rewards credit cards and free shipping, then deposited them at the bank for endless free flights || People flew for free by buying dollar coins from the U.S. Mint.

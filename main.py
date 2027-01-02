@@ -341,7 +341,15 @@ def take_from_bank():
     if not d.exists():
         return None
     posted = set(HISTORY.read_text(encoding="utf-8").splitlines()) if HISTORY.exists() else set()
-    for f in sorted(d.glob("*.json")):
+    plan = [t for t, _ in week_plan()]
+
+    def order(f):   # this week's planned episodes first, in plan order, then the oldest
+        try:
+            return plan.index(json.loads(f.read_text(encoding="utf-8"))["topic"]), f.name
+        except Exception:
+            return len(plan), f.name
+
+    for f in sorted(d.glob("*.json"), key=order):
         try:
             item = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
@@ -517,8 +525,28 @@ def pick_story_topics(n=1, skip=()):
     return [t for t in load_story_topics() if t not in used and not casino_blocked(t)][:n]
 
 
+def week_plan():
+    """week_plan*.txt: this week's episodes picked from the channel's analytics, in order -> [(topic, opening line)]."""
+    f = Path(f"week_plan{SUFFIX}.txt")
+    lines = f.read_text(encoding="utf-8").splitlines() if f.exists() else []
+    rows = [l.partition("||") for l in lines if l.strip() and not l.startswith("#")]
+    return [(t.strip(), hook.strip()) for t, _, hook in rows]
+
+
+def planned_topics(skip=()):
+    """Planned episodes of the current format that aren't used, queued or banked yet (never for spare videos)."""
+    if RESERVE:
+        return []
+    stories, used = set(load_story_topics()), load_history() | set(skip)
+    return [t for t, _ in week_plan() if (t in stories) == (FORMAT == "story") and t not in used and not casino_blocked(t)]
+
+
 def pick_topics(n=4):
     global FORMAT
+    planned = planned_topics()[:n]
+    if len(planned) == n:
+        print(f"  picked from the week plan: {planned}")
+        return planned
     if FORMAT == "story":
         picked = pick_story_topics(n)
         if len(picked) == n:
@@ -1618,6 +1646,9 @@ def write_and_score(topic):
             user = f"The true story: {plain_topic(topic)}" + notes
         else:
             user = f"Topic: {plain_topic(topic)}\nEpisode shape: {SHAPES[shape]}" + angle + notes
+        hook = dict(week_plan()).get(topic)
+        if hook:
+            user += f'\nOpening line, chosen from what works on this channel. Use it as segment 1: "{hook}"'
         if playbook and FORMAT == "quiz":   # the weekly playbook is built from quiz-niche trends
             user += "\nCHANNEL PLAYBOOK (copy what works, avoid what doesn't):\n" + playbook
         if lessons:

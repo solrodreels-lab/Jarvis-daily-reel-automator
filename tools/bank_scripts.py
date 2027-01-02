@@ -27,8 +27,11 @@ MAX_NEW = int(os.getenv("BANK_MAX_NEW", "3"))  # cap per run, to spread the AI l
 d = main.bank_dir()
 d.mkdir(parents=True, exist_ok=True)
 have = len(list(d.glob("*.json")))
+if main.planned_topics():   # week plan not written yet: only its own banked scripts count towards the target
+    plan = {t for t, _ in main.week_plan()}
+    have = sum(json.loads(f.read_text(encoding="utf-8")).get("topic") in plan for f in d.glob("*.json"))
 print(f"bank {d}: {have}/{TARGET}")
-made = 0
+made, tried = 0, set()
 while have < TARGET and made < MAX_NEW:
     if not local.available() and not limits.wait_for_any(["gemini", "groq", "openrouter", "openai"]):
         print("every AI service is out of quota for now - the next run will continue")
@@ -39,8 +42,11 @@ while have < TARGET and made < MAX_NEW:
         trending.ensure_fresh(main.load_topics(), main.load_history(), main.gemini_models(), main.DEFAULT_GROQ_MODELS)
     except Exception as e:  # noqa: BLE001
         print(f"topic refresh skipped: {e}")
-    if main.FORMAT == "story":
-        topics = main.pick_story_topics(1)
+    planned = main.planned_topics(tried)
+    if planned:
+        topics = planned[:1]
+    elif main.FORMAT == "story":
+        topics = main.pick_story_topics(1, tried)
     elif main.RESERVE:
         topics = [t for t in main.pick_topics(1) if t not in main.bank_topics()][:1]
     else:
@@ -48,6 +54,7 @@ while have < TARGET and made < MAX_NEW:
     if not topics:
         print("no unused topic left")
         break
+    tried.add(topics[0])
     res = main.write_and_score(topics[0])
     made += 1  # count attempts too, so a bad run stops
     if not res or not res.get("verified"):

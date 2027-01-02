@@ -1,5 +1,6 @@
 # Channel insights - 2027-01-01 22:30 MST
 ## Lessons
+- Biggest result so far: Spanish Instagram, First-class pass #5 passed 2,700 views in about a day, and Pudding #4 is next with 783. Both are true stories of an ordinary person getting free travel from a big company's offer. Open on what the person did and what they got.
 - Spanish YouTube 152 in 7 days is lower only because the Cans #9 spike (Dec 24) left the window. Keep one "why is this object shaped like that?" duel a day in Spanish.
 - Spanish Beat the System stories keep 2nd and 3rd place: Roulette #1 (44 views, 39% viewed), First-class pass #5 (29, 48%). Keep one story a day.
 - The new Spanish "why does asking a favor make people like you?" Short got 25 views in its first 3.5 h (2nd of the last 10), but only 22% viewed. Everyday-psychology questions get clicks; move the reveal earlier so people stay.
@@ -15,7 +16,7 @@ YouTube and English TikTok read 22:15-22:30 MST Jan 1 in the built-in browser; Y
 | YouTube EN | 20 | 235 | 2 | Soccer #3 (7, 41%) | Word That Changes Meaning (0 this week) | built-in browser, Advanced mode |
 | YouTube ES | 152 | 3,072 | 7 | Cans #9 (60, 160%) | Náhuatl #8, Volcanes #4 (1) | built-in browser, switched channel, Advanced mode |
 | Instagram EN | 307 | 2,344 (30d) | 17 | Dec 24 reel (116) | Dec 28 reel (8) | not read this run (Dec 31 Chrome reading) |
-| Instagram ES | 1,379 | 3,975 (30d) | 55 | Pudding #4 (773) | Dec 24 reel (126) | not read this run (Dec 31 Chrome reading) |
+| Instagram ES (Jan 2 check: First-class pass #5 at 2,776) | 1,379 | 3,975 (30d) | 55 | Pudding #4 (773) | Dec 24 reel (126) | not read this run (Dec 31 Chrome reading) |
 | TikTok EN | 421 | 2,500 (rounded) | 5 | Islands #10 (75) | Moon #12 (15, posted today) | built-in browser |
 | TikTok ES | 525 | 2,900 (rounded) | 2 | Hydrants #10 (93) | Hong Kong #6 (58) | not read this run (Dec 31 Chrome reading) |
 ## Score check
