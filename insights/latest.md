@@ -1,23 +1,22 @@
-# Channel insights - 2027-01-01 22:30 MST
+# Channel insights - 2027-01-02 09:35 MST
 ## Lessons
-- Biggest result so far: Spanish Instagram, First-class pass #5 passed 2,700 views in about a day, and Pudding #4 is next with 783. Both are true stories of an ordinary person getting free travel from a big company's offer. Open on what the person did and what they got.
-- Spanish YouTube 152 in 7 days is lower only because the Cans #9 spike (Dec 24) left the window. Keep one "why is this object shaped like that?" duel a day in Spanish.
-- Spanish Beat the System stories keep 2nd and 3rd place: Roulette #1 (44 views, 39% viewed), First-class pass #5 (29, 48%). Keep one story a day.
-- The new Spanish "why does asking a favor make people like you?" Short got 25 views in its first 3.5 h (2nd of the last 10), but only 22% viewed. Everyday-psychology questions get clicks; move the reveal earlier so people stay.
-- English YouTube: short plain physics questions hold best ("Can steam turn back into water?" 58%, Black Ice 51%, Soccer #3 41%). Nuclear Bomb #4 held 10%: open on the question, not a date.
-- English Moon #12 had 0 YouTube views after 4 h and 15 on TikTok. Sky-event news doesn't lift English yet.
-- English TikTok stays flat (421 in 7 days, 57-75 per video). 15% of views come from search ("black outage", "internet outage", "condensed water"), so put the plain topic phrase first in the title and caption.
+- Spanish Instagram more than doubled: 3,041 views in 7 days (1,379 last reading), almost all from First-class pass #5 (about 2.7K). Pudding #4 is 2nd with 773. True stories about an ordinary person who got free travel out of a company's offer win. Keep one Spanish Beat the System story a day, and open on what the person did and what they got.
+- Stories also hold best on Spanish YouTube: First-class pass #5 52% viewed, Roulette #2 47%, Roulette #1 42%. Object questions get the clicks but people leave sooner (Hydrants #10: 50 views, 25% viewed). Get to the answer faster in object duels.
+- Spanish "why does asking a favor make people like you?" held only 22% on YouTube (26 views). Everyday-psychology questions need the reveal in the first half.
+- English YouTube: plain physics and geography hold longest (Black Ice 51%, Soccer #3 41%, Islands #10 32%). Nuclear Bomb #4 held 10%. Open on the question, not a date or a number.
+- English TikTok is flat but steady (452 in 7 days, 34-75 per video). 14% of views come from search ("black outage", "internet outage"). Put the plain topic phrase first in titles and captions.
+- English Soda cans #15 (Jan 5) mirrors Spanish Cans #9, the best Spanish YouTube video so far (1,307 views). Make more English copies of Spanish winners.
 - Numbers are tiny; a gap under ~20 views is noise.
-- Trending ideas that fit: (1) "Why does 2027 use the exact same calendar as 2021?" (Culture & Education, 17M) (2) "What makes New Year fireworks burn in different colors?" (fireworks trends in Nature: Auckland 7.3M, Phuket, Jakarta) (3) "How does the Burj Khalifa stand up to desert wind?" (Dubai light show, 13M)
+- Trending ideas that fit: (1) "Why does Auckland see the new year before almost everyone?" (Auckland fireworks trend, 7.4M; International Date Line) (2) "What makes fireworks burn in different colors?" (New Year trends) (3) "How does the Burj Khalifa stand up to desert wind?" (Burj Khalifa light show, 17M)
 ## Numbers
-YouTube and English TikTok read 22:15-22:30 MST Jan 1 in the built-in browser; YouTube data runs through Dec 31. Chrome could not be reached (no connected browser after a retry), so Instagram and Spanish TikTok keep their Dec 31 readings. TikTok 28-day totals are rounded.
+Read 09:20-09:35 MST Jan 2. YouTube data runs through Jan 1. TikTok 28-day totals are rounded (EN 2K, ES 1.9K); the Spanish Instagram best reel shows as 2.7K (rounded).
 | Account | Views 7d | 28d | Followers | Best recent | Worst recent | Read via |
 |---|---|---|---|---|---|---|
-| YouTube EN | 20 | 235 | 2 | Soccer #3 (7, 41%) | Word That Changes Meaning (0 this week) | built-in browser, Advanced mode |
-| YouTube ES | 152 | 3,072 | 7 | Cans #9 (60, 160%) | Náhuatl #8, Volcanes #4 (1) | built-in browser, switched channel, Advanced mode |
-| Instagram EN | 307 | 2,344 (30d) | 17 | Dec 24 reel (116) | Dec 28 reel (8) | not read this run (Dec 31 Chrome reading) |
-| Instagram ES (Jan 2 check: First-class pass #5 at 2,776) | 1,379 | 3,975 (30d) | 55 | Pudding #4 (773) | Dec 24 reel (126) | not read this run (Dec 31 Chrome reading) |
-| TikTok EN | 421 | 2,500 (rounded) | 5 | Islands #10 (75) | Moon #12 (15, posted today) | built-in browser |
-| TikTok ES | 525 | 2,900 (rounded) | 2 | Hydrants #10 (93) | Hong Kong #6 (58) | not read this run (Dec 31 Chrome reading) |
+| YouTube EN | 30 | 235 | 3 | Islands #10 (10, 32%) | Moon #12 (0 after 15 h) | built-in browser, Advanced mode |
+| YouTube ES | 190 | 2,518 | 7 | Hydrants #10 (50, 25%); First-class pass #5 (44, 52%) | Hong Kong #6 (1) | built-in browser, switched channel, Advanced mode |
+| Instagram EN | 75 | 2,202 (30d) | 18 | Jan 1 reel (34) | Dec 28 reel (9) | Chrome |
+| Instagram ES | 3,041 | 5,675 (30d) | 56 | First-class pass #5 (2.7K) | Jan 1 reel (134) | Chrome, switched account |
+| TikTok EN | 452 | 2,000 (rounded) | 5 | Islands #10 (75) | Moon #12 (34) | built-in browser |
+| TikTok ES | 478 | 1,900 (rounded) | 2 | Hydrants #10 (93) | Favor #12 (55, 1 day old) | Chrome |
 ## Score check
-Partly. High-scoring Spanish object and story episodes (Hydrants 100, Cans 96, Pudding 95) did well, but Hong Kong #6 (100) is among the weakest. In English scores don't predict views yet: Nuclear Bomb #4 (94) held 10% on YouTube, and Soccer #3 (96), Moon #12 (86) and Lottery #6 (84) all sit at 15-64 on TikTok.
+Partly. High-scoring Spanish stories (Pudding 95, First-class pass) and object duels (Hydrants 100, Cans 96) lead, but Hong Kong #6 (100) is the weakest. English scores still don't predict results: Islands #10 (83) leads, while Nuclear Bomb #4 (94) holds only 10%.
