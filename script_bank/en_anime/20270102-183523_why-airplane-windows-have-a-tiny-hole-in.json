@@ -1,0 +1,316 @@
+{
+ "topic": "Why airplane windows have a tiny hole in them [design]",
+ "written": "20270102-183523",
+ "data": {
+  "title": "Why airplane windows have a tiny hole in them",
+  "segments": [
+   {
+    "speaker": "A",
+    "narration": "Why do airplane windows have a tiny hole?",
+    "image": "In a modern high-tech classroom lab, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, holding an airplane window frame prop.",
+    "motion": "The bearded host leans forward holding the plastic window section steady while pointing straight at the camera with a slow, smooth push-in.",
+    "host": true,
+    "search": "airplane window",
+    "card": "Q: Why is there a tiny window hole?"
+   },
+   {
+    "speaker": "B",
+    "narration": "To let fresh outside air circulate when the cabin gets stuffy, obviously!",
+    "image": "In the classroom lab, a stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers crosses her arms confidently beside the quiz counter.",
+    "motion": "The co-host rolls her eyes playfully and gestures with a flick of her hand as the camera drifts in a gentle rightward pan.",
+    "host": true,
+    "search": "cockpit ventilation",
+    "card": "X: Cabin ventilation"
+   },
+   {
+    "speaker": "A",
+    "narration": "Hell no, you would instantly freeze! Guess which pane actually holds the pressure.",
+    "image": "In the lab set, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, raising three fingers.",
+    "motion": "The bearded host shakes his head grinning, flashing three fingers to count the layers while the camera cranes up slowly.",
+    "host": true,
+    "search": "aircraft cabin",
+    "card": "Q: Which pane holds cabin pressure?"
+   },
+   {
+    "speaker": "B",
+    "narration": "There are three separate layers, so it has to be the thick inner pane!",
+    "image": "Beside a demonstration table, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers taps her chin thoughtfully.",
+    "motion": "The co-host tilts her head in deep concentration before snapping her fingers decisively as the camera tracks smoothly toward her.",
+    "host": true,
+    "search": "acrylic glass",
+    "card": "X: The inner pane"
+   },
+   {
+    "speaker": "A",
+    "narration": "Wrong! The outer pane takes all the structural pressure while you are cruising.",
+    "image": "A sleek cutaway model of a commercial jet window assembly showing three distinct transparent panels mounted in a reinforced silver frame under bright studio illumination.",
+    "motion": "The outermost transparent pane glows with a bright cyan outline as the camera glides slowly across the cross-section.",
+    "host": false,
+    "search": "window glass",
+    "card": "A: The outer pane"
+   },
+   {
+    "speaker": "B",
+    "narration": "Wait, then why deliberately put a hole right through that middle pane?",
+    "image": "In the lab, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers raises an eyebrow with an intrigued expression.",
+    "motion": "The co-host leans over the counter with wide, questioning eyes while the camera slowly pulls back to reveal the quiz scoreboard.",
+    "host": true,
+    "search": "curious scientist",
+    "card": "S: 1-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "That breather hole lets air bleed through to equalize pressure between the layers.",
+    "image": "A detailed 3D diagram of the middle acrylic pane showing tiny glowing blue airflow arrows passing through a neat micro-hole in the lower edge.",
+    "motion": "Airflow arrows drift smoothly through the tiny orifice from one chamber to the next during a slow, cinematic zoom-in.",
+    "host": false,
+    "search": "pressure chamber",
+    "card": "A: Equalizes pressure"
+   },
+   {
+    "speaker": "B",
+    "narration": "Okay, but what happens if that heavy outer window suddenly cracks at high altitude?",
+    "image": "At the presentation desk, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers gasps with mock dramatic fear.",
+    "motion": "The co-host clutches her chest dramatically and raises both palms in defense while the camera tracks gently from left to right.",
+    "host": true,
+    "search": "shocked face",
+    "card": "Q: What if outer glass cracks?"
+   },
+   {
+    "speaker": "A",
+    "narration": "The middle pane instantly takes over the load and keeps the cabin pressurized safely.",
+    "image": "A visual cutaway of the airplane window mechanism showing glowing amber structural stress lines transferring cleanly onto the middle pane.",
+    "motion": "The middle pane illuminates with a sturdy protective amber shield effect as the camera steadily dollys forward.",
+    "host": false,
+    "search": "reinforced glass",
+    "card": "A: Middle pane holds pressure"
+   },
+   {
+    "speaker": "B",
+    "narration": "That is pretty wild, but does that little bleed hole do anything else?",
+    "image": "Behind the lab quiz podium, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers smirks skeptically.",
+    "motion": "The co-host rests her chin in her hand, tapping her fingers rhythmically on the desk as the camera performs a calm push-in.",
+    "host": true,
+    "search": "skeptical smile",
+    "card": "S: 2-0"
+   },
+   {
+    "speaker": "A",
+    "narration": "It lets trapped moisture escape so the glass never fogs up or freezes solid.",
+    "image": "A close-up of an airplane passenger window overlooking soft white clouds, where frost forms around the edge but the central viewing area remains crystal clear.",
+    "motion": "Delicate crystalline ice blooms along the outer perimeter while the clear center remains pristine during a slow downward crane shot.",
+    "host": false,
+    "search": "airplane window frost",
+    "card": "A: Stops fog and frost"
+   },
+   {
+    "speaker": "A",
+    "narration": "A dual backup system and a defroster in one hole! You owe me lunch.",
+    "image": "In the brightly lit classroom set, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, celebrating beside the co-host.",
+    "motion": "The bearded host pumps his fist in victory while the co-host playfully tosses her hands in defeat, captured with a smooth dolly-out.",
+    "host": true,
+    "search": "victory celebration",
+    "card": "S: 3-0"
+   }
+  ],
+  "outfit": "lab",
+  "music": "Upbeat electronic game-show groove with energetic synthesizers, bouncy funk bass, and punchy brass accents.",
+  "description": "Can you guess the real engineering reason why airplane windows have tiny bleed holes? Test your aviation physics knowledge before the co-host strikes out.\n\nTwo Caribbean scientists, one curious question. Can you answer before they do? Follow for a new one every day.\n#shorts",
+  "tags": [
+   "airplane windows",
+   "cabin pressurization",
+   "aviation science",
+   "bleed hole"
+  ],
+  "sources": [
+   "Airplane window",
+   "Cabin pressurization"
+  ],
+  "bonus": null,
+  "narration": "Why do airplane windows have a tiny hole? To let fresh outside air circulate when the cabin gets stuffy, obviously! Hell no, you would instantly freeze! Guess which pane actually holds the pressure. There are three separate layers, so it has to be the thick inner pane! Wrong! The outer pane takes all the structural pressure while you are cruising. Wait, then why deliberately put a hole right through that middle pane? That breather hole lets air bleed through to equalize pressure between the layers. Okay, but what happens if that heavy outer window suddenly cracks at high altitude? The middle pane instantly takes over the load and keeps the cabin pressurized safely. That is pretty wild, but does that little bleed hole do anything else? It lets trapped moisture escape so the glass never fogs up or freezes solid. A dual backup system and a defroster in one hole! You owe me lunch.",
+  "scenes": [
+   {
+    "prompt": "In a modern high-tech classroom lab, a stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, holding an airplane window frame prop.",
+    "search": "airplane window",
+    "motion": "From the very first frame the host is already mid-reaction (leaning in, eyebrows up, pointing at the question), no walk-in or intro; the camera holds steady with only a slow push-in. The bearded host leans forward holding the plastic window section steady while pointing straight at the camera with a slow, smooth push-in.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: Why is there a tiny window hole?"
+   },
+   {
+    "prompt": "In the classroom lab, a stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers crosses her arms confidently beside the quiz counter.",
+    "search": "cockpit ventilation",
+    "motion": "The co-host rolls her eyes playfully and gestures with a flick of her hand as the camera drifts in a gentle rightward pan.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: Cabin ventilation"
+   },
+   {
+    "prompt": "In the lab set, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, raising three fingers.",
+    "search": "aircraft cabin",
+    "motion": "The bearded host shakes his head grinning, flashing three fingers to count the layers while the camera cranes up slowly.",
+    "host": true,
+    "speaker": "A",
+    "card": "Q: Which pane holds cabin pressure?"
+   },
+   {
+    "prompt": "Beside a demonstration table, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers taps her chin thoughtfully.",
+    "search": "acrylic glass",
+    "motion": "The co-host tilts her head in deep concentration before snapping her fingers decisively as the camera tracks smoothly toward her.",
+    "host": true,
+    "speaker": "B",
+    "card": "X: The inner pane"
+   },
+   {
+    "prompt": "A sleek cutaway model of a commercial jet window assembly showing three distinct transparent panels mounted in a reinforced silver frame under bright studio illumination.",
+    "search": "window glass",
+    "motion": "The outermost transparent pane glows with a bright cyan outline as the camera glides slowly across the cross-section.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: The outer pane"
+   },
+   {
+    "prompt": "In the lab, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers raises an eyebrow with an intrigued expression.",
+    "search": "curious scientist",
+    "motion": "The co-host leans over the counter with wide, questioning eyes while the camera slowly pulls back to reveal the quiz scoreboard.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 1-0"
+   },
+   {
+    "prompt": "A detailed 3D diagram of the middle acrylic pane showing tiny glowing blue airflow arrows passing through a neat micro-hole in the lower edge.",
+    "search": "pressure chamber",
+    "motion": "Airflow arrows drift smoothly through the tiny orifice from one chamber to the next during a slow, cinematic zoom-in.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Equalizes pressure"
+   },
+   {
+    "prompt": "At the presentation desk, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers gasps with mock dramatic fear.",
+    "search": "shocked face",
+    "motion": "The co-host clutches her chest dramatically and raises both palms in defense while the camera tracks gently from left to right.",
+    "host": true,
+    "speaker": "B",
+    "card": "Q: What if outer glass cracks?"
+   },
+   {
+    "prompt": "A visual cutaway of the airplane window mechanism showing glowing amber structural stress lines transferring cleanly onto the middle pane.",
+    "search": "reinforced glass",
+    "motion": "The middle pane illuminates with a sturdy protective amber shield effect as the camera steadily dollys forward.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Middle pane holds pressure"
+   },
+   {
+    "prompt": "Behind the lab quiz podium, the stylized 3D anime Dominican woman wearing a black sleeveless hoodie, black cargo joggers and white high-top sneakers smirks skeptically.",
+    "search": "skeptical smile",
+    "motion": "The co-host rests her chin in her hand, tapping her fingers rhythmically on the desk as the camera performs a calm push-in.",
+    "host": true,
+    "speaker": "B",
+    "card": "S: 2-0"
+   },
+   {
+    "prompt": "A close-up of an airplane passenger window overlooking soft white clouds, where frost forms around the edge but the central viewing area remains crystal clear.",
+    "search": "airplane window frost",
+    "motion": "Delicate crystalline ice blooms along the outer perimeter while the clear center remains pristine during a slow downward crane shot.",
+    "host": false,
+    "speaker": "A",
+    "card": "A: Stops fog and frost"
+   },
+   {
+    "prompt": "In the brightly lit classroom set, the stylized 3D anime Puerto Rican man with a jet-black short fade haircut, a thick full black beard, light tan skin, a heavyset build, tattoo sleeves on both arms and a thick silver chain wears a black sleeveless hoodie, black cargo joggers and white high-top sneakers, celebrating beside the co-host.",
+    "search": "victory celebration",
+    "motion": "The bearded host pumps his fist in victory while the co-host playfully tosses her hands in defeat, captured with a smooth dolly-out.",
+    "host": true,
+    "speaker": "A",
+    "card": "S: 3-0"
+   }
+  ],
+  "lines": [
+   [
+    "A",
+    "Why do airplane windows have a tiny hole?"
+   ],
+   [
+    "B",
+    "To let fresh outside air circulate when the cabin gets stuffy, obviously!"
+   ],
+   [
+    "A",
+    "Hell no, you would instantly freeze! Guess which pane actually holds the pressure."
+   ],
+   [
+    "B",
+    "There are three separate layers, so it has to be the thick inner pane!"
+   ],
+   [
+    "A",
+    "Wrong! The outer pane takes all the structural pressure while you are cruising."
+   ],
+   [
+    "B",
+    "Wait, then why deliberately put a hole right through that middle pane?"
+   ],
+   [
+    "A",
+    "That breather hole lets air bleed through to equalize pressure between the layers."
+   ],
+   [
+    "B",
+    "Okay, but what happens if that heavy outer window suddenly cracks at high altitude?"
+   ],
+   [
+    "A",
+    "The middle pane instantly takes over the load and keeps the cabin pressurized safely."
+   ],
+   [
+    "B",
+    "That is pretty wild, but does that little bleed hole do anything else?"
+   ],
+   [
+    "A",
+    "It lets trapped moisture escape so the glass never fogs up or freezes solid."
+   ],
+   [
+    "A",
+    "A dual backup system and a defroster in one hole! You owe me lunch."
+   ]
+  ],
+  "weights": [
+   8,
+   12,
+   13,
+   14,
+   13,
+   12,
+   13,
+   14,
+   14,
+   13,
+   14,
+   14
+  ],
+  "shape": "reveal",
+  "format": "quiz",
+  "virality": {
+   "score": 94,
+   "raw": 78,
+   "parts": {
+    "hook": 18,
+    "tension": 13,
+    "payoff": 13,
+    "broad_appeal": 14,
+    "pacing": 8,
+    "title": 8,
+    "originality": 4
+   },
+   "flags": [],
+   "tip": "Give the viewer a beat to guess which pane holds the pressure before B answers to make it a true play-along quiz."
+  },
+  "fact_status": "skipped",
+  "fact_checkers": [],
+  "verified": true,
+  "fact_errors": [],
+  "writer": "online"
+ }
+}
