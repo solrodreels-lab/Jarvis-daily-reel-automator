@@ -1,0 +1,10 @@
+# Semana del lunes 2027-01-04 al domingo 2027-01-10, elegida con las analíticas de los canales (leídas el 2027-01-02).
+# Un episodio por línea, en este orden y antes que cualquier otro tema: <tema exacto> || <primera línea, opcional>.
+# Las líneas que también están en stories_es.txt son episodios de historia; el resto son quizzes. Lo ya usado se salta solo.
+Por qué las tapas de alcantarilla son redondas [diseño] || ¿Por qué las tapas de alcantarilla son redondas?
+Por qué las ventanas de los aviones tienen un huequito [diseño] || ¿Por qué las ventanillas de avión tienen huequito?
+El desastre de los vuelos gratis de Hoover en 1992: Cómo una marca de aspiradoras regaló dos vuelos a Estados Unidos por comprar una aspiradora de 100 libras y perdió unos 50 millones || Una marca de aspiradoras regaló vuelos y perdió unos 50 millones de libras.
+El truco de la sala VIP gratis en el aeropuerto: Cómo un hombre en China compró un boleto reembolsable de primera clase y lo reprogramó 300 veces para comer gratis todo un año || Compró un solo boleto y comió gratis en la sala VIP casi un año.
+Por qué las teclas F y J del teclado tienen una pequeña rayita en relieve [diseño] || ¿Por qué F y J tienen una rayita?
+¿Qué pasaría si la gravedad se apagara durante 5 segundos? [qué pasaría si]
+El vacío legal de las monedas de 1 dólar: Cómo compraban monedas a la Casa de la Moneda con tarjeta de puntos y envío gratis para depositarlas en el banco y volar gratis || Compraban monedas de un dólar y volaban gratis por el mundo.
